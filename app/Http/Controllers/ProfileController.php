@@ -2,59 +2,90 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
+use App\Http\Requests\Profile\ChangePasswordRequest;
+use App\Http\Requests\Profile\ChangeProfilePictureRequest;
+use App\Http\Requests\Profile\ProfileEditRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function editView(Request $request): View
     {
+        $section = "edit-profile";
+        if (($request->filled('section')) && ($request->section == 'change-password')) {
+            $section = $request->section;
+        }
+
         return view('profile.edit', [
             'user' => $request->user(),
-        ]);
+        ], compact('section'));
     }
 
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function editData(ProfileEditRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
-
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
-
-        $request->user()->save();
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
-    }
-
-    /**
-     * Delete the user's account.
-     */
-    public function destroy(Request $request): RedirectResponse
-    {
-        $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password'],
-        ]);
-
+        // Retrieve the authenticated user
         $user = $request->user();
 
-        Auth::logout();
+        // Assign the validated data to the user model
+        $user->fill($request->validated());
 
-        $user->delete();
+        // Save the updated user to the database
+        $user->save();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        // Redirect with a success message
+        return Redirect::route('profile.edit.view')->with('success', 'Profile updated successfully!');
+    }
 
-        return Redirect::to('/');
+    public function changePasswordData(ChangePasswordRequest $request): RedirectResponse
+    {
+        // Retrieve the authenticated user
+        $user = $request->user();
+
+        // Update the password
+        $user->password = Hash::make($request->input('password'));
+        $user->save();
+
+        // Redirect with success message
+        return redirect()->route('profile.edit.view', ['section' => 'change-password'])->with('success', 'Password updated successfully!');
+    }
+
+    public function changeProfilePictureData(ChangeProfilePictureRequest $request): RedirectResponse
+    {
+        // Retrieve the authenticated user
+        $user = $request->user();
+
+        // Get the old photo URL and file name
+        $oldPhotoUrl = $user->photo_url;
+
+        // If there is an old photo, delete it from storage
+        if ($oldPhotoUrl) {
+            // Extract the file name from the URL
+            $oldFileName = Str::replaceFirst(env('APP_URL') . '/storage/', '', $oldPhotoUrl);
+
+            // Delete the old file from storage
+            Storage::disk('public')->delete($oldFileName);
+        }
+
+        $path = $request->file('file')->store("images/profile", 'public');
+        $urlImage = env('APP_URL') . Storage::url($path);
+
+        // Update the photo url
+        $user->photo_url = $urlImage;
+        $user->save();
+
+        // Redirect with success message
+        return redirect()->route('profile.edit.view')->with('success', 'Profile picture updated successfully!');
     }
 }

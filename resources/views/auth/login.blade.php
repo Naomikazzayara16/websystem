@@ -8,7 +8,8 @@
                 <div class="lg:w-[25rem] mx-auto">
                     <div class="mb-8">
                         <h2 class="text-2xl font-semibold text-gray-800 dark:text-white">Welcome Back!</h2>
-                        <p class="mt-2 text-md text-gray-500 dark:text-zink-300">Sign in to unlock your potential and seize new opportunities.</p>
+                        <p class="mt-2 text-md text-gray-500 dark:text-zink-300">Sign in to unlock your potential and
+                            seize new opportunities.</p>
                     </div>
                     <div class="mt-5 tab-content">
                         <div class="block tab-pane" id="emailLogin">
@@ -24,9 +25,14 @@
                                 <div class="mb-3">
                                     <label for="password"
                                         class="inline-block mb-2 text-base font-medium">Password</label>
-                                    <input type="password" id="password" name="password"
-                                        class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                                        placeholder="Enter password">
+                                    <div class="relative">
+                                        <input type="password" id="password" name="password"
+                                            class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
+                                            placeholder="Enter password">
+                                        <button class="absolute top-2 ltr:right-4 rtl:left-4 " type="button"
+                                            id="togglePassword"><i
+                                                class="align-middle ri-eye-fill text-slate-500 dark:text-zink-200"></i></button>
+                                    </div>
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
@@ -83,4 +89,21 @@
             </div>
         </div>
     </div>
+
+    @push('page-js')
+        <script>
+            // Toggle visibility for password
+            $('#togglePassword').click(function() {
+                var passwordInput = $('#password');
+                var icon = $(this).find('i');
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                }
+            });
+        </script>
+    @endpush
 </x-guest-layout>
