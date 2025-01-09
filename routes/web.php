@@ -8,7 +8,7 @@ Route::get('/', function () {
     return redirect('login');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'user.session'])->group(function () {
 
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
 
