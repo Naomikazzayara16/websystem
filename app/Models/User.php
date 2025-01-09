@@ -2,31 +2,81 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserStatusEnum;
+use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasPermissions;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, Uuid, HasRoles, HasPermissions;
+
+    /**
+     * The primary key associated with the table.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'guid';
+
+    /**
+     * The "type" of the primary key ID.
+     *
+     * @var string
+     */
+    protected $keyType = 'string';
 
     /**
      * The attributes that are mass assignable.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $fillable = [
+        'id_employee',
+        'role_guid',
+        'office_guid',
+        'department_guid',
+        'division_guid',
+        'position_guid',
+        'fcm_token',
+        'nik',
         'name',
+        'birth_date',
+        'birth_place',
+        'religion',
+        'gender',
+        'npwp',
+        'information',
+        'bank_account',
+        'account_number',
+        'address',
+        'address_type',
+        'is_main_address',
+        'village',
+        'city',
+        'postal_code',
+        'marital_status',
         'email',
+        'phone_number',
+        'photo_url',
+        'leave_entitlement',
+        'start_contract',
+        'end_contract',
+        'status_employee',
+        'type',
         'password',
+        'status',
+        'created_by',
+        'updated_by',
     ];
 
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $hidden = [
         'password',
@@ -34,15 +84,51 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
-     * @return array<string, string>
+     * @var array<string, string>
      */
-    protected function casts(): array
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'status' => UserStatusEnum::class
+    ];
+
+    /**
+     * ROLE OBJECT
+     */
+    public function role()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return $this->belongsTo(Role::class, 'role_guid');
+    }
+
+    /**
+     * POSITION OBJECT
+     */
+    public function position()
+    {
+        return $this->belongsTo(Position::class, 'position_guid');
+    }
+
+    /**
+     * DEPARTMENT OBJECT
+     */
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_guid');
+    }
+
+    /**
+     * DIVISION OBJECT
+     */
+    public function division()
+    {
+        return $this->belongsTo(Division::class, 'division_guid');
+    }
+    /**
+     * OFFICE OBJECT
+     */
+    public function office()
+    {
+        return $this->belongsTo(Office::class, 'office_guid');
     }
 }
