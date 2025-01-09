@@ -12,9 +12,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
 
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    /********************
+     ** PROFILE ROUTES **
+     ********************/
+    Route::group(['prefix' => 'profile'], function () {
+        Route::get('/', [ProfileController::class, 'editView'])->name('profile.edit.view');
+        Route::post('/', [ProfileController::class, 'editData'])->name('profile.edit.data');
+        Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile.change-password.data');
+        Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile.profile-picture.data');
+    });
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

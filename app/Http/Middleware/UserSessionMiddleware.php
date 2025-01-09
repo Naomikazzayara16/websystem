@@ -18,7 +18,7 @@ class UserSessionMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user = Auth::user();
+        $user = Auth::user()->refresh();
         $role = $user->roles->first();
 
         // Set user data in session
