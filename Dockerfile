@@ -51,12 +51,12 @@ WORKDIR /var/www/html
 # Copy Laravel files
 COPY . .
 
-# Create storage directory structure if not exists
-RUN mkdir -p /var/www/html/storage/app/public && \
-    mkdir -p /var/www/html/storage/framework/cache && \
-    mkdir -p /var/www/html/storage/framework/sessions && \
-    mkdir -p /var/www/html/storage/framework/views && \
-    mkdir -p /var/www/html/storage/logs
+# Create storage directory structure
+RUN mkdir -p storage/framework/cache && \
+    mkdir -p storage/framework/sessions && \
+    mkdir -p storage/framework/views && \
+    mkdir -p storage/logs && \
+    mkdir -p bootstrap/cache
 
 # Install dependencies
 RUN composer install --optimize-autoloader --no-dev
@@ -67,15 +67,11 @@ COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 
 # Set permissions
-RUN chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html/storage \
-    && chmod -R 755 /var/log/supervisor
+RUN chmod -R 777 storage bootstrap/cache && \
+    chmod -R 777 /var/log/supervisor
 
 # Generate application key
 RUN php artisan key:generate
-
-# Volume configuration
-VOLUME ["/var/www/html/storage"]
 
 # Expose port 80
 EXPOSE 80
