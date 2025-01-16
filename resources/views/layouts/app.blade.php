@@ -1,3 +1,15 @@
+<!-- Menghilangkan Guid di breadcrumb -->
+@php
+    function isGuid($segment) {
+    return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/', $segment);
+    }
+
+    function formatSegment($text) {
+    return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
+    }
+@endphp
+<!-- END -->
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light scroll-smooth group" data-layout="horizontal"
     data-sidebar="light" data-sidebar-size="lg" data-mode="light" data-topbar="light" data-skin="default" data-navbar="sticky"
@@ -8,20 +20,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', '') {{ config('app.name', 'Laravel') }}</title>
+    <title>@yield('title', '') | {{ config('app.name', 'Laravel') }}</title>
 
     <!-- App favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="shortcut icon" href="{{ asset('./assets/images/favicon.ico') }}">
 
     <!-- Layout config Js -->
-    <script src="assets/js/layout.js"></script>
+    <script src="{{ asset('./assets/js/layout.js') }}"></script>
 
     <!-- Icons CSS -->
+    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/fontawesome.css') }}" />
+    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/tabler-icons.css') }}" />
+    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/flag-icons.css') }}" />
 
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="assets/css/tailwind2.css">
+    <link rel="stylesheet" href="{{ asset('./assets/css/tailwind2.css') }}">
 
     <!-- Page CSS -->
+    <link rel="stylesheet" href="{{ asset('./assets/libs/toastr/toastr.css') }}" />
     @stack('page-css')
 
 </head>
@@ -33,13 +49,49 @@
 
         @include('layouts.header')
 
+        
         <div class="relative min-h-screen group-data-[sidebar-size=sm]:min-h-sm">
-            {{ $slot }}
+            <div class="group-data-[sidebar-size=lg]:ltr:md:ml-vertical-menu group-data-[sidebar-size=lg]:rtl:md:mr-vertical-menu group-data-[sidebar-size=md]:ltr:ml-vertical-menu-md group-data-[sidebar-size=md]:rtl:mr-vertical-menu-md group-data-[sidebar-size=sm]:ltr:ml-vertical-menu-sm group-data-[sidebar-size=sm]:rtl:mr-vertical-menu-sm pt-[calc(theme('spacing.header')_*_1)] pb-[calc(theme('spacing.header')_*_0.8)] px-4 group-data-[navbar=bordered]:pt-[calc(theme('spacing.header')_*_1.3)] group-data-[navbar=hidden]:pt-0 group-data-[layout=horizontal]:mx-auto group-data-[layout=horizontal]:max-w-screen-2xl group-data-[layout=horizontal]:px-0 group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:ltr:md:ml-auto group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:rtl:md:mr-auto group-data-[layout=horizontal]:md:pt-[calc(theme('spacing.header')_*_1.6)] group-data-[layout=horizontal]:px-3 group-data-[layout=horizontal]:group-data-[navbar=hidden]:pt-[calc(theme('spacing.header')_*_0.9)]">
+                <div class="container-fluid group-data-[content=boxed]:max-w-boxed mx-auto">
 
+                    <!-- BREADCRUMB -->
+                    <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
+                        <div class="grow">
+                            <h5>@yield('title')</h5>
+                        </div>
+                        <ul class="flex items-center gap-2 text-sm font-normal shrink-0">
+                            <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
+                                <a href="#!" class="text-slate-400 dark:text-zink-200">Dashboard</a>
+                            </li>
+                                @foreach(Request::segments() as $segment)
+                                @php
+                                    $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
+                                @endphp
+
+                                @if (isGuid($segment))
+                                @if (!$loop->last && !isGuid($nextSegment))
+                                <li class="breadcrumb-item active" aria-current="page">{{ formatSegment($nextSegment) }}</li>
+                                @endif
+                                @break
+                                @elseif($loop->last || isGuid($nextSegment))
+                                <li class="text-slate-700 dark:text-zink-100">{{ formatSegment($segment) }}</li>
+                                @else
+                                <li class="text-slate-700 dark:text-zink-100">
+                                    <a href="{{ url(implode('/', array_slice(Request::segments(), 0, $loop->iteration))) }}">
+                                        {{ formatSegment($segment) }}
+                                    </a>
+                                </li>
+                                @endif
+                                @endforeach
+                        </ul>
+                    </div>
+                    <!-- END -->
+            {{ $slot }}
+                </div>
+            </div>
             @include('layouts.footer')
         </div>
     </div>
-
     <div class="fixed items-center hidden bottom-6 right-12 h-header group-data-[navbar=hidden]:flex">
         <button data-drawer-target="customizerButton" type="button"
             class="inline-flex items-center justify-center w-12 h-12 p-0 transition-all duration-200 ease-linear rounded-md shadow-lg text-sky-50 bg-sky-500">
@@ -306,14 +358,15 @@
     </div>
 
     <!-- Core JS Start -->
-    <script src="assets/libs/jquery/jquery.js"></script>
-    <script src='assets/libs/choices.js/public/assets/scripts/choices.min.js'></script>
-    <script src="assets/libs/%40popperjs/core/umd/popper.min.js"></script>
-    <script src="assets/libs/tippy.js/tippy-bundle.umd.min.js"></script>
-    <script src="assets/libs/simplebar/simplebar.min.js"></script>
-    <script src="assets/libs/prismjs/prism.js"></script>
-    <script src="assets/libs/lucide/umd/lucide.js"></script>
-    <script src="assets/js/tailwick.bundle.js"></script>
+    <script src="{{ asset('./assets/libs/jquery/jquery.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script src="{{ asset('./assets/libs/%40popperjs/core/umd/popper.min.js') }}"></script>
+    <script src="{{ asset('./assets/libs/tippy.js/tippy-bundle.umd.min.js') }}"></script>
+    <script src="{{ asset('./assets/libs/simplebar/simplebar.min.js') }}"></script>
+    <script src="{{ asset('./assets/libs/prismjs/prism.js') }}"></script>
+    <script src="{{ asset('./assets/libs/lucide/umd/lucide.js') }}"></script>
+    <script src="{{ asset('./assets/js/tailwick.bundle.js') }}"></script>
+    <script src="{{ asset('./assets/libs/toastr/toastr.js') }}"></script>
     <!-- Core JS End -->
 
     <!-- Page JS Start-->
@@ -321,7 +374,7 @@
     <!-- Page JS End-->
 
     <!-- App JS Start-->
-    <script src="assets/js/app.js"></script>
+    <script src="{{ asset('./assets/js/app.js') }}"></script>
     <!-- App JS End-->
 </body>
 

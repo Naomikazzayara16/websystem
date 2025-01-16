@@ -11,20 +11,20 @@
                     class="items-center justify-center hidden px-5 text-center h-header group-data-[layout=horizontal]:md:flex group-data-[layout=horizontal]:ltr::pl-0 group-data-[layout=horizontal]:rtl:pr-0">
                     <a href="{{ route('dashboard') }}">
                         <span class="hidden">
-                            <img src="assets/images/logo-circle.png"
+                            <img src="{{ asset('./assets/images/logo-circle.png')}}"
                                 alt="" class="h-6 mx-auto">
                         </span>
                         <span class="group-data-[topbar=dark]:hidden group-data-[topbar=brand]:hidden">
-                            <img src="assets/images/logo-dark.png" alt="" class="h-6 mx-auto">
+                            <img src="{{ asset('./assets/images/logo-dark.png')}}" alt="" class="h-6 mx-auto">
                         </span>
                     </a>
                     <a href="{{ route('dashboard') }}" class="hidden group-data-[topbar=dark]:block group-data-[topbar=brand]:block">
                         <span class="group-data-[topbar=dark]:hidden group-data-[topbar=brand]:hidden">
-                            <img src="assets/images/logo-circle.png"
+                            <img src="{{ asset('./assets/images/logo-circle.png')}}"
                                 alt="" class="h-6 mx-auto">
                         </span>
                         <span class="group-data-[topbar=dark]:block group-data-[topbar=brand]:block">
-                            <img src="assets/images/logo-light.png" alt="" class="h-6 mx-auto">
+                            <img src="{{ asset('./assets/images/logo-light.png')}}" alt="" class="h-6 mx-auto">
                         </span>
                     </a>
                 </div>
@@ -100,7 +100,7 @@
                                     <a href="#!"
                                         class="flex gap-3 p-4 product-item hover:bg-slate-50 dark:hover:bg-zink-500 follower">
                                         <div class="w-10 h-10 rounded-md shrink-0 bg-slate-100">
-                                            <img src="assets/images/avatar-3.png" alt="" class="rounded-md">
+                                            <img src="{{ asset('./assets/images/avatar-3.png')}}" alt="" class="rounded-md">
                                         </div>
                                         <div class="grow">
                                             <h6 class="mb-1 font-medium"><b>@willie_passem</b> followed you</h6>
@@ -117,7 +117,7 @@
                                     <a href="#!"
                                         class="flex gap-3 p-4 product-item hover:bg-slate-50 dark:hover:bg-zink-500 mention">
                                         <div class="w-10 h-10 bg-yellow-100 rounded-md shrink-0">
-                                            <img src="assets/images/avatar-5.png" alt="" class="rounded-md">
+                                            <img src="{{ asset('./assets/images/avatar-5.png')}}" alt="" class="rounded-md">
                                         </div>
                                         <div class="grow">
                                             <h6 class="mb-1 font-medium"><b>@caroline_jessica</b> commented on your
@@ -161,7 +161,7 @@
                                         class="flex gap-3 p-4 product-item hover:bg-slate-50 dark:hover:bg-zink-500 mention">
                                         <div class="relative shrink-0">
                                             <div class="w-10 h-10 bg-pink-100 rounded-md">
-                                                <img src="assets/images/avatar-7.png" alt=""
+                                                <img src="{{ asset('./assets/images/avatar-7.png')}}" alt=""
                                                     class="rounded-md">
                                             </div>
                                             <div class="absolute text-orange-500 -bottom-0.5 -right-0.5 text-16">
@@ -211,7 +211,7 @@
                             <div class="bg-slate-100 rounded-full">
                                 <img src="
                                 @if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
-                                @else assets/images/avatar-6.png @endif"
+                                @else {{ asset('./assets/images/avatar-6.png') }} @endif"
                                     alt="" class="w-[37.5px] h-[37.5px] rounded-full object-cover object-center">
                             </div>
                         </button>
@@ -223,7 +223,7 @@
                                 <div class="relative inline-block shrink-0">
                                     <div class="rounded bg-slate-100 dark:bg-zink-500">
                                         <img src="@if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
-                                @else assets/images/avatar-6.png @endif"
+                                @else {{ asset('./assets/images/avatar-6.png') }} @endif"
                                             alt="" class="w-12 h-12 rounded object-cover object-center">
                                     </div>
                                     <span

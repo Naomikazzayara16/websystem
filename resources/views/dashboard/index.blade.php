@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Dashboard | ')
+    @section('title', 'Dashboard')
 
     @push('page-css')
         <style>
