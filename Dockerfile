@@ -51,6 +51,13 @@ WORKDIR /var/www/html
 # Copy Laravel files
 COPY . .
 
+# Create storage directory structure if not exists
+RUN mkdir -p /var/www/html/storage/app/public && \
+    mkdir -p /var/www/html/storage/framework/cache && \
+    mkdir -p /var/www/html/storage/framework/sessions && \
+    mkdir -p /var/www/html/storage/framework/views && \
+    mkdir -p /var/www/html/storage/logs
+
 # Install dependencies
 RUN composer install --optimize-autoloader --no-dev
 
@@ -66,6 +73,9 @@ RUN chown -R www-data:www-data /var/www/html \
 
 # Generate application key
 RUN php artisan key:generate
+
+# Volume configuration
+VOLUME ["/var/www/html/storage"]
 
 # Expose port 80
 EXPOSE 80
