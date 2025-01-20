@@ -1,12 +1,12 @@
 <!-- Menghilangkan Guid di breadcrumb -->
 @php
-    function isGuid($segment) {
-    return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/', $segment);
-    }
+function isGuid($segment) {
+return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/', $segment);
+}
 
-    function formatSegment($text) {
-    return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
-    }
+function formatSegment($text) {
+return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
+}
 @endphp
 <!-- END -->
 
@@ -49,7 +49,7 @@
 
         @include('layouts.header')
 
-        
+
         <div class="relative min-h-screen group-data-[sidebar-size=sm]:min-h-sm">
             <div class="group-data-[sidebar-size=lg]:ltr:md:ml-vertical-menu group-data-[sidebar-size=lg]:rtl:md:mr-vertical-menu group-data-[sidebar-size=md]:ltr:ml-vertical-menu-md group-data-[sidebar-size=md]:rtl:mr-vertical-menu-md group-data-[sidebar-size=sm]:ltr:ml-vertical-menu-sm group-data-[sidebar-size=sm]:rtl:mr-vertical-menu-sm pt-[calc(theme('spacing.header')_*_1)] pb-[calc(theme('spacing.header')_*_0.8)] px-4 group-data-[navbar=bordered]:pt-[calc(theme('spacing.header')_*_1.3)] group-data-[navbar=hidden]:pt-0 group-data-[layout=horizontal]:mx-auto group-data-[layout=horizontal]:max-w-screen-2xl group-data-[layout=horizontal]:px-0 group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:ltr:md:ml-auto group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:rtl:md:mr-auto group-data-[layout=horizontal]:md:pt-[calc(theme('spacing.header')_*_1.6)] group-data-[layout=horizontal]:px-3 group-data-[layout=horizontal]:group-data-[navbar=hidden]:pt-[calc(theme('spacing.header')_*_0.9)]">
                 <div class="container-fluid group-data-[content=boxed]:max-w-boxed mx-auto">
@@ -63,9 +63,9 @@
                             <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
                                 <a href="#!" class="text-slate-400 dark:text-zink-200">Dashboard</a>
                             </li>
-                                @foreach(Request::segments() as $segment)
-                                @php
-                                    $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
+                            @foreach(Request::segments() as $segment)
+                            @php
+                            $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
                                 @endphp
 
                                 @if (isGuid($segment))
@@ -86,10 +86,14 @@
                         </ul>
                     </div>
                     <!-- END -->
-            {{ $slot }}
+                    {{ $slot }}
                 </div>
             </div>
             @include('layouts.footer')
+            <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div>
+            <div id="spinner" class="hidden z-[1049] fixed inset-0 flex items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
+                <div class="inline-block border-2 border-custom-800 rounded-full size-12 animate-spin border-l-transparent"></div>
+            </div>
         </div>
     </div>
     <div class="fixed items-center hidden bottom-6 right-12 h-header group-data-[navbar=hidden]:flex">
@@ -367,6 +371,7 @@
     <script src="{{ asset('./assets/libs/lucide/umd/lucide.js') }}"></script>
     <script src="{{ asset('./assets/js/tailwick.bundle.js') }}"></script>
     <script src="{{ asset('./assets/libs/toastr/toastr.js') }}"></script>
+
     <!-- Core JS End -->
 
     <!-- Page JS Start-->
@@ -375,7 +380,66 @@
 
     <!-- App JS Start-->
     <script src="{{ asset('./assets/js/app.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/data-tables.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/data-tables.tailwindcss.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/datatables.buttons.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/jszip.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/pdfmake.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/buttons.html5.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/buttons.print.min.js') }}"></script>
+    <script src="{{ asset('./assets/js/datatables/datatables.init.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <!-- App JS End-->
+
+    <script>
+        const sessionMessages = {
+            success: "{{ session('success', '') }}",
+            error: "{{ session('errors', '') }}"
+        };
+
+        if (sessionMessages.success) {
+            document.getElementById('backDropDiv').classList.add('hidden');
+            document.getElementById('spinner').classList.add('hidden');
+            showToast('success', sessionMessages.success);
+        }
+        if (sessionMessages.error) {
+            document.getElementById('backDropDiv').classList.add('hidden');
+            document.getElementById('spinner').classList.add('hidden');
+            showToast('error', sessionMessages.error);
+        }
+
+        function showToast(type, message) {
+            let messageParagraphs = '';
+
+            if (Array.isArray(message)) {
+                message.forEach(msg => {
+                    messageParagraphs += `<p>${msg}</p>`;
+                });
+            } else {
+                messageParagraphs = `<p>${message}</p>`;
+            }
+
+            Toastify({
+                text: messageParagraphs,
+                duration: 4000,
+                gravity: "bottom",
+                position: "right",
+                backgroundColor: type === 'success' ? "green" : "red",
+                close: true,
+                escapeMarkup: false,
+                style: {
+                    width: "300px",
+                    maxWidth: "90%",
+                    borderRadius: "8px",
+                    padding: "10px",
+                    fontSize: "14px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                }
+            }).showToast();
+        }
+    </script>
 </body>
 
 </html>

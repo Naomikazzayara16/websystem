@@ -2,21 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Role\EditRoleRequest;
+use App\Http\Requests\Role\InsertRoleRequest;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Yajra\DataTables\Facades\DataTables;
 
 class RoleController extends Controller
 {
     public function index()
     {
-        $role = Role::select('guid', 'name')
-            ->paginate(10);
+        return view('dashboard.role.index');
+    }
 
-        return view('dashboard.role.index', compact('role'));
+    public function listData(){
+        $data = Role::select('guid', 'name')->where('status', 'active')->get();
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function getDataTable()
+    {
+        $role = Role::select('guid', 'name');
+
+        $data = new DataTables;
+
+        return $data::of($role)
+                ->addIndexColumn()
+                ->make(true);
     }
 
     public function deleteData($guid)
@@ -39,51 +56,66 @@ class RoleController extends Controller
 
         $role->delete();
 
-        return redirect()->route('role.get.data')->with('success', 'Deleted data successfully');
+        return redirect()->route('role.view.data')->with('success', 'deleted data successfully');
     }
 
     public function viewAdd()
     {
         $data = Permission::orderBy('created_at', 'asc')->get();
 
-        return view('dashboard.role.insert', compact('data'));
+        return response()->json(['data' => $data]);
     }
 
     public function viewEdit($guid)
     {
         $data = Role::where('guid', '=', $guid)->with('permissions')->first();
 
-        $access =  $data->permissions->mapWithKeys(function ($permission) use ($data) {
+        $access =  Permission::all()->mapWithKeys(function ($permission) use ($data) {
             $pivotData = DB::table('role_has_permissions')
-                ->where('role_guid', $data->guid)
-                ->where('permission_guid', $permission->guid)
-                ->first(['is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5']);
-
-            if ($pivotData) {
+            ->where('role_guid', $data->guid)
+            ->where('permission_guid', $permission->guid)
+            ->first(['is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5']);
+                
+            if($pivotData){
                 return [
-                    $permission->name => array_merge((array) $pivotData, ['url_path' => $permission->url_path])
+
+                    $permission->name => array_merge((array) 
+                    ['name' => $permission->name],
+                    ['has_create' => $permission->has_create], 
+                    ['has_read' => $permission->has_read],
+                    ['has_update' => $permission->has_update],
+                    ['has_delete' => $permission->has_delete],
+                    ['has_custom1' => $permission->has_custom1],
+                    ['has_custom2' => $permission->has_custom2],
+                    ['has_custom3' => $permission->has_custom3],
+                    ['has_custom4' => $permission->has_custom4],
+                    ['has_custom5' => $permission->has_custom5],
+                    (array)$pivotData)
+                    
                 ];
             }
-            return [];
+            else{
+                return [
+                    $permission->name => array_merge((array) 
+                        ['name' => $permission->name],
+                        ['has_create' => $permission->has_create], 
+                        ['has_read' => $permission->has_read],
+                        ['has_update' => $permission->has_update],
+                        ['has_delete' => $permission->has_delete],
+                        ['has_custom1' => $permission->has_custom1],
+                        ['has_custom2' => $permission->has_custom2],
+                        ['has_custom3' => $permission->has_custom3],
+                        ['has_custom4' => $permission->has_custom4],
+                        ['has_custom5' => $permission->has_custom5])
+                ];
+            }
         })->toArray();
 
-        return view('dashboard.role.edit', compact('data', 'access'));
+        return response()->json(['data' => $data, 'access' => $access]);
     }
 
-    public function addData(Request $request)
+    public function addData(InsertRoleRequest $request)
     {
-        $validator = Validator::make($request->all(), [
-            'role' => 'required|string|max:255',
-            'permissions' => 'required|array',
-            'permissions.*' => 'array'
-        ], MessagesController::messages());
-
-
-        if ($validator->fails()) {
-            return back()->with('errors', $validator->errors()->first())->withInput();
-        }
-
-
         $role = Role::create([
             'name' => $request->input('role'),
             'guard_name' => 'web'
@@ -108,21 +140,11 @@ class RoleController extends Controller
             }
         }
         
-        return redirect()->route('role.get.data')->with('success', 'Role created and permissions assigned successfully');
+        return redirect()->route('role.view.data')->with('success', 'Role created and permissions assigned successfully');
     }
 
-    public function editData(Request $request)
+    public function editData(EditRoleRequest $request)
     {
-        $validator = Validator::make($request->all(), [
-            'guid' => 'required|string|max:36',
-            'role' => 'required|string|max:255',
-            'permissions' => 'required|array'
-        ], MessagesController::messages());
-
-        if ($validator->fails()) {
-            return back()->with('errors', $validator->errors()->first())->withInput();
-        }
-
         $role = Role::where('guid', '=', $request['guid'])->first();
 
         if (!$role) {
@@ -155,6 +177,6 @@ class RoleController extends Controller
         // Lakukan sinkronisasi permissions, dan ganti dengan data baru
         $role->permissions()->sync($newPermissions);
 
-        return redirect()->route('role.get.data')->with('success', 'Role name and permissions updated successfully');
+        return redirect()->route('role.view.data')->with('success', 'Role name and permissions updated successfully');
     }
 }

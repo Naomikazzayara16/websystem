@@ -34,6 +34,8 @@ class Division extends Model
         'department_guid',
         'division_name', 
         'status',
+        'head_division_guid',
+        'description'
     ];
 
     /**
