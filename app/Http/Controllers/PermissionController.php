@@ -2,18 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Navigation\EditNavigationRequest;
+use App\Http\Requests\Navigation\InsertNavigationRequest;
 use App\Models\Permission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Yajra\DataTables\Facades\DataTables;
 
 class PermissionController extends Controller
 {
     public function index(){
+        return view('dashboard.navigation.index');
+    }
+
+    public function getDataTable(){
         $user = Auth::user();
         $roleGuid = $user->roles->first()->guid;
 
-        $data = Permission::whereNull('parent_id')
+        $dataNav = Permission::whereNull('parent_id')
             ->with([
                 'permission_access' => function ($query) use ($roleGuid) {
                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
@@ -56,46 +63,28 @@ class PermissionController extends Controller
                     ->orderBy('order_number', 'asc'); // Urutkan sub_menu (level 2) berdasarkan order_number
                 }
             ])
-            ->orderBy('order_number', 'asc') // Urutkan parent menu (level 1) berdasarkan order_number
-            ->paginate(10);
+            ->orderBy('order_number', 'asc');
 
-        return view('dashboard.navigation.index', compact('data'));
+        $data = new DataTables;
+
+        return $data::of($dataNav)
+                ->addIndexColumn()
+                ->make(true);
     }
 
-    public function viewAdd(){
+    public function listData(){
 
         //LIST PARENT FOT DROPDOWN
-        $parent = Permission::where(['is_label' => false, 'has_page' => false ])->get();
+        $data =  Permission::where(['is_label' => false, 'url_path' => null ])->get();
 
-        return view('dashboard.navigation.insert', compact('parent'));
+        return response()->json(['data' => $data]);
     }
-
     public function viewEdit($guid){
-        //LIST PARENT FOT DROPDOWN
-        $parent = Permission::where(['is_label' => false, 'has_page' => false ])->get();
-
         $navbar = Permission::where('guid' , $guid)->first();
-        return view('dashboard.navigation.edit', compact('navbar', 'parent'));
+        return response()->json(['data' => $navbar]);
     }
 
-    public function addData(Request $request){
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|unique:permissions,name',
-            'icon' => 'nullable|string|max:255',
-            'navbar_text' => 'required|string|max:255',
-            'has_page' => 'required',
-            'order_number' => 'required|integer',
-            'url_path' => 'nullable|string|max:255',
-            'slug' => 'required|string|max:255',
-            'is_label' => 'required',
-            'navbar_level' => 'required|integer|min:1|max:3',
-            'parent_id' => 'nullable|exists:permissions,sidebar_menu_id'
-        ], MessagesController::messages());
-
-        if($validator->fails()){
-            return back()->with('errors', $validator->errors()->first())->withInput();
-        }
-
+    public function addData(InsertNavigationRequest $request){
         /// VALIDATE LEVEL SIDEBAR
        $level_sidebar = $request->input('navbar_level');
 
@@ -153,7 +142,7 @@ class PermissionController extends Controller
         $permission->code = $newCode;
         $permission->text_sidebar = $request['navbar_text'];
         $permission->icon = $request['icon'];
-        $permission->has_page = filter_var($request['has_page'], FILTER_VALIDATE_BOOLEAN);
+        $permission->has_page = filter_var($request['has_page_add'], FILTER_VALIDATE_BOOLEAN);
         $permission->is_label = filter_var($request['is_label'], FILTER_VALIDATE_BOOLEAN);
         $permission->url_path = $request['url_path'];
         $permission->slug = $request['slug'];
@@ -173,26 +162,10 @@ class PermissionController extends Controller
         $permission->has_custom5 = isset($request['has_custom5']) ? filter_var($request['has_custom5'], FILTER_VALIDATE_BOOLEAN) : false;
         $permission->save();
 
-        return redirect()->route('navbar.get.data')->with('success', 'updated data successfully');
+        return redirect()->route('navbar.view.data')->with('success', 'Created permission successfully');
     }
 
-    public function editData(Request $request) {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string',
-            'icon' => 'nullable|string|max:255',
-            'navbar_text' => 'required|string|max:255',
-            'has_page' => 'required',
-            'order_number' => 'required|integer',
-            'url_path' => 'nullable|string|max:255',
-            'slug' => 'required|string|max:255',
-            'is_label' => 'required',
-            'navbar_level' => 'required|integer|min:1|max:3',
-            'parent_id' => 'nullable|exists:permissions,sidebar_menu_id'
-        ]);
-
-        if($validator->fails()){
-            return back()->with('errors', $validator->errors()->first())->withInput();
-        }
+    public function editData(EditNavigationRequest $request) {
 
         // GET DATA
         $data = Permission::where('guid', '=', $request['guid'])->first();
@@ -235,7 +208,7 @@ class PermissionController extends Controller
         $data->name = $request->input('name');
         $data->text_sidebar = $request->input('navbar_text');
         $data->icon = $request->input('icon');
-        $data->has_page = filter_var($request->input('has_page'), FILTER_VALIDATE_BOOLEAN);
+        $data->has_page = filter_var($request->input('has_page_edit'), FILTER_VALIDATE_BOOLEAN);
         $data->is_label = filter_var($request->input('is_label'), FILTER_VALIDATE_BOOLEAN);
         $data->url_path = $request->input('url_path');
         $data->slug = $request->input('slug');
@@ -254,7 +227,7 @@ class PermissionController extends Controller
         $data->has_custom5 = isset($request['has_custom5']) ? filter_var($request['has_custom5'], FILTER_VALIDATE_BOOLEAN) : false;
         $data->save();
 
-        return redirect()->route('navbar.get.data')->with('success', 'updated data successfully');
+        return redirect()->route('navbar.view.data')->with('success', 'updated data successfully');
     }
 
     public function deleteData($guid)
@@ -267,6 +240,6 @@ class PermissionController extends Controller
 
         $data->delete();
 
-        return redirect()->route('navbar.get.data')->with('success', 'deleted data successfully');
+        return redirect()->route('navbar.view.data')->with('success', 'deleted data successfully');
     }
 }

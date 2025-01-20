@@ -2,185 +2,474 @@
     @section('title', 'Role')
 
     @push('page-css')
-    <style></style>
+    <style>
+        .form-input {
+            padding-left: 25px;
+        }
+
+        #drawerEnd {
+            width: 100%;
+        }
+
+        #drawer-add {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            #drawerEnd {
+                width: 60%;
+            }
+
+            #drawer-add {
+                width: 60%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #drawerEnd {
+                width: 60%;
+            }
+            
+            #drawer-add {
+                width: 60%;
+            }
+        }
+    </style>
     @endpush
 
     <!-- Content Start -->
     <div>
-        <div class="card rounded-lg" id="customerList">
-            <div class="card-body rounded-lg">
-                <div class="grid grid-cols-1 gap-5 mb-5 xl:grid-cols-2">
-                    <div>
-                        <div class="relative xl:w-3/6">
-                            <input type="text" class="rounded-lg ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Search for ..." autocomplete="off">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <path d="m21 21-4.3-4.3"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    @if(session('permission_access')['role']['is_create'] ?? false)
-                    <div class="ltr:md:text-end rtl:md:text-start">
-                        <a type="button" href="{{ route('role.add.view') }}" class="text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20 rounded-lg add-btn" id="create-btn" \><i class="align-bottom ri-add-line me-1"></i> Add Data</a>
-                    </div>
-                    @endif
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full whitespace-nowrap rounded-lg" id="navigationTable">
-                        <thead class="bg-slate-100 dark:bg-zink-600 rounded-lg">
-                            <tr>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="no">No</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="role">Role</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody class="list form-check-all rounded-lg">
-                            @foreach($role as $index => $item)
-                                <tr>
-                                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 id">{{ $index + 1 }}</td>
-                                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 id">{{ $item->name }}</td>
-                                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 id">@if(session('permission_access')['navbar']['is_update'] ?? false)<a id="open-modal-edit" href="/role/edit/{{ $item->guid }}">
-                                        <div class="flex justify-center"><i data-lucide="pencil" class="pr-2 items-center stroke-2 text-vertical-menu-item-font-size text-custom-600"></i>
-                                            </a>@endif @if(session('permission_access')['role']['is_delete'] ?? false)<button data-modal-target="#smallModal" data-modal-toggle="modal" type="button" class="open-delete-dialog" data-guid="{{ $item->guid }}"><i data-lucide="trash-2" class="pl-2 items-center stroke-2 text-vertical-menu-item-font-size text-red-600"></i></button>@endif
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                <div class="noresult" style="display: none">
-                    <div class="text-center p-7">
-                        <h5 class="mb-2">Sorry! No Result Found</h5>
-                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-end mt-4">
-                <div class="flex gap-2 pagination-wrap">
-                    <nav aria-label="Page navigation example">
-                        <ul class="flex items-center -space-x-px h-8 text-sm">
-                            <!-- Previous Button -->
-                            <li>
-                                <a href="{{ $role->previousPageUrl() }}" class="rounded-sm flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg  hover:bg-custom-800 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                    <span class="sr-only">Previous</span>
-                                    <svg class="w-2.5 h-2.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4" />
-                                    </svg>
-                                </a>
-                            </li>
-
-                            <!-- Page Numbers -->
-                            @foreach ($role->getUrlRange(1, $role->lastPage()) as $page => $url)
-                            <li>
-                                <a href="{{ $url }}" class="rounded-sm flex items-center hover:bg-custom-800 justify-center px-3 h-8 leading-tight {{ $role->currentPage() == $page ? 'z-10 bg-custom-800 text-white hover:bg-custom-800' : 'text-gray-500 bg-white border border-gray-300 hover:bg-custom-800 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 hover:bg-custom-800 dark:hover:bg-custom-800 dark:hover:bg-custom-800' }}">
-                                    {{ $page }}
-                                </a>
-                            </li>
-                            @endforeach
-
-                            <!-- Next Button -->
-                            <li>
-                                <a href="{{ $role->nextPageUrl() }}" class="rounded-sm flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                    <span class="sr-only">Next</span>
-                                    <svg class="w-2.5 h-2.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4" />
-                                    </svg>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-
-                </div>
+        <div class="card">
+            <div class="card-body">
+                <table id="basic_tables" class="display stripe group" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NAME</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
         </div>
     </div>
+
+    <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Edit Role Permission</h4>
+            <button id="btn-close-edit"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formEdit" action="{{ route('role.edit.data') }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="xl:col-span-6 mb-6">
+                        <label for="role" class="inline-block mb-2 text-base font-medium">Role</label>
+                        <input type="text" id="role" name="role" class="form-input w-full  py-3 px-4 border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slat" value="" placeholder="Role name">
+                        <input type="hidden" id="guid" name="guid" class="form-input w-full py-3 px-4 border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slat" value="">
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h6 class="text-15 font-medium">Permission</h6>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" id="checkAll" class="form-checkbox custom-checkbox border border-2 border-red-400 text-red-500">
+                            <span class="ml-2 text-custom-500"><strong>Check All</strong></span>
+                        </label>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full whitespace-nowrap rounded-lg" id="navigationTable">
+                            <thead class="bg-slate-100 dark:bg-zink-600 rounded-lg">
+                                <tr>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="no">Permisson</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">Create</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Read</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Update</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Delete</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom1</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom2</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom3</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom4</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom5</th>
+                                </tr>
+                            </thead>
+                            <tbody class="list form-check-all rounded-lg"></tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-5">
+                        <a href="{{ route('role.view.data') }}" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-2 border-gray-800 hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 
-    <div class="hidden fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1049] backdrop-overlay" id="backDropDiv"></div>
-    <div id="smallModal" modal-center="" class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 hidden">
-        <div class="w-screen md:w-[25rem] bg-white shadow rounded-lg dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex justify-end p-4  dark:border-zink-500">
-                <button data-modal-close="smallModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x size-5">
-                        <path d="M18 6 6 18"></path>
-                        <path d="m6 6 12 12"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="flex flex-col justify-center items-center max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <img src="{{ asset('./assets/images/trash.png') }}" class="w-20 h-20 mb-3" alt="Trash Icon">
-                <h4>Sure you want to delete this data?</h5>
-            </div>
-            <div class="flex items-center justify-center p-4 mt-auto dark:border-zink-500">
-                <form id="deleteForm" method="POST">
+    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Add Role Permission</h4>
+            <button id="btn-close-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formAdd" action="{{ route('role.add.data') }}" method="POST">
                     @csrf
-                    @method('DELETE')
-                    <button type="submit"
-                        class="flex items-center justify-center rounded-lg text-custom-400 btn bg-white border-custom-800 text-xl w-60 h-12 px-8 py-4">
-                        Yes
-                    </button>
+                    <div class="xl:col-span-6 mb-6">
+                        <label for="role" class="inline-block mb-2 text-base font-medium">Role</label>
+                        <input type="text" id="role" name="role" class="form-input w-full  py-3 px-4 border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slat" value="" placeholder="Role name">
+                        <input type="hidden" id="guid" name="guid" class="form-input w-full py-3 px-4 border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slat" value="">
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h6 class="text-15 font-medium">Permission</h6>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" id="checkAll-add" class="form-checkbox custom-checkbox border border-2 border-red-400 text-red-500">
+                            <span class="ml-2 text-custom-500"><strong>Check All</strong></span>
+                        </label>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full whitespace-nowrap rounded-lg" id="navigationTable">
+                            <thead class="bg-slate-100 dark:bg-zink-600 rounded-lg">
+                                <tr>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="no">Permisson</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">Create</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Read</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Update</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Delete</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom1</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom2</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom3</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom4</th>
+                                    <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-center" data-sort="action">Custom5</th>
+                                </tr>
+                            </thead>
+                            <tbody class="list form-check-all rounded-lg"></tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-5">
+                        <a href="{{ route('role.view.data') }}" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-2 border-gray-800 hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            Submit
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
     <!-- Content End -->
 
+
     @push('page-js')
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Sweet Alerts js -->
+    <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
     <script>
-        const searchInput = document.querySelector('.search');
-        const tableRows = document.querySelectorAll('#navigationTable tbody tr'); // Grab all rows in the table body
+        var access = <?php echo json_encode(session('permission_access')); ?>;
+        $(document).ready(function() {
+            $('#basic_tables').DataTable({
+                destroy: true,
+                processing: true,
+                serverside: true,
+                paging: true,
+                length: false,
+                ajax: {
+                    "url": "{{ route('role.get.data') }}",
+                    "type": "GET",
+                    "data": {
 
-        // Event listener for search input
-        searchInput.addEventListener('input', function() {
-            const searchValue = searchInput.value.toLowerCase();
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'name'
+                    },
+                    {
+                        data: null,
+                        title: "Actions",
+                        render: function(data, type, full, meta) {
+                            let html = '';
 
-            tableRows.forEach(row => {
-                const rowText = row.innerText.toLowerCase();
+                            html += '<div class="flex gap-2">'
+                            if (access['role']['is_update'] == true) {
+                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                            }
 
-                if (rowText.includes(searchValue)) {
-                    row.style.display = ''; // Show row if it matches search term
-                } else {
-                    row.style.display = 'none'; // Hide row if it doesn't match search term
-                }
+                            if (access['role']['is_delete'] == true) {
+                                html += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                            }
+                             html += '</div>'
+
+                            return html;
+                        },
+                        orderable: false,
+                        searchable: false
+                    },
+
+                ],
+                drawCallback: function() {
+                    lucide.createIcons();
+                },
+                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                initComplete: function() {
+                    $('.dataTables_filter label').contents().filter(function() {
+                        return this.nodeType === 3; // Mencari teks dalam label
+                    }).remove();
+                    $('.dataTables_filter input')
+                        .wrap('<div class="relative xl:w-3/6"></div>') // Membungkus input dalam div dengan kelas untuk posisi relatif
+                        .attr('placeholder', 'Search for ...') // Menambahkan placeholder
+                        .before(`
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                        `);
+                },
+                buttons: access['role']['is_create'] 
+                        ? [
+                            {
+                                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
+                                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                                action: function() {
+                                    openDrawerAdd();
+                                }
+                            }
+                        ]
+                        : [],
+                displayLength: 10,
+                lengthChange: false
             });
+
+            $("#basic_tables").on('click', '.edit-btn', function() {
+                const drawer = document.getElementById("drawerEnd");
+
+                const guid = $(this).data('guid');
+
+                $.ajax({
+                    url: 'role/edit/' + guid,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#role').val(response.data.name);
+                        $('#guid').val(response.data.guid);
+
+                        $('#navigationTable tbody').empty();
+
+                        $.each(response.access, function(permission, details) {
+                            const row = `
+                                <tr>
+                                    <td class="px-3.5 py-2.5">${permission}</td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_create ? '<input type="checkbox" name="permissions[' + permission + '][is_create]" ' + (details.is_create ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_read ? '<input type="checkbox" name="permissions[' + permission + '][is_read]" ' + (details.is_read ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_update ? '<input type="checkbox" name="permissions[' + permission + '][is_update]" ' + (details.is_update ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_delete ? '<input type="checkbox" name="permissions[' + permission + '][is_delete]" ' + (details.is_delete ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom1 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom1]" ' + (details.is_custom1 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom2 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom2]" ' + (details.is_custom2 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom3 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom3]" ' + (details.is_custom3 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom4 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom4]" ' + (details.is_custom4 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom5 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom5]" ' + (details.is_custom5 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                </tr>
+                            `;
+                            $('#navigationTable tbody').append(row);
+                        });
+
+                        drawer.classList.remove('hidden');
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            });
+
+            //LISTENER CLOSE DRAWER
+            $('#drawer-add').on('click', '#btn-close-add', function(e){
+                e.preventDefault();
+
+                window.location.href = "{{ route('navbar.view.data')}}";
+            });
+
+            $('#drawerEnd').on('click', '#btn-close-edit', function(e){
+                e.preventDefault();
+
+                window.location.href = "{{ route('navbar.view.data')}}";
+            });
+
+            //LISTENER SUBMIT FORM ADD AND EDIT
+            $('#formAdd').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('backDropDiv').classList.remove('hidden');
+                document.getElementById('spinner').classList.remove('hidden');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            $('#formEdit').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('backDropDiv').classList.remove('hidden');
+                document.getElementById('spinner').classList.remove('hidden');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            document.getElementById('checkAll').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+
+            document.getElementById('checkAll-add').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+
+            $("#basic_tables").on("click", ".delete-data", function() {
+                const guid = $(this).data('guid');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("role/" + guid, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(response => {
+                                console.log(response.json());
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/role';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            });
+
+            function openDrawerAdd(){
+                const drawer = document.getElementById('drawer-add');
+
+                $.ajax({
+                    url: 'role/insert',
+                    method: 'GET',
+                    success: function(response) {
+                        $('#navigationTable tbody').empty();
+
+                        $.each(response.data, function(permission, details) {
+                            const row = `
+                                <tr>
+                                    <td class="px-3.5 py-2.5">${details.name}</td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_create ? '<input type="checkbox" name="permissions[' + details.name + '][is_create]" ' + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_read ? '<input type="checkbox" name="permissions[' + details.name + '][is_read]" ' + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_update ? '<input type="checkbox" name="permissions[' + details.name + '][is_update]" ' + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_delete ? '<input type="checkbox" name="permissions[' + details.name + '][is_delete]" '+ '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom1 ? '<input type="checkbox" name="permissions[' + details.name + '][is_custom1]" ' + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom2 ? '<input type="checkbox" name="permissions[' + details.name + '][is_custom2]" '+ '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom3 ? '<input type="checkbox" name="permissions[' + details.name + '][is_custom3]" '+ '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom4 ? '<input type="checkbox" name="permissions[' + details.name + '][is_custom4]" '+ '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom5 ? '<input type="checkbox" name="permissions[' + details.name + '][is_custom5]" ' + '>' : ''}
+                                    </td>
+                                </tr>
+                            `;
+                            $('#navigationTable tbody').append(row);
+                        });
+
+                        drawer.classList.remove('hidden');
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
         });
-
-        $(document).on("click", ".open-delete-dialog", function() {
-            const backdrop = document.getElementById("backDropDiv");
-            backdrop.classList.remove("hidden");
-
-            var guid = $(this).data('guid');
-            $("#deleteForm").attr('action', '/role/' + guid);
-            $("#smallModal").modal("show");
-        });
-
-
-        //ALERT
-        const sessionMessages = {
-            success: "{{ session('success', '') }}",
-            error: "{{ session('errors', '') }}"
-        };
-
-        // Periksa apakah ada pesan sukses
-        if (sessionMessages.success) {
-            toastr.success(sessionMessages.success, 'Success', {
-                closeButton: true,
-                progressBar: true,
-                timeOut: 5000
-            });
-        }
-
-        // Periksa apakah ada pesan error
-        if (sessionMessages.error) {
-            toastr.error(sessionMessages.error, 'Error', {
-                closeButton: true,
-                progressBar: true,
-                timeOut: 5000
-            });
-        }
     </script>
     @endpush
 </x-app-layout>
