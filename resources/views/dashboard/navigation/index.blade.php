@@ -2,33 +2,68 @@
     @section('title', 'Navbar Settings')
 
     @push('page-css')
-    <style></style>
+    <style>
+        .form-input {
+            padding-left: 25px;
+        }
+
+        .padding-level-1 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .padding-level-2 {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .padding-level-3 {
+            padding-left: 3rem;
+            padding-right: 3rem;
+        }
+
+        .padding-default {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        #drawerEnd {
+            width: 100%;
+        }
+
+        #drawer-add {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            #drawerEnd {
+                width: 60%;
+            }
+
+            #drawer-add {
+                width: 60%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #drawerEnd {
+                width: 60%;
+            }
+
+            #drawer-add {
+                width: 60%;
+            }
+        }
+    </style>
     @endpush
 
     <!-- Content Start -->
     <div>
         <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
-                <div class="grid grid-cols-1 gap-5 mb-5 xl:grid-cols-2">
-                    <div>
-                        <div class="relative xl:w-3/6">
-                            <input type="text" class="rounded-lg ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Search for ..." autocomplete="off">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <path d="m21 21-4.3-4.3"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    @if(session('permission_access')['navbar']['is_create'] ?? false)
-                    <div class="ltr:md:text-end rtl:md:text-start">
-                        <a type="button" href="{{ route('navbar.add.view') }}" class="text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20 rounded-lg add-btn" id="create-btn" \><i class="align-bottom ri-add-line me-1"></i> Add Data</a>
-                    </div>
-                    @endif
-                </div>
-
                 <div class="overflow-x-auto">
-                    <table class="w-full whitespace-nowrap rounded-lg" id="navigationTable">
-                        <thead class="bg-slate-100 dark:bg-zink-600 rounded-lg">
+                    <table id="basic_tables" class="display stripe group" style="width:100%">
+                        <thead>
                             <tr>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="navigation_name">NAVBAR NAME</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="icon">ICON</th>
@@ -55,184 +90,1006 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="flex justify-end mt-4">
-                    <div class="flex gap-2 pagination-wrap">
-                        <nav aria-label="Page navigation example">
-                            <ul class="flex items-center -space-x-px h-8 text-sm">
-                                <!-- Previous Button -->
-                                <li>
-                                    <a href="{{ $data->previousPageUrl() }}" class="rounded-sm flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg  hover:bg-custom-800 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                        <span class="sr-only">Previous</span>
-                                        <svg class="w-2.5 h-2.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4" />
-                                        </svg>
-                                    </a>
-                                </li>
-
-                                <!-- Page Numbers -->
-                                @foreach ($data->getUrlRange(1, $data->lastPage()) as $page => $url)
-                                <li>
-                                    <a href="{{ $url }}" class="rounded-sm flex items-center hover:bg-custom-800 justify-center px-3 h-8 leading-tight {{ $data->currentPage() == $page ? 'z-10 bg-custom-800 text-white hover:bg-custom-800' : 'text-gray-500 bg-white border border-gray-300 hover:bg-custom-800 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 hover:bg-custom-800 dark:hover:bg-custom-800 dark:hover:bg-custom-800' }}">
-                                        {{ $page }}
-                                    </a>
-                                </li>
-                                @endforeach
-
-                                <!-- Next Button -->
-                                <li>
-                                    <a href="{{ $data->nextPageUrl() }}" class="rounded-sm flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                                        <span class="sr-only">Next</span>
-                                        <svg class="w-2.5 h-2.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4" />
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-
-                    </div>
-                </div>
             </div>
         </div>
     </div>
 
-    <div class="hidden fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1049] backdrop-overlay" id="backDropDiv"></div>
-    <div id="smallModal" modal-center="" class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 hidden">
-        <div class="w-screen md:w-[25rem] bg-white shadow rounded-lg dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex justify-end p-4  dark:border-zink-500">
-                <button data-modal-close="smallModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x size-5">
-                        <path d="M18 6 6 18"></path>
-                        <path d="m6 6 12 12"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="flex flex-col justify-center items-center max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <img src="{{ asset('./assets/images/trash.png') }}" class="w-20 h-20 mb-3" alt="Trash Icon">
-                <h4>Sure you want to delete this data?</h5>
-            </div>
-            <div class="flex items-center justify-center p-4 mt-auto dark:border-zink-500">
-                <form id="deleteForm" method="POST">
+    <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Edit Navbar</h4>
+            <button id="btn-close-edit"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formEdit" action="{{ route('navbar.edit.data') }}" method="POST">
                     @csrf
-                    @method('DELETE')
-                    <button type="submit" 
-                            class="flex items-center justify-center rounded-lg text-custom-400 btn bg-white border-custom-800 text-xl w-60 h-12 px-8 py-4">
-                        Yes
-                    </button>
+                    @method('PUT')
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
+                        <div class="xl:col-span-4">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('guid') }}" id="guid_edit" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('name') }}" id="name_edit" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
+                                <input type="text" value="{{ old('slug') }}" name="slug" id="slug_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
+                                <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="choices-navbar-icon-edit">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level" id="choices-navbar-level-edit">
+                                    <option value="1" {{ old('navbar_level') == 1? 'selected' : '' }}>1</option>
+                                    <option value="2" {{ old('navbar_level') == 2 ? 'selected' : '' }}>2</option>
+                                    <option value="3" {{ old('navbar_level') == 3 ? 'selected' : '' }}>3</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <label for="parent_id" class="inline-block mb-2 text-base font-medium">Parent ID (Optional)</label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="parent_id" id="parent_id_edit" placeholder="Select Parent ID">
+                            </select>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
+                                <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="is_label" class="inline-block mb-2 text-base font-medium">Is Label<span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_label" id="is_label_edit">
+                                    <option value="true" {{ old('is_label') == "true" ? 'selected' : '' }}>True</option>
+                                    <option value="false" {{ old('is_label') ==  "false" || old('is_label') == null? 'selected' : '' }}>False</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="has_page" class="inline-block mb-2 text-base font-medium">Has Page<span class="text-red-400">*</span></label>
+                                <input type="hidden" name="has_page_edit" id="has_page_hidden_edit">
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="has_page_edit1" id="has_page_edit">
+                                    <option value="true" {{ old('has_page') == "true" ? 'selected' : '' }}>True</option>
+                                    <option value="false" {{ old('has_page') ==  "false" || old('has_page') == null? 'selected' : '' }}>False</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3" id="container-url-edit">
+                            <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
+                            <input type="hidden" name="url_path" id="url_path_hidden_edit" value="{{ old('url_path') }}">
+                            <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
+                        </div>
+
+                        <div class="xl:col-span-4 grid grid-cols-2 gap-4 mb-3" id="container-permission-edit">
+                            <div class="flex flex-col gap-2">
+                                <label for="permission" class="inline-block text-base font-medium">Permission<span class="text-red-400 ">*</span></label>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label for="has_create" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create_edit" name="has_create" class="form-checkbox">
+                                        <span>Has Create</span>
+                                    </label>
+                                    <label for="has_read" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read_edit" name="has_read" class="form-checkbox">
+                                        <span>Has Read</span>
+                                    </label>
+                                    <label for="has_update" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update_edit" name="has_update" class="form-checkbox">
+                                        <span>Has Update</span>
+                                    </label>
+                                    <label for="has_delete" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete_edit" name="has_delete" class="form-checkbox">
+                                        <span>Has Delete</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-2 mt-7">
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label for="has_custom1" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1_edit" name="has_custom1" class="form-checkbox">
+                                        <span>Has Custom 1</span>
+                                    </label>
+                                    <label for="has_custom2" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2_edit" name="has_custom2" class="form-checkbox">
+                                        <span>Has Custom 2</span>
+                                    </label>
+                                    <label for="has_custom3" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3_edit" name="has_custom3" class="form-checkbox">
+                                        <span>Has Custom 3</span>
+                                    </label>
+                                    <label for="has_custom4" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4_edit" name="has_custom4" class="form-checkbox">
+                                        <span>Has Custom 4</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="xl:col-span-4 mt-7 mb-3" id="container-permission2-edit">
+                            <div>
+                                <label for="has_custom5" class="flex items-center space-x-2">
+                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5_edit" name="has_custom5" class="form-checkbox">
+                                    <span>Has Custom 5</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-right justify-end p-4 pb-5 ">
+                        <a href="{{ route('navbar.view.data') }}" type="button" class="mr-2 py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border-2 border-gray-800 border-solid hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            Submit
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
+
+
+    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Add Navbar</h4>
+            <button id="btn-close-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formAdd" action="{{ route('navbar.add.data') }}" method="POST">
+                    @csrf
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
+                                <input type="text" value="{{ old('slug') }}" name="slug" id="slug" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
+                                <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="choices-navbar-icon">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level" id="choices-navbar-level">
+                                    <option value="1" {{ old('navbar_level') == 1 ? 'selected' : '' }}>1</option>
+                                    <option value="2" {{ old('navbar_level') == 2 ? 'selected' : '' }}>2</option>
+                                    <option value="3" {{ old('navbar_level') == 3 ? 'selected' : '' }}>3</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <label for="parent_id" class="inline-block mb-2 text-base font-medium">Parent ID (Optional)</label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="parent_id" id="parent_id" placeholder="Select Parent ID">
+                            </select>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
+                                <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="is_label" class="inline-block mb-2 text-base font-medium">Is Label<span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_label" id="is_label">
+                                    <option value="true" {{ old('is_label') == "true" ? 'selected' : '' }}>True</option>
+                                    <option value="false" {{ old('is_label') ==  "false" || old('is_label') == null? 'selected' : '' }}>False</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3">
+                            <div>
+                                <label for="has_page" class="inline-block mb-2 text-base font-medium">Has Page<span class="text-red-400">*</span></label>
+                                <input type="hidden" name="has_page_add" id="has_page_hidden_add">
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="has_page" id="has_page">
+                                    <option value="true" {{ old('has_page') == "true" ? 'selected' : '' }}>True</option>
+                                    <option value="false" {{ old('has_page') ==  "false" || old('has_page') == null? 'selected' : '' }}>False</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-4 mb-3" id="container-url">
+                            <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
+                            <input type="hidden" name="url_path" id="url_path_hidden" value="{{ old('has_page') }}">
+                            <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
+                        </div>
+
+                        <div class="xl:col-span-4 grid grid-cols-2 gap-4 mb-3" id="container-permission">
+                            <div class="flex flex-col gap-2">
+                                <label for="permission" class="inline-block text-base font-medium">Permission<span class="text-red-400 ">*</span></label>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label for="has_create" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create" name="has_create" class="form-checkbox">
+                                        <span>Has Create</span>
+                                    </label>
+                                    <label for="has_read" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read" name="has_read" class="form-checkbox">
+                                        <span>Has Read</span>
+                                    </label>
+                                    <label for="has_update" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update" name="has_update" class="form-checkbox">
+                                        <span>Has Update</span>
+                                    </label>
+                                    <label for="has_delete" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete" name="has_delete" class="form-checkbox">
+                                        <span>Has Delete</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-2 mt-7 ">
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label for="has_custom1" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1" name="has_custom1" class="form-checkbox">
+                                        <span>Has Custom 1</span>
+                                    </label>
+                                    <label for="has_custom2" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2" name="has_custom2" class="form-checkbox">
+                                        <span>Has Custom 2</span>
+                                    </label>
+                                    <label for="has_custom3" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3" name="has_custom3" class="form-checkbox">
+                                        <span>Has Custom 3</span>
+                                    </label>
+                                    <label for="has_custom4" class="flex items-center space-x-2">
+                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4" name="has_custom4" class="form-checkbox">
+                                        <span>Has Custom 4</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="xl:col-span-4 mt-7 mb-3" id="container-permission2">
+                            <div>
+                                <label for="has_custom5" class="flex items-center space-x-2">
+                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5" name="has_custom5" class="form-checkbox">
+                                    <span>Has Custom 5</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-2 mt-5">
+                        <a href="{{ route('navbar.view.data') }}" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-2 border-gray-800 hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Content End -->
 
     @push('page-js')
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Sweet Alerts js -->
+    <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
     <script>
-         const searchInput = document.querySelector('.search');
-        const tableRows = document.querySelectorAll('#navigationTable tbody tr'); // Grab all rows in the table body
+        var access = <?php echo json_encode(session('permission_access')); ?>;
+        $(document).ready(function() {
+            var elementLevelNavbar = document.getElementById('choices-navbar-level');
+            var elementIsLabel = document.getElementById('is_label');
+            var elementHasPage = document.getElementById('has_page');
+            var elementParentID = document.getElementById('parent_id');
+            var elementParentIDEdit = document.getElementById('parent_id_edit');
+            const parentID = $('#parent_id');
+            const hasPage = $('#has_page');
+            const navbarLevel = $('#choices-navbar-level');
+            const isLabelDropDown = $('#is_label');
+            var elementLevelNavbarEdit = document.getElementById('choices-navbar-level-edit');
+            var elementIsLabelEdit = document.getElementById('is_label_edit');
+            var elementHasPageEdit = document.getElementById('has_page_edit');
+            const parentIDEdit = $('#parent_id_edit');
+            const hasPageEdit = $('#has_page_edit');
+            const navbarLevelEdit = $('#choices-navbar-level-edit');
+            const isLabelDropDownEdit = $('#is_label_edit');
+            var parentIDSelected = null;
 
-        // Event listener for search input
-        searchInput.addEventListener('input', function() {
-            const searchValue = searchInput.value.toLowerCase();
+            $('#basic_tables').DataTable({
+                destroy: true,
+                processing: true,
+                serverSide: true,
+                paging: true,
+                length: false,
+                ajax: {
+                    "url": "{{ route('navbar.get.data') }}",
+                    "type": "GET",
+                    "dataSrc": function(json) {
+                        let flatData = [];
+                        json.data.forEach(item => {
+                            flatData.push(item);
+                            if (item.sub_menu && item.sub_menu.length > 0) {
+                                item.sub_menu.forEach(subItem => {
+                                    flatData.push(subItem);
+                                });
+                            }
+                        });
 
-            tableRows.forEach(row => {
-                const rowText = row.innerText.toLowerCase();
+                        return flatData;
+                    },
+                    "data": {
 
-                if (rowText.includes(searchValue)) {
-                    row.style.display = ''; // Show row if it matches search term
-                } else {
-                    row.style.display = 'none'; // Hide row if it doesn't match search term
+                    }
+                },
+                order: [
+                    [0, 'asc']
+                ],
+                columns: [{
+                        data: 'text_sidebar',
+                        render: function(data, type, row) {
+                            let paddingClass = "";
+                            if (row.level_sidebar === 1) {
+                                paddingClass = "padding-level-1";
+                            } else if (row.level_sidebar === 2) {
+                                paddingClass = "padding-level-2";
+                            } else if (row.level_sidebar === 3) {
+                                paddingClass = "padding-level-3";
+                            } else {
+                                paddingClass = "padding-default";
+                            }
+
+                            return `<span class="${paddingClass}">${row.is_label ? `<strong>${data.toUpperCase()}</strong>` : data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'icon',
+                        render: function(data, type, row) {
+                            return `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${row.icon ? row.is_label ? "" : `<i data-lucide="${row.icon}" class="items-center stroke-2 text-gray-400"> </i>` : ""}</td>`
+                        }
+                    },
+                    {
+                        data: 'url_path'
+                    },
+                    {
+                        data: 'has_read',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_create',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_update',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_update ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_delete',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_delete ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_custom1',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom1 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_custom2',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom2 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_custom3',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom3 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_custom4',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${row.has_custom4 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: 'has_custom5',
+                        render: function(data, type, row) {
+                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom5 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                        }
+                    },
+                    {
+                        data: null,
+                        title: "Actions",
+                        render: function(data, type, full, meta) {
+                            let html = '';
+
+                            html += '<div class="flex gap-2">'
+                            if (access['navbar']['is_update'] == true) {
+                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                            }
+
+                            if (access['navbar']['is_update'] == true) {
+                                html += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                            }
+                            
+                            html += '</div>'
+
+                            return html;
+                        },
+                        orderable: false,
+                        searchable: false
+                    },
+                ],
+                drawCallback: function() {
+                    lucide.createIcons();
+                },
+                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                initComplete: function() {
+                    $('.dataTables_filter label').contents().filter(function() {
+                        return this.nodeType === 3;
+                    }).remove();
+                    $('.dataTables_filter input')
+                        .wrap('<div class="relative xl:w-3/6"></div>')
+                        .attr('placeholder', 'Search for ...')
+                        .before(`
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                        `);
+                },
+                buttons: access['navbar']['is_create'] 
+                        ? [
+                            {
+                                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
+                                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                                action: function() {
+                                    openDrawerAdd();
+                                }
+                            }
+                        ]
+                        : [],
+                displayLength: 6,
+                lengthChange: false
+            });
+
+            $("#basic_tables").on('click', '.edit-btn', function() {
+                const drawer = document.getElementById("drawerEnd");
+                const guid = $(this).data('guid');
+
+                $.ajax({
+                    url: 'navbar/edit/' + guid,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#name_edit').val(response.data.name);
+                        $('#guid_edit').val(response.data.guid);
+                        $('#navbar_text_edit').val(response.data.text_sidebar);
+                        $('#slug_edit').val(response.data.slug);
+                        $('#choices-navbar-icon-edit').val(response.data.icon);
+                        $('#order_number_edit').val(response.data.order_number);
+                        $('#is_label_edit').val(response.data.is_label === 1 ? "true" : "false").prop('selected', true);
+                        $('#has_page_edit').val(response.data.has_page === 1 ? "true" : "false").prop('selected', true);
+                        $('#url_path_edit').val(response.data.url_path);
+                        $('#choices-navbar-level-edit').val(response.data.level_sidebar).prop('selected', true);
+                        $('#has_create_edit').prop('checked', response.data.has_create);
+                        $('#has_update_edit').prop('checked', response.data.has_update);
+                        $('#has_delete_edit').prop('checked', response.data.has_delete);
+                        $('#has_custom1_edit').prop('checked', response.data.has_custom1);
+                        $('#has_custom2_edit').prop('checked', response.data.has_custom2);
+                        $('#has_custom3_edit').prop('checked', response.data.has_custom3);
+                        $('#has_custom4_edit').prop('checked', response.data.has_custom4);
+                        $('#has_custom5_edit').prop('checked', response.data.has_custom5);
+
+                        if (elementLevelNavbarEdit) {
+                            renderChoices(elementLevelNavbarEdit);
+                        }
+
+                        if (elementIsLabelEdit) {
+                            renderChoices(elementIsLabelEdit);
+                            isLabel(isLabelDropDownEdit.val(), "edit");
+                            $('#has_read_edit').prop('checked', response.data.has_read);
+
+                            const $element = $('#has_page_edit');
+                            const choicesInstance = $element.data('choices');
+
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            // Inisialisasi ulang Choices
+                            const newChoicesInstance = new Choices($element[0], {
+                                searchEnabled: true
+                            });
+                            $element.data('choices', newChoicesInstance);
+
+                            if (response.data.has_page) {
+                                const choicesInstance = $element.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue("true");
+                                }
+                            }
+                            else{
+                                const choicesInstance = $element.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue("false");
+                                }
+                            }
+
+                            hasPageAction("edit");
+                        }
+
+                        parentIDSelected = response.data.parent_id;
+
+                        listParent(navbarLevelEdit.val(), "edit");
+
+                        drawer.classList.remove('hidden');
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            });
+
+            $("#basic_tables").on("click", ".delete-data", function() {
+                const guid = $(this).data('guid');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("navbar/" + guid, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/navbar';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            });
+
+            //LISTENER SUBMIT FORM ADD AND EDIT
+            $('#formAdd').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('backDropDiv').classList.remove('hidden');
+                document.getElementById('spinner').classList.remove('hidden');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            $('#formEdit').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('backDropDiv').classList.remove('hidden');
+                document.getElementById('spinner').classList.remove('hidden');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            //LISTENER CLOSE DRAWER
+            $('#drawer-add').on('click', '#btn-close-add', function(e){
+                e.preventDefault();
+
+                window.location.href = "{{ route('navbar.view.data')}}";
+            });
+
+            $('#drawerEnd').on('click', '#btn-close-edit', function(e){
+                e.preventDefault();
+
+                window.location.href = "{{ route('navbar.view.data')}}";
+            });
+
+            //RENDER CHOICES LEVEL NAVBAR
+            if (elementLevelNavbar) {
+                renderChoices(elementLevelNavbar);
+            }
+
+            //RENDER CHOICES IS LABEL
+            if (elementIsLabel) {
+                renderChoices(elementIsLabel);
+                isLabel(isLabelDropDown.val(), "add");
+            }
+
+            //RENDER CHOICES HAS PAGE
+            if (elementHasPage) {
+                renderChoices(elementHasPage);
+            }
+
+            if (elementHasPageEdit) {
+                renderChoices(elementHasPageEdit);
+            }
+
+            // RENDER CHOICES PARENT ID
+            const initialChoicesInstance = new Choices(parentID[0], {
+                placeholderValue: 'Select Parent ID',
+                searchEnabled: true,
+            });
+            parentID.data('choices', initialChoicesInstance);
+
+            //RENDER CHOICES ICON
+            var elementIconNavbar = document.getElementById('choices-navbar-icon');
+            if (elementIconNavbar) {
+                renderChoicesDefault(elementIconNavbar);
+            }
+
+            var elementIconNavbarEdit = document.getElementById('choices-navbar-icon-edit');
+            if (elementIconNavbarEdit) {
+                renderChoicesDefault(elementIconNavbarEdit);
+            }
+
+            //UPDATE LIST PARENT SESUAI LEVEL
+            navbarLevel.on('change', function() {
+                listParent(navbarLevel.val(), "add");
+            });
+
+            navbarLevelEdit.on('change', function() {
+                listParent(navbarLevelEdit.val(), "edit");
+            });
+
+            //LISTENER ISLABEL
+            isLabelDropDown.on('change', function() {
+
+                isLabel(isLabelDropDown.val(), "add");
+            });
+
+            isLabelDropDownEdit.on('change', function() {
+                isLabel(isLabelDropDownEdit.val(), "edit");
+            });
+
+            //LISTENER HAS PAGE
+            hasPage.on('change', function() {
+                hasPageAction("add");
+            });
+
+            hasPageEdit.on('change', function() {
+                hasPageAction("edit");
+            });
+
+            //FUNCTION
+            function openDrawerAdd() {
+                const drawer = document.getElementById('drawer-add');
+
+                drawer.classList.remove('hidden');
+            }
+
+            function renderChoicesDefault(elementChoices) {
+                Object.keys(lucide.icons).forEach(item => {
+                    if (!elementChoices.querySelector(`option[value="${item.toLowerCase()}"]`)) {
+                        const iconName = item.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+                        const option = new Option(iconName, iconName, false, false);
+                        option.setAttribute('data-value', iconName);
+                        elementChoices.append(option);
+                    }
+                });
+
+                if (elementChoices.choicesInstance) {
+                    elementChoices.choicesInstance.destroy(); // Hapus instance Choices.js sebelumnya
                 }
-            });
-        });
-        
-        //ADD ROW TABLES
-        const data = <?php echo json_encode($data); ?>;
 
-        data.data.sort(function(x, y) {
-            return x.order_number - y.order_number;
-        });
+                const choices = new Choices(elementChoices, {
+                    searchEnabled: true,
+                    callbackOnCreateTemplates: function(template) {
+                        return {
+                            item: (classNames, data) => {
+                                return template(`
+                                                    <div class="${classNames.item} ${data.highlighted ? classNames.highlightedState : classNames.itemSelectable}" 
+                                                        data-item data-id="${data.id}" data-value="${data.value}" 
+                                                        ${data.active ? 'aria-selected="true"' : ''} 
+                                                        ${data.disabled ? 'aria-disabled="true"' : ''}>
+                                                        <div class="flex items-center">
+                                                            <i data-lucide="${data.value}" class="stroke-2 text-gray-400 mr-2"></i>
+                                                            <span>${data.label}</span>
+                                                        </div>
+                                                    </div>
+                                                `);
+                            },
+                            choice: (classNames, data) => {
+                                return template(`
+                                                    <div class="${classNames.item} ${classNames.itemChoice} ${data.disabled ? classNames.itemDisabled : classNames.itemSelectable}"  data-choice data-id="${data.id}" data-value="${data.value}">
+                                                        <div class="flex items-center">
+                                                            <i data-lucide="${data.value}" class="pl-2 stroke-2 text-gray-400 mr-2"></i>
+                                                            <span>${data.label}</span>
+                                                        </div>
+                                                    </div>
+                                                `);
+                            },
+                        };
+                    },
+                });
 
-        function addRow(menu) {
-            var rowName = "";
-            if (menu.level_sidebar === 1) {
-                rowName = `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 navigation_name">${menu.is_label ? `<strong>${menu.name.toUpperCase()}</strong>` : menu.name}</td>`;
-            } else if (menu.level_sidebar === 2) {
-                rowName = `<td class="pl-8 px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 navigation_name">${menu.is_label ? `<strong>${menu.name.toUpperCase()}</strong>` : menu.name}</td>`;
-            } else if (menu.level_sidebar === 3) {
-                rowName = `<td class="pl-9 px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 navigation_name">${menu.is_label ? `<strong>${menu.name.toUpperCase()}</strong>` : menu.name}</td>`;
+                setTimeout(() => {
+                    const iconsInChoices = elementChoices.closest('.choices').querySelectorAll('[data-lucide]');
+                    lucide.createIcons(iconsInChoices);
+                }, 0);
             }
 
-            var row = `<tr>
-                    ${rowName}
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${menu.icon ? menu.is_label ? "" : `<i data-lucide="${menu.icon}" class="items-center stroke-2 text-gray-400"> </i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${menu.url_path ? menu.is_label ? "" : menu.url_path : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_read">${menu.has_read ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${menu.has_create ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_update">${menu.has_update ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_update">${menu.has_delete ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom1">${menu.has_custom1 ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_cumstom2">${menu.has_cumstom2 ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom3">${menu.has_custom3 ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${menu.has_custom4 ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom5">${menu.has_custom5 ? menu.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>
-                    <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center action text-sm">@if(session('permission_access')['navbar']['is_update'] ?? false)<a id="open-modal-edit" href="/navbar/edit/${menu.guid}"><div class="flex justify-center"><i data-lucide="pencil" class="pr-2 items-center stroke-2 text-vertical-menu-item-font-size text-custom-600"></i></a>@endif @if(session('permission_access')['navbar']['is_delete'] ?? false)<button data-modal-target="#smallModal" data-modal-toggle="modal" type="button" class="open-delete-dialog" data-guid="${menu.guid}"><i data-lucide="trash-2" class="pl-2 items-center stroke-2 text-vertical-menu-item-font-size text-red-600"></i></button>@endif</div></td>
-            </tr>`;
+            function listParent(level, tipe) {
+                parentID.empty();
+                parentIDEdit.empty();
 
-            $('#navigationTable').append(row)
-        }
+                $.ajax({
+                    url: '/navbar/list',
+                    method: 'GET',
+                    success: function(response) {
+                        if (level == 2) {
+                            response.data.forEach(function(parent) {
+                                if (parent.level_sidebar == 1) {
+                                    const option = new Option(parent.name, parent.sidebar_menu_id, false, false);
+                                    if (tipe === "add") {
+                                        parentID.append(option);
+                                    } else if (tipe === "edit") {
+                                        parentIDEdit.append(option);
+                                    }
+                                }
+                            });
+                        } else if (level == 3) {
+                            response.data.forEach(function(parent) {
+                                if (parent.level_sidebar == 2) {
+                                    const option = new Option(parent.name, parent.sidebar_menu_id, false, false);
+                                    if (tipe == "add") {
+                                        parentID.append(option);
+                                    } else if (tipe == "edit") {
+                                        parentIDEdit.append(option);
+                                    }
+                                }
+                            });
+                        }
 
-        function addMenu(item) {
-            addRow(item);
+                        if (tipe == "add") {
+                            // Inisialisasi ulang Choices
+                            const $element = $(elementParentID);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
 
-            if (item.sub_menu && item.sub_menu.length > 0) {
-                item.sub_menu.sort(function(x, y) {
-                    return x.order_number - y.order_number;
-                });
-                item.sub_menu.forEach(function(item2) {
-                    addMenu(item2);
+                            const newChoicesInstance = new Choices(parentID[0], {
+                                placeholderValue: 'Select Parent ID',
+                                searchEnabled: true,
+                                removeItemButton: true
+                            });
+                            parentID.data('choices', newChoicesInstance);
+                        } else if (tipe == "edit") {
+                            // Inisialisasi ulang Choices
+
+                            const $element = $(elementParentIDEdit);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(parentIDEdit[0], {
+                                placeholderValue: 'Select Parent ID',
+                                searchEnabled: true,
+                                removeItemButton: true
+                            });
+                            parentIDEdit.data('choices', newChoicesInstance);
+
+                            if (parentIDSelected) {
+                                const choicesInstance = parentIDEdit.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(parentIDSelected.toString());
+                                }
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
                 });
             }
-        }
 
-        data.data.forEach(function(item) {
-            addMenu(item);
+            function hasPageAction(tipe) {
+                if (tipe === "edit") {
+                    if ($('#has_page_edit').val() === "true") {
+                        $('#container-permission-edit').show();
+                        $('#container-permission2-edit').show();
+                        $('#container-url-edit').show();
+                    } else {
+                        uncheckAllCheckBox();
+                        $('#container-permission-edit').hide();
+                        $('#container-permission2-edit').hide();
+                        $('#container-url-edit').hide();
+                        $('#url_path_edit').val("");
+                        $('#url_path_hidden_edit').val($('#url_path_edit').val());
+                        $('#has_read_edit').prop('checked', true);
+
+                    }
+                    $('#has_page_hidden_edit').val($('#has_page_edit').val());
+                } else if (tipe == "add") {
+                    if ($('#has_page').val() === "true") {
+                        $('#container-permission').show();
+                        $('#container-permission2').show();
+                        $('#container-url').show();
+                    } else {
+                        uncheckAllCheckBox();
+                        $('#container-permission').hide();
+                        $('#container-permission2').hide();
+                        $('#container-url').hide();
+                        $('#has_read').prop('checked', true);
+                    }
+
+                    $('#has_page_hidden_add').val($('#has_page').val());
+                }
+            }
+
+            function isLabel(status, tipe) {
+
+                if (tipe === "add") {
+                    if (status === "true") {
+                        uncheckAllCheckBox();
+                        $('#has_page').val("false")
+                        $('#has_page').prop('disabled', true);
+                        $('#has_read').prop('checked', true);
+                        $('#has_page_hidden_add').val("false");
+                        renderChoices(elementHasPage);
+                    } else {
+                        $('#has_page').val("true");
+                        $('#has_page').prop('disabled', false);
+                        $('#has_page_hidden_add').text("true");
+                        $('#url_path_hidden').val($('#url_path').val());
+                        $('#has_read').prop('checked', false);
+
+                        renderChoices(elementHasPage);
+                    }
+
+                    $('#has_page_hidden_add').val($('#has_page').val());
+
+                    if ($('#has_page').val() === "true") {
+                        $('#container-permission').show();
+                        $('#container-permission2').show();
+                        $('#container-url').show();
+                    } else {
+                        uncheckAllCheckBox();
+                        $('#container-permission').hide();
+                        $('#container-permission2').hide();
+                        $('#container-url').hide();
+                    }
+                } else if (tipe === "edit") {
+                    if (status === "true") {
+                        uncheckAllCheckBox();
+                        $('#has_page_edit').val("false")
+                        $('#has_page_edit').prop('disabled', true);
+                        $('#has_read_edit').prop('checked', true);
+                        $('#has_page_hidden_edit').val("false");
+                        renderChoices(elementHasPageEdit);
+                    } else {
+                        $('#has_page_edit').val("true");
+                        $('#has_page_edit').prop('disabled', false);
+                        $('#has_page_hidden_edit').val("true");
+                        $('#url_path_hidden_edit').val($('#url_path_edit').val());
+                        $('#has_read_edit').prop('checked', false);
+
+                        renderChoices(elementHasPageEdit);
+                    }
+
+                    $('#has_page_hidden_edit').val($('#has_page_edit').val());
+
+                    if ($('#has_page_edit').val() === "true") {
+                        $('#container-permission-edit').show();
+                        $('#container-permission2-edit').show();
+                        $('#container-url-edit').show();
+                    } else {
+                        uncheckAllCheckBox();
+                        $('#container-permission-edit').hide();
+                        $('#container-permission2-edit').hide();
+                        $('#container-url-edit').hide();
+                        $('#url_path_edit').val("");
+                        $('#url_path_hidden_edit').val($('#url_path_edit').val());
+                    }
+                }
+            }
+
+            function renderChoices(element) {
+                const $element = $(element);
+
+                const choicesInstance = $element.data('choices');
+
+                if (choicesInstance) {
+                    choicesInstance.destroy();
+                }
+
+                const newChoicesInstance = new Choices(element, {
+                    searchEnabled: false
+                });
+                $element.data('choices', newChoicesInstance);
+            }
+
+            function uncheckAllCheckBox() {
+                $('#has_create_edit').prop('checked', false);
+                $('#has_update_edit').prop('checked', false);
+                $('#has_delete_edit').prop('checked', false);
+                $('#has_custom1_edit').prop('checked', false);
+                $('#has_custom2_edit').prop('checked', false);
+                $('#has_custom3_edit').prop('checked', false);
+                $('#has_custom4_edit').prop('checked', false);
+                $('#has_custom5_edit').prop('checked', false);
+
+                $('#has_create').prop('checked', false);
+                $('#has_update').prop('checked', false);
+                $('#has_delete').prop('checked', false);
+                $('#has_custom1').prop('checked', false);
+                $('#has_custom2').prop('checked', false);
+                $('#has_custom3').prop('checked', false);
+                $('#has_custom4').prop('checked', false);
+                $('#has_custom5').prop('checked', false);
+            }
         });
-
-        $(document).on("click", ".open-delete-dialog", function() {
-            const backdrop = document.getElementById("backDropDiv");
-            backdrop.classList.remove("hidden");
-
-            var guid = $(this).data('guid');
-            $("#deleteForm").attr('action', '/navbar/' + guid);
-            $("#smallModal").modal("show");
-        });
-
-
-        //ALERT
-        const sessionMessages = {
-            success: "{{ session('success', '') }}",
-            error: "{{ session('errors', '') }}"
-        };
-
-        // Periksa apakah ada pesan sukses
-        if (sessionMessages.success) {
-            toastr.success(sessionMessages.success, 'Success', {
-                closeButton: true,
-                progressBar: true,
-                timeOut: 5000
-            });
-        }
-
-        // Periksa apakah ada pesan error
-        if (sessionMessages.error) {
-            toastr.error(sessionMessages.error, 'Error', {
-                closeButton: true,
-                progressBar: true,
-                timeOut: 5000
-            });
-        }
     </script>
     @endpush
 </x-app-layout>

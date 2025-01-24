@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Illuminate\Support\Facades\Http;
 
 class CheckPermissions
@@ -18,8 +17,7 @@ class CheckPermissions
      */
     public function handle(Request $request, Closure $next, $permission, $action = 'is_read')
     {
-        $session = new Session();
-        $permissions = $session->get('permission_access');
+        $permissions = session('permission_access');
     
         // Pastikan permissions dari session tersedia dan tidak kosong
         if (!$permissions || !is_array($permissions)) {
@@ -28,9 +26,7 @@ class CheckPermissions
     
         // Pastikan permission parameter selalu dalam bentuk array
         $permission = is_array($permission) ? $permission : [$permission];
-    
-
-    
+        
         $hasPermission = false;
     
         // Loop melalui setiap permission yang diberikan
