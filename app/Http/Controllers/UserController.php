@@ -41,7 +41,12 @@ class UserController extends Controller
     }
 
     public function viewEditData($guid){
+        return view('dashboard.humanresources.user.user_edit.index');
+    }
+
+    public function getData($guid){
         $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position'])->first();
+
 
         return response()->json(['data' => $data]);
     }
@@ -172,6 +177,11 @@ class UserController extends Controller
         }
         
         $data->nik = $request->input('nik');
+        $data->role_guid = $request->input('role_guid');
+        $data->position_guid = $request->input('position_guid');
+        $data->office_guid = $request->input('office_guid');
+        $data->department_guid = $request->input('department_guid');
+        $data->division_guid = $request->input('division_guid');
         $data->name = $request->input('name');
         $data->birth_date = $formattedBirthDate;
         $data->birth_place = $request->input('birth_place');
@@ -184,8 +194,8 @@ class UserController extends Controller
         $data->city = $request->input('city');
         $data->postal_code = $request->input('postal_code');
         $data->marital_status = filter_var($request->input('marital_status'), FILTER_VALIDATE_BOOLEAN);
-        $data->email =$request->input('email_edit');
-        $data->phone_number = $request->input('phone_edit');
+        $data->email =$request->input('email');
+        $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
         $data->signature_url = $request->input('signature_url');
