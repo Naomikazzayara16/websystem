@@ -37,18 +37,20 @@
 </style>
 
 <!-- CONTENT START-->
-<div class="overflow-x-auto">
-    <table id="position_tables" class="display stripe group" style="width:100%">
-        <thead>
-            <tr>
-                <th>NO</th>
-                <th>NAME</th>
-                <th>STATUS</th>
-                <th>ACTION</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+<div class="card lg:w-1/2">
+    <div class="card-body">
+        <table id="position_tables" class="display stripe group" style="width:100%">
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>NAME</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
 </div>
 
 <div id="drawer-edit-position" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
@@ -76,7 +78,13 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <div id="loadingUpdate4" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
                         Submit
                     </button>
                 </div>
@@ -108,7 +116,13 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <div id="loadingAdd4" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
                         Submit
                     </button>
                 </div>
@@ -206,6 +220,7 @@
 
         $("#position_tables").on('click', '.edit-btn', function() {
             const drawer = document.getElementById("drawer-edit-position");
+            const backDrop = document.getElementById('backDropDrawer');
             const guid = $(this).data('guid');
             $.ajax({
                 url: 'masterdata/position/edit/' + guid,
@@ -214,6 +229,7 @@
                     $('#position_name_edit').val(response.data.position_name);
                     $('#guid_position').val(guid);
 
+                    backDrop.classList.remove('hidden');
                     drawer.classList.remove('hidden');
                 },
                 error: function(xhr) {
@@ -284,8 +300,7 @@
         $('#formAdd4').on('submit', function(e) {
             e.preventDefault();
 
-            document.getElementById('backDropDiv2').classList.remove('hidden');
-            document.getElementById('spinner2').classList.remove('hidden');
+            document.getElementById('loadingAdd4').classList.remove('hidden');
 
             setTimeout(function() {
                 e.target.submit();
@@ -295,8 +310,7 @@
         $('#formEdit4').on('submit', function(e) {
             e.preventDefault();
 
-            document.getElementById('backDropDiv2').classList.remove('hidden');
-            document.getElementById('spinner2').classList.remove('hidden');
+            document.getElementById('loadingUpdate4').classList.remove('hidden');
 
             setTimeout(function() {
                 e.target.submit();
@@ -318,6 +332,8 @@
 
         //FUNCTION
         function openDrawerAdd() {
+            const backDrop = document.getElementById('backDropDrawer');
+            backDrop.classList.remove('hidden');
             const drawer = document.getElementById('drawer-add-position');
             drawer.classList.remove('hidden');
         }

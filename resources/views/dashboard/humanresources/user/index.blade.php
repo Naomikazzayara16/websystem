@@ -68,194 +68,6 @@
         </div>
     </div>
 
-    <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Edit User</h4>
-            <button id="btn-close-edit"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('hr.user.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="nik" class="inline-block mb-2 text-base font-medium">NIK<span class="text-red-400 ">*</span></label>
-                            <input type="text" name="nik" value="{{ old('nik') }}" id="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="NIK">
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid_edit') }}" id="guid_edit" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <input value="{{ old('name_edit') }}" id="name_edit" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="birth_place" class="inline-block mb-2 text-base font-medium">Place Of Birth<span class="text-red-400">*</span></label>
-                                <input type="text" name="birth_place" value="{{ old('birth_place') }}" id="birth_place" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Place Of Birt">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="birth_date" class="inline-block mb-2 text-base font-medium">Date Of Birth<span class="text-red-400">*</span></label>
-                                <input type="text" name="birth_date" id="birth_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="YYYY-MM-DD" data-provider="flatpickr" data-date-format="Y-m-d">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email_edit" value="{{ old('email_edit') }}" id="email_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="phone_edit" class="inline-block mb-2 text-base font-medium">Phone <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="phone_edit" value="{{ old('phone_edit') }}" id="phone_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="signature_url" class="inline-block mb-2 text-base font-medium">Signature Url</label>
-                                <input type="text" name="signature_url" value="{{ old('signature_url') }}" id="signature_url" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Signature Url">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="bank" class="inline-block mb-2 text-base font-medium">Bank</label>
-                                <input type="text" name="bank" value="{{ old('bank') }}" id="bank" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Bank">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="account_number" class="inline-block mb-2 text-base font-medium">Bank Account Number</label>
-                                <input type="text" name="account_number" value="{{ old('account_number') }}" id="account_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Bank Account Number">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="marital_status" class="inline-block mb-2 text-base font-medium">Marital Status</label>
-                                <select value="{{ old('marital_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="marital_status" id="marital_status">
-                                    <option value="false">Single</option>
-                                    <option value="true">Married</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="is_main_address" class="inline-block mb-2 text-base font-medium">Address Type</label>
-                                <input type="hidden" name="address_type" value="{{ old('address_type') }}" id="address_type" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <select value="{{ old('is_main_address') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_main_address" id="is_main_address">
-                                    <option value="true">Main Address</option>
-                                    <option value="false">Other Address</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="address" class="inline-block mb-2 text-base font-medium">Address</label>
-                                <input type="text" name="address" value="{{ old('address') }}" id="address" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <label for="city" class="inline-block mb-2 text-base font-medium">City</label>
-                            <input type="text" name="city" value="{{ old('city') }}" id="city" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="City">
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="village" class="inline-block mb-2 text-base font-medium">Village</label>
-                                <input type="text" value="{{ old('village') }}" name="village" id="village" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Village">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="postal_code" class="inline-block mb-2 text-base font-medium">Postal Code</label>
-                                <input type="text" value="{{ old('postal_code') }}" name="postal_code" id="postal_code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Postal Code">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="leave_entitlement" class="inline-block mb-2 text-base font-medium">Leave Entitlement</label>
-                                <input type="text" value="{{ old('leave_entitlement') }}" name="leave_entitlement" id="leave_entitlement" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Leave Entitlement">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="gender" class="inline-block mb-2 text-base font-medium">Gender<span class="text-red-400">*</span></label>
-                                <div class="flex flex-wrap gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <input id="male" name="gender" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="male">
-                                        <label for="radioInline1" class="align-middle">
-                                            Male
-                                        </label>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input id="female" name="gender" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="female">
-                                        <label for="female" class="align-middle">
-                                            Female
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="religion" class="inline-block mb-2 text-base font-medium">Gender<span class="text-red-400">*</span></label>
-                                <div class="flex flex-wrap gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <input id="islam" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="islam" checked>
-                                        <label for="radioInline1" class="align-middle">
-                                            Islam
-                                        </label>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input id="protestantism" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="protestantism">
-                                        <label for="protestantism" class="align-middle">
-                                            Protestantism
-                                        </label>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input id="catholicism" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="catholicism">
-                                        <label for="catholicism" class="align-middle">
-                                            Catholicism
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <input id="hinduism" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="hinduism">
-                                        <label for="radioInline1" class="align-middle">
-                                            Hinduism
-                                        </label>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input id="uddhism" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="Buddhism">
-                                        <label for="buddhism" class="align-middle">
-                                            Buddhism
-                                        </label>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input id="confucianism" name="religion" class="border rounded-full cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-800 checked:border-custom-800 dark:checked:bg-custom-800 dark:checked:border-custom-800" type="radio" value="Confucianism">
-                                        <label for="confucianism" class="align-middle">
-                                            Confucianism
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-right justify-end p-4 pb-5 ">
-                        <a href="{{ route('hr.user.view.data') }}" type="button" class="mr-2 py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border-2 border-gray-800 border-solid hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                            Cancel
-                        </a>
-
-                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                            Submit
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
             <h4>Add User</h4>
@@ -358,7 +170,13 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingAdd" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
                             Submit
                         </button>
                     </div>
@@ -448,11 +266,11 @@
 
                             html += '<div class="flex gap-2">'
                             if (access['user']['is_read'] == true) {
-                                html += '<a href="/user/detail/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500" href="pages-account.html"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                html += '<a href="/user/detail/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                             }
 
                             if (access['user']['is_update'] == true) {
-                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                                html += '<a href="/user/edit/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                             }
 
                             html += '</div>'
@@ -492,144 +310,7 @@
                 lengthChange: false
             });
 
-            $("#basic_tables").on('click', '.edit-btn', function() {
-                const drawer = document.getElementById("drawerEnd");
-                const guid = $(this).data('guid');
-
-                $.ajax({
-                    url: 'user/edit/' + guid,
-                    method: 'GET',
-                    success: function(response) {
-                        $('#name_edit').val(response.data.name);
-                        $('#guid_edit').val(response.data.guid);
-                        $('#place_birth').val(response.data.place_birth);
-
-                        if (response.data.birth_date) {
-                            let dateOfBirth = response.data.birth_date;
-                            let formattedDate;
-
-                            // Periksa apakah tanggal dalam format 'Y-m-d' atau 'd M, Y'
-                            const birthDateFormat = /^\d{4}-\d{2}-\d{2}$/; // Format 'Y-m-d'
-
-                            if (birthDateFormat.test(dateOfBirth)) {
-                                // Format 'Y-m-d' -> 'd M, Y'
-                                formattedDate = new Date(dateOfBirth).toLocaleDateString('en-GB', {
-                                    day: '2-digit',
-                                    month: 'short',
-                                    year: 'numeric',
-                                });
-                                console.log("Formatted Date (Y-m-d to d M, Y):", formattedDate);
-                            } else {
-                                formattedDate = dateOfBirth;
-                            }
-
-                            // Tentukan elemen input date
-                            const datePicker = document.getElementById("birth_date");
-                            datePicker.value = formattedDate;
-
-                            flatpickr(datePicker, {
-                                dateFormat: "d M, Y",
-                                defaultDate: formattedDate,
-                            });
-                        }
-
-                        $('#birth_place').val(response.data.birth_place);
-                        $('#nik').val(response.data.nik);
-                        $('#email_edit').val(response.data.email);
-                        $('#phone_edit').val(response.data.phone_number);
-                        $('#signature_url').val(response.data.signature_url);
-                        $('#bank').val(response.data.bank_account);
-                        $('#account_number').val(response.data.account_number);
-
-                        $('#address').val(response.data.address);
-                        $('#address_type').val(response.data.address_type);
-                        $('#postal_code').val(response.data.postal_code);
-                        $('#city').val(response.data.city);
-                        $('#village').val(response.data.village);
-                        $('#leave_entitlement').val(response.data.leave_entitlement);
-
-                        if (response.data.gender === 'female') {
-                            $('#female').prop('checked', true);
-                        } else if (response.data.gender === 'male') {
-                            $('#male').prop('checked', true);
-                        }
-
-                        if (response.data.religion === 'islam') {
-                            $('#islam').prop('checked', true);
-                        } else if (response.data.religion === 'protestantism') {
-                            $('#protestantism').prop('checked', true);
-                        } else if (response.data.religion === 'catholicism') {
-                            $('#catholicism').prop('checked', true);
-                        } else if (response.data.religion === 'hinduism') {
-                            $('#hinduism').prop('checked', true);
-                        } else if (response.data.religion === 'buddhism') {
-                            $('#buddhism').prop('checked', true);
-                        } else if (response.data.religion === 'confucianism') {
-                            $('#confucianism').prop('checked', true);
-                        }
-
-                        //MARITAL
-                        const $element = $('#marital_status');
-                        const choicesInstance = $element.data('choices');
-
-                        if (choicesInstance) {
-                            choicesInstance.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance = new Choices($element[0], {
-                            searchEnabled: true
-                        });
-                        $element.data('choices', newChoicesInstance);
-
-                        if (response.data.marital_status) {
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue("true");
-                            }
-                        } else {
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue("false");
-                            }
-                        }
-
-                        const $element2 = $('#is_main_address');
-                        const choicesInstance2 = $element2.data('choices');
-
-                        if (choicesInstance2) {
-                            choicesInstance2.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance2 = new Choices($element2[0], {
-                            searchEnabled: true
-                        });
-                        $element2.data('choices', newChoicesInstance2);
-
-                        if (response.data.is_main_address) {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("true");
-                            }
-                        } else {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("false");
-                            }
-                        }
-
-
-                        drawer.classList.remove('hidden');
-                    },
-                    error: function(xhr) {
-                        console.error("Error fetching data", xhr);
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            });
-
-
+            
             //LISTENER SUBMIT FORM ADD AND EDIT
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
@@ -642,8 +323,7 @@
                     $('#is_notify_to_email').val("false");
                 }
 
-                document.getElementById('backDropDiv').classList.remove('hidden');
-                document.getElementById('spinner').classList.remove('hidden');
+                document.getElementById('loadingAdd').classList.remove('hidden');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -653,8 +333,7 @@
             $('#formEdit').on('submit', function(e) {
                 e.preventDefault();
 
-                document.getElementById('backDropDiv').classList.remove('hidden');
-                document.getElementById('spinner').classList.remove('hidden');
+                document.getElementById('loadingUpdate').classList.remove('hidden');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -690,6 +369,7 @@
             // RENDER CHOICES DIVISION
             const initialChoicesInstance = new Choices(division[0], {
                 searchEnabled: true,
+                removeItemButton: true
             });
             division.data('choices', initialChoicesInstance);
 
@@ -720,6 +400,7 @@
             //FUNCTION
             function openDrawerAdd() {
                 const drawer = document.getElementById('drawer-add');
+                document.getElementById('backDropDrawerMain').classList.remove('hidden');
                 $('#password_manual').hide();
                 $('#address_type').val("Main Address");
                 listOffice();
@@ -782,6 +463,7 @@
 
                         const newChoicesInstance = new Choices(division[0], {
                             searchEnabled: true,
+                            removeItemButton: true
                         });
 
                         division.data('choices', newChoicesInstance);

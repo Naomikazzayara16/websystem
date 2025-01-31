@@ -49,6 +49,10 @@ return new class extends Migration
             $table->boolean('is_custom4')->nullable()->default(null);
             $table->boolean('is_custom5')->nullable()->default(null);
         });
+
+        Schema::table('roles', function(Blueprint $table){
+            $table->softDeletes();
+        });
     }
 
     /**

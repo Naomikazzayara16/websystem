@@ -99,6 +99,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/user/insert', [UserController::class, 'addData'])->name('hr.user.add.data')->middleware('permission:user,is_create');
         Route::put('/user/edit', [UserController::class, 'editData'])->name('hr.user.edit.data')->middleware('permission:user,is_update');
         Route::get('/user/edit/{guid}', [UserController::class, 'viewEditData'])->name('hr.user.view.edit.data')->middleware('permission:user,is_update');
+        Route::get('/user/{guid}', [UserController::class, 'getData'])->name('hr.user.get.edit.data')->middleware('permission:user,is_update');
         Route::get('/user/detail/{guid}', [UserController::class, 'viewDetailData'])->name('hr.user.view.detail.data')->middleware('permission:user,is_read');
         Route::post('/user/upload-profile-image/{guid}', [UserController::class, 'uploadImage'])->name('hr.user.upload.image.data')->middleware('permission:user,is_create');
 });

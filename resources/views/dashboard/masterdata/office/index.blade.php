@@ -37,20 +37,22 @@
 </style>
 
 <!-- CONTENT START-->
-<div class="overflow-x-auto">
-    <table id="basic_tables" class="display stripe group">
-        <thead>
-            <tr>
-                <th>NO</th>
-                <th>NAME</th>
-                <th>ADDRESS</th>
-                <th>PHONE</th>
-                <th>STATUS</th>
-                <th>ACTION</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+<div class="card lg:w-1/2">
+    <div class="card-body">
+        <table id="basic_tables" class="display stripe group">
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>NAME</th>
+                    <th>ADDRESS</th>
+                    <th>PHONE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
 </div>
 
 <div id="drawerEnd-office" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
@@ -60,7 +62,7 @@
     </div>
     <div class="h-full p-4 overflow-y-auto">
         <div class="card-body">
-            <form id="formEdit2" action="{{ route('masterdata.office.edit.data') }}" method="POST" enctype="multipart/form-data">
+            <form id="formEdit1" action="{{ route('masterdata.office.edit.data') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
@@ -104,6 +106,18 @@
                         <div>
                             <label for="country_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
                             <input type="text" value="{{ old('country_edit') }}" name="country_edit" id="country_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Country">
+                        </div>
+                    </div>
+                    <div class="xl:col-span-4">
+                        <div>
+                            <label for="latitude_edit" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
+                            <input type="text" value="{{ old('latitude_edit') }}" name="latitude_edit" id="latitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
+                        </div>
+                    </div>
+                    <div class="xl:col-span-4">
+                        <div>
+                            <label for="longitude_edit" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
+                            <input type="text" value="{{ old('longitude_edit') }}" name="longitude_edit" id="longitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
                         </div>
                     </div>
                     <div class="xl:col-span-4">
@@ -172,11 +186,6 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="xl:col-span-12">
-                        <input type="hidden" id="latitude_edit" name="latitude_edit" />
-                        <input type="hidden" id="longitude_edit" name="longitude_edit" />
-                        <div id="leaflet-map-marker-edit" class="leaflet-map"></div>
-                    </div>
                 </div>
 
                 <div class="flex justify-end gap-2 mt-5">
@@ -184,7 +193,13 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <div id="loadingUpdate1" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
                         Submit
                     </button>
                 </div>
@@ -242,6 +257,18 @@
                         <div>
                             <label for="country" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
                             <input type="text" value="{{ old('country') }}" name="country" id="country" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Country">
+                        </div>
+                    </div>
+                    <div class="xl:col-span-4">
+                        <div>
+                            <label for="latitude" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
+                            <input type="text" value="{{ old('latitude') }}" name="latitude" id="latitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
+                        </div>
+                    </div>
+                    <div class="xl:col-span-4">
+                        <div>
+                            <label for="longitude" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
+                            <input type="text" value="{{ old('longitude') }}" name="longitude" id="longitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
                         </div>
                     </div>
                     <div class="xl:col-span-4">
@@ -312,11 +339,6 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="xl:col-span-12">
-                        <input type="hidden" id="latitude" name="latitude" />
-                        <input type="hidden" id="longitude" name="longitude" />
-                        <div id="leaflet-map-marker" class="leaflet-map"></div>
-                    </div>
                 </div>
 
                 <div class="flex justify-end gap-2 mt-5">
@@ -324,7 +346,13 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="py-2.5 px-5 text-sm font-medium text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <div id="loadingAdd1" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
                         Submit
                     </button>
                 </div>
@@ -337,16 +365,12 @@
 
 <script src="{{ asset('./assets/libs/jquery/jquery.js') }}"></script>
 <script src="{{ asset('./assets/libs/dropzone/dropzone-min.js') }}"></script>
-<script src="{{ asset('./assets/libs/leaflet/leaflet.js') }}"></script>
-<script src="{{ asset('./assets/js/pages/leaflet-us-states.js') }}"></script>
-<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 <!-- Sweet Alerts js -->
 <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
 
 <script>
     $(document).ready(function() {
         var access = <?php echo json_encode(session('permission_access')); ?>;
-        var markermap2 = L.map('leaflet-map-marker-edit').setView([-6.200000, 106.816666], 10);
 
         $('#basic_tables').DataTable({
             destroy: true,
@@ -440,23 +464,20 @@
                                 </svg>
                             `);
             },
-            buttons: access['masterdata']['is_create'] 
-                        ? [
-                            {
-                                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
-                                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                                action: function() {
-                                    openDrawerAdd();
-                                }
-                            }
-                        ]
-                        : [],
+            buttons: access['masterdata']['is_create'] ? [{
+                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
+                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                action: function() {
+                    openDrawerAdd();
+                }
+            }] : [],
             displayLength: 10,
             lengthChange: false
         });
 
         $("#basic_tables").on('click', '.edit-btn', function() {
             const drawer = document.getElementById("drawerEnd-office");
+            const backDrop = document.getElementById('backDropDrawer');
             const guid = $(this).data('guid');
 
             $.ajax({
@@ -480,9 +501,7 @@
                     $('#latitude_edit').val(response.data.latitude);
                     $('#longitude_edit').val(response.data.longitude);
 
-                    //MAPS
-                    markermap2.setView([response.data.latitude, response.data.longitude], 10);
-
+                    backDrop.classList.remove('hidden');
                     drawer.classList.remove('hidden');
                 },
                 error: function(xhr) {
@@ -496,19 +515,17 @@
         $('#formAdd1').on('submit', function(e) {
             e.preventDefault();
 
-            document.getElementById('backDropDiv2').classList.remove('hidden');
-            document.getElementById('spinner2').classList.remove('hidden');
+            document.getElementById('loadingAdd1').classList.remove('hidden');
 
             setTimeout(function() {
                 e.target.submit();
             }, 500);
         });
 
-        $('#formEdit2').on('submit', function(e) {
+        $('#formEdit1').on('submit', function(e) {
             e.preventDefault();
 
-            document.getElementById('backDropDiv2').classList.remove('hidden');
-            document.getElementById('spinner2').classList.remove('hidden');
+            document.getElementById('loadingUpdate1').classList.remove('hidden');
 
             setTimeout(function() {
                 e.target.submit();
@@ -559,8 +576,6 @@
                             console.log(response.json());
                         })
                         .then(data => {
-                            document.getElementById('backDropDiv').classList.add('hidden');
-                            document.getElementById('spinner').classList.add('hidden');
                             window.location.href = '/masterdata';
                         })
                         .catch(error => {
@@ -587,124 +602,15 @@
             });
         });
 
-        //MAPS
-        var markermap = L.map('leaflet-map-marker').setView([-6.200000, 106.816666], 10);
-
-        L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token=pk.eyJ1IjoidGhlbWVzYnJhbmQiLCJhIjoiY2xmbmc3bTV4MGw1ejNzbnJqOWpubzhnciJ9.DNkdZVKLnQ6I9NOz7EED-w', {
-            maxZoom: 19,
-            attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
-                '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
-                'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
-            id: 'mapbox/streets-v11',
-            tileSize: 512,
-            zoomOffset: -1
-        }).addTo(markermap);
-
-        var mapPinIcon = L.icon({
-            iconUrl: 'assets/images/map-pin.png',
-        });
-
-        var marker = L.marker([-6.200000, 106.816666], {
-            icon: mapPinIcon
-        }).addTo(markermap);
-
-        L.circle([-6.200000, 106.816666], {
-            color: '#0ab39c',
-            fillColor: '#0ab39c',
-            fillOpacity: 0.5,
-            radius: 500
-        }).addTo(markermap);
-
-        L.polygon([
-            [51.509, -0.08],
-            [51.503, -0.06],
-            [51.51, -0.047]
-        ], {
-            color: '#405189',
-            fillColor: '#405189',
-        }).addTo(markermap);
-
-        markermap.on('click', function(e) {
-            var clickedLatLng = e.latlng;
-            marker.setLatLng(clickedLatLng);
-
-            updateAddress(clickedLatLng.lat, clickedLatLng.lng, "add");
-        });
-
-        L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token=pk.eyJ1IjoidGhlbWVzYnJhbmQiLCJhIjoiY2xmbmc3bTV4MGw1ejNzbnJqOWpubzhnciJ9.DNkdZVKLnQ6I9NOz7EED-w', {
-            maxZoom: 19,
-            attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
-                '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
-                'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
-            id: 'mapbox/streets-v11',
-            tileSize: 512,
-            zoomOffset: -1
-        }).addTo(markermap2);
-
-        var mapPinIcon2 = L.icon({
-            iconUrl: 'assets/images/map-pin.png',
-        });
-
-        var marker2 = L.marker([-6.200000, 106.816666], {
-            icon: mapPinIcon2
-        }).addTo(markermap2);
-
-        L.circle([-6.200000, 106.816666], {
-            color: '#0ab39c',
-            fillColor: '#0ab39c',
-            fillOpacity: 0.5,
-            radius: 500
-        }).addTo(markermap2);
-
-        L.polygon([
-            [51.509, -0.08],
-            [51.503, -0.06],
-            [51.51, -0.047]
-        ], {
-            color: '#405189',
-            fillColor: '#405189',
-        }).addTo(markermap2);
-
-        markermap2.on('click', function(e) {
-            var clickedLatLng = e.latlng;
-            marker2.setLatLng(clickedLatLng);
-
-            updateAddress(clickedLatLng.lat, clickedLatLng.lng, "edit");
-        });
 
         //FUNCTION
         function openDrawerAdd() {
             const drawer = document.getElementById('drawer-add-office');
+            const backDrop = document.getElementById('backDropDrawer');
+            backDrop.classList.remove('hidden');
             drawer.classList.remove('hidden');
         }
 
-        function updateAddress(lat, lng, tipe) {
-            $('#latitude').val(lat);
-            $('#longitude').val(lng);
-
-            var url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if (tipe == "add") {
-                        $('#city').val(data.address.city || data.address.city_district || "");
-                        $('#village').val(data.address.village || "");
-                        $('#country').val(data.address.country || "");
-                        $('#province').val(data.address.state || "");
-                        $('#address').val(data.display_name || "");
-                        $('#district').val(data.address.neighbourhood || "");
-                    } else if (tipe == "edit") {
-                        $('#city_edit').val(data.address.city || data.address.city_district || "");
-                        $('#village_edit').val(data.address.village || "");
-                        $('#country_edit').val(data.address.country || "");
-                        $('#province_edit').val(data.address.state || "");
-                        $('#address_edit').val(data.display_name || "");
-                        $('#district_edit').val(data.address.neighbourhood || "");
-                    }
-                })
-                .catch(error => console.error('Error fetching address:', error));
-
-        }
 
         Dropzone.autoDiscover = false; // Disable auto discovery
 

@@ -86,6 +86,7 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
                         </ul>
                     </div>
                     <!-- END -->
+                    <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDrawerMain"></div>
                     {{ $slot }}
                 </div>
             </div>
@@ -370,7 +371,6 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
     <script src="{{ asset('./assets/libs/prismjs/prism.js') }}"></script>
     <script src="{{ asset('./assets/libs/lucide/umd/lucide.js') }}"></script>
     <script src="{{ asset('./assets/js/tailwick.bundle.js') }}"></script>
-    <script src="{{ asset('./assets/libs/toastr/toastr.js') }}"></script>
 
     <!-- Core JS End -->
 
