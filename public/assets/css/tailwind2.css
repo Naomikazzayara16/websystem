@@ -31833,6 +31833,11 @@ td.gridjs-td:last-child {
     border-top-color: rgb(239 68 68 / var(--tw-border-opacity))
 }
 
+.group.active .group-\[\.active\]\:border-t-custom-500 {
+    --tw-border-opacity: 1;
+    border-top-color: rgb(30 64 175 / var(--tw-bg-opacity))
+}
+
 .group\/item.active .group-\[\.active\]\/item\:bg-custom-500,
 .group.active .group-\[\.active\]\:bg-custom-500 {
     --tw-bg-opacity: 1;
@@ -31888,8 +31893,8 @@ td.gridjs-td:last-child {
 }
 
 .group\/item.active .group-\[\.active\]\/item\:text-custom-500 {
-    --tw-text-opacity: 1;
-    color: rgb(59 130 246 / var(--tw-text-opacity))
+    --tw-bg-opacity: 1;
+    color: rgb(30 64 175 / var(--tw-bg-opacity))
 }
 
 .group\/item.active .group-\[\.active\]\/item\:text-red-500 {
@@ -31903,8 +31908,8 @@ td.gridjs-td:last-child {
 }
 
 .group.active .group-\[\.active\]\:text-custom-500 {
-    --tw-text-opacity: 1;
-    color: rgb(59 130 246 / var(--tw-text-opacity))
+    --tw-bg-opacity: 1;
+    color: rgb(30 64 175 / var(--tw-bg-opacity))
 }
 
 .group.active .group-\[\.active\]\:text-red-500 {

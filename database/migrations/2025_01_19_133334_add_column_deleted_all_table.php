@@ -13,19 +13,27 @@ return new class extends Migration
     {
         Schema::table('offices', function (Blueprint $table) {
             $table->string('url_image')->nullable()->default(null)->after('socmed3');
-            $table->timestamp('deleted_at')->nullable()->default(null);
+            $table->softDeletes();
         });
 
         Schema::table('departments', function (Blueprint $table) {
-            $table->timestamp('deleted_at')->nullable()->default(null);
+            $table->softDeletes();
         });
 
         Schema::table('divisions', function (Blueprint $table) {
-            $table->timestamp('deleted_at')->nullable()->default(null);
+            $table->softDeletes();
         });
 
         Schema::table('positions', function (Blueprint $table) {
-            $table->timestamp('deleted_at')->nullable()->default(null);
+            $table->softDeletes();
+        });
+
+        Schema::table('parameter_masters', function (Blueprint $table) {
+            $table->softDeletes();
+        });
+
+        Schema::table('parameter_details', function (Blueprint $table) {
+            $table->softDeletes();
         });
 
         Schema::table('users', function (Blueprint $table) {
