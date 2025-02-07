@@ -23,7 +23,8 @@ class UserSeeder extends Seeder
             'name' => 'WIT.ID Super Admin',
             'email' => 'superadmin@wit.id',
             'password' => Hash::make('empatTH3010*#'),
-            'status' => 'active',
+            'status_user_id' => 58,
+            'status_type_id' => 65
         ]);
         
         $superAdmin->assignRole('Super Admin');

@@ -23,23 +23,25 @@ class EditUserRequest extends FormRequest
     {
         return [
             'guid' => 'required|string|max:36',
-            'nik' => 'nullable|string|max:255',
-            'name' => 'nullable|string|max:255',
-            'birth_date' => 'nullable',
-            'birth_place' => 'nullable|string|max:255',
-            'religion' => 'nullable|string|max:255',
-            'gender' => 'nullable|string|max:255',
+            'nik' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'birth_date' => 'required',
+            'birth_place' => 'required|string|max:255',
+            'religion' => 'required|string|max:255',
+            'gender' => 'required|string|max:255',
             'address' => 'nullable|string|max:255',
             'address_type' => 'nullable|string|max:255',
             'village' => 'nullable|string|max:255',
             'city' => 'nullable|string|max:255',
             'postal_code' => 'nullable|string|max:5',
-            'email' => 'nullable|email',
+            'email' => 'required|email',
             'phone' => 'nullable|string|max:255',
             'bank_account' => 'nullable|string|max:255',
             'account_number' => 'nullable|string|max:15',
             'signature_url' => 'nullable|string|max:255',
-            'leave_entitlement' => 'nullable|integer'
+            'leave_entitlement' => 'nullable|integer',
+            'user_status_id' => 'required|integer',
+            'user_type_id' => 'required|integer'
         ];
     }
 }

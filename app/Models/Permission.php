@@ -9,25 +9,24 @@ use Spatie\Permission\Models\Permission as SpatiePermission;
 
 class Permission extends SpatiePermission
 {
-    use HasFactory, Uuid, SoftDeletes;
+    use HasFactory, SoftDeletes;
     /**
      * The primary key associated with the table.
      *
      * @var string
      */
-    protected $primaryKey = 'guid';
+    protected $primaryKey = 'id';
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     protected $fillable = [
         
         'name',
-        'sidebar_menu_id',
         'parent_id',
         'level_sidebar',
         'order_number',
@@ -62,23 +61,22 @@ class Permission extends SpatiePermission
      */
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        // 'status' => StatusEnum::class
+        'updated_at' => 'datetime'
     ];
 
     public function parent()
     {
-        return $this->belongsTo(Permission::class, 'parent_id', 'sidebar_menu_id');
+        return $this->belongsTo(Permission::class, 'parent_id', 'id');
     }
 
     public function sub_menu()
     {
-        return $this->hasMany(Permission::class, 'parent_id', 'sidebar_menu_id');
+        return $this->hasMany(Permission::class, 'parent_id', 'id');
     }
 
     public function permission_access()
     {
-        return $this->hasMany(Permission::class, 'guid', 'guid')
-                    ->select('guid', 'is_create', 'is_read');
+        return $this->hasMany(Permission::class, 'id', 'id')
+                    ->select('id', 'is_create', 'is_read');
     }
 }

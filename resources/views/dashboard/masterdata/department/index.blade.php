@@ -42,12 +42,11 @@
         <table id="department_tables" class="display stripe group" style="width:100%">
             <thead>
                 <tr>
-                    <th>NO</th>
-                    <th>NAME</th>
-                    <th>HEAD DEPARTMENT</th>
-                    <th>DESCRIPTION</th>
-                    <th>STATUS</th>
-                    <th>ACTION</th>
+                    <th class="text-center">NO</th>
+                    <th class="text-center">NAME</th>
+                    <th class="text-center">HEAD DEPARTMENT</th>
+                    <th class="text-center">DESCRIPTION</th>
+                    <th class="text-center">ACTION</th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -206,16 +205,6 @@
                     },
                     {
                         data: 'description'
-                    },
-                    {
-                        data: 'status',
-                        render: function(data, type, row) {
-                            if (data == "active") {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent">Active</span>';
-                            } else {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-red-100 border-transparent text-red-500 dark:bg-red-500/20 dark:border-transparent">Deleted</span>';
-                            }
-                        }
                     },
                     {
                         data: null,

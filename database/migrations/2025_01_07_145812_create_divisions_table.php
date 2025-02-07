@@ -19,7 +19,6 @@ return new class extends Migration
             $table->char('head_division_guid', 36)->nullable();
             $table->string('division_name');
             $table->text('description')->nullable();
-            $table->enum('status', ['active', 'deleted'])->default('active');
 
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();

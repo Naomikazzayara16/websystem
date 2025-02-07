@@ -109,7 +109,7 @@
                         <div class="xl:col-span-4">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid') }}" id="guid_edit" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('id') }}" id="id_edit" type="hidden" name="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <input value="{{ old('name') }}" id="name_edit" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
                             </div>
                         </div>
@@ -543,17 +543,16 @@
                     },
                     {
                         data: null,
-                        title: "Actions",
                         render: function(data, type, full, meta) {
                             let html = '';
 
                             html += '<div class="flex gap-2">'
                             if (access['navbar']['is_update'] == true) {
-                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                                html += '<button data-drawer-target="drawerEnd" data-id="' + data['id'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
                             }
 
                             if (access['navbar']['is_update'] == true) {
-                                html += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                html += '<a href="#!" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
                             
                             html += '</div>'
@@ -593,21 +592,22 @@
                             }
                         ]
                         : [],
-                displayLength: 6,
+                displayLength: 10,
                 lengthChange: false
             });
 
             $("#basic_tables").on('click', '.edit-btn', function() {
                 const drawer = document.getElementById("drawerEnd");
                 document.getElementById('backDropDrawerMain').classList.remove('hidden');
-                const guid = $(this).data('guid');
+                const id = $(this).data('id');
 
                 $.ajax({
-                    url: 'navbar/edit/' + guid,
+                    url: 'navbar/edit/' + id,
                     method: 'GET',
                     success: function(response) {
+                        console.log(response.data);
                         $('#name_edit').val(response.data.name);
-                        $('#guid_edit').val(response.data.guid);
+                        $('#id_edit').val(response.data.id);
                         $('#navbar_text_edit').val(response.data.text_sidebar);
                         $('#slug_edit').val(response.data.slug);
                         $('#choices-navbar-icon-edit').val(response.data.icon);
@@ -677,7 +677,7 @@
             });
 
             $("#basic_tables").on("click", ".delete-data", function() {
-                const guid = $(this).data('guid');
+                const id = $(this).data('id');
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "You won't be able to revert this!",
@@ -695,7 +695,7 @@
                     if (result.value) {
                         document.getElementById('backDropDiv').classList.remove('hidden');
                         document.getElementById('spinner').classList.remove('hidden');
-                        fetch("navbar/" + guid, {
+                        fetch("navbar/" + id, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',

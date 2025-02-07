@@ -25,9 +25,9 @@ return new class extends Migration
             $table->String('socmed1', 50)->nullable();
             $table->String('socmed2', 50)->nullable();
             $table->String('socmed3', 50)->nullable();
+            $table->string('url_image')->nullable()->default(null);
             $table->String('latitude', 50);
             $table->String('longitude', 50);
-            $table->enum('status', ['active', 'deleted'])->default('active');
 
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();

@@ -12,10 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('parameter_masters', function (Blueprint $table) {
-            $table->uuid('guid')->primary();
-            $table->integer('id');
+            $table->increments('id');
             $table->string('parameter_master_name');
-            $table->enum('status', ['active', 'deleted'])->default('active');
             $table->string('created_by')->nullable();
             $table->string('update_by')->nullable();
             $table->timestamps();

@@ -47,7 +47,6 @@ class Office extends Model
         'longitude',
         'created_by',
         'updated_by',
-        'status',
         'url_image'
 
     ];
@@ -69,7 +68,6 @@ class Office extends Model
      */
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        // 'status' => StatusEnum::class
+        'updated_at' => 'datetime'
     ];
 }
