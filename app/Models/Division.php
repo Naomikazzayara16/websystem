@@ -33,7 +33,6 @@ class Division extends Model
     protected $fillable = [
         'department_guid',
         'division_name', 
-        'status',
         'head_division_guid',
         'description'
     ];
@@ -55,8 +54,7 @@ class Division extends Model
      */
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        // 'status' => StatusEnum::class
+        'updated_at' => 'datetime'
     ];
 
      /**

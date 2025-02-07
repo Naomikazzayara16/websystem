@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('department_name');
             $table->char('head_department_guid', 36)->nullable();
             $table->text('description')->nullable();
-            $table->enum('status', ['active', 'deleted'])->default('active');
 
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();

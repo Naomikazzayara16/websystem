@@ -42,13 +42,12 @@
         <table id="division_tables" class="display stripe group" style="width:100%">
             <thead>
                 <tr>
-                    <th>NO</th>
-                    <th>NAME</th>
-                    <th>DEPARTMENT NAME</th>
-                    <th>HEAD DIVISION</th>
-                    <th>DESCRIPTION</th>
-                    <th>STATUS</th>
-                    <th>ACTION</th>
+                    <th class="text-center">NO</th>
+                    <th class="text-center">NAME</th>
+                    <th class="text-center">DEPARTMENT NAME</th>
+                    <th class="text-center">HEAD DIVISION</th>
+                    <th class="text-center">DESCRIPTION</th>
+                    <th class="text-center">ACTION</th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -234,16 +233,6 @@
                     data: 'description'
                 },
                 {
-                    data: 'status',
-                    render: function(data, type, row) {
-                        if (data == "active") {
-                            return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent">Active</span>';
-                        } else {
-                            return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-red-100 border-transparent text-red-500 dark:bg-red-500/20 dark:border-transparent">Deleted</span>';
-                        }
-                    }
-                },
-                {
                     data: null,
                     render: function(data, type, full, meta) {
                         var actionsHtml = '';
@@ -305,7 +294,7 @@
                     $('#description_edit3').val(response.data.description);
 
                     headDivisionSelected = response.data.user != null ? response.data.user.guid : "";
-                    departmentSelected = response.data.department.guid;
+                    departmentSelected = response.data.department_guid;
                     listDepartment("edit");
                     listUser("edit");
 
@@ -539,7 +528,7 @@
                         });
                         departmentEdit.data('choices', newChoicesInstance);
 
-                        if (headDivisionSelected) {
+                        if (departmentSelected) {
                             const choicesInstance = departmentEdit.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(departmentSelected.toString());

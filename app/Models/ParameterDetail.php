@@ -16,14 +16,14 @@ class ParameterDetail extends Model
      *
      * @var string
      */
-    protected $primaryKey = 'guid';
+    protected $primaryKey = 'id';
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     /**
      * The attributes that are mass assignable.
@@ -32,13 +32,12 @@ class ParameterDetail extends Model
      */
     protected $fillable = [
         'id',
-        'parameter_master_guid',
-        'parent_guid',
+        'parent_id',
         'value1',
         'value2',
+        'value3',
         'description',
-        'order_number',
-        'status',
+        'order_number'
     ];
 
     /**
@@ -57,21 +56,13 @@ class ParameterDetail extends Model
      */
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        // 'status' => StatusEnum::class
+        'updated_at' => 'datetime'
     ];
-    /**
-     * PARAMETER MASTER
-     */
-    public function parameter_master()
-    {
-        return $this->belongsTo(ParameterMaster::class, 'parameter_master_guid', 'guid');
-    }
     /**
      * PARENT
      */
     public function parent()
     {
-        return $this->belongsTo(ParameterDetail::class, 'parent_guid', 'guid');
+        return $this->belongsTo(ParameterDetail::class, 'parent_id', 'id');
     }
 }

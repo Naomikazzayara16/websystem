@@ -1,5 +1,5 @@
 <!-- Content Start -->
-<div class="card rounded-lg" id="customerList">
+<div class="card rounded-lg overflow-y-auto" id="customerList">
     <div class="card-body rounded-lg">
         <form id="formEdit" action="{{ route('hr.user.edit.data') }}" method="POST">
             @csrf
@@ -61,8 +61,7 @@
                 <div class="xl:col-span-6 mb-3">
                     <div>
                         <label for="birth_date" class="inline-block mb-2 text-base font-medium">Date Of Birth<span class="text-red-400">*</span></label>
-                        <!-- <input type="text" name="birth_date" id="birth_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="YYYY-MM-DD" data-provider="flatpickr" data-date-format="Y-m-d"> -->
-                        <input type="text" name="birth_date" id="birth_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M, Y" placeholder="Select Date">
+                        <input type="text" name="birth_date" id="birth_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                     </div>
                 </div>
                 <div class="xl:col-span-6 mb-3">
@@ -75,8 +74,8 @@
                 </div>
                 <div class="xl:col-span-6 mb-3">
                     <div>
-                        <label for="signature_url" class="inline-block mb-2 text-base font-medium">Signature Url</label>
-                        <input type="text" name="signature_url" value="{{ old('signature_url') }}" id="signature_url" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Signature Url">
+                        <label for="url_signature" class="inline-block mb-2 text-base font-medium">Signature Url</label>
+                        <input type="text" name="url_signature" value="{{ old('url_signature') }}" id="url_signature" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Signature Url">
                     </div>
                 </div>
                 <div class="xl:col-span-6 mb-3">
@@ -132,12 +131,39 @@
                         <input type="text" value="{{ old('postal_code') }}" name="postal_code" id="postal_code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Postal Code">
                     </div>
                 </div>
+                <div class="xl:col-span-6 mb-3">
+                    <div>
+                        <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status</label>
+                        <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
+                        </select>
+                    </div>
+                </div>
+                <div class="xl:col-span-6 mb-3">
+                    <div>
+                        <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
+                        <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
+                        </select>
+                    </div>
+                </div>
                 <div class="xl:col-span-6">
                     <div>
                         <label for="leave_entitlement" class="inline-block mb-2 text-base font-medium">Leave Entitlement</label>
                         <input type="text" value="{{ old('leave_entitlement') }}" name="leave_entitlement" id="leave_entitlement" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Leave Entitlement">
                     </div>
                 </div>
+                <div class="xl:col-span-6 mb-3">
+                    <div>
+                        <label for="start_contract" class="inline-block mb-2 text-base font-medium">Start Contract</label>
+                        <input type="text" name="start_contract" id="start_contract" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                    </div>
+                </div>
+                <div class="xl:col-span-6 mb-3">
+                    <div>
+                        <label for="end_contract" class="inline-block mb-2 text-base font-medium">End Contract</label>
+                        <input type="text" name="end_contract" id="end_contract" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                    </div>
+                </div>
+
                 <div class="xl:col-span-6">
                     <div>
                         <label for="gender" class="inline-block mb-2 text-base font-medium">Gender<span class="text-red-400">*</span></label>
@@ -239,7 +265,11 @@
         var elementType = document.getElementById('type');
         var elementMaritalStatus = document.getElementById('marital_status');
         var elementAddresType = document.getElementById('is_main_address');
+        var elementStatusType = document.getElementById('status_type_id');
+        var elementStatusUser = document.getElementById('status_user_id');
         const department = $('#department_guid');
+        const status_user = $('#status_user_id');
+        const status_type = $('#status_type_id');
         const division = $('#division_guid');
         const position = $('#position_guid');
         const role = $('#role_guid');
@@ -252,6 +282,8 @@
         var divisionSelected = null;
         var departmentSelected = null;
         var roleSelected = null;
+        var statusUserSelected = null;
+        var statusTypeSelected = null;
 
         if (elementMaritalStatus) {
             renderChoices(elementMaritalStatus);
@@ -313,11 +345,15 @@
                     divisionSelected = response.data.division_guid;
                     positionSelected = response.data.position_guid;
                     roleSelected = response.data.role_guid;
+                    statusUserSelected = response.data.status_user_id;
+                    statusTypeSelected = response.data.status_type_id;
                     listOffice();
                     listRole();
                     listDepartment();
                     listDivision(response.data.department_guid);
                     listPosition();
+                    listStatusUser();
+                    listStatusType();
 
                     if (response.data.birth_date) {
                         let dateOfBirth = response.data.birth_date;
@@ -332,11 +368,37 @@
                         });
                     }
 
+                    if (response.data.start_contract) {
+                        let dateOfBirth = response.data.start_contract;
+
+                        // Tentukan elemen input date
+                        const datePicker = document.getElementById("start_contract");
+                        datePicker.value = dateOfBirth;
+
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: dateOfBirth,
+                        });
+                    }
+
+                    if (response.data.end_contract) {
+                        let dateOfBirth = response.data.end_contract;
+
+                        // Tentukan elemen input date
+                        const datePicker = document.getElementById("end_contract");
+                        datePicker.value = dateOfBirth;
+
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: dateOfBirth,
+                        });
+                    }
+
                     $('#birth_place').val(response.data.birth_place);
                     $('#nik').val(response.data.nik);
                     $('#email').val(response.data.email);
                     $('#phone').val(response.data.phone_number);
-                    $('#signature_url').val(response.data.signature_url);
+                    $('#url_signature').val(response.data.url_signature);
                     $('#bank').val(response.data.bank_account);
                     $('#account_number').val(response.data.account_number);
 
@@ -425,6 +487,47 @@
             });
         }
 
+        function listStatusType() {
+            status_type.empty();
+
+            $.ajax({
+                url: '/masterdata/status-type/list',
+                method: 'GET',
+                success: function(response) {
+                    response.data.forEach(function(item) {
+                        const option = new Option(item.value1, item.id, false, false);
+                        status_type.append(option);
+                    });
+
+                    // Inisialisasi ulang Choices
+                    const $element = $(elementStatusType);
+                    const choicesInstance = $element.data('choices');
+                    if (choicesInstance) {
+                        choicesInstance.destroy();
+
+                        status_type.removeData('choices');
+                    }
+
+                    const newChoicesInstance = new Choices(status_type[0], {
+                        searchEnabled: true,
+                    });
+
+                    status_type.data('choices', newChoicesInstance);
+
+                    if (statusTypeSelected) {
+                        const choicesInstance = status_type.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.setChoiceByValue(statusTypeSelected.toString());
+                        }
+                    }
+
+                },
+                error: function(xhr) {
+                    alert('Failed to fetch data. Please try again.');
+                }
+            });
+        }
+
         function listDepartment() {
             department.empty();
 
@@ -454,6 +557,46 @@
                         const choicesInstance = department.data('choices');
                         if (choicesInstance) {
                             choicesInstance.setChoiceByValue(departmentSelected.toString());
+                        }
+                    }
+                },
+                error: function(xhr) {
+                    alert('Failed to fetch data. Please try again.');
+                }
+            });
+        }
+
+        function listStatusUser() {
+            status_user.empty();
+
+            $.ajax({
+                url: '/masterdata/status-user/list',
+                method: 'GET',
+                success: function(response) {
+                    response.data.forEach(function(item) {
+                        const option = new Option(item.value1, item.id, false, false);
+                        status_user.append(option);
+                    });
+
+                    // Inisialisasi ulang Choices
+                    const $element = $(elementStatusUser);
+                    const choicesInstance = $element.data('choices');
+                    if (choicesInstance) {
+                        choicesInstance.destroy();
+
+                        status_user.removeData('choices');
+                    }
+
+                    const newChoicesInstance = new Choices(status_user[0], {
+                        searchEnabled: true,
+                    });
+
+                    status_user.data('choices', newChoicesInstance);
+
+                    if (statusUserSelected) {
+                        const choicesInstance = status_user.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.setChoiceByValue(statusUserSelected.toString());
                         }
                     }
                 },

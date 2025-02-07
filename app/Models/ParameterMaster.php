@@ -16,14 +16,14 @@ class ParameterMaster extends Model
      *
      * @var string
      */
-    protected $primaryKey = 'guid';
+    protected $primaryKey = 'id';
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     /**
      * The attributes that are mass assignable.
@@ -33,7 +33,6 @@ class ParameterMaster extends Model
     protected $fillable = [
         'id',
         'parameter_master_name',
-        'status',
         'created_by',
         'updated_by',
         'created_at',
@@ -56,7 +55,6 @@ class ParameterMaster extends Model
      */
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        // 'status' => StatusEnum::class
+        'updated_at' => 'datetime'
     ];
 }

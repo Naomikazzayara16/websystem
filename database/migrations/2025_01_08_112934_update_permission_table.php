@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('permissions', function (Blueprint $table) {
-            $table->integer('sidebar_menu_id')->after('name');
-            $table->integer('parent_id')->nullable()->after('sidebar_menu_id');
+            $table->unsignedInteger('parent_id')->nullable()->after('id');
             $table->integer('level_sidebar')->after('parent_id');
             $table->integer('order_number')->after('level_sidebar');
             $table->boolean('is_label')->after('order_number');

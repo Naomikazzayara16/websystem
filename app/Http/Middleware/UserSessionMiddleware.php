@@ -37,7 +37,7 @@ class UserSessionMiddleware
             return $role->permissions->mapWithKeys(function ($permission) use ($role) {
                 $pivotData = DB::table('role_has_permissions')
                     ->where('role_guid', $role->guid)
-                    ->where('permission_guid', $permission->guid)
+                    ->where('permission_id', $permission->id)
                     ->first(['is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5']);
 
                 if ($pivotData) {
@@ -59,11 +59,11 @@ class UserSessionMiddleware
             ->with([
                 'permission_access' => function ($query) use ($roleGuid) {
                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                        $join->on('permissions.id', '=', 'rhp.permission_id')
                             ->where('rhp.role_guid', '=', $roleGuid);
                     })
                         ->select(
-                            'permissions.guid',
+                            'permissions.id',
                             'permissions.name',
                             'permissions.guard_name',
                             'permissions.url_path',
@@ -80,11 +80,11 @@ class UserSessionMiddleware
                 },
                 'sub_menu.permission_access' => function ($query) use ($roleGuid) {
                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                        $join->on('permissions.id', '=', 'rhp.permission_id')
                             ->where('rhp.role_guid', '=', $roleGuid);
                     })
                         ->select(
-                            'permissions.guid',
+                            'permissions.id',
                             'permissions.name',
                             'permissions.guard_name',
                             'permissions.url_path',
@@ -101,11 +101,11 @@ class UserSessionMiddleware
                 },
                 'sub_menu.sub_menu.permission_access' => function ($query) use ($roleGuid) {
                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                        $join->on('permissions.id', '=', 'rhp.permission_id')
                             ->where('rhp.role_guid', '=', $roleGuid);
                     })
                         ->select(
-                            'permissions.guid',
+                            'permissions.id',
                             'permissions.name',
                             'permissions.guard_name',
                             'permissions.url_path',
@@ -142,7 +142,7 @@ class UserSessionMiddleware
     //     $data = User::where('guid', $user->guid)
     //         ->with([
     //             'roles.permissions' => function ($query) {
-    //                 $query->select('permissions.guid', 'permissions.name', 'permissions.url_path');
+    //                 $query->select('permissions.id', 'permissions.name', 'permissions.url_path');
     //             },
     //             'office',
     //             'department',
@@ -167,7 +167,7 @@ class UserSessionMiddleware
     //         foreach ($role->permissions as $permission) {
     //             $pivotData = DB::table('role_has_permissions')
     //                 ->where('role_guid', $role->guid)
-    //                 ->where('permission_guid', $permission->guid)
+    //                 ->where('permission_id', $permission->guid)
     //                 ->first([
     //                     'is_create',
     //                     'is_read',
@@ -205,11 +205,11 @@ class UserSessionMiddleware
     //         ->with([
     //             'permission_access' => function ($query) use ($roleGuid) {
     //                 $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                     $join->on('permissions.guid', '=', 'rhp.permission_guid')
+    //                     $join->on('permissions.id', '=', 'rhp.permission_id')
     //                         ->where('rhp.role_guid', '=', $roleGuid);
     //                 })
     //                     ->select(
-    //                         'permissions.guid',
+    //                         'permissions.id',
     //                         'permissions.name',
     //                         'permissions.guard_name',
     //                         'permissions.url_path',
@@ -228,11 +228,11 @@ class UserSessionMiddleware
     //                 $query->with([
     //                     'permission_access' => function ($query) use ($roleGuid) {
     //                         $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                             $join->on('permissions.guid', '=', 'rhp.permission_guid')
+    //                             $join->on('permissions.id', '=', 'rhp.permission_id')
     //                                 ->where('rhp.role_guid', '=', $roleGuid);
     //                         })
     //                             ->select(
-    //                                 'permissions.guid',
+    //                                 'permissions.id',
     //                                 'permissions.name',
     //                                 'permissions.guard_name',
     //                                 'permissions.url_path',
@@ -251,11 +251,11 @@ class UserSessionMiddleware
     //                         $query->with([
     //                             'permission_access' => function ($query) use ($roleGuid) {
     //                                 $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                                     $join->on('permissions.guid', '=', 'rhp.permission_guid')
+    //                                     $join->on('permissions.id', '=', 'rhp.permission_id')
     //                                         ->where('rhp.role_guid', '=', $roleGuid);
     //                                 })
     //                                     ->select(
-    //                                         'permissions.guid',
+    //                                         'permissions.id',
     //                                         'permissions.name',
     //                                         'permissions.guard_name',
     //                                         'permissions.url_path',

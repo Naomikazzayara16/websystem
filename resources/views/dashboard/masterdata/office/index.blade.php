@@ -42,12 +42,11 @@
         <table id="basic_tables" class="display stripe group">
             <thead>
                 <tr>
-                    <th>NO</th>
-                    <th>NAME</th>
-                    <th>ADDRESS</th>
-                    <th>PHONE</th>
-                    <th>STATUS</th>
-                    <th>ACTION</th>
+                    <th class="text-center">NO</th>
+                    <th class="text-center">NAME</th>
+                    <th class="text-center">ADDRESS</th>
+                    <th class="text-center">PHONE</th>
+                    <th class="text-center">ACTION</th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -413,16 +412,6 @@
                                 data.substr(9);
                         } else {
                             return data;
-                        }
-                    }
-                },
-                {
-                    data: 'status',
-                    render: function(data, type, row) {
-                        if (data == "active") {
-                            return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent">Active</span>'
-                        } else {
-                            return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-red-100 border-transparent text-red-500 dark:bg-red-500/20 dark:border-transparent">Deleted</span>';
                         }
                     }
                 },

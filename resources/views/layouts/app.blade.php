@@ -88,12 +88,13 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
                     <!-- END -->
                     <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDrawerMain"></div>
                     {{ $slot }}
+
+                    @include('layouts.footer')
+                    <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div>
+                    <div id="spinner" class="hidden z-[1049] fixed inset-0 flex items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
+                        <div class="inline-block border-2 border-custom-800 rounded-full size-12 animate-spin border-l-transparent"></div>
+                    </div>
                 </div>
-            </div>
-            @include('layouts.footer')
-            <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div>
-            <div id="spinner" class="hidden z-[1049] fixed inset-0 flex items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
-                <div class="inline-block border-2 border-custom-800 rounded-full size-12 animate-spin border-l-transparent"></div>
             </div>
         </div>
     </div>

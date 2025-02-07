@@ -33,9 +33,9 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/navbar/list', [PermissionController::class, 'listData'])->name('navbar.list.data')->middleware('permission:navbar,is_read');
     Route::get('/navbar/datatable', [PermissionController::class, 'getDataTable'])->name('navbar.get.data')->middleware('permission:navbar,is_create');;
     Route::post('/navbar/insert', [PermissionController::class, 'addData'])->name('navbar.add.data')->middleware('permission:navbar,is_create');
-    Route::get('/navbar/edit/{guid}', [PermissionController::class, 'viewEdit'])->name('navbar.edit.view')->middleware('permission:navbar,is_update');
+    Route::get('/navbar/edit/{id}', [PermissionController::class, 'viewEdit'])->name('navbar.edit.view')->middleware('permission:navbar,is_update');
     Route::put('/navbar/edit', [PermissionController::class, 'editData'])->name('navbar.edit.data')->middleware('permission:navbar,is_update');
-    Route::delete('/navbar/{guid}', [PermissionController::class, 'deleteData'])->name('navbar.delete.data')->middleware('permission:navbar,is_delete');
+    Route::delete('/navbar/{id}', [PermissionController::class, 'deleteData'])->name('navbar.delete.data')->middleware('permission:navbar,is_delete');
 
     /********************
      ** ROLE ROUTES **
@@ -88,6 +88,10 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::delete('/masterdata/position/{guid}', [MasterDataController::class, 'deleteDataPosition'])->name('masterdata.position.delete.edit.data')->middleware('permission:masterdata,is_delete');
         Route::get('/masterdata/position/list', [MasterDataController::class, 'listDataPosition'])->name('masterdata.position.get.list.data')->middleware('permission:masterdata,is_read');
 
+        //PARAMETER
+        Route::get('/masterdata/status-user/list', [MasterDataController::class, 'listDataStatusUser'])->name('masterdata.status.get.list.data');
+        Route::get('/masterdata/status-type/list', [MasterDataController::class, 'listDataStatusTypeUser'])->name('masterdata.type.get.list.data');
+
      /************************
      ** HUMAN RESOURCES ROUTES **
      *************************/
@@ -102,6 +106,27 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/user/{guid}', [UserController::class, 'getData'])->name('hr.user.get.edit.data')->middleware('permission:user,is_update');
         Route::get('/user/detail/{guid}', [UserController::class, 'viewDetailData'])->name('hr.user.view.detail.data')->middleware('permission:user,is_read');
         Route::post('/user/upload-profile-image/{guid}', [UserController::class, 'uploadImage'])->name('hr.user.upload.image.data')->middleware('permission:user,is_create');
+            
+            //FAMILY
+            Route::get('/user/{guid}/family', [UserController::class, 'getFamilyDataTable'])->name('hr.user.family.get.data')->middleware('permission:user,is_read');
+            
+            //SKILL
+            Route::get('/user/{guid}/skill', [UserController::class, 'getSkillDataTable'])->name('hr.user.skill.get.data')->middleware('permission:user,is_read');  
+        
+            //WORK-HISTORY
+            Route::get('/user/{guid}/work-history', [UserController::class, 'getWorkHistoryDataTable'])->name('hr.user.work.history.get.data')->middleware('permission:user,is_read');
+
+            //PROJECT-HISTORY
+            Route::get('/user/{guid}/project-history', [UserController::class, 'getProjectkHistoryDataTable'])->name('hr.user.project.history.get.data')->middleware('permission:user,is_read');
+
+            //ORGANIZATION
+            Route::get('/user/{guid}/organization', [UserController::class, 'getProjectkHistoryDataTable'])->name('hr.user.project.history.get.data')->middleware('permission:user,is_read');
+
+            //EDUCATION
+            Route::get('/user/{guid}/education', [UserController::class, 'getEducationDataTable'])->name('hr.user.education.get.data')->middleware('permission:user,is_read');
+
+            //COURSE
+            Route::get('/user/{guid}/course', [UserController::class, 'getCourseDataTable'])->name('hr.user.course.get.data')->middleware('permission:user,is_read');
 });
 
 require __DIR__ . '/auth.php';

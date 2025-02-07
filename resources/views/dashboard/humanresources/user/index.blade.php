@@ -45,12 +45,10 @@
                     <table id="basic_tables" class="display stripe group" style="width:100%">
                         <thead>
                             <tr>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="employee_id">EMPLOYEE ID</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NAME</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="department">DEPARTMENT</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="division">DIVISION</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="position">POSITION</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="status">STATUS</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
                             </tr>
                         </thead>
@@ -78,10 +76,6 @@
                 <form id="formAdd" action="{{ route('hr.user.add.data') }}" method="POST">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="id_employee" class="inline-block mb-2 text-base font-medium">Employee ID <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="id_employee" value="{{ old('id_employee') }}" id="id_employee" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Employee ID">
-                        </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
@@ -133,12 +127,15 @@
                         </div>
                         <div class="xl:col-span-6 mb-3">
                             <div>
+                                <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status</label>
+                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6 mb-3">
+                            <div>
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
-                                <select value="{{ old('type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="type" id="type">
-                                    <option value="-">-</option>
-                                    <option value="First Line Management">First Line Management</option>
-                                    <option value="Middle Management">Middle Management</option>
-                                    <option value="Top Management">Top Management</option>
+                                <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
                                 </select>
                             </div>
                         </div>
@@ -200,15 +197,17 @@
             var elementPosition = document.getElementById('position_guid');
             var elementRole = document.getElementById('role_guid');
             var elementOffice = document.getElementById('office_guid');
-            var elementType = document.getElementById('type');
             var elementMaritalStatus = document.getElementById('marital_status');
             var elementAddresType = document.getElementById('is_main_address');
+            var elementStatusType= document.getElementById('status_type_id');
+            var elementStatusUser = document.getElementById('status_user_id');
+            const status_user = $('#status_user_id');
             const department = $('#department_guid');
+            const status_type = $('#status_type_id');
             const division = $('#division_guid');
             const position = $('#position_guid');
             const role = $('#role_guid');
             const office = $('#office_guid');
-            const type = $('#type');
             const address = $('#is_main_address');
             const marital = $('#marital_status');
 
@@ -225,9 +224,7 @@
 
                     }
                 },
-                columns: [{
-                        data: 'id_employee'
-                    },
+                columns: [
                     {
                         data: 'name'
                     },
@@ -247,16 +244,6 @@
                         data: null,
                         render: function(data, type, row) {
                             return data['position'] != null ? data['position']['position_name'] : "";
-                        }
-                    },
-                    {
-                        data: 'status',
-                        render: function(data, type, row) {
-                            if (data == "active") {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent">Active</span>';
-                            } else {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-red-100 border-transparent text-red-500 dark:bg-red-500/20 dark:border-transparent">Deleted</span>';
-                            }
                         }
                     },
                     {
@@ -354,10 +341,6 @@
             });
 
             //RENDER CHOICES TYPE
-            if (elementType) {
-                renderChoices(elementType);
-            }
-
             if (elementMaritalStatus) {
                 renderChoices(elementMaritalStatus);
             }
@@ -408,7 +391,81 @@
                 listDepartment();
                 listDivision(department.val());
                 listPosition();
+                listStatusUser();
+                listStatusType();
                 drawer.classList.remove('hidden');
+            }
+
+            function listStatusType() {
+                status_type.empty();
+
+                $.ajax({
+                    url: '/masterdata/status-type/list',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.value1, item.id, false, false);
+                            status_type.append(option);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementStatusType);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            status_type.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(status_type[0], {
+                            searchEnabled: true,
+                        });
+
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function listStatusUser() {
+                status_user.empty();
+
+                $.ajax({
+                    url: '/masterdata/status-user/list',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.value1, item.id, false, false);
+                            status_user.append(option);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementStatusUser);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            status_user.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(status_user[0], {
+                            searchEnabled: true,
+                        });
+
+                        status_user.data('choices', newChoicesInstance);
+
+                        if (statusUserSelected) {
+                            const choicesInstance = status_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(statusUserSelected.toString());
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
             }
 
             function listDepartment() {
