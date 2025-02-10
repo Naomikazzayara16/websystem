@@ -32,6 +32,7 @@ class ParameterDetail extends Model
      */
     protected $fillable = [
         'id',
+        'parameter_master_id',
         'parent_id',
         'value1',
         'value2',

@@ -40,8 +40,8 @@ class EditUserRequest extends FormRequest
             'account_number' => 'nullable|string|max:15',
             'signature_url' => 'nullable|string|max:255',
             'leave_entitlement' => 'nullable|integer',
-            'user_status_id' => 'required|integer',
-            'user_type_id' => 'required|integer'
+            'status_user_id' => 'required|integer',
+            'status_type_id' => 'required|integer'
         ];
     }
 }

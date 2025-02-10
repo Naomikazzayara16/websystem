@@ -232,6 +232,25 @@ class PermissionSeeder extends Seeder
             }
 
             $currentTime = $currentTime->addSeconds(1);
+
+            // Assign permissions to Admin role
+            $roleAdmin = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
+
+            if ($permission && $roleAdmin) {
+                DB::table('role_has_permissions')->insert([
+                    'permission_id' => $permission->id,
+                    'role_guid' => $roleAdmin->guid,
+                    'is_create' => true,
+                    'is_read' => true,
+                    'is_update' => true,
+                    'is_delete' => true,
+                    'is_custom1' => true,
+                    'is_custom2' => true,
+                    'is_custom3' => true,
+                    'is_custom4' => true,
+                    'is_custom5' => true,
+                ]);
+            }
         }
     }
 }

@@ -77,7 +77,7 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button id="buttonEdit44 type=" submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                         <div id="loadingUpdate4" class="hidden">
                             <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -115,7 +115,7 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <button id="buttonAdd4" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                         <div id="loadingAdd4" class="hidden">
                             <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -138,6 +138,7 @@
 <script>
     $(document).ready(function() {
         var access = <?php echo json_encode(session('permission_access')); ?>;
+        const urlParams = new URLSearchParams(window.location.search);
 
         $('#position_tables').DataTable({
             destroy: true,
@@ -165,11 +166,12 @@
 
                         actionsHtml += '<div class="flex gap-2">'
                         if (access['masterdata']['is_update'] == true) {
-                            actionsHtml += '<button data-drawer-target="drawer-edit-position" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                            actionsHtml += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                         }
 
-                        if (access['masterdata']['is_delete'] == true)
-                            actionsHtml += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data-position flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                        if (access['masterdata']['is_delete'] == true) {
+                            actionsHtml += '<a href="' + window.location.href + '?delete-position=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data-position flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                        }
                         actionsHtml += '</div>'
                         return actionsHtml;
                     },
@@ -189,17 +191,20 @@
                 $('.dataTables_filter input')
                     .wrap('<div class="relative xl:w-3/6"></div>')
                     .attr('placeholder', 'Search for ...')
+                    .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                     .before(`
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
                                     <circle cx="11" cy="11" r="8"></circle>
                                     <path d="m21 21-4.3-4.3"></path>
                                 </svg>
-                            `);
+                            </div>
+                        `);
             },
             buttons: access['masterdata']['is_create'] ? [{
-                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
+                text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
                 className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                action: function() {
+                action: function(e, dt, node, config) {
                     openDrawerAdd();
                 }
             }] : [],
@@ -207,7 +212,15 @@
             lengthChange: false
         });
 
-        $("#position_tables").on('click', '.edit-btn', function() {
+        $('.dataTables_filter input').css({
+            'padding-left': '2.5rem',
+            'padding-right': '2.5rem',
+            'height': '2.5rem',
+            'line-height': '2.5rem'
+        });
+
+        $("#position_tables").on('click', '.edit-btn', function(e) {
+            e.preventDefault();
             const drawer = document.getElementById("drawer-edit-position");
             const backDrop = document.getElementById('backDropDrawer');
             const guid = $(this).data('guid');
@@ -219,6 +232,7 @@
                     $('#guid_position').val(guid);
 
                     backDrop.classList.remove('hidden');
+                    document.body.classList.add("overflow-hidden");
                     drawer.classList.remove('hidden');
                 },
                 error: function(xhr) {
@@ -228,7 +242,8 @@
             });
         });
 
-        $("#position_tables").on("click", ".delete-data-position", function() {
+        $("#position_tables").on("click", ".delete-data-position", function(e) {
+            e.preventDefault();
             const guid = $(this).data('guid');
             Swal.fire({
                 title: 'Are you sure?',
@@ -285,11 +300,97 @@
             });
         });
 
+        //PENGATURAN HREF OTHER TAB
+        if (urlParams.has("add")) {
+            openDrawerAdd();
+        }
+
+        if (urlParams.has("edit")) {
+            const drawer = document.getElementById("drawer-edit-position");
+            const guid = urlParams.get("edit");
+
+            $.ajax({
+                url: 'masterdata/position/edit/' + guid,
+                method: 'GET',
+                success: function(response) {
+                    $('#position_name_edit').val(response.data.position_name);
+                    $('#guid_position').val(guid);
+
+                    document.getElementById('backDropDrawer').classList.remove('hidden');
+                    document.body.classList.add("overflow-hidden");
+                    drawer.classList.remove('hidden');
+                },
+                error: function(xhr) {
+                    console.error("Error fetching data", xhr);
+                    alert('Failed to fetch data. Please try again.');
+                }
+            });
+        }
+
+        if (urlParams.has("delete-position")) {
+            const guid = urlParams.get("delete-position");
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'No, cancel!',
+                customClass: {
+                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                    cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                },
+                buttonsStyling: false,
+                showCloseButton: true
+            }).then(function(result) {
+                if (result.value) {
+                    document.getElementById('backDropDiv').classList.remove('hidden');
+                    document.getElementById('spinner').classList.remove('hidden');
+                    fetch("masterdata/position/" + guid, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            }
+                        })
+                        .then(response => {
+                            console.log(response.json());
+                        })
+                        .then(data => {
+                            document.getElementById('backDropDiv').classList.add('hidden');
+                            document.getElementById('spinner').classList.add('hidden');
+                            window.location.href = '/masterdata';
+                        })
+                        .catch(error => {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: 'There was a problem deleting your file.',
+                                icon: 'error',
+                                customClass: {
+                                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                },
+                            });
+                        });
+                } else {
+                    Swal.fire({
+                        title: 'Cancelled',
+                        text: 'Your imaginary file is safe :)',
+                        icon: 'error',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                        },
+                        buttonsStyling: true
+                    })
+                }
+            });
+        }
+
         //LISTENER SUBMIT FORM ADD AND EDIT
         $('#formAdd4').on('submit', function(e) {
             e.preventDefault();
 
             document.getElementById('loadingAdd4').classList.remove('hidden');
+            $('#buttonAdd4').prop('disabled', true);
 
             setTimeout(function() {
                 e.target.submit();
@@ -300,6 +401,7 @@
             e.preventDefault();
 
             document.getElementById('loadingUpdate4').classList.remove('hidden');
+            $('#buttonEdit4').prop('disabled', true);
 
             setTimeout(function() {
                 e.target.submit();
@@ -323,6 +425,7 @@
         function openDrawerAdd() {
             const backDrop = document.getElementById('backDropDrawer');
             backDrop.classList.remove('hidden');
+            document.body.classList.add("overflow-hidden");
             const drawer = document.getElementById('drawer-add-position');
             drawer.classList.remove('hidden');
         }
