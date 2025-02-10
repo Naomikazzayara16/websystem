@@ -133,7 +133,7 @@
                 </div>
                 <div class="xl:col-span-6 mb-3">
                     <div>
-                        <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status</label>
+                        <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
                         <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
                         </select>
                     </div>
@@ -234,7 +234,7 @@
                     Cancel
                 </a>
 
-                <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                <button id="buttonEdit" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                     <div id="loadingUpdate" class="hidden">
                         <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -319,6 +319,7 @@
             e.preventDefault();
 
             document.getElementById('loadingUpdate').classList.remove('hidden');
+            $('#buttonEdit').prop('disabled', true);
 
             setTimeout(function() {
                 e.target.submit();
@@ -510,6 +511,7 @@
 
                     const newChoicesInstance = new Choices(status_type[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select User Type'
                     });
 
                     status_type.data('choices', newChoicesInstance);
@@ -549,6 +551,7 @@
 
                     const newChoicesInstance = new Choices(department[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select Department'
                     });
 
                     department.data('choices', newChoicesInstance);
@@ -589,6 +592,7 @@
 
                     const newChoicesInstance = new Choices(status_user[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select User Status'
                     });
 
                     status_user.data('choices', newChoicesInstance);
@@ -627,7 +631,8 @@
 
                     const newChoicesInstance = new Choices(division[0], {
                         searchEnabled: true,
-                        removeItemButton: true
+                        removeItemButton: true,
+                        placeholderValue: 'Select Division'
                     });
 
                     division.data('choices', newChoicesInstance);
@@ -666,6 +671,7 @@
 
                     const newChoicesInstance = new Choices(office[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select Office'
                     });
 
                     office.data('choices', newChoicesInstance);
@@ -704,6 +710,7 @@
 
                     const newChoicesInstance = new Choices(position[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select Position'
                     });
 
                     position.data('choices', newChoicesInstance);
@@ -742,6 +749,7 @@
 
                     const newChoicesInstance = new Choices(role[0], {
                         searchEnabled: true,
+                        placeholderValue: 'Select Role'
                     });
 
                     role.data('choices', newChoicesInstance);

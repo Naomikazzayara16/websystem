@@ -16,10 +16,8 @@ use App\Models\Department;
 use App\Models\Division;
 use App\Models\Office;
 use App\Models\ParameterDetail;
+use App\Models\ParameterMaster;
 use App\Models\Position;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use PDO;
 use Yajra\DataTables\Facades\DataTables;
 
 class MasterDataController extends Controller
@@ -370,17 +368,27 @@ class MasterDataController extends Controller
 
      public function listDataStatusUser()
      {
-         $param_parent = ParameterDetail::where('value1', 'Employee Status')->first();
-         $param = ParameterDetail::where('parent_id', $param_parent->id)->get();
-
-         return response()->json(['data' => $param]);
+         $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+         
+         if(isset($param_parent)){
+            $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+            return response()->json(['data' => $param_detail]);
+         }
+         else{
+            return [];
+         }
      }
 
      public function listDataStatusTypeUser()
      {
-         $param_parent = ParameterDetail::where('value1', 'Employee Type')->first();
-         $param = ParameterDetail::where('parent_id', $param_parent->id)->get();
-
-         return response()->json(['data' => $param]);
+        $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Type')->first();
+         
+        if(isset($param_parent)){
+           $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+           return response()->json(['data' => $param_detail]);
+        }
+        else{
+           return [];
+        }
      }
 }

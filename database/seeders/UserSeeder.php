@@ -24,9 +24,19 @@ class UserSeeder extends Seeder
             'email' => 'superadmin@wit.id',
             'password' => Hash::make('empatTH3010*#'),
             'status_user_id' => 58,
-            'status_type_id' => 65
+            'status_type_id' => 63
+        ]);
+
+        $Admin = User::create([
+            'role_guid' => 'bd7f61fa-3e93-4373-a988-4b0e84864944',
+            'name' => 'WIT.ID Admin',
+            'email' => 'admindemo@wit.id',
+            'password' => Hash::make('admindemo123*#'),
+            'status_user_id' => 58,
+            'status_type_id' => 63
         ]);
         
         $superAdmin->assignRole('Super Admin');
+        $Admin->assignRole('Admin');
     }
 }

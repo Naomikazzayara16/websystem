@@ -146,18 +146,6 @@ class UserController extends Controller
     public function editData(EditUserRequest $request){
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
-
-        // $birthDate = $request->input('birth_date');
-
-        // try {
-        //     $formattedBirthDate = Carbon::createFromFormat('Y-m-d', $birthDate)->format('Y-m-d');
-        // } catch (\Exception $e) {
-        //     try {
-        //         $formattedBirthDate = Carbon::createFromFormat('d M, Y', $birthDate)->format('Y-m-d');
-        //     } catch (\Exception $e) {
-        //         return redirect()->route('user.view.data')->with('errors', 'Invalid birth date format');
-        //     }
-        // }
         
         $data->nik = $request->input('nik');
         $data->role_guid = $request->input('role_guid');

@@ -67,5 +67,13 @@ class ParameterMasterSeeder extends Seeder
             'id' => 12,
             'parameter_master_name' => 'Report Project Status Intensity'
         ]);
+        ParameterMaster::create([
+            'id' => 13,
+            'parameter_master_name' => 'Employee Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 14,
+            'parameter_master_name' => 'Employee Type'
+        ]);
     }
 }

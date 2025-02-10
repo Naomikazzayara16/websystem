@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('parameter_details', function (Blueprint $table) {
             $table->increments('id');
+            $table->unsignedInteger('parameter_master_id');
             $table->unsignedInteger('parent_id')->nullable();
             $table->string('code')->nullable();
+            $table->string('icon')->nullable();
             $table->string('value1');
             $table->string('value2')->nullable()->default(null);
             $table->string('value3')->nullable()->default(null);
@@ -25,6 +27,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('parent_id')->references('id')->on('parameter_details')->onDelete('cascade');
+            $table->foreign('parameter_master_id')->references('id')->on('parameter_masters')->onDelete('cascade');
         });
     }
 
