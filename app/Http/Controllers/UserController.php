@@ -22,15 +22,13 @@ class UserController extends Controller
     }
 
     public function listData(){
-        $data = User::where('status', 'active')->get();
+        $data = User::all();
 
         return response()->json(['data' => $data]);
     }
 
     public function getDataTable(){
-        $user = User::where('role_guid', '<>', '191f864a-32d3-4441-a4d7-43b7f590b538')
-        ->where('role_guid', '<>', 'bd7f61fa-3e93-4373-a988-4b0e84864944')
-        ->with(['office', 'department', 'division', 'position'])
+        $user = User::with(['office', 'department', 'division', 'position'])
         ->get();
         
         $data = new DataTables;
@@ -83,15 +81,6 @@ class UserController extends Controller
         }
 
         // VALIDATE INPUT TYPE
-        $type = null;
-        if ($request['type'] == "-" || $request['type'] == 'Top Management' || $request['type'] == 'Middle Management' || $request['type'] == 'First Line Management') {
-            $type = $request['type'];
-            if ($type = '-') {
-                $type = "";
-            }
-        } else {
-            return redirect()->route('user.view.data')->with('errors',  "Wrong value of type. Ity should be ['', 'Top Management', 'Middle Management', 'First Line Management']");
-        }
 
         $role = Role::where('guid', $request->input('role_guid'))->first();
 
@@ -101,13 +90,12 @@ class UserController extends Controller
                 'office_guid' => $request->input('office_guid'),
                 'department_guid' => $request->input('department_guid'),
                 'division_guid' => $request->input('division_guid'),
-                'id_employee' => $request->input('id_employee'),
                 'name' => $request->input('name'),
                 'email' => $request->input('email'),
                 'phone_number' => $request->input('phone_number'),
                 'password' => Hash::make($password),
-                'type' => $type,
-                'status' => 'active',
+                'status_type_id' => $request->input('status_type_id'),
+                'status_user_id' => $request->input('status_user_id'),
                 'created_by' => Auth::user()->guid
             ]);
 
@@ -158,23 +146,6 @@ class UserController extends Controller
     public function editData(EditUserRequest $request){
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
-        $dataExist = User::where('id_employee', '=', $request->input('id_employee'))->get();
-
-        if (($data->id_employee != $request->input('id_employee')) && !isset($dataExist)) {
-           return redirect()->route('hr.user.view.data')->with('errors', 'Employee ID already exist');
-        }
-
-        $birthDate = $request->input('birth_date');
-
-        try {
-            $formattedBirthDate = Carbon::createFromFormat('Y-m-d', $birthDate)->format('Y-m-d');
-        } catch (\Exception $e) {
-            try {
-                $formattedBirthDate = Carbon::createFromFormat('d M, Y', $birthDate)->format('Y-m-d');
-            } catch (\Exception $e) {
-                return redirect()->route('user.view.data')->with('errors', 'Invalid birth date format');
-            }
-        }
         
         $data->nik = $request->input('nik');
         $data->role_guid = $request->input('role_guid');
@@ -183,7 +154,7 @@ class UserController extends Controller
         $data->department_guid = $request->input('department_guid');
         $data->division_guid = $request->input('division_guid');
         $data->name = $request->input('name');
-        $data->birth_date = $formattedBirthDate;
+        $data->birth_date = $request->input('birth_date');
         $data->birth_place = $request->input('birth_place');
         $data->religion = $request->input('religion');
         $data->gender = $request->input('gender');
@@ -198,8 +169,12 @@ class UserController extends Controller
         $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
-        $data->signature_url = $request->input('signature_url');
+        $data->url_signature = $request->input('url_signature');
         $data->leave_entitlement = $request->input('leave_entitlement');
+        $data->start_contract = $request->input('start_contract');
+        $data->end_contract = $request->input('end_contract');
+        $data->status_user_id = $request->input('status_user_id');
+        $data->status_type_id = $request->input('status_type_id');
         $data->updated_by = Auth::user()->guid;
         $data->save();
 
@@ -225,5 +200,82 @@ class UserController extends Controller
         $user->save();
 
         return response()->json(['data' => $user]);
+    }
+
+    //FAMILY
+    public function getFamilyDataTable(){
+        $family = [];
+        
+        $data = new DataTables;
+
+        return $data::of($family)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //SKILL
+    public function getSkillDataTable(){
+        $skill = [];
+        
+        $data = new DataTables;
+
+        return $data::of($skill)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //WORK HISTORY
+    public function getWorkHistoryDataTable(){
+        $workHistory = [];
+        
+        $data = new DataTables;
+
+        return $data::of($workHistory)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //PROJECT HISTORY
+    public function getProjectkHistoryDataTable(){
+        $projectHistory = [];
+        
+        $data = new DataTables;
+
+        return $data::of($projectHistory)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //ORGANIZATION
+    public function getOrganizationDataTable($guid){
+        $organization = [];
+        
+        $data = new DataTables;
+
+        return $data::of($organization)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //EDUCATION
+    public function getEducationDataTable($guid){
+        $education = [];
+        
+        $data = new DataTables;
+
+        return $data::of($education)
+                ->addIndexColumn()
+                ->make(true);
+    }
+
+    //COURSE
+    public function getCourseDataTable($guid){
+        $course = [];
+        
+        $data = new DataTables;
+
+        return $data::of($course)
+                ->addIndexColumn()
+                ->make(true);
     }
 }

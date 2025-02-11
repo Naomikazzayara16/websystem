@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('positions', function(Blueprint $table){
             $table->uuid('guid')->primary();
             $table->string('position_name');
-            $table->enum('status', ['active', 'deleted'])->default('active');
-
+            $table->text('description')->nullable()->default(null);
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
             $table->timestamps();

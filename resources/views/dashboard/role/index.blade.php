@@ -101,7 +101,7 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonEdit" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -162,7 +162,7 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonAdd" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -184,6 +184,8 @@
     <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
     <script>
         var access = <?php echo json_encode(session('permission_access')); ?>;
+        const urlParams = new URLSearchParams(window.location.search);
+
         $(document).ready(function() {
             $('#basic_tables').DataTable({
                 destroy: true,
@@ -214,11 +216,11 @@
 
                             html += '<div class="flex gap-2">'
                             if (access['role']['is_update'] == true) {
-                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                                html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                             }
 
-                            if (access['role']['is_delete'] == true) {
-                                html += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                            if (access['role']['is_update'] == true) {
+                                html += '<a href="' + window.location.href + '?delete=' + data['guid'] +  '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
                              html += '</div>'
 
@@ -235,34 +237,41 @@
                 dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
                 initComplete: function() {
                     $('.dataTables_filter label').contents().filter(function() {
-                        return this.nodeType === 3; // Mencari teks dalam label
+                        return this.nodeType === 3;
                     }).remove();
                     $('.dataTables_filter input')
-                        .wrap('<div class="relative xl:w-3/6"></div>') // Membungkus input dalam div dengan kelas untuk posisi relatif
-                        .attr('placeholder', 'Search for ...') // Menambahkan placeholder
+                        .wrap('<div class="relative xl:w-3/6"></div>')
+                        .attr('placeholder', 'Search for ...')
+                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                         .before(`
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <path d="m21 21-4.3-4.3"></path>
-                            </svg>
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </div>
                         `);
                 },
-                buttons: access['role']['is_create'] 
-                        ? [
-                            {
-                                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
-                                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                                action: function() {
-                                    openDrawerAdd();
-                                }
-                            }
-                        ]
-                        : [],
+                buttons: access['role']['is_create'] ? [{
+                    text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                    className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                    action: function(e, dt, node, config) {
+                        openDrawerAdd();
+                    }
+                }] : [],
                 displayLength: 10,
                 lengthChange: false
             });
 
-            $("#basic_tables").on('click', '.edit-btn', function() {
+            $('.dataTables_filter input').css({
+                'padding-left': '2.5rem',
+                'padding-right': '2.5rem',
+                'height': '2.5rem',
+                'line-height': '2.5rem'
+            });
+
+            $("#basic_tables").on('click', '.edit-btn', function(e) {
+                e.preventDefault();
                 const drawer = document.getElementById("drawerEnd");
                 document.getElementById('backDropDrawerMain').classList.remove('hidden');
 
@@ -313,6 +322,7 @@
                             $('#navigationTable tbody').append(row);
                         });
 
+                        document.body.classList.add("overflow-hidden");
                         drawer.classList.remove('hidden');
                     },
                     error: function(xhr) {
@@ -321,6 +331,130 @@
                     }
                 });
             });
+
+            //PENGATURAN HREF OTHER TAB
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
+
+            if (urlParams.has("edit")) {
+                const drawer = document.getElementById("drawerEnd");
+                const guid = urlParams.get("edit");
+
+                $.ajax({
+                    url: 'role/edit/' + guid,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#role').val(response.data.name);
+                        $('#guid').val(response.data.guid);
+
+                        $('#navigationTable tbody').empty();
+
+                        $.each(response.access, function(permission, details) {
+                            const row = `
+                                <tr>
+                                    <td class="px-3.5 py-2.5">${permission}</td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_create ? '<input type="checkbox" name="permissions[' + permission + '][is_create]" ' + (details.is_create ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_read ? '<input type="checkbox" name="permissions[' + permission + '][is_read]" ' + (details.is_read ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_update ? '<input type="checkbox" name="permissions[' + permission + '][is_update]" ' + (details.is_update ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_delete ? '<input type="checkbox" name="permissions[' + permission + '][is_delete]" ' + (details.is_delete ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom1 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom1]" ' + (details.is_custom1 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom2 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom2]" ' + (details.is_custom2 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom3 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom3]" ' + (details.is_custom3 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom4 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom4]" ' + (details.is_custom4 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                    <td class="px-3.5 py-2.5">
+                                        ${details.has_custom5 ? '<input type="checkbox" name="permissions[' + permission + '][is_custom5]" ' + (details.is_custom5 ? 'checked' : '') + '>' : ''}
+                                    </td>
+                                </tr>
+                            `;
+                            $('#navigationTable tbody').append(row);
+                        });
+
+                        document.getElementById('backDropDrawerMain').classList.remove('hidden');
+                        document.body.classList.add("overflow-hidden");
+                        drawer.classList.remove('hidden');
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            if (urlParams.has("delete")) {
+                const guid = urlParams.get("delete");
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("role/" + guid, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(response => {
+                                console.log(response.json());
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/role';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            }
 
             //LISTENER CLOSE DRAWER
             $('#drawer-add').on('click', '#btn-close-add', function(e){
@@ -340,6 +474,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
+                $('#buttonAdd').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -350,6 +485,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
+                $('#buttonEdit').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -370,7 +506,8 @@
                 });
             });
 
-            $("#basic_tables").on("click", ".delete-data", function() {
+            $("#basic_tables").on("click", ".delete-data", function(e) {
+                e.preventDefault();
                 const guid = $(this).data('guid');
                 Swal.fire({
                     title: 'Are you sure?',
@@ -474,6 +611,7 @@
                             $('#navigationTable tbody').append(row);
                         });
 
+                        document.body.classList.add("overflow-hidden");
                         drawer.classList.remove('hidden');
                     },
                     error: function(xhr) {

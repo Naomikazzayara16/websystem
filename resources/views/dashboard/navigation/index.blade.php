@@ -109,7 +109,7 @@
                         <div class="xl:col-span-4">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid') }}" id="guid_edit" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('id') }}" id="id_edit" type="hidden" name="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <input value="{{ old('name') }}" id="name_edit" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
                             </div>
                         </div>
@@ -235,7 +235,7 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonEdit" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -390,7 +390,7 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonAdd" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -431,6 +431,7 @@
             const navbarLevelEdit = $('#choices-navbar-level-edit');
             const isLabelDropDownEdit = $('#is_label_edit');
             var parentIDSelected = null;
+            const urlParams = new URLSearchParams(window.location.search);
 
             $('#basic_tables').DataTable({
                 destroy: true,
@@ -543,19 +544,18 @@
                     },
                     {
                         data: null,
-                        title: "Actions",
                         render: function(data, type, full, meta) {
                             let html = '';
 
                             html += '<div class="flex gap-2">'
                             if (access['navbar']['is_update'] == true) {
-                                html += '<button data-drawer-target="drawerEnd" data-guid="' + data['guid'] + '"type="button" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="size-4"></i></button>';
+                                html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                             }
 
                             if (access['navbar']['is_update'] == true) {
-                                html += '<a href="#!" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-white hover:bg-red-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                html += '<a href="' + window.location.href + '?delete=' + data['id'] +  '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
-                            
+
                             html += '</div>'
 
                             return html;
@@ -575,39 +575,47 @@
                     $('.dataTables_filter input')
                         .wrap('<div class="relative xl:w-3/6"></div>')
                         .attr('placeholder', 'Search for ...')
+                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                         .before(`
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <path d="m21 21-4.3-4.3"></path>
-                            </svg>
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </div>
                         `);
                 },
-                buttons: access['navbar']['is_create'] 
-                        ? [
-                            {
-                                text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
-                                className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                                action: function() {
-                                    openDrawerAdd();
-                                }
-                            }
-                        ]
-                        : [],
-                displayLength: 6,
+                buttons: access['navbar']['is_create'] ? [{
+                    text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                    className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                    action: function(e, dt, node, config) {
+                        openDrawerAdd();
+                    }
+                }] : [],
+                displayLength: 10,
                 lengthChange: false
             });
 
-            $("#basic_tables").on('click', '.edit-btn', function() {
+            $('.dataTables_filter input').css({
+                'padding-left': '2.5rem',
+                'padding-right': '2.5rem',
+                'height': '2.5rem',
+                'line-height': '2.5rem'
+            });
+
+            $("#basic_tables").on('click', '.edit-btn', function(e) {
+                e.preventDefault();
+
                 const drawer = document.getElementById("drawerEnd");
-                document.getElementById('backDropDrawerMain').classList.remove('hidden');
-                const guid = $(this).data('guid');
+                const id = $(this).data('id');
 
                 $.ajax({
-                    url: 'navbar/edit/' + guid,
+                    url: 'navbar/edit/' + id,
                     method: 'GET',
                     success: function(response) {
+                        console.log(response.data);
                         $('#name_edit').val(response.data.name);
-                        $('#guid_edit').val(response.data.guid);
+                        $('#id_edit').val(response.data.id);
                         $('#navbar_text_edit').val(response.data.text_sidebar);
                         $('#slug_edit').val(response.data.slug);
                         $('#choices-navbar-icon-edit').val(response.data.icon);
@@ -652,8 +660,7 @@
                                 if (choicesInstance) {
                                     choicesInstance.setChoiceByValue("true");
                                 }
-                            }
-                            else{
+                            } else {
                                 const choicesInstance = $element.data('choices');
                                 if (choicesInstance) {
                                     choicesInstance.setChoiceByValue("false");
@@ -666,7 +673,8 @@
                         parentIDSelected = response.data.parent_id;
 
                         listParent(navbarLevelEdit.val(), "edit");
-
+                        document.getElementById('backDropDrawerMain').classList.remove('hidden');
+                        document.body.classList.add("overflow-hidden");
                         drawer.classList.remove('hidden');
                     },
                     error: function(xhr) {
@@ -676,8 +684,9 @@
                 });
             });
 
-            $("#basic_tables").on("click", ".delete-data", function() {
-                const guid = $(this).data('guid');
+            $("#basic_tables").on("click", ".delete-data", function(e) {
+                e.preventDefault();
+                const id = $(this).data('id');
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "You won't be able to revert this!",
@@ -695,7 +704,7 @@
                     if (result.value) {
                         document.getElementById('backDropDiv').classList.remove('hidden');
                         document.getElementById('spinner').classList.remove('hidden');
-                        fetch("navbar/" + guid, {
+                        fetch("navbar/" + id, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -731,11 +740,151 @@
                 });
             });
 
+            //PENGATURAN HREF OTHER TAB
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
+
+            if (urlParams.has("edit")) {
+                const drawer = document.getElementById("drawerEnd");
+                const id = urlParams.get("edit");
+
+                $.ajax({
+                    url: 'navbar/edit/' + id,
+                    method: 'GET',
+                    success: function(response) {
+                        console.log(response.data);
+                        $('#name_edit').val(response.data.name);
+                        $('#id_edit').val(response.data.id);
+                        $('#navbar_text_edit').val(response.data.text_sidebar);
+                        $('#slug_edit').val(response.data.slug);
+                        $('#choices-navbar-icon-edit').val(response.data.icon);
+                        $('#order_number_edit').val(response.data.order_number);
+                        $('#is_label_edit').val(response.data.is_label === 1 ? "true" : "false").prop('selected', true);
+                        $('#has_page_edit').val(response.data.has_page === 1 ? "true" : "false").prop('selected', true);
+                        $('#url_path_edit').val(response.data.url_path);
+                        $('#choices-navbar-level-edit').val(response.data.level_sidebar).prop('selected', true);
+                        $('#has_create_edit').prop('checked', response.data.has_create);
+                        $('#has_update_edit').prop('checked', response.data.has_update);
+                        $('#has_delete_edit').prop('checked', response.data.has_delete);
+                        $('#has_custom1_edit').prop('checked', response.data.has_custom1);
+                        $('#has_custom2_edit').prop('checked', response.data.has_custom2);
+                        $('#has_custom3_edit').prop('checked', response.data.has_custom3);
+                        $('#has_custom4_edit').prop('checked', response.data.has_custom4);
+                        $('#has_custom5_edit').prop('checked', response.data.has_custom5);
+
+                        if (elementLevelNavbarEdit) {
+                            renderChoices(elementLevelNavbarEdit);
+                        }
+
+                        if (elementIsLabelEdit) {
+                            renderChoices(elementIsLabelEdit);
+                            isLabel(isLabelDropDownEdit.val(), "edit");
+                            $('#has_read_edit').prop('checked', response.data.has_read);
+
+                            const $element = $('#has_page_edit');
+                            const choicesInstance = $element.data('choices');
+
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            // Inisialisasi ulang Choices
+                            const newChoicesInstance = new Choices($element[0], {
+                                searchEnabled: true
+                            });
+                            $element.data('choices', newChoicesInstance);
+
+                            if (response.data.has_page) {
+                                const choicesInstance = $element.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue("true");
+                                }
+                            } else {
+                                const choicesInstance = $element.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue("false");
+                                }
+                            }
+
+                            hasPageAction("edit");
+                        }
+
+                        parentIDSelected = response.data.parent_id;
+
+                        listParent(navbarLevelEdit.val(), "edit");
+                        document.getElementById('backDropDrawerMain').classList.remove('hidden');
+                        document.body.classList.add("overflow-hidden");
+                        drawer.classList.remove('hidden');
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            if (urlParams.has("delete")) {
+                const id = urlParams.get("delete");
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("navbar/" + id, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/navbar';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            }
             //LISTENER SUBMIT FORM ADD AND EDIT
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
+                $('#buttonAdd').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -746,6 +895,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
+                $('#buttonEdit').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -753,13 +903,13 @@
             });
 
             //LISTENER CLOSE DRAWER
-            $('#drawer-add').on('click', '#btn-close-add', function(e){
+            $('#drawer-add').on('click', '#btn-close-add', function(e) {
                 e.preventDefault();
 
                 window.location.href = "{{ route('navbar.view.data')}}";
             });
 
-            $('#drawerEnd').on('click', '#btn-close-edit', function(e){
+            $('#drawerEnd').on('click', '#btn-close-edit', function(e) {
                 e.preventDefault();
 
                 window.location.href = "{{ route('navbar.view.data')}}";
@@ -835,7 +985,7 @@
             function openDrawerAdd() {
                 const drawer = document.getElementById('drawer-add');
                 document.getElementById('backDropDrawerMain').classList.remove('hidden');
-
+                document.body.classList.add("overflow-hidden");
                 drawer.classList.remove('hidden');
             }
 
@@ -850,7 +1000,7 @@
                 });
 
                 if (elementChoices.choicesInstance) {
-                    elementChoices.choicesInstance.destroy(); // Hapus instance Choices.js sebelumnya
+                    elementChoices.choicesInstance.destroy();
                 }
 
                 const choices = new Choices(elementChoices, {

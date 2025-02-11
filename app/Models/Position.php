@@ -31,8 +31,7 @@ class Position extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'position_name', 
-        'status',
+        'position_name'
     ];
 
     /**

@@ -23,8 +23,7 @@ class PermissionSeeder extends Seeder
         $permissions = [
             [
                 'name' => 'dashboard',
-                'sidebar_menu_id' => 1,
-                'guid' => '6dbae0ec-f036-41fe-a656-f05afd03fa32',
+                'id' => 1,
                 'code' => 'MENU-001',
                 'text_sidebar' => 'Dashboard',
                 'icon' => 'bookmark',
@@ -50,8 +49,7 @@ class PermissionSeeder extends Seeder
 
             [
                 'name' => 'masterdata',
-                'sidebar_menu_id' => 2,
-                'guid' => '0f0c8d1f-6c1d-4b5c-91cf-9b4a521b9ed4',
+                'id' => 2,
                 "code" => "MENU-002",
                 'text_sidebar' => 'Master Data',
                 "icon" => "database",
@@ -77,8 +75,7 @@ class PermissionSeeder extends Seeder
             
             [
                 'name' => 'human-resources',
-                'sidebar_menu_id' => 3,
-                'guid' => '0f0c8d1f-6c1d-4b5c-91cf-14asdafasd',
+                'id' => 3,
                 "code" => "MENU-003",
                 'text_sidebar' => 'Human Resource',
                 "icon" => "user",
@@ -104,8 +101,7 @@ class PermissionSeeder extends Seeder
 
             [
                 'name' => 'user',
-                'sidebar_menu_id' => 4,
-                'guid' => 'd13bba8e-8a1b-4c15-8c4a-6f399ac45b1f',
+                'id' => 4,
                 "code" => "MENU-004",
                 'text_sidebar' => 'User',
                 "icon" => "user2",
@@ -130,8 +126,7 @@ class PermissionSeeder extends Seeder
             ],
             [
                 'name' => 'configuration',
-                'sidebar_menu_id' => 5,
-                'guid' => '9c8962d2-1688-4ec2-90f4-023d8f7a8c96',
+                'id' => 5,
                 "code" => "MENU-005",
                 'text_sidebar' => 'configuration',
                 "icon" => "settings",
@@ -156,8 +151,7 @@ class PermissionSeeder extends Seeder
             ],
             [
                 'name' => 'navbar',
-                'sidebar_menu_id' => 6,
-                'guid' => '8a2b3d3b-4b24-4a24-a62f-64fc12d46b70',
+                'id' => 6,
                 "code" => "MENU-006",
                 'text_sidebar' => 'Navbar Menu',
                 "icon" => "bookmark",
@@ -182,8 +176,7 @@ class PermissionSeeder extends Seeder
             ],
             [
                 'name' => 'role',
-                "guid" => "f2b4f6d8-c58a-4c89-b3e3-649fa4d5c23b",
-                "sidebar_menu_id" => 7,
+                "id" => 7,
                 "code" => "MENU-007",
                 'text_sidebar' => 'Role',
                 "icon" => "bookmark",
@@ -224,7 +217,7 @@ class PermissionSeeder extends Seeder
 
             if ($permission && $roleSuperAdmin) {
                 DB::table('role_has_permissions')->insert([
-                    'permission_guid' => $permission->guid,
+                    'permission_id' => $permission->id,
                     'role_guid' => $roleSuperAdmin->guid,
                     'is_create' => true,
                     'is_read' => true,
@@ -239,6 +232,25 @@ class PermissionSeeder extends Seeder
             }
 
             $currentTime = $currentTime->addSeconds(1);
+
+            // Assign permissions to Admin role
+            $roleAdmin = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
+
+            if ($permission && $roleAdmin) {
+                DB::table('role_has_permissions')->insert([
+                    'permission_id' => $permission->id,
+                    'role_guid' => $roleAdmin->guid,
+                    'is_create' => true,
+                    'is_read' => true,
+                    'is_update' => true,
+                    'is_delete' => true,
+                    'is_custom1' => true,
+                    'is_custom2' => true,
+                    'is_custom3' => true,
+                    'is_custom4' => true,
+                    'is_custom5' => true,
+                ]);
+            }
         }
     }
 }

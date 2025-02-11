@@ -31,8 +31,7 @@ class Department extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'department_name', 
-        'status',
+        'department_name',
         'head_department_guid',
         'description'
     ];

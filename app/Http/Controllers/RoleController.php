@@ -20,7 +20,7 @@ class RoleController extends Controller
     }
 
     public function listData(){
-        $data = Role::select('guid', 'name')->where('status', 'active')->get();
+        $data = Role::select('guid', 'name')->get();
 
         return response()->json(['data' => $data]);
     }
@@ -73,7 +73,7 @@ class RoleController extends Controller
         $access =  Permission::all()->mapWithKeys(function ($permission) use ($data) {
             $pivotData = DB::table('role_has_permissions')
             ->where('role_guid', $data->guid)
-            ->where('permission_guid', $permission->guid)
+            ->where('permission_id', $permission->id)
             ->first(['is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5']);
                 
             if($pivotData){
@@ -126,7 +126,7 @@ class RoleController extends Controller
         foreach ($permissions as $permissionName => $crudFlags) {
             $permission = Permission::where('name', $permissionName)->first();
             if ($permission) {
-                $role->permissions()->attach($permission->guid, [
+                $role->permissions()->attach($permission->id, [
                     'is_create' => isset($crudFlags['is_create']) ? filter_var($crudFlags['is_create'], FILTER_VALIDATE_BOOLEAN) : false,
                     'is_read' => isset($crudFlags['is_read']) ? filter_var($crudFlags['is_read'], FILTER_VALIDATE_BOOLEAN) : false,
                     'is_update' => isset($crudFlags['is_update']) ? filter_var($crudFlags['is_update'], FILTER_VALIDATE_BOOLEAN) : false,
@@ -160,7 +160,7 @@ class RoleController extends Controller
             $permission = Permission::where('name', $permissionName)->first();
 
             if ($permission) {
-                $newPermissions[$permission->guid] = [
+                $newPermissions[$permission->id] = [
                     'is_create' => isset($crudFlags['is_create']) ? filter_var($crudFlags['is_create'], FILTER_VALIDATE_BOOLEAN) : false,
                     'is_read' => isset($crudFlags['is_read']) ? filter_var($crudFlags['is_read'], FILTER_VALIDATE_BOOLEAN) : false,
                     'is_update' => isset($crudFlags['is_update']) ? filter_var($crudFlags['is_update'], FILTER_VALIDATE_BOOLEAN) : false,

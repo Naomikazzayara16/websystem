@@ -35,7 +35,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'id_employee',
+        'parent_guid',
         'role_guid',
         'office_guid',
         'department_guid',
@@ -68,7 +68,8 @@ class User extends Authenticatable
         'status_employee',
         'type',
         'password',
-        'status',
+        'status_user_id',
+        'status_type_id',
         'created_by',
         'updated_by',
     ];
@@ -89,8 +90,7 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'status' => UserStatusEnum::class
+        'email_verified_at' => 'datetime'
     ];
 
     /**
@@ -130,5 +130,21 @@ class User extends Authenticatable
     public function office()
     {
         return $this->belongsTo(Office::class, 'office_guid');
+    }
+
+    /**
+     * STATUS USER OBJECT
+     */
+    public function status_user()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'status_user_id');
+    }
+
+    /**
+     * STATUS TYPE OBJECT
+     */
+    public function status_type()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'status_type_id');
     }
 }

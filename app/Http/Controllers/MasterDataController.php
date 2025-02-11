@@ -15,10 +15,9 @@ use App\Http\Requests\UploadFile\UploadImageRequest;
 use App\Models\Department;
 use App\Models\Division;
 use App\Models\Office;
+use App\Models\ParameterDetail;
+use App\Models\ParameterMaster;
 use App\Models\Position;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use PDO;
 use Yajra\DataTables\Facades\DataTables;
 
 class MasterDataController extends Controller
@@ -36,7 +35,7 @@ class MasterDataController extends Controller
     public function listDataOffice(){
         $data = Office::select(
             'guid', 'office_name', 'city', 'district',
-            'address', 'village', 'country', 'phone')->where('status', 'active')->get();
+            'address', 'village', 'country', 'phone')->get();
 
         return response()->json(['data' => $data]);
     }
@@ -51,8 +50,7 @@ class MasterDataController extends Controller
             'province',
             'city',
             'country',
-            'phone',
-            'status'
+            'phone'
         )->orderBy('created_at', 'desc');
 
         $data = new DataTables;
@@ -163,8 +161,7 @@ class MasterDataController extends Controller
 
      public function getDataTableDepartment()
      {
-        $department = Department::where('status', 'active')
-                    ->with('user')
+        $department = Department::with('user')
                     ->orderBy('created_at', 'desc');
 
          $data = new DataTables;
@@ -187,7 +184,6 @@ class MasterDataController extends Controller
              'department_name' => $request->input('department_name'),
              'head_department_guid' => $request->input('head_department_guid'),
              'description' => $request->input('description'),
-             'status' => 'active',
              'created_by' => $request->user()->guid
          ]);
  
@@ -259,7 +255,6 @@ class MasterDataController extends Controller
              'department_guid' => $request->input('department_guid'),
              'head_division_guid' => $request->input('head_division_guid'),
              'description' => $request->input('description'),
-             'status' => 'active',
              'created_by' => $request->user()->guid
          ]);
  
@@ -311,8 +306,7 @@ class MasterDataController extends Controller
      {
          $position = Position::select(
             'guid',
-            'position_name',
-            'status'
+            'position_name'
          )->orderBy('created_at', 'desc');
  
          $data = new DataTables;
@@ -333,7 +327,6 @@ class MasterDataController extends Controller
      {
         Position::create([
              'position_name' => $request->input('position_name'),
-             'status' => 'active',
              'created_by' => $request->user()->guid
          ]);
  
@@ -371,5 +364,31 @@ class MasterDataController extends Controller
          $data->delete();
  
          return redirect()->route('masterdata.view.data')->with('success', 'deleted data successfully');
+     }
+
+     public function listDataStatusUser()
+     {
+         $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+         
+         if(isset($param_parent)){
+            $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+            return response()->json(['data' => $param_detail]);
+         }
+         else{
+            return [];
+         }
+     }
+
+     public function listDataStatusTypeUser()
+     {
+        $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Type')->first();
+         
+        if(isset($param_parent)){
+           $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+           return response()->json(['data' => $param_detail]);
+        }
+        else{
+           return [];
+        }
      }
 }

@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('offices', function (Blueprint $table) {
-            $table->string('url_image')->nullable()->default(null)->after('socmed3');
             $table->softDeletes();
         });
 
@@ -34,10 +33,6 @@ return new class extends Migration
 
         Schema::table('parameter_details', function (Blueprint $table) {
             $table->softDeletes();
-        });
-
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('signature_url')->nullable()->default(null)->after('photo_url');
         });
     }
 

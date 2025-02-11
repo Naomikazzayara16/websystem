@@ -45,12 +45,10 @@
                     <table id="basic_tables" class="display stripe group" style="width:100%">
                         <thead>
                             <tr>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="employee_id">EMPLOYEE ID</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NAME</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="department">DEPARTMENT</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="division">DIVISION</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="position">POSITION</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="status">STATUS</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
                             </tr>
                         </thead>
@@ -78,10 +76,6 @@
                 <form id="formAdd" action="{{ route('hr.user.add.data') }}" method="POST">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="id_employee" class="inline-block mb-2 text-base font-medium">Employee ID <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="id_employee" value="{{ old('id_employee') }}" id="id_employee" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Employee ID">
-                        </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
@@ -133,12 +127,15 @@
                         </div>
                         <div class="xl:col-span-6 mb-3">
                             <div>
+                                <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
+                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6 mb-3">
+                            <div>
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
-                                <select value="{{ old('type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="type" id="type">
-                                    <option value="-">-</option>
-                                    <option value="First Line Management">First Line Management</option>
-                                    <option value="Middle Management">Middle Management</option>
-                                    <option value="Top Management">Top Management</option>
+                                <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
                                 </select>
                             </div>
                         </div>
@@ -170,7 +167,7 @@
                             Cancel
                         </a>
 
-                        <button type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonAdd" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -200,17 +197,20 @@
             var elementPosition = document.getElementById('position_guid');
             var elementRole = document.getElementById('role_guid');
             var elementOffice = document.getElementById('office_guid');
-            var elementType = document.getElementById('type');
             var elementMaritalStatus = document.getElementById('marital_status');
             var elementAddresType = document.getElementById('is_main_address');
+            var elementStatusType= document.getElementById('status_type_id');
+            var elementStatusUser = document.getElementById('status_user_id');
+            const status_user = $('#status_user_id');
             const department = $('#department_guid');
+            const status_type = $('#status_type_id');
             const division = $('#division_guid');
             const position = $('#position_guid');
             const role = $('#role_guid');
             const office = $('#office_guid');
-            const type = $('#type');
             const address = $('#is_main_address');
             const marital = $('#marital_status');
+            const urlParams = new URLSearchParams(window.location.search);
 
             $('#basic_tables').DataTable({
                 destroy: true,
@@ -225,9 +225,7 @@
 
                     }
                 },
-                columns: [{
-                        data: 'id_employee'
-                    },
+                columns: [
                     {
                         data: 'name'
                     },
@@ -250,27 +248,17 @@
                         }
                     },
                     {
-                        data: 'status',
-                        render: function(data, type, row) {
-                            if (data == "active") {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent">Active</span>';
-                            } else {
-                                return '<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border bg-red-100 border-transparent text-red-500 dark:bg-red-500/20 dark:border-transparent">Deleted</span>';
-                            }
-                        }
-                    },
-                    {
                         data: null,
                         render: function(data, type, full, meta) {
                             let html = '';
 
                             html += '<div class="flex gap-2">'
                             if (access['user']['is_read'] == true) {
-                                html += '<a href="/user/detail/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                html += '<a href="/user/detail/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                             }
 
                             if (access['user']['is_update'] == true) {
-                                html += '<a href="/user/edit/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-white hover:bg-green-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                html += '<a href="/user/edit/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                             }
 
                             html += '</div>'
@@ -292,17 +280,20 @@
                     $('.dataTables_filter input')
                         .wrap('<div class="relative xl:w-3/6"></div>')
                         .attr('placeholder', 'Search for ...')
+                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                         .before(`
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <path d="m21 21-4.3-4.3"></path>
-                            </svg>
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </div>
                         `);
                 },
                 buttons: access['user']['is_create'] ? [{
-                    text: '<i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span>',
+                    text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
                     className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                    action: function() {
+                    action: function(e, dt, node, config) {
                         openDrawerAdd();
                     }
                 }] : [],
@@ -310,6 +301,17 @@
                 lengthChange: false
             });
 
+            $('.dataTables_filter input').css({
+                'padding-left': '2.5rem',
+                'padding-right': '2.5rem',
+                'height': '2.5rem',
+                'line-height': '2.5rem'
+            });
+
+            //PENGATURAN HREF OTHER TAB
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
             
             //LISTENER SUBMIT FORM ADD AND EDIT
             $('#formAdd').on('submit', function(e) {
@@ -324,6 +326,7 @@
                 }
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
+                $('#buttonAdd').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -334,6 +337,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
+                $('#buttonEdit').prop('disabled', true);
 
                 setTimeout(function() {
                     e.target.submit();
@@ -354,10 +358,6 @@
             });
 
             //RENDER CHOICES TYPE
-            if (elementType) {
-                renderChoices(elementType);
-            }
-
             if (elementMaritalStatus) {
                 renderChoices(elementMaritalStatus);
             }
@@ -408,7 +408,84 @@
                 listDepartment();
                 listDivision(department.val());
                 listPosition();
+                listStatusUser();
+                listStatusType();
+                document.body.classList.add("overflow-hidden");
                 drawer.classList.remove('hidden');
+            }
+
+            function listStatusType() {
+                status_type.empty();
+
+                $.ajax({
+                    url: '/masterdata/status-type/list',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.value1, item.id, false, false);
+                            status_type.append(option);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementStatusType);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            status_type.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(status_type[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select User Type'
+                        });
+
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function listStatusUser() {
+                status_user.empty();
+
+                $.ajax({
+                    url: '/masterdata/status-user/list',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.value1, item.id, false, false);
+                            status_user.append(option);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementStatusUser);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            status_user.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(status_user[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Status User'
+                        });
+
+                        status_user.data('choices', newChoicesInstance);
+
+                        if (statusUserSelected) {
+                            const choicesInstance = status_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(statusUserSelected.toString());
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
             }
 
             function listDepartment() {
@@ -432,6 +509,7 @@
 
                         const newChoicesInstance = new Choices(department[0], {
                             searchEnabled: true,
+                            placeholderValue: 'Select Department'
                         });
 
                         department.data('choices', newChoicesInstance);
@@ -463,7 +541,8 @@
 
                         const newChoicesInstance = new Choices(division[0], {
                             searchEnabled: true,
-                            removeItemButton: true
+                            removeItemButton: true,
+                            placeholderValue: 'Select Division'
                         });
 
                         division.data('choices', newChoicesInstance);
@@ -495,6 +574,7 @@
 
                         const newChoicesInstance = new Choices(office[0], {
                             searchEnabled: true,
+                            placeholderValue: 'Select Office'
                         });
 
                         office.data('choices', newChoicesInstance);
@@ -526,6 +606,7 @@
 
                         const newChoicesInstance = new Choices(position[0], {
                             searchEnabled: true,
+                            placeholderValue: 'Select Position'
                         });
 
                         position.data('choices', newChoicesInstance);
@@ -557,6 +638,7 @@
 
                         const newChoicesInstance = new Choices(role[0], {
                             searchEnabled: true,
+                            placeholderValue: 'Select Role'
                         });
 
                         role.data('choices', newChoicesInstance);

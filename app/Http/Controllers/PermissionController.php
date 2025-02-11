@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Navigation\EditNavigationRequest;
 use App\Http\Requests\Navigation\InsertNavigationRequest;
 use App\Models\Permission;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
 
 class PermissionController extends Controller
@@ -24,10 +22,10 @@ class PermissionController extends Controller
             ->with([
                 'permission_access' => function ($query) use ($roleGuid) {
                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                        $join->on('permissions.id', '=', 'rhp.permission_id')
                             ->where('rhp.role_guid', '=', $roleGuid);
                     })
-                    ->select('permissions.guid', 'permissions.name', 'permissions.guard_name', 'permissions.url_path',
+                    ->select('permissions.id', 'permissions.name', 'permissions.guard_name', 'permissions.url_path',
                             'rhp.is_create', 'rhp.is_read', 'rhp.is_update',
                             'rhp.is_delete', 'rhp.is_custom1', 'rhp.is_custom2',
                             'rhp.is_custom3', 'rhp.is_custom4', 'rhp.is_custom5');
@@ -36,10 +34,10 @@ class PermissionController extends Controller
                     $query->with([
                         'permission_access' => function ($query) use ($roleGuid) {
                             $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                                $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                                $join->on('permission_id', '=', 'rhp.permission_id')
                                     ->where('rhp.role_guid', '=', $roleGuid);
                             })
-                            ->select('permissions.guid','permissions.name', 'permissions.guard_name', 'permissions.url_path',
+                            ->select('permission_id','permissions.name', 'permissions.guard_name', 'permissions.url_path',
                                     'rhp.is_create', 'rhp.is_read', 'rhp.is_update',
                                     'rhp.is_delete', 'rhp.is_custom1', 'rhp.is_custom2',
                                     'rhp.is_custom3', 'rhp.is_custom4', 'rhp.is_custom5');
@@ -48,10 +46,10 @@ class PermissionController extends Controller
                             $query->with([
                                 'permission_access' => function ($query) use ($roleGuid) {
                                     $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                                        $join->on('permissions.guid', '=', 'rhp.permission_guid')
+                                        $join->on('permission_id', '=', 'rhp.permission_id')
                                             ->where('rhp.role_guid', '=', $roleGuid);
                                     })
-                                    ->select('permissions.guid', 'permissions.name', 'permissions.guard_name', 'permissions.url_path',
+                                    ->select('permission_id', 'permissions.name', 'permissions.guard_name', 'permissions.url_path',
                                             'rhp.is_create', 'rhp.is_read', 'rhp.is_update',
                                             'rhp.is_delete', 'rhp.is_custom1', 'rhp.is_custom2',
                                             'rhp.is_custom3', 'rhp.is_custom4', 'rhp.is_custom5');
@@ -79,8 +77,8 @@ class PermissionController extends Controller
 
         return response()->json(['data' => $data]);
     }
-    public function viewEdit($guid){
-        $navbar = Permission::where('guid' , $guid)->first();
+    public function viewEdit($id){
+        $navbar = Permission::where('id' , $id)->first();
         return response()->json(['data' => $navbar]);
     }
 
@@ -97,7 +95,7 @@ class PermissionController extends Controller
        }
 
        if ($level_sidebar == 3 && $request->filled('parent_id')) {
-           $parentSidebar = Permission::where('sidebar_menu_id', $request->input('parent_id'))->first();
+           $parentSidebar = Permission::where('id', $request->input('parent_id'))->first();
 
            if ($parentSidebar && $parentSidebar->level_sidebar == 1) {
                return back()->with('errors', 'A Level sidebar 3 cannot have A level 1 Parent Sidebar.')->withInput();
@@ -108,7 +106,7 @@ class PermissionController extends Controller
        }
 
        if ($level_sidebar == 2 && $request->filled('parent_id')) {
-           $parentSidebar = Permission::where('sidebar_menu_id', $request->input('parent_id'))->first();
+           $parentSidebar = Permission::where('id', $request->input('parent_id'))->first();
 
            if ($parentSidebar && $parentSidebar->level_sidebar == 2) {
                return back()->with('errors', 'Parent sidebar cannot have the same level (level 2) when current sidebar is level 2.')->withInput();
@@ -129,16 +127,10 @@ class PermissionController extends Controller
         } else {
             $newCode = $codePrefix . '001';
         }
-        $maxId = Permission::max('sidebar_menu_id');
-        $newId = $maxId ? $maxId + 1 : 1;
-
-        $maxOrderNumber = Permission::where('level_sidebar', $level_sidebar)->max('order_number');
-        $orderNumber = $maxOrderNumber ? $maxOrderNumber + 1 : 1;
 
         // Simpan data permission baru
         $permission = new Permission();
         $permission->name = $request->input('name');
-        $permission->sidebar_menu_id = $newId;
         $permission->code = $newCode;
         $permission->text_sidebar = $request['navbar_text'];
         $permission->icon = $request['icon'];
@@ -168,7 +160,7 @@ class PermissionController extends Controller
     public function editData(EditNavigationRequest $request) {
 
         // GET DATA
-        $data = Permission::where('guid', '=', $request['guid'])->first();
+        $data = Permission::where('id', '=', $request['id'])->first();
 
         if (!isset($data)) {
             return back()->with('errors', 'Data not found')->withInput();
@@ -178,7 +170,7 @@ class PermissionController extends Controller
 
         if ($request->filled('parent_id')) {
 
-            $parentSidebar = Permission::where('sidebar_menu_id', $request->input('parent_id'))->first();
+            $parentSidebar = Permission::where('id', $request->input('parent_id'))->first();
 
             if ($parentSidebar) {
                 // Set level_sidebar based on parent level
@@ -230,9 +222,9 @@ class PermissionController extends Controller
         return redirect()->route('navbar.view.data')->with('success', 'updated data successfully');
     }
 
-    public function deleteData($guid)
+    public function deleteData($id)
     {
-        $data = Permission::where('guid', $guid)->first();
+        $data = Permission::where('id', $id)->first();
 
         if (!$data) {
             return back()->with('errors', 'Data not found');
