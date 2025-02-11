@@ -379,7 +379,8 @@
             paging: true,
             length: false,
             ajax: {
-                "url": "{{ route('masterdata.office.get.data') }}",
+                // "url": "{{ route('masterdata.office.get.data') }}",
+                "url": "/masterdata/office/datatable",
                 "type": "GET",
                 "data": {
 
