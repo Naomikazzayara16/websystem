@@ -27,8 +27,8 @@ class InsertUserRequest extends FormRequest
             'position_guid' => 'required|string|max:36|exists:positions,guid',
             'office_guid' => 'required|string|max:36|exists:offices,guid',
             'email' => 'required|email|max:255|unique:users,email',
-            'user_status_id' => 'required|integer',
-            'user_type_id' => 'required|integer'
+            'status_user_id' => 'required|integer',
+            'status_type_id' => 'required|integer'
         ];
     }
 }

@@ -61,33 +61,31 @@
     <div>
         <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
-                <div class="overflow-x-auto">
-                    <table id="basic_tables" class="display stripe group" style="width:100%">
-                        <thead>
-                            <tr>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="navigation_name">NAVBAR NAME</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="icon">ICON</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="url_path">URL_PATH</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">READ</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">CREATE</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="update">UPDATE</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="delete">DELETE</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom1">CUSTOM 1</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom2">CUSTOM 2</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom3">CUSTOM 3</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom4">CUSTOM 4</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom5">CUSTOM 5</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody class="list form-check-all rounded-lg">
-                        </tbody>
-                    </table>
-                    <div class="noresult" style="display: none">
-                        <div class="text-center p-7">
-                            <h5 class="mb-2">Sorry! No Result Found</h5>
-                            <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                        </div>
+                <table id="basic_tables" class="table-data display stripe group" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="navigation_name">NAVBAR NAME</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="icon">ICON</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="url_path">URL_PATH</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">READ</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">CREATE</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="update">UPDATE</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="delete">DELETE</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom1">CUSTOM 1</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom2">CUSTOM 2</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom3">CUSTOM 3</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom4">CUSTOM 4</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom5">CUSTOM 5</th>
+                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list form-check-all rounded-lg">
+                    </tbody>
+                </table>
+                <div class="noresult" style="display: none">
+                    <div class="text-center p-7">
+                        <h5 class="mb-2">Sorry! No Result Found</h5>
+                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
                     </div>
                 </div>
             </div>
@@ -553,7 +551,7 @@
                             }
 
                             if (access['navbar']['is_update'] == true) {
-                                html += '<a href="' + window.location.href + '?delete=' + data['id'] +  '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
 
                             html += '</div>'
@@ -584,6 +582,18 @@
                                 </svg>
                             </div>
                         `);
+
+                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                    $('.table-data').wrap(wrapper);
+
+                    function updateOverflow() {
+                        console.log(window.innerWidth);
+                        if (window.innerWidth >= 1024) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                        } else if (window.innerWidth >= 640) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                        }
+                    }
                 },
                 buttons: access['navbar']['is_create'] ? [{
                     text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',

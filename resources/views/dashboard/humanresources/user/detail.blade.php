@@ -15,7 +15,7 @@
                     <div class="lg:col-span-2 2xl:col-span-1">
                         <div class="relative inline-block rounded-full shadow-md size-20 bg-slate-100 profile-user xl:size-28">
                         <img src="
-                                @if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
+                                @if (!empty(auth()->user()->url_photo)) {{ auth()->user()->url_photo }}
                                 @else {{ asset('./assets/images/avatar-6.png') }} @endif" alt="" class="object-cover border-0 rounded-full img-thumbnail user-profile-image">
                             <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
                                 <input id="profile-img-file-input" type="file" class="hidden profile-img-file-input">

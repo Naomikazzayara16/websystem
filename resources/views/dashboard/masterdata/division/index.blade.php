@@ -39,7 +39,7 @@
 <!-- CONTENT START-->
 <div class="card lg:w-1/2">
     <div class="card-body">
-        <table id="division_tables" class="display stripe group" style="width:100%">
+        <table id="division_tables" class="table-data display stripe group" style="width:100%">
             <thead>
                 <tr>
                     <th class="text-center">NO</th>
@@ -274,6 +274,18 @@
                                 </svg>
                             </div>
                         `);
+
+                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                    $('.table-data').wrap(wrapper);
+
+                    function updateOverflow() {
+                        console.log(window.innerWidth);
+                        if (window.innerWidth >= 1024) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                        } else if (window.innerWidth >= 640) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                        }
+                    }
             },
             buttons: access['masterdata']['is_create'] ? [{
                 text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
