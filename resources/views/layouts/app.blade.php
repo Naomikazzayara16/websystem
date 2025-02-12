@@ -28,11 +28,6 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
     <!-- Layout config Js -->
     <script src="{{ asset('./assets/js/layout.js') }}"></script>
 
-    <!-- Icons CSS -->
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/fontawesome.css') }}" />
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/tabler-icons.css') }}" />
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/flag-icons.css') }}" />
-
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="{{ asset('./assets/css/tailwind2.css') }}">
 

@@ -28,8 +28,8 @@ class UserController extends Controller
     }
 
     public function getDataTable(){
-        $user = User::with(['office', 'department', 'division', 'position'])
-        ->get();
+        $user = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])
+        ->orderBy('created_at', 'desc');
         
         $data = new DataTables;
 
@@ -186,7 +186,6 @@ class UserController extends Controller
         $user = User::where('guid', $guid)->first();
 
         $file = $request->file('file');
-        // return $request;
         if (!$file) {
             return redirect()->route('hr.user.view.detail.data')->with('errors', 'File not found');
         }
@@ -196,10 +195,21 @@ class UserController extends Controller
 
         $url = asset('storage/' .  $path . '/' . $name);
 
-        $user->photo_url = $url;
+        $user->url_photo = $url;
         $user->save();
 
         return response()->json(['data' => $user]);
+    }
+
+    public function deleteData($guid){
+        $user = User::where('guid', $guid)->first();
+
+        if (!$user) {
+            return back()->with('errors', 'Data not found');
+        }
+
+        $user->delete();
+        return redirect()->route('hr.user.view.data')->with('success', 'deleted data successfully');
     }
 
     //FAMILY

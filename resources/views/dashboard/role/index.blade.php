@@ -41,7 +41,7 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <table id="basic_tables" class="display stripe group" style="width:100%">
+                <table id="basic_tables" class="table-data display stripe group" style="width:100%">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -219,7 +219,7 @@
                                 html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                             }
 
-                            if (access['role']['is_update'] == true) {
+                            if (access['role']['is_delete'] == true) {
                                 html += '<a href="' + window.location.href + '?delete=' + data['guid'] +  '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
                              html += '</div>'
@@ -251,6 +251,18 @@
                                 </svg>
                             </div>
                         `);
+
+                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                    $('.table-data').wrap(wrapper);
+
+                    function updateOverflow() {
+                        console.log(window.innerWidth);
+                        if (window.innerWidth >= 1024) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                        } else if (window.innerWidth >= 640) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                        }
+                    }
                 },
                 buttons: access['role']['is_create'] ? [{
                     text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',

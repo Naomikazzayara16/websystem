@@ -41,14 +41,15 @@
     <div>
         <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
-                <div class="overflow-x-auto">
-                    <table id="basic_tables" class="display stripe group" style="width:100%">
+                    <table id="basic_tables" class="table-data w-full display stripe group">
                         <thead>
-                            <tr>
+                            <tr class="text-center">
+                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NO</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NAME</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="department">DEPARTMENT</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="division">DIVISION</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="position">POSITION</th>
+                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="email">EMAIL</th>
+                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="office">OFFICE</th>
+                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="status">STATUS</th>
                                 <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
                             </tr>
                         </thead>
@@ -61,7 +62,6 @@
                             <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
     </div>
@@ -182,7 +182,23 @@
         </div>
     </div>
 
-
+    <!-- MODAL FILTER -->
+    <div id="defaultModal" modal-center class="hidden fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Modal Heading</h5>
+                <button data-modal-close="defaultModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <h5 class="mb-3 text-16">Modal Content</h5>
+                <p class="text-slate-500 dark:text-zink-200">They all have something to say beyond the words on the page. They can come across as casual or neutral, exotic or graphic.</p>
+            </div>
+            <div class="flex items-center justify-between p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Modal Footer</h5>
+            </div>
+        </div>
+    </div>
+      <!-- Modal Filter End -->                          
     <!-- Content End -->
 
     @push('page-js')
@@ -199,7 +215,7 @@
             var elementOffice = document.getElementById('office_guid');
             var elementMaritalStatus = document.getElementById('marital_status');
             var elementAddresType = document.getElementById('is_main_address');
-            var elementStatusType= document.getElementById('status_type_id');
+            var elementStatusType = document.getElementById('status_type_id');
             var elementStatusUser = document.getElementById('status_user_id');
             const status_user = $('#status_user_id');
             const department = $('#department_guid');
@@ -215,36 +231,82 @@
             $('#basic_tables').DataTable({
                 destroy: true,
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 paging: true,
                 length: false,
                 ajax: {
                     "url": "{{ route('hr.user.get.data') }}",
                     "type": "GET",
-                    "data": {
-
-                    }
+                    "data": {}
                 },
-                columns: [
-                    {
-                        data: 'name'
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false
                     },
                     {
                         data: null,
                         render: function(data, type, row) {
-                            return data['department'] != null ? data['department']['department_name'] : "";
+                            let html = '';
+
+                            html += '<div class="flex items-center gap-2">'
+
+                            if (data['url_photo'] != null) {
+                                html += '<div class="h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500">'
+                                html += '<img src="' + data['url_photo'] + '" alt="" class="h-10 rounded-full"></div>'
+                            } else {
+                                let inisial = data['name'].substring(0, 2);
+                                html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                            }
+
+                            html += '<div class="grow">'
+                            html += '<h6 class="mb-1">' + data['name'] + '</h6>'
+                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "") + '</p>'
+                            html += '</div>'
+
+                            return html;
                         }
                     },
                     {
                         data: null,
                         render: function(data, type, row) {
-                            return data['division'] != null ? data['division']['division_name'] : "";
+                            let html = '';
+
+                            html += '<div class="grow">'
+                            html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "") + '</h6>'
+                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
+                            html += '</div>'
+
+                            return html;
                         }
                     },
                     {
                         data: null,
                         render: function(data, type, row) {
-                            return data['position'] != null ? data['position']['position_name'] : "";
+                            let html = '';
+
+                            html += '<div class="grow">'
+                            html += '<h6 class="mb-1">' + data['email'] + '</h6>'
+                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "") + '</p>'
+                            html += '</div>'
+
+                            return html;
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function(data, type, row) {
+                            return data['office'] != null ? data['office']['office_name'] : "";
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function(data, type, row) {
+                            if (data['status_user']['value2'] == null) {
+                                return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                            } else {
+                                return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                            }
                         }
                     },
                     {
@@ -254,11 +316,15 @@
 
                             html += '<div class="flex gap-2">'
                             if (access['user']['is_read'] == true) {
-                                html += '<a href="/user/detail/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                html += '<a href="/user/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                             }
 
                             if (access['user']['is_update'] == true) {
-                                html += '<a href="/user/edit/' + data['guid'] +  '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                html += '<a href="/user/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                            }
+
+                            if (access['role']['is_delete'] == true) {
+                                html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                             }
 
                             html += '</div>'
@@ -272,7 +338,22 @@
                 drawCallback: function() {
                     lucide.createIcons();
                 },
-                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f  <"#filterBtnWrapper">><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                buttons: access['user']['is_create'] ? [{
+                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                        className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-100 border-slate-100 text-slate-800 hover:text-white hover:bg-custom-800 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        }
+                    },
+                    {
+                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        }
+                    }
+                ] : [],
                 initComplete: function() {
                     $('.dataTables_filter label').contents().filter(function() {
                         return this.nodeType === 3;
@@ -289,14 +370,37 @@
                                 </svg>
                             </div>
                         `);
-                },
-                buttons: access['user']['is_create'] ? [{
-                    text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                    className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                    action: function(e, dt, node, config) {
-                        openDrawerAdd();
+                    //PENAMBAHAN TOOLTIP    
+                    let dt = this.api();
+
+                    let btnFilter = dt.buttons().container().find(".btn-filter");
+
+                    if (btnFilter.length > 0) {
+                        tippy(btnFilter[0], {
+                            content:"Filter",
+                            theme: "light",
+                            placement: "top",
+                            arrow: true,
+                        });
+
                     }
-                }] : [],
+                    
+                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                    $('.table-data').wrap(wrapper);
+
+                    function updateOverflow() {
+                        if (window.innerWidth >= 1024) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                        } else if (window.innerWidth >= 640) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                        }
+                    }
+
+                    updateOverflow();
+                    $("#filterBtnWrapper").addClass('ml-2');
+                    $(".btn-filter").appendTo("#filterBtnWrapper");
+                    $(".btn-filter").attr('data-modal-target', 'defaultModal');
+                },
                 displayLength: 6,
                 lengthChange: false
             });
@@ -308,11 +412,135 @@
                 'line-height': '2.5rem'
             });
 
+            $("#filterBtnWrapper").on("click", ".btn-filter", function () {
+                setTimeout(() => {
+                    document.getElementById('defaultModal').classList.remove('hidden');
+                }, 500);
+            });
+
+            $("#basic_tables").on("click", ".delete-data", function(e) {
+                e.preventDefault();
+                const guid = $(this).data('guid');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("user/" + guid, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(response => {
+                                console.log(response.json());
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/user';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            });
+
             //PENGATURAN HREF OTHER TAB
             if (urlParams.has("add")) {
                 openDrawerAdd();
             }
-            
+
+            if (urlParams.has("delete")) {
+                const guid = urlParams.get("delete");
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                    },
+                    buttonsStyling: false,
+                    showCloseButton: true
+                }).then(function(result) {
+                    if (result.value) {
+                        document.getElementById('backDropDiv').classList.remove('hidden');
+                        document.getElementById('spinner').classList.remove('hidden');
+                        fetch("user/" + guid, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(response => {
+                                console.log(response.json());
+                            })
+                            .then(data => {
+                                document.getElementById('backDropDiv').classList.add('hidden');
+                                document.getElementById('spinner').classList.add('hidden');
+                                window.location.href = '/user';
+                            })
+                            .catch(error => {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'There was a problem deleting your file.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
+                                });
+                            });
+                    } else {
+                        Swal.fire({
+                            title: 'Cancelled',
+                            text: 'Your imaginary file is safe :)',
+                            icon: 'error',
+                            customClass: {
+                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                            },
+                            buttonsStyling: true
+                        })
+                    }
+                });
+            }
+
             //LISTENER SUBMIT FORM ADD AND EDIT
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
@@ -662,6 +890,10 @@
                     searchEnabled: false
                 });
                 $element.data('choices', newChoicesInstance);
+            }
+
+            function openModal(){
+                document.getElementById("defaultModal").classList.remove("hidden");
             }
         });
     </script>

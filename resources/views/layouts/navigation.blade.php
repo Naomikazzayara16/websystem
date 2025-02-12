@@ -82,11 +82,11 @@
         <a href="{{ route('dashboard') }}"
             class="group-data-[sidebar=dark]:hidden group-data-[sidebar=brand]:hidden group-data-[sidebar=modern]:hidden">
             <span class="hidden group-data-[sidebar-size=sm]:block">
-                <img src="{ asset('/assets/images/logo-circle.png') }}"
+                <img src="/assets/images/logo-circle.png"
                     alt="" class="h-6 mx-auto">
             </span>
             <span class="group-data-[sidebar-size=sm]:hidden">
-                <img src="{{ asset('/assets/images/logo-dark.png') }}" alt="" class="h-6 mx-auto">
+                <img src="/assets/images/logo-dark.png" alt="" class="h-6 mx-auto">
             </span>
         </a>
         <a href="{{ route('dashboard') }}"
