@@ -72,6 +72,9 @@ RUN chmod -R 777 storage bootstrap/cache && \
 
 # Generate application key
 RUN php artisan key:generate
+RUN php artisan config:clear
+RUN php artisan cache:clear
+RUN php artsian storage:link
 RUN composer install
 
 # Expose port 80
