@@ -342,8 +342,8 @@
                 buttons: access['user']['is_create'] ? [{
                         text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
                         className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-100 border-slate-100 text-slate-800 hover:text-white hover:bg-custom-800 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
+                        init: function(api, node, config) {
+                            $(node).attr('data-modal-target', 'defaultModal');
                         }
                     },
                     {
