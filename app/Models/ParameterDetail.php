@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ParameterDetail extends Model
 {
-    use HasFactory, Uuid, SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     /**
      * The primary key associated with the table.
@@ -31,7 +31,6 @@ class ParameterDetail extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'id',
         'parameter_master_id',
         'parent_id',
         'value1',
@@ -65,5 +64,10 @@ class ParameterDetail extends Model
     public function parent()
     {
         return $this->belongsTo(ParameterDetail::class, 'parent_id', 'id');
+    }
+
+    public function parameter_master()
+    {
+        return $this->belongsTo(ParameterMaster::class, 'parameter_master_id', 'id');
     }
 }

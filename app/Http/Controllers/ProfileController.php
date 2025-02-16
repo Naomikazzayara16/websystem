@@ -30,6 +30,10 @@ class ProfileController extends Controller
         ], compact('section'));
     }
 
+    public function changePasswordView(){
+        return view('profile.partials.update-password-form');
+    }
+
     /**
      * Update the user's profile information.
      */
