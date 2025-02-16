@@ -4,9 +4,11 @@
     @push('page-css')
     <style>
         .form-input {
-            padding-left: 25px;
+            padding-left: 15px;
         }
-
+        .choices__list {
+            padding-left: 0px;
+        }
         .padding-level-1 {
             padding-left: 1rem;
             padding-right: 1rem;
@@ -37,21 +39,21 @@
 
         @media (min-width: 768px) {
             #drawerEnd {
-                width: 60%;
+                width: 45%;
             }
 
             #drawer-add {
-                width: 60%;
+                width: 45%;
             }
         }
 
         @media (min-width: 1024px) {
             #drawerEnd {
-                width: 60%;
+                width: 45%;
             }
 
             #drawer-add {
-                width: 60%;
+                width: 45%;
             }
         }
     </style>
@@ -61,25 +63,26 @@
     <div>
         <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
-                <table id="basic_tables" class="table-data display stripe group" style="width:100%">
+                <table id="basic_tables" class="table-data display display hover group">
                     <thead>
                         <tr>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="navigation_name">NAVBAR NAME</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="icon">ICON</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="url_path">URL_PATH</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">READ</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="create">CREATE</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="update">UPDATE</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="delete">DELETE</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom1">CUSTOM 1</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom2">CUSTOM 2</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom3">CUSTOM 3</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom4">CUSTOM 4</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="custom5">CUSTOM 5</th>
-                            <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
+                            <th>NO</th>
+                            <th>NAVBAR NAME</th>
+                            <th>ICON</th>
+                            <th>URL_PATH</th>
+                            <th>READ</th>
+                            <th>CREATE</th>
+                            <th>UPDATE</th>
+                            <th>DELETE</th>
+                            <th>CUSTOM 1</th>
+                            <th>CUSTOM 2</th>
+                            <th>CUSTOM 3</th>
+                            <th>CUSTOM 4</th>
+                            <th>CUSTOM 5</th>
+                            <th>ACTION</th>
                         </tr>
                     </thead>
-                    <tbody class="list form-check-all rounded-lg">
+                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
                     </tbody>
                 </table>
                 <div class="noresult" style="display: none">
@@ -92,10 +95,10 @@
         </div>
     </div>
 
-    <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+    <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Edit Navbar</h4>
-            <button id="btn-close-edit"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            <h5>Edit Navbar</h5>
+            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
         </div>
 
         <div class="h-full p-4 overflow-y-auto">
@@ -103,32 +106,32 @@
                 <form id="formEdit" action="{{ route('navbar.edit.data') }}" method="POST">
                     @csrf
                     @method('PUT')
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
-                        <div class="xl:col-span-4">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('id') }}" id="id_edit" type="hidden" name="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <input value="{{ old('name') }}" id="name_edit" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
                             <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('slug') }}" name="slug" id="slug_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
                                 <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="choices-navbar-icon-edit">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level" id="choices-navbar-level-edit">
@@ -138,18 +141,18 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <label for="parent_id" class="inline-block mb-2 text-base font-medium">Parent ID (Optional)</label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="parent_id" id="parent_id_edit" placeholder="Select Parent ID">
                             </select>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
                                 <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="is_label" class="inline-block mb-2 text-base font-medium">Is Label<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_label" id="is_label_edit">
@@ -158,7 +161,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="has_page" class="inline-block mb-2 text-base font-medium">Has Page<span class="text-red-400">*</span></label>
                                 <input type="hidden" name="has_page_edit" id="has_page_hidden_edit">
@@ -168,30 +171,30 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3" id="container-url-edit">
+                        <div class="xl:col-span-6" id="container-url-edit">
                             <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
                             <input type="hidden" name="url_path" id="url_path_hidden_edit" value="{{ old('url_path') }}">
                             <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
                         </div>
 
-                        <div class="xl:col-span-4 grid grid-cols-2 gap-4 mb-3" id="container-permission-edit">
+                        <div class="xl:col-span-6 grid grid-cols-2 gap-4" id="container-permission-edit">
                             <div class="flex flex-col gap-2">
                                 <label for="permission" class="inline-block text-base font-medium">Permission<span class="text-red-400 ">*</span></label>
                                 <div class="grid grid-cols-1 gap-2">
                                     <label for="has_create" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create_edit" name="has_create" class="form-checkbox">
+                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create_edit" name="has_create" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Create</span>
                                     </label>
                                     <label for="has_read" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read_edit" name="has_read" class="form-checkbox">
+                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read_edit" name="has_read" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Read</span>
                                     </label>
                                     <label for="has_update" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update_edit" name="has_update" class="form-checkbox">
+                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update_edit" name="has_update" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Update</span>
                                     </label>
                                     <label for="has_delete" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete_edit" name="has_delete" class="form-checkbox">
+                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete_edit" name="has_delete" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Delete</span>
                                     </label>
                                 </div>
@@ -200,40 +203,38 @@
                             <div class="flex flex-col gap-2 mt-7">
                                 <div class="grid grid-cols-1 gap-2">
                                     <label for="has_custom1" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1_edit" name="has_custom1" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1_edit" name="has_custom1" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 1</span>
                                     </label>
                                     <label for="has_custom2" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2_edit" name="has_custom2" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2_edit" name="has_custom2" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 2</span>
                                     </label>
                                     <label for="has_custom3" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3_edit" name="has_custom3" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3_edit" name="has_custom3" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 3</span>
                                     </label>
                                     <label for="has_custom4" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4_edit" name="has_custom4" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4_edit" name="has_custom4" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 4</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="xl:col-span-4 mt-7 mb-3" id="container-permission2-edit">
+                        <div class="xl:col-span-6 mt-7 mb-3" id="container-permission2-edit">
                             <div>
                                 <label for="has_custom5" class="flex items-center space-x-2">
-                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5_edit" name="has_custom5" class="form-checkbox">
+                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5_edit" name="has_custom5" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                     <span>Has Custom 5</span>
                                 </label>
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-right justify-end p-4 pb-5 ">
-                        <a href="{{ route('navbar.view.data') }}" type="button" class="mr-2 py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border-2 border-gray-800 border-solid hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                            Cancel
-                        </a>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
 
-                        <button id="buttonEdit" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -249,40 +250,40 @@
     </div>
 
 
-    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Add Navbar</h4>
-            <button id="btn-close-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            <h5>Add Navbar</h5>
+            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
         </div>
         <div class="h-full p-4 overflow-y-auto">
             <div class="card-body">
                 <form id="formAdd" action="{{ route('navbar.add.data') }}" method="POST">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
                             <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('slug') }}" name="slug" id="slug" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
                                 <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="choices-navbar-icon">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level" id="choices-navbar-level">
@@ -292,18 +293,18 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <label for="parent_id" class="inline-block mb-2 text-base font-medium">Parent ID (Optional)</label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="parent_id" id="parent_id" placeholder="Select Parent ID">
                             </select>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
                                 <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="is_label" class="inline-block mb-2 text-base font-medium">Is Label<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_label" id="is_label">
@@ -312,7 +313,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="has_page" class="inline-block mb-2 text-base font-medium">Has Page<span class="text-red-400">*</span></label>
                                 <input type="hidden" name="has_page_add" id="has_page_hidden_add">
@@ -322,30 +323,30 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-4 mb-3" id="container-url">
+                        <div class="xl:col-span-6" id="container-url">
                             <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
                             <input type="hidden" name="url_path" id="url_path_hidden" value="{{ old('has_page') }}">
                             <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
                         </div>
 
-                        <div class="xl:col-span-4 grid grid-cols-2 gap-4 mb-3" id="container-permission">
+                        <div class="xl:col-span-6 grid grid-cols-2 gap-4 mb-3" id="container-permission">
                             <div class="flex flex-col gap-2">
                                 <label for="permission" class="inline-block text-base font-medium">Permission<span class="text-red-400 ">*</span></label>
                                 <div class="grid grid-cols-1 gap-2">
                                     <label for="has_create" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create" name="has_create" class="form-checkbox">
+                                        <input value="true" {{ old('has_create') == "true" ? 'checked' : '' }} type="checkbox" id="has_create" name="has_create" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Create</span>
                                     </label>
                                     <label for="has_read" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read" name="has_read" class="form-checkbox">
+                                        <input value="true" {{ old('has_read') == "true" ? 'checked' : '' }} type="checkbox" id="has_read" name="has_read" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Read</span>
                                     </label>
                                     <label for="has_update" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update" name="has_update" class="form-checkbox">
+                                        <input value="true" {{ old('has_update') == "true" ? 'checked' : '' }} type="checkbox" id="has_update" name="has_update" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Update</span>
                                     </label>
                                     <label for="has_delete" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete" name="has_delete" class="form-checkbox">
+                                        <input value="true" {{ old('has_delete') == "true" ? 'checked' : '' }} type="checkbox" id="has_delete" name="has_delete" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Delete</span>
                                     </label>
                                 </div>
@@ -354,41 +355,39 @@
                             <div class="flex flex-col gap-2 mt-7 ">
                                 <div class="grid grid-cols-1 gap-2">
                                     <label for="has_custom1" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1" name="has_custom1" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom1') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom1" name="has_custom1" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 1</span>
                                     </label>
                                     <label for="has_custom2" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2" name="has_custom2" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom2') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom2" name="has_custom2" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 2</span>
                                     </label>
                                     <label for="has_custom3" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3" name="has_custom3" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom3') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom3" name="has_custom3" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 3</span>
                                     </label>
                                     <label for="has_custom4" class="flex items-center space-x-2">
-                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4" name="has_custom4" class="form-checkbox">
+                                        <input value="true" {{ old('has_custom4') == "true" ? 'checked' : '' }} type="checkbox" id="has_custom4" name="has_custom4" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                         <span>Has Custom 4</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="xl:col-span-4 mt-7 mb-3" id="container-permission2">
+                        <div class="xl:col-span-6 mt-7 mb-3" id="container-permission2">
                             <div>
                                 <label for="has_custom5" class="flex items-center space-x-2">
-                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5" name="has_custom5" class="form-checkbox">
+                                    <input value="true" {{ old('has_custom5') == 'true' ? 'checked' : '' }} type="checkbox" id="has_custom5" name="has_custom5" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400">
                                     <span>Has Custom 5</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-2 mt-5">
-                        <a href="{{ route('navbar.view.data') }}" type="button" class="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-2 border-gray-800 hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                            Cancel
-                        </a>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
 
-                        <button id="buttonAdd" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -403,6 +402,61 @@
         </div>
     </div>
 
+    <!-- MODAL FILTER -->
+    <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Detail</h5>
+                <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
+                    <tbody>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Name</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="name_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Navbar Text</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="navbar_text_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Slug</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="slug_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Navbar Icon</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="navbar_icon_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Navbar Level</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="navbar_level_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Parent ID</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="parent_id_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Order Number</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="order_number_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Is Label</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="is_label_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Has Page</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="has_page_view"></label></td>
+                        </tr>
+                        <tr id="Main" class="hidden">
+                            <th class="py-2 font-semibold ps-0" scope="row">Permission</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Filter End -->
 
     <!-- Content End -->
 
@@ -431,196 +485,20 @@
             var parentIDSelected = null;
             const urlParams = new URLSearchParams(window.location.search);
 
-            $('#basic_tables').DataTable({
-                destroy: true,
-                processing: true,
-                serverSide: true,
-                paging: true,
-                length: false,
-                ajax: {
-                    "url": "{{ route('navbar.get.data') }}",
-                    "type": "GET",
-                    "dataSrc": function(json) {
-                        let flatData = [];
-                        json.data.forEach(item => {
-                            flatData.push(item);
-                            if (item.sub_menu && item.sub_menu.length > 0) {
-                                item.sub_menu.forEach(subItem => {
-                                    flatData.push(subItem);
-                                });
-                            }
-                        });
+            initialDataTable(false);
 
-                        return flatData;
-                    },
-                    "data": {
+            $("#basic_tables").on('click', '.view-btn', function(e) {
+                e.preventDefault();
+                const id = $(this).data('id');
 
-                    }
-                },
-                order: [
-                    [0, 'asc']
-                ],
-                columns: [{
-                        data: 'text_sidebar',
-                        render: function(data, type, row) {
-                            let paddingClass = "";
-                            if (row.level_sidebar === 1) {
-                                paddingClass = "padding-level-1";
-                            } else if (row.level_sidebar === 2) {
-                                paddingClass = "padding-level-2";
-                            } else if (row.level_sidebar === 3) {
-                                paddingClass = "padding-level-3";
-                            } else {
-                                paddingClass = "padding-default";
-                            }
-
-                            return `<span class="${paddingClass}">${row.is_label ? `<strong>${data.toUpperCase()}</strong>` : data}</span>`;
-                        }
-                    },
-                    {
-                        data: 'icon',
-                        render: function(data, type, row) {
-                            return `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${row.icon ? row.is_label ? "" : `<i data-lucide="${row.icon}" class="items-center stroke-2 text-gray-400"> </i>` : ""}</td>`
-                        }
-                    },
-                    {
-                        data: 'url_path'
-                    },
-                    {
-                        data: 'has_read',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_create',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_update',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_update ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_delete',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_delete ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_custom1',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom1 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_custom2',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom2 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_custom3',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom3 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_custom4',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${row.has_custom4 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: 'has_custom5',
-                        render: function(data, type, row) {
-                            return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom5 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, full, meta) {
-                            let html = '';
-
-                            html += '<div class="flex gap-2">'
-                            if (access['navbar']['is_update'] == true) {
-                                html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
-                            }
-
-                            if (access['navbar']['is_update'] == true) {
-                                html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
-                            }
-
-                            html += '</div>'
-
-                            return html;
-                        },
-                        orderable: false,
-                        searchable: false
-                    },
-                ],
-                drawCallback: function() {
-                    lucide.createIcons();
-                },
-                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
-                initComplete: function() {
-                    $('.dataTables_filter label').contents().filter(function() {
-                        return this.nodeType === 3;
-                    }).remove();
-                    $('.dataTables_filter input')
-                        .wrap('<div class="relative xl:w-3/6"></div>')
-                        .attr('placeholder', 'Search for ...')
-                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
-                        .before(`
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <path d="m21 21-4.3-4.3"></path>
-                                </svg>
-                            </div>
-                        `);
-
-                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-                    $('.table-data').wrap(wrapper);
-
-                    function updateOverflow() {
-                        console.log(window.innerWidth);
-                        if (window.innerWidth >= 1024) {
-                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                        } else if (window.innerWidth >= 640) {
-                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                        }
-                    }
-                },
-                buttons: access['navbar']['is_create'] ? [{
-                    text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                    className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                    action: function(e, dt, node, config) {
-                        openDrawerAdd();
-                    }
-                }] : [],
-                displayLength: 10,
-                lengthChange: false
+                viewData(id);
             });
-
-            $('.dataTables_filter input').css({
-                'padding-left': '2.5rem',
-                'padding-right': '2.5rem',
-                'height': '2.5rem',
-                'line-height': '2.5rem'
-            });
-
             $("#basic_tables").on('click', '.edit-btn', function(e) {
                 e.preventDefault();
-
-                const drawer = document.getElementById("drawerEnd");
                 const id = $(this).data('id');
 
                 $.ajax({
-                    url: 'navbar/edit/' + id,
+                    url: 'navbar/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         console.log(response.data);
@@ -683,9 +561,8 @@
                         parentIDSelected = response.data.parent_id;
 
                         listParent(navbarLevelEdit.val(), "edit");
-                        document.getElementById('backDropDrawerMain').classList.remove('hidden');
                         document.body.classList.add("overflow-hidden");
-                        drawer.classList.remove('hidden');
+                        toggleElementState('drawerEnd', true, 0);
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -712,8 +589,14 @@
                     showCloseButton: true
                 }).then(function(result) {
                     if (result.value) {
-                        document.getElementById('backDropDiv').classList.remove('hidden');
-                        document.getElementById('spinner').classList.remove('hidden');
+                        Swal.fire({
+                            title: "Deleting...",
+                            text: "Please wait while we delete the data.",
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                        });
                         fetch("navbar/" + id, {
                                 method: 'DELETE',
                                 headers: {
@@ -760,7 +643,7 @@
                 const id = urlParams.get("edit");
 
                 $.ajax({
-                    url: 'navbar/edit/' + id,
+                    url: 'navbar/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         console.log(response.data);
@@ -823,9 +706,8 @@
                         parentIDSelected = response.data.parent_id;
 
                         listParent(navbarLevelEdit.val(), "edit");
-                        document.getElementById('backDropDrawerMain').classList.remove('hidden');
+                        toggleElementState('drawerEnd', true, 0);
                         document.body.classList.add("overflow-hidden");
-                        drawer.classList.remove('hidden');
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -852,8 +734,14 @@
                     showCloseButton: true
                 }).then(function(result) {
                     if (result.value) {
-                        document.getElementById('backDropDiv').classList.remove('hidden');
-                        document.getElementById('spinner').classList.remove('hidden');
+                        Swal.fire({
+                            title: "Deleting...",
+                            text: "Please wait while we delete the data.",
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                        });
                         fetch("navbar/" + id, {
                                 method: 'DELETE',
                                 headers: {
@@ -862,8 +750,6 @@
                                 }
                             })
                             .then(data => {
-                                document.getElementById('backDropDiv').classList.add('hidden');
-                                document.getElementById('spinner').classList.add('hidden');
                                 window.location.href = '/navbar';
                             })
                             .catch(error => {
@@ -889,6 +775,13 @@
                     }
                 });
             }
+
+            if (urlParams.has("view")) {
+                const id = urlParams.get("view");
+
+                viewData(id)
+            }
+
             //LISTENER SUBMIT FORM ADD AND EDIT
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
@@ -910,19 +803,6 @@
                 setTimeout(function() {
                     e.target.submit();
                 }, 500);
-            });
-
-            //LISTENER CLOSE DRAWER
-            $('#drawer-add').on('click', '#btn-close-add', function(e) {
-                e.preventDefault();
-
-                window.location.href = "{{ route('navbar.view.data')}}";
-            });
-
-            $('#drawerEnd').on('click', '#btn-close-edit', function(e) {
-                e.preventDefault();
-
-                window.location.href = "{{ route('navbar.view.data')}}";
             });
 
             //RENDER CHOICES LEVEL NAVBAR
@@ -992,11 +872,312 @@
             });
 
             //FUNCTION
+            function viewData(id) {
+                $('#Main').addClass('hidden');
+                $("#tabledetail tbody tr[id^='Permission']").remove();
+                $.ajax({
+                    url: 'navbar/view/' + id,
+                    method: 'GET',
+                    success: function(response) {
+                        console.log(response.data);
+                        $('#name_view').text(response.data.name);
+                        $('#navbar_text_view').text(response.data.text_sidebar);
+                        $('#slug_view').text(response.data.slug);
+                        $('#navbar_icon_view').html(`<div class="flex justify-end"><i data-lucide="${response.data.icon}" class="text-xs w-4 h-4 stroke-2 text-gray-400"></i></div>`);
+                        $('#navbar_level_view').text(response.data.level_sidebar);
+                        $('#parent_id_view').text(response.data.parent_id != null ? response.data.parent_id : '-');
+                        $('#order_number_view').text(response.data.order_number);
+                        $('#is_label_view').text(response.data.is_label == 1 ? "True" : "False");
+                        $('#has_page_view').text(response.data.has_page == 1 ? "True" : "False");
+                        lucide.createIcons();
+
+                        if (!response.data.is_label) {
+                            $("#tabledetail tbody").append(`
+                               <tr id="Permission2">
+                                    <td class="py-2 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_create" class="flex items-center space-x-2">
+                                            <input  type="checkbox" id="has_create" name="has_create" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_create ? ' checked':'') +  ` disabled>
+                                            <span>Has Create</span>
+                                        </label>
+                                    </td>
+                                    <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_read" class="flex items-center space-x-2">
+                                            <input  type="checkbox" id="has_custom1" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_custom1 ? ' checked':'') +  ` disabled>
+                                            <span>Has Custom1</span>
+                                        </label>
+                                    </td>
+                                    <td class="py-2 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_read" class="flex items-center space-x-2">
+                                            <input  type="checkbox" id="has-custom5" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom5 ? ' checked':'') +  ` disabled>
+                                            <span>Has Custom5</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr id="Permission3">
+                                    <td class="py-2 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_update" class="flex items-center space-x-2">
+                                            <input  type="checkbox" id="has_read" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_read ? ' checked':'') +  ` disabled>
+                                            <span>Has Read</span>
+                                        </label>
+                                    </td>
+                                    <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_delete" class="flex items-center space-x-2">
+                                            <input type="checkbox" id="has_custom2" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom2 ? ' checked':'') +  ` disabled>
+                                            <span>Has Custom2</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr id="Permission4">
+                                    <td class="py-2 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_update" class="flex items-center space-x-2">
+                                            <input type="checkbox" id="has_update" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_update ? ' checked':'') +  ` disabled>
+                                            <span>Has Update</span>
+                                        </label>
+                                    </td>
+                                    <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_custom3" class="flex items-center space-x-2">
+                                            <input  type="checkbox" id="has_custom3" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom3 ? ' checked':'') +  ` disabled>
+                                            <span>Has Custom3</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr id="Permission5">
+                                    <td class="py-2 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_delete" class="flex items-center space-x-2">
+                                            <input type="checkbox" id="has_delete" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_delete ? ' checked':'') +  ` disabled>
+                                            <span>Has Delete</span>
+                                        </label>
+                                    </td>
+                                    <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
+                                        <label for="has_custom4" class="flex items-center space-x-2">
+                                            <input type="checkbox" id="has_custom4" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom4 ? ' checked':'') +  ` disabled>
+                                            <span>Has Custom4</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                
+                            `);
+                            $('#Main').removeClass('hidden');
+                        }
+
+                        document.body.classList.add("overflow-hidden");
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+
+                toggleElementState('viewModal', true, 0);
+            }
+
+            function initialDataTable(isFilter) {
+                $('#basic_tables').DataTable({
+                    destroy: true,
+                    processing: true,
+                    serverSide: true,
+                    paging: true,
+                    length: false,
+                    order: [],
+                    ajax: {
+                        "url": "{{ route('navbar.get.data') }}",
+                        "type": "GET",
+                        "dataSrc": function(json) {
+                            let flatData = [];
+                            json.data.forEach(item => {
+                                flatData.push(item);
+                                if (item.sub_menu && item.sub_menu.length > 0) {
+                                    item.sub_menu.forEach(subItem => {
+                                        flatData.push(subItem);
+                                    });
+                                }
+                            });
+
+                            return flatData;
+                        },
+                        "data": {
+
+                        }
+                    },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false,
+                            className: "text-center"
+                        }, {
+                            data: 'text_sidebar',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                let paddingClass = "";
+                                if (row.level_sidebar === 1) {
+                                    paddingClass = "padding-level-1";
+                                } else if (row.level_sidebar === 2) {
+                                    paddingClass = "padding-level-2";
+                                } else if (row.level_sidebar === 3) {
+                                    paddingClass = "padding-level-3";
+                                } else {
+                                    paddingClass = "padding-default";
+                                }
+
+                                return `<span class="${paddingClass}">${row.is_label ? `<strong>${data.toUpperCase()}</strong>` : data}</span>`;
+                            }
+                        },
+                        {
+                            data: 'icon',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${row.icon ? row.is_label ? "" : `<i data-lucide="${row.icon}" class="items-center stroke-2 text-gray-400"> </i>` : ""}</td>`
+                            }
+                        },
+                        {
+                            data: 'url_path',
+                            orderable: false
+                        },
+                        {
+                            data: 'has_read',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_create',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_update',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_update ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_delete',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_delete ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_custom1',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom1 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_custom2',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom2 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_custom3',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom3 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_custom4',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${row.has_custom4 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: 'has_custom5',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom5 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                            }
+                        },
+                        {
+                            data: null,
+                            render: function(data, type, full, meta) {
+                                let html = '';
+
+                                html += '<div class="flex gap-2">'
+                                if (access['navbar']['is_read'] == true) {
+                                    html += '<a href="' + window.location.href + '?view=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
+                                }
+                                if (access['navbar']['is_update'] == true) {
+                                    html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
+                                }
+
+                                if (access['navbar']['is_update'] == true) {
+                                    html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                }
+
+                                html += '</div>'
+
+                                return html;
+                            },
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                    drawCallback: function() {
+                        lucide.createIcons();
+                    },
+                    dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                    initComplete: function() {
+                        $('.dataTables_filter label').contents().filter(function() {
+                            return this.nodeType === 3;
+                        }).remove();
+                        $('.dataTables_filter input')
+                            .wrap('<div class="relative xl:w-3/6"></div>')
+                            .attr('placeholder', 'Search for ...')
+                            .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                            .before(`
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                    </svg>
+                                </div>
+                            `);
+
+                        let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                        $('.table-data').wrap(wrapper);
+
+                        function updateOverflow() {
+                            console.log(window.innerWidth);
+                            if (window.innerWidth >= 1024) {
+                                $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                            } else if (window.innerWidth >= 640) {
+                                $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                            }
+                        }
+
+                        updateOverflow();
+                    },
+                    buttons: access['navbar']['is_create'] ? [{
+                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        }
+                    }] : [],
+                    displayLength: 10,
+                    lengthChange: false
+                });
+
+                $('.dataTables_filter input').css({
+                    'padding-left': '2.5rem',
+                    'padding-right': '2.5rem',
+                    'height': '2.5rem',
+                    'line-height': '2.5rem'
+                });
+            }
+
             function openDrawerAdd() {
-                const drawer = document.getElementById('drawer-add');
-                document.getElementById('backDropDrawerMain').classList.remove('hidden');
                 document.body.classList.add("overflow-hidden");
-                drawer.classList.remove('hidden');
+                toggleElementState('drawer-add', true, 0);
             }
 
             function renderChoicesDefault(elementChoices) {
@@ -1024,7 +1205,7 @@
                                                         ${data.active ? 'aria-selected="true"' : ''} 
                                                         ${data.disabled ? 'aria-disabled="true"' : ''}>
                                                         <div class="flex items-center">
-                                                            <i data-lucide="${data.value}" class="stroke-2 text-gray-400 mr-2"></i>
+                                                            <i data-lucide="${data.value}" class="stroke-2 text-xs w-4 h-4 text-gray-400 mr-2"></i>
                                                             <span>${data.label}</span>
                                                         </div>
                                                     </div>
@@ -1260,6 +1441,52 @@
                 $('#has_custom3').prop('checked', false);
                 $('#has_custom4').prop('checked', false);
                 $('#has_custom5').prop('checked', false);
+            }
+
+            //FOR DRAWER AND MODAL
+            function toggleElementState(elementId, show, delay) {
+                const bodyElement = document.body;
+
+                if (document.getElementById("backDropDiv")) {
+                    var backDropOverlay = document.getElementById("backDropDiv");
+                } else {
+                    var backDropOverlay = document.createElement('div');
+                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
+                    backDropOverlay.id = 'backDropDiv';
+                }
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (!show) {
+                        element.classList.add('show');
+                        backDropOverlay.classList.add('hidden');
+                        setTimeout(() => {
+                            element.classList.add("hidden");
+                        }, 350);
+                    } else {
+                        element.classList.remove("hidden");
+                        setTimeout(() => {
+                            element.classList.remove('show');
+                            backDropOverlay.classList.remove('hidden');
+                        }, delay);
+                    }
+                    bodyElement.classList.toggle('overflow-hidden', show);
+                    if (show) {
+                        openDrawerId = elementId;
+                        openModalId = elementId;
+                    } else {
+                        openDrawerId = null;
+                        openModalId = null;
+                    }
+                }
+
+                backDropOverlay?.addEventListener('click', function() {
+                    if (openDrawerId) {
+                        toggleElementState(openDrawerId, false, 0);
+                    }
+                    if (openModalId) {
+                        toggleElementState(openModalId, false, 200);
+                    }
+                });
             }
         });
     </script>

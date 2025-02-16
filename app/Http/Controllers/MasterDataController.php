@@ -22,10 +22,24 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MasterDataController extends Controller
 {
-    public function index()
+    public function indexOffice()
     {
+        return view('dashboard.masterdata.office.index');
+    }
 
-        return view('dashboard.masterdata.index');
+    public function indexDepartment()
+    {
+        return view('dashboard.masterdata.department.index');
+    }
+
+    public function indexDivision()
+    {
+        return view('dashboard.masterdata.division.index');
+    }
+
+    public function indexPosition()
+    {
+        return view('dashboard.masterdata.position.index');
     }
 
     /********************
@@ -81,7 +95,7 @@ class MasterDataController extends Controller
             'created_by' => $request->user()->guid
         ]);
 
-        return redirect()->route('masterdata.view.data')->with('success', 'created data successfully');
+        return redirect()->route('masterdata.office.view')->with('success', 'created data successfully');
     }
 
     public function uploadImage(UploadImageRequest $request)
@@ -121,7 +135,7 @@ class MasterDataController extends Controller
         $data = Office::where('guid', $request->input('guid_edit'))->first();
 
         if (!$data) {
-            return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+            return redirect()->route('masterdata.office.view')->with('errors', 'data not found');
         }
 
         $data->office_name = $request->input('office_name_edit');
@@ -140,19 +154,19 @@ class MasterDataController extends Controller
 
         $data->save();
 
-        return redirect()->route('masterdata.view.data')->with('success', 'updated data successfully');
+        return redirect()->route('masterdata.office.view')->with('success', 'updated data successfully');
     }
 
     public function deleteDataOffice($guid){
         $data = Office::where('guid', $guid)->first();
 
         if(!$data){
-            return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+            return redirect()->route('masterdata.office.view')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('masterdata.view.data')->with('success', 'deleted data successfully');
+        return redirect()->route('masterdata.office.view')->with('success', 'deleted data successfully');
     }
 
     /********************
@@ -187,7 +201,7 @@ class MasterDataController extends Controller
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('masterdata.view.data')->with('success', 'created data successfully');
+         return redirect()->route('masterdata.department.view')->with('success', 'created data successfully');
      }
  
      public function viewEditDepartment($guid)
@@ -202,7 +216,7 @@ class MasterDataController extends Controller
          $data = Department::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.view')->with('errors', 'data not found');
          }
  
          $data->department_name = $request->input('department_name_edit');
@@ -211,19 +225,19 @@ class MasterDataController extends Controller
  
          $data->save();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'updated data successfully');
+         return redirect()->route('masterdata.view')->with('success', 'updated data successfully');
      }
  
      public function deleteDataDepartment($guid){
          $data = Department::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.department.view')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'deleted data successfully');
+         return redirect()->route('masterdata.department.view')->with('success', 'deleted data successfully');
      }
 
      /********************
@@ -258,7 +272,7 @@ class MasterDataController extends Controller
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('masterdata.view.data')->with('success', 'created data successfully');
+         return redirect()->route('masterdata.division.view')->with('success', 'created data successfully');
      }
  
      public function viewEditDivision($guid)
@@ -273,7 +287,7 @@ class MasterDataController extends Controller
          $data = Division::where('guid', $request->input('guid_division'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.division.view')->with('errors', 'data not found');
          }
  
          $data->division_name = $request->input('division_name_edit');
@@ -283,19 +297,19 @@ class MasterDataController extends Controller
  
          $data->save();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'updated data successfully');
+         return redirect()->route('masterdata.division.view')->with('success', 'updated data successfully');
      }
  
      public function deleteDataDivision($guid){
          $data = Division::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.division.view')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'deleted data successfully');
+         return redirect()->route('masterdata.division.view')->with('success', 'deleted data successfully');
      }
 
      /********************
@@ -306,7 +320,8 @@ class MasterDataController extends Controller
      {
          $position = Position::select(
             'guid',
-            'position_name'
+            'position_name',
+            'description'
          )->orderBy('created_at', 'desc');
  
          $data = new DataTables;
@@ -327,10 +342,11 @@ class MasterDataController extends Controller
      {
         Position::create([
              'position_name' => $request->input('position_name'),
+             'description' => $request->input('description'),
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('masterdata.view.data')->with('success', 'created data successfully');
+         return redirect()->route('masterdata.position.view')->with('success', 'created data successfully');
      }
  
      public function viewEditPosition($guid)
@@ -345,25 +361,26 @@ class MasterDataController extends Controller
          $data = Position::where('guid', $request->input('guid_position'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.position.view')->with('errors', 'data not found');
          }
  
          $data->position_name = $request->input('position_name_edit');
+         $data->description = $request->input('description_edit');
          $data->save();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'updated data successfully');
+         return redirect()->route('masterdata.position.view')->with('success', 'updated data successfully');
      }
  
      public function deleteDataPosition($guid){
          $data = Position::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.view.data')->with('errors', 'data not found');
+             return redirect()->route('masterdata.position.view')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.view.data')->with('success', 'deleted data successfully');
+         return redirect()->route('masterdata.position.view')->with('success', 'deleted data successfully');
      }
 
      public function listDataStatusUser()

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ParameterMaster extends Model
 {
-    use HasFactory, Uuid, SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     /**
      * The primary key associated with the table.
@@ -31,7 +31,6 @@ class ParameterMaster extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'id',
         'parameter_master_name',
         'created_by',
         'updated_by',

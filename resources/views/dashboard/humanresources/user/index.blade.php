@@ -4,7 +4,10 @@
     @push('page-css')
     <style>
         .form-input {
-            padding-left: 25px;
+            padding-left: 15px;
+        }
+        .choices__list {
+            padding-left: 0px;
         }
 
         #drawerEnd {
@@ -16,22 +19,18 @@
         }
 
         @media (min-width: 768px) {
-            #drawerEnd {
-                width: 60%;
-            }
-
             #drawer-add {
-                width: 60%;
+                width: 35%;
             }
         }
 
         @media (min-width: 1024px) {
             #drawerEnd {
-                width: 60%;
+                width: 35%;
             }
 
             #drawer-add {
-                width: 60%;
+                width: 35%;
             }
         }
     </style>
@@ -41,105 +40,116 @@
     <div>
         <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
-                    <table id="basic_tables" class="table-data w-full display stripe group">
-                        <thead>
-                            <tr class="text-center">
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NO</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="name">NAME</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="department">DEPARTMENT</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="email">EMAIL</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="office">OFFICE</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="status">STATUS</th>
-                                <th class="sort px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500 ltr:text-left rtl:text-right" data-sort="action">ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody class="list form-check-all rounded-lg">
-                        </tbody>
-                    </table>
-                    <div class="noresult" style="display: none">
-                        <div class="text-center p-7">
-                            <h5 class="mb-2">Sorry! No Result Found</h5>
-                            <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                        </div>
+                <table id="basic_tables" class="table-data w-full display hover group">
+                    <thead>
+                        <tr class="text-center">
+                            <th style="width: 50px;">NO</th>
+                            <th style="width: 30%;">NAME</th>
+                            <th style="width: 20%;">DEPARTMENT</th>
+                            <th style="width: 10%;">EMAIL</th>
+                            <th style="width: 10%;">OFFICE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                    </tbody>
+                </table>
+                <div class="noresult" style="display: none">
+                    <div class="text-center p-7">
+                        <h5 class="mb-2">Sorry! No Result Found</h5>
+                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
                     </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-[1049] hidden dark:bg-zink-600">
+    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Add User</h4>
-            <button id="btn-close-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            <h5>Add User</h5>
+            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
         </div>
         <div class="h-full p-4 overflow-y-auto">
             <div class="card-body">
-                <form id="formAdd" action="{{ route('hr.user.add.data') }}" method="POST">
+                <form id="formAdd" action="{{ route('hr.user.add.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                        <div class="xl:col-span-12">
+                            <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
+                                <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
+                                <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
+                                    <input id="profile-img-file-input" name="photo_url" type="file" class="hidden profile-img-file-input">
+                                    <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
+                                        <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <div>
-                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
-                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
-                                </select>
-                            </div>
+                        <div class="xl:col-span-6">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
                         </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
+                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
+                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
+                        </div>
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
                                 <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="role_guid" id="role_guid">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
+                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
                                 <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
                                 <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="division_guid" id="division_guid">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
                                 <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="position_guid" id="position_guid">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
-                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
-                        </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
                                 <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6 mb-3">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
                                 <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-12 mb-3">
+                        <div class="xl:col-span-12">
                             <label for="generate_password" class="inline-block mb-2 text-base font-medium">Generated Password</label>
                             <div class="flex items-center">
                                 <div class="relative inline-block w-10 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
@@ -148,11 +158,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="xl:col-span-12 mb-3" id="password_manual">
+                        <div class="xl:col-span-12" id="password_manual">
                             <label for="password" class="inline-block mb-2 text-base font-medium">Password</label>
-                            <input type="password" name="password" value="{{ old('password') }}" id="password" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Password">
+                            <input type="password" name="password" value="{{ old('password') }}" id="password" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Password">
                         </div>
-                        <div class="xl:col-span-12 mb-3">
+                        <div class="xl:col-span-12">
                             <label for="is_notify_to_email" class="inline-block mb-2 text-base font-medium">Send Registration Data To Email</label>
                             <div class="flex items-center">
                                 <div class="relative inline-block w-10 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
@@ -162,12 +172,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-right justify-end p-4 pb-5 ">
-                        <a href="{{ route('hr.user.view.data') }}" type="button" class="mr-2 py-2.5 px-5 text-sm font-medium text-gray-900 bg-white rounded-lg border-2 border-gray-800 border-solid hover:bg-red-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-800 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                            Cancel
-                        </a>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
 
-                        <button id="buttonAdd" type="submit" class="flex items-center text-white btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-700 hover:border-custom-700 focus:text-white focus:bg-custom-700 focus:border-custom-700 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-700 active:border-custom-700 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -183,22 +191,51 @@
     </div>
 
     <!-- MODAL FILTER -->
-    <div id="defaultModal" modal-center class="hidden fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Modal Heading</h5>
-                <button data-modal-close="defaultModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                <h5 class="text-16">Filtering Data</h5>
+                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <h5 class="mb-3 text-16">Modal Content</h5>
-                <p class="text-slate-500 dark:text-zink-200">They all have something to say beyond the words on the page. They can come across as casual or neutral, exotic or graphic.</p>
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
+                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="name_filter" id="name_filter">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department</label>
+                            <select value="{{ old('department_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_filter" id="department_filter">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
+                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_filter" id="office_filter">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_filter" id="status_filter">
+                            </select>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-center justify-between p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Modal Footer</h5>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
+                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
     </div>
-      <!-- Modal Filter End -->                          
+    <!-- Modal Filter End -->
     <!-- Content End -->
 
     @push('page-js')
@@ -209,212 +246,39 @@
 
         $(document).ready(function() {
             var elementDepartment = document.getElementById('department_guid');
+            var elementDepartmentFilter = document.getElementById('department_filter');
             var elementDivision = document.getElementById('division_guid');
             var elementPosition = document.getElementById('position_guid');
             var elementRole = document.getElementById('role_guid');
             var elementOffice = document.getElementById('office_guid');
+            var elementOfficeFilter = document.getElementById('office_filter');
             var elementMaritalStatus = document.getElementById('marital_status');
             var elementAddresType = document.getElementById('is_main_address');
             var elementStatusType = document.getElementById('status_type_id');
             var elementStatusUser = document.getElementById('status_user_id');
+            var elementStatusFilter = document.getElementById('status_filter');
+            var elementUserFilter = document.getElementById('name_filter');
             const status_user = $('#status_user_id');
+            const status_filter = $('#status_filter');
             const department = $('#department_guid');
+            const department_filter = $('#department_filter');
             const status_type = $('#status_type_id');
             const division = $('#division_guid');
             const position = $('#position_guid');
             const role = $('#role_guid');
             const office = $('#office_guid');
+            const office_filter = $('#office_filter');
             const address = $('#is_main_address');
             const marital = $('#marital_status');
+            const name_user = $('#name_filter');
             const urlParams = new URLSearchParams(window.location.search);
+            var countFilter = 0;
 
-            $('#basic_tables').DataTable({
-                destroy: true,
-                processing: true,
-                serverSide: false,
-                paging: true,
-                length: false,
-                ajax: {
-                    "url": "{{ route('hr.user.get.data') }}",
-                    "type": "GET",
-                    "data": {}
-                },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        searchable: false,
-                        orderable: false
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row) {
-                            let html = '';
+            initialDataTable(false);
 
-                            html += '<div class="flex items-center gap-2">'
-
-                            if (data['url_photo'] != null) {
-                                html += '<div class="h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500">'
-                                html += '<img src="' + data['url_photo'] + '" alt="" class="h-10 rounded-full"></div>'
-                            } else {
-                                let inisial = data['name'].substring(0, 2);
-                                html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
-                            }
-
-                            html += '<div class="grow">'
-                            html += '<h6 class="mb-1">' + data['name'] + '</h6>'
-                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "") + '</p>'
-                            html += '</div>'
-
-                            return html;
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row) {
-                            let html = '';
-
-                            html += '<div class="grow">'
-                            html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "") + '</h6>'
-                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
-                            html += '</div>'
-
-                            return html;
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row) {
-                            let html = '';
-
-                            html += '<div class="grow">'
-                            html += '<h6 class="mb-1">' + data['email'] + '</h6>'
-                            html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "") + '</p>'
-                            html += '</div>'
-
-                            return html;
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row) {
-                            return data['office'] != null ? data['office']['office_name'] : "";
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row) {
-                            if (data['status_user']['value2'] == null) {
-                                return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                            } else {
-                                return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                            }
-                        }
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, full, meta) {
-                            let html = '';
-
-                            html += '<div class="flex gap-2">'
-                            if (access['user']['is_read'] == true) {
-                                html += '<a href="/user/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
-                            }
-
-                            if (access['user']['is_update'] == true) {
-                                html += '<a href="/user/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
-                            }
-
-                            if (access['role']['is_delete'] == true) {
-                                html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
-                            }
-
-                            html += '</div>'
-
-                            return html;
-                        },
-                        orderable: false,
-                        searchable: false
-                    },
-                ],
-                drawCallback: function() {
-                    lucide.createIcons();
-                },
-                dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f  <"#filterBtnWrapper">><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
-                buttons: access['user']['is_create'] ? [{
-                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                        className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-100 border-slate-100 text-slate-800 hover:text-white hover:bg-custom-800 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        init: function(api, node, config) {
-                            $(node).attr('data-modal-target', 'defaultModal');
-                        }
-                    },
-                    {
-                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-800 border-custom-800 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
-                        }
-                    }
-                ] : [],
-                initComplete: function() {
-                    $('.dataTables_filter label').contents().filter(function() {
-                        return this.nodeType === 3;
-                    }).remove();
-                    $('.dataTables_filter input')
-                        .wrap('<div class="relative xl:w-3/6"></div>')
-                        .attr('placeholder', 'Search for ...')
-                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
-                        .before(`
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <path d="m21 21-4.3-4.3"></path>
-                                </svg>
-                            </div>
-                        `);
-                    //PENAMBAHAN TOOLTIP    
-                    let dt = this.api();
-
-                    let btnFilter = dt.buttons().container().find(".btn-filter");
-
-                    if (btnFilter.length > 0) {
-                        tippy(btnFilter[0], {
-                            content:"Filter",
-                            theme: "light",
-                            placement: "top",
-                            arrow: true,
-                        });
-
-                    }
-                    
-                    let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-                    $('.table-data').wrap(wrapper);
-
-                    function updateOverflow() {
-                        if (window.innerWidth >= 1024) {
-                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                        } else if (window.innerWidth >= 640) {
-                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                        }
-                    }
-
-                    updateOverflow();
-                    $("#filterBtnWrapper").addClass('ml-2');
-                    $(".btn-filter").appendTo("#filterBtnWrapper");
-                    $(".btn-filter").attr('data-modal-target', 'defaultModal');
-                },
-                displayLength: 6,
-                lengthChange: false
-            });
-
-            $('.dataTables_filter input').css({
-                'padding-left': '2.5rem',
-                'padding-right': '2.5rem',
-                'height': '2.5rem',
-                'line-height': '2.5rem'
-            });
-
-            $("#filterBtnWrapper").on("click", ".btn-filter", function () {
+            $("#filterBtnWrapper").on("click", ".btn-filter", function() {
                 setTimeout(() => {
-                    document.getElementById('defaultModal').classList.remove('hidden');
+                    document.getElementById('filterModal').classList.remove('hidden');
                 }, 500);
             });
 
@@ -433,11 +297,20 @@
                         cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
                     },
                     buttonsStyling: false,
-                    showCloseButton: true
+                    showCloseButton: true,
+                    willClose: () => {
+                    }
                 }).then(function(result) {
                     if (result.value) {
-                        document.getElementById('backDropDiv').classList.remove('hidden');
-                        document.getElementById('spinner').classList.remove('hidden');
+                        Swal.fire({
+                            title: "Deleting...",
+                            text: "Please wait while we delete the data.",
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                        });
+
                         fetch("user/" + guid, {
                                 method: 'DELETE',
                                 headers: {
@@ -449,8 +322,6 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                document.getElementById('backDropDiv').classList.add('hidden');
-                                document.getElementById('spinner').classList.add('hidden');
                                 window.location.href = '/user';
                             })
                             .catch(error => {
@@ -463,16 +334,6 @@
                                     },
                                 });
                             });
-                    } else {
-                        Swal.fire({
-                            title: 'Cancelled',
-                            text: 'Your imaginary file is safe :)',
-                            icon: 'error',
-                            customClass: {
-                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                            },
-                            buttonsStyling: true
-                        })
                     }
                 });
             });
@@ -497,11 +358,19 @@
                         cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
                     },
                     buttonsStyling: false,
-                    showCloseButton: true
+                    showCloseButton: true,
+                    willClose: () => {
+                    }
                 }).then(function(result) {
                     if (result.value) {
-                        document.getElementById('backDropDiv').classList.remove('hidden');
-                        document.getElementById('spinner').classList.remove('hidden');
+                        Swal.fire({
+                            title: "Deleting...",
+                            text: "Please wait while we delete the data.",
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                        });
                         fetch("user/" + guid, {
                                 method: 'DELETE',
                                 headers: {
@@ -513,8 +382,6 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                document.getElementById('backDropDiv').classList.add('hidden');
-                                document.getElementById('spinner').classList.add('hidden');
                                 window.location.href = '/user';
                             })
                             .catch(error => {
@@ -527,16 +394,6 @@
                                     },
                                 });
                             });
-                    } else {
-                        Swal.fire({
-                            title: 'Cancelled',
-                            text: 'Your imaginary file is safe :)',
-                            icon: 'error',
-                            customClass: {
-                                confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                            },
-                            buttonsStyling: true
-                        })
                     }
                 });
             }
@@ -570,19 +427,6 @@
                 setTimeout(function() {
                     e.target.submit();
                 }, 500);
-            });
-
-            //LISTENER CLOSE DRAWER
-            $('#drawer-add').on('click', '#btn-close-add', function(e) {
-                e.preventDefault();
-
-                window.location.href = "{{ route('hr.user.view.data')}}";
-            });
-
-            $('#drawerEnd').on('click', '#btn-close-edit', function(e) {
-                e.preventDefault();
-
-                window.location.href = "{{ route('hr.user.view.data')}}";
             });
 
             //RENDER CHOICES TYPE
@@ -624,11 +468,278 @@
                 }
             });
 
+            //FILTERING
+            $(document).on('click', '#reset-filter', function(e){
+                e.preventDefault();
+                listUser();
+                listDepartment();
+                listOffice();
+                listStatusUser();
+            });
+
+            $(document).on('click', '#apply-filter', function(e){
+                if(($('#name_filter').val() != '') || ($('#department_filter').val() != '') || ($('#office_filter').val() != '') || ($('#status_filter').val() != '')){
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+                else{
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+            });
+
+            //UPLOADING IMAGE
+            document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.user-profile-image').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
 
             //FUNCTION
+            function initialDataTable(isFilter){
+                let listFilter = [];
+
+                if($('#name_filter').val()) listFilter.push($('#name_filter option:selected').text());
+                if($('#department_filter').val()) listFilter.push($('#department_filter option:selected').text());
+                if($('#office_filter').val()) listFilter.push($('#office_filter option:selected').text());
+                if($('#status_filter').val()) listFilter.push($('#status_filter option:selected').text());
+
+                $('#basic_tables').DataTable({
+                    destroy: true,
+                    processing: true,
+                    serverSide: false,
+                    paging: true,
+                    length: false,
+                    order: [],
+                    autoWidth: false,
+                    ajax: {
+                        "url": "{{ route('hr.user.get.data') }}",
+                        "type": "GET",
+                        "data": {
+                            'user': $('#name_filter').val(),
+                            'department': $('#department_filter').val(),
+                            'office': $('#office_filter').val(),
+                            'status': $('#status_filter').val(),
+                            'isFilter': isFilter
+                        },
+                        "dataSrc": function(json){
+                            countFilter = json.countFilter;
+                            
+                            if(countFilter > 0){
+                                $(".btn-filter span").find('span').text('Filter' + (isFilter ? " (" + countFilter + ")" : ""));
+                            }
+
+                            return json.data.data;
+                        }
+                    },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            className: "text-center"
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                let html = '';
+
+                                html += '<div class="flex items-center gap-2">'
+
+                                if (data['url_photo'] != null) {
+                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                     html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                } else {
+                                    let inisial = data['name'].substring(0, 2);
+                                    html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                }
+
+                                html += '<div class="grow">'
+                                html += '<h6 class="mb-1">' + data['name'] + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "") + '</p>'
+                                html += '</div>'
+
+                                return html;
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
+                                html += '</div>'
+
+                                return html;
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6 class="mb-1">' + data['email'] + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "") + '</p>'
+                                html += '</div>'
+
+                                return html;
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return data['office'] != null ? data['office']['office_name'] : "";
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                if (data['status_user']['value2'] == null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                } else {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                }
+                            }
+                        },
+                        {
+                            data: null,
+                            render: function(data, type, full, meta) {
+                                let html = '';
+
+                                html += '<div class="flex gap-2">'
+                                if (access['user']['is_read'] == true) {
+                                    html += '<a href="/user/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                }
+
+                                if (access['user']['is_update'] == true) {
+                                    html += '<a href="/user/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                }
+
+                                if (access['role']['is_delete'] == true) {
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                }
+
+                                html += '</div>'
+
+                                return html;
+                            },
+                            orderable: false,
+                            searchable: false
+                        },
+                    ],
+                    drawCallback: function() {
+                        lucide.createIcons();
+                    },
+                    dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                    buttons: access['user']['is_create'] ? [{
+                            text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-custom-500 border-custom-500 hover:text-white hover:bg-custom-500 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openModal();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-modal-target', 'filterModal');
+                            }
+
+                        },
+                        {
+                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-drawer-target', 'drawer-add');
+                            }
+                        }
+                    ] : [],
+                    initComplete: function() {
+                        $('.dataTables_filter label').contents().filter(function() {
+                            return this.nodeType === 3;
+                        }).remove();
+                        $('.dataTables_filter input')
+                            .wrap('<div class="relative xl:w-3/6"></div>')
+                            .attr('placeholder', 'Search for ...')
+                            .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                            .before(`
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                    </svg>
+                                </div>
+                            `);
+
+                        //PENAMBAHAN TOOLTIP    
+                        let dt = this.api();
+
+                        let btnFilter = dt.buttons().container().find(".btn-filter");
+
+                        if (btnFilter.length > 0) {
+                            tippy(btnFilter[0], {
+                                content: "Filter",
+                                theme: "light",
+                                placement: "top",
+                                arrow: true,
+                            });
+
+                        }
+
+                        let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                        $('.table-data').wrap(wrapper);
+
+                        function updateOverflow() {
+                            if (window.innerWidth >= 1024) {
+                                $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                            } else if (window.innerWidth >= 640) {
+                                $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                            }
+                        }
+
+                        updateOverflow();
+                        $("#filterBtnWrapper").addClass('ml-2');
+                        $(".btn-filter").appendTo("#filterBtnWrapper");
+                        
+                        if(listFilter.length > 0){
+                            $("#listFilterBtnWrapper").html(`
+                                <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 ml-2 p-2 border border-yellow-200 bg-white rounded-md">
+                                </div>
+                            `);
+
+                            listFilter.forEach(function(item) {
+                                $("#listFilterContainer").append(`
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-yellow-100 border-yellow-200 text-yellow-500 dark:bg-yellow-500/20 dark:border-yellow-500/20">
+                                        ${item}
+                                    </span>
+                                `);
+                            });
+                        }
+                    },
+                    displayLength: 7,
+                    lengthChange: false
+                });
+
+                $('.dataTables_filter input').css({
+                    'padding-left': '2.5rem',
+                    'padding-right': '2.5rem',
+                    'height': '2.5rem',
+                    'line-height': '2.5rem'
+                });
+            }
+
             function openDrawerAdd() {
-                const drawer = document.getElementById('drawer-add');
-                document.getElementById('backDropDrawerMain').classList.remove('hidden');
                 $('#password_manual').hide();
                 $('#address_type').val("Main Address");
                 listOffice();
@@ -639,7 +750,7 @@
                 listStatusUser();
                 listStatusType();
                 document.body.classList.add("overflow-hidden");
-                drawer.classList.remove('hidden');
+                toggleElementState('drawer-add', true, 0);
             }
 
             function listStatusType() {
@@ -677,14 +788,18 @@
 
             function listStatusUser() {
                 status_user.empty();
+                status_filter.empty();
 
                 $.ajax({
                     url: '/masterdata/status-user/list',
                     method: 'GET',
                     success: function(response) {
+                        status_filter.append(new Option('', '', false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
+                            const option2 = new Option(item.value1, item.id, false, false);
                             status_user.append(option);
+                            status_filter.append(option2);
                         });
 
                         // Inisialisasi ulang Choices
@@ -703,12 +818,22 @@
 
                         status_user.data('choices', newChoicesInstance);
 
-                        if (statusUserSelected) {
-                            const choicesInstance = status_user.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue(statusUserSelected.toString());
-                            }
+                        const $element2 = $(elementStatusFilter);
+                        const choicesInstance2= $element2.data('choices');
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+
+                            status_filter.removeData('choices');
                         }
+
+                        const newChoicesInstance2 = new Choices(status_filter[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Status User',
+                            removeItemButton:true
+                        });
+
+                        status_filter.data('choices', newChoicesInstance2);
+                        status_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -718,14 +843,18 @@
 
             function listDepartment() {
                 department.empty();
+                department_filter.empty();
 
                 $.ajax({
                     url: '/masterdata/department/list',
                     method: 'GET',
                     success: function(response) {
+                        department_filter.append(new Option('', '', false, false));
                         response.data.forEach(function(depart) {
                             const option = new Option(depart.department_name, depart.guid, false, false);
+                            const option2 = new Option(depart.department_name, depart.guid, false, false);
                             department.append(option);
+                            department_filter.append(option2);
                         });
 
                         // Inisialisasi ulang Choices
@@ -741,6 +870,21 @@
                         });
 
                         department.data('choices', newChoicesInstance);
+
+                        const $element2 = $(elementDepartmentFilter);
+                        const choicesInstance2 = $element2.data('choices');
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+                        }
+
+                        const newChoicesInstance2 = new Choices(department_filter[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Department',
+                            removeItemButton:true
+                        });
+
+                        department_filter.data('choices', newChoicesInstance2);
+                        department_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -783,14 +927,18 @@
 
             function listOffice() {
                 office.empty();
+                office_filter.empty();
 
                 $.ajax({
                     url: '/masterdata/office/list',
                     method: 'GET',
                     success: function(response) {
+                        office_filter.append(new Option('', '', false, false));
                         response.data.forEach(function(office1) {
                             const option = new Option(office1.office_name, office1.guid, false, false);
+                            const option2 = new Option(office1.office_name, office1.guid, false, false);
                             office.append(option);
+                            office_filter.append(option2);
                         });
 
                         // Inisialisasi ulang Choices
@@ -806,6 +954,21 @@
                         });
 
                         office.data('choices', newChoicesInstance);
+
+                        const $element2 = $(elementOfficeFilter);
+                        const choicesInstance2 = $element2.data('choices');
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+                        }
+
+                        const newChoicesInstance2 = new Choices(office_filter[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Office',
+                            removeItemButton:true
+                        });
+
+                        office_filter.data('choices', newChoicesInstance2);
+                        office_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -892,8 +1055,93 @@
                 $element.data('choices', newChoicesInstance);
             }
 
-            function openModal(){
-                document.getElementById("defaultModal").classList.remove("hidden");
+            function listUser() {
+                name_user.empty();
+
+                $.ajax({
+                    url: '/user/list',
+                    method: 'GET',
+                    success: function(response) {
+                        name_user.append(new Option('', '', false, false));
+                        response.data.forEach(function(user) {
+                            const option = new Option(user.name, user.guid, false, false);
+                            name_user.append(option);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementUserFilter);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+                        }
+
+                        const newChoicesInstance = new Choices(name_user[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select User Name',
+                            removeItemButton:true
+                        });
+
+                        name_user.data('choices', newChoicesInstance);
+                        name_user.data('choices').setChoiceByValue('');
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function openModal() {
+                listUser();
+                listDepartment();
+                listOffice();
+                listStatusUser();
+                toggleElementState('filterModal', true, 0);
+            }
+
+            //FOR DRAWER AND MODAL
+            function toggleElementState(elementId, show, delay) {
+                const bodyElement = document.body;
+
+                if (document.getElementById("backDropDiv")) {
+                    var backDropOverlay = document.getElementById("backDropDiv");
+                } else {
+                    var backDropOverlay = document.createElement('div');
+                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
+                    backDropOverlay.id = 'backDropDiv';
+                }
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (!show) {
+                        element.classList.add('show');
+                        backDropOverlay.classList.add('hidden');
+                        setTimeout(() => {
+                            element.classList.add("hidden");
+                        }, 350);
+                    } else {
+                        element.classList.remove("hidden");
+                        setTimeout(() => {
+                            element.classList.remove('show');
+                            backDropOverlay.classList.remove('hidden');
+                        }, delay);
+                    }
+                    bodyElement.classList.toggle('overflow-hidden', show);
+                    if (show) {
+                        openDrawerId = elementId;
+                        openModalId = elementId;
+                    } else {
+                        openDrawerId = null;
+                        openModalId = null;
+                    }
+                }
+
+                backDropOverlay?.addEventListener('click', function () {
+                    if (openDrawerId) {
+                        toggleElementState(openDrawerId, false, 0);
+                    }
+                    if (openModalId) {
+                        toggleElementState(openModalId, false, 200);
+                    }
+                });
             }
         });
     </script>
