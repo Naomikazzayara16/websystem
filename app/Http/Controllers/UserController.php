@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UploadFile\UploadImageRequest;
 use App\Http\Requests\User\EditUserRequest;
 use App\Http\Requests\User\FilterUserRequest;
-use App\Http\Requests\USer\InsertUserRequest;
+use App\Http\Requests\User\InsertUserRequest;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Carbon;
