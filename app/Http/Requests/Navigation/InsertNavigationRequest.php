@@ -31,7 +31,7 @@ class InsertNavigationRequest extends FormRequest
             'slug' => 'required|string|max:255',
             'is_label' => 'required',
             'navbar_level' => 'required|integer|min:1|max:3',
-            'parent_id' => 'nullable|exists:permissions,sidebar_menu_id'
+            'parent_id' => 'nullable|exists:permissions,id'
         ];
     }
 }

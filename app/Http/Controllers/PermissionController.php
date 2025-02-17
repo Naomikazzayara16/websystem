@@ -168,9 +168,9 @@ class PermissionController extends Controller
 
          $level_sidebar = $request->input('navbar_level');
 
-        if ($request->filled('parent_id')) {
+        if ($request->filled('parent_id_edit')) {
 
-            $parentSidebar = Permission::where('id', $request->input('parent_id'))->first();
+            $parentSidebar = Permission::where('id', $request->input('parent_id_edit'))->first();
 
             if ($parentSidebar) {
                 // Set level_sidebar based on parent level
@@ -197,16 +197,16 @@ class PermissionController extends Controller
         }
 
         // UPDATE DATA
-        $data->name = $request->input('name');
-        $data->text_sidebar = $request->input('navbar_text');
-        $data->icon = $request->input('icon');
+        $data->name = $request->input('name_edit');
+        $data->text_sidebar = $request->input('navbar_text_edit');
+        $data->icon = $request->input('icon_edit');
         $data->has_page = filter_var($request->input('has_page_edit'), FILTER_VALIDATE_BOOLEAN);
-        $data->is_label = filter_var($request->input('is_label'), FILTER_VALIDATE_BOOLEAN);
-        $data->url_path = $request->input('url_path');
-        $data->slug = $request->input('slug');
+        $data->is_label = filter_var($request->input('is_label_edit'), FILTER_VALIDATE_BOOLEAN);
+        $data->url_path = $request->input('url_path_edit');
+        $data->slug = $request->input('slug_edit');
         $data->level_sidebar = $level_sidebar;
-        $data->order_number = $request->input('order_number');
-        $data->parent_id = $request->input('parent_id');
+        $data->order_number = $request->input('order_number_edit');
+        $data->parent_id = $request->input('parent_id_edit');
         $data->updated_by = $request->user()->guid;
         $data->has_create = isset($request['has_create']) ? filter_var($request['has_create'], FILTER_VALIDATE_BOOLEAN) : false;
         $data->has_read = isset($request['has_read']) ? filter_var($request['has_read'], FILTER_VALIDATE_BOOLEAN) : false;

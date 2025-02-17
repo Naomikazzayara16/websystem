@@ -22,16 +22,16 @@ class EditNavigationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string',
-            'icon' => 'nullable|string|max:255',
-            'navbar_text' => 'required|string|max:255',
+            'name_edit' => 'required|string',
+            'icon_edit' => 'nullable|string|max:255',
+            'navbar_text_edit' => 'required|string|max:255',
             'has_page_edit' => 'required',
-            'order_number' => 'required|integer',
-            'url_path' => 'nullable|string|max:255',
-            'slug' => 'required|string|max:255',
-            'is_label' => 'required',
-            'navbar_level' => 'required|integer|min:1|max:3',
-            'parent_id' => 'nullable|exists:permissions,sidebar_menu_id'
+            'order_number_edit' => 'required|integer',
+            'url_path_edit' => 'nullable|string|max:255',
+            'slug_edit' => 'required|string|max:255',
+            'is_label_edit' => 'required',
+            'navbar_level_edit' => 'required|integer|min:1|max:3',
+            'parent_id_edit' => 'nullable|exists:permissions,id'
         ];
     }
 }
