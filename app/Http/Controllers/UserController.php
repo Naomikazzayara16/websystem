@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UploadFile\UploadImageRequest;
 use App\Http\Requests\User\EditUserRequest;
+use App\Http\Requests\User\FilterUserRequest;
 use App\Http\Requests\USer\InsertUserRequest;
 use App\Models\Role;
 use App\Models\User;
@@ -14,6 +15,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Str;
 use Mailjet\Client;
 use Mailjet\Resources;
+use Yajra\DataTables\Contracts\DataTable;
 
 class UserController extends Controller
 {
@@ -28,8 +30,8 @@ class UserController extends Controller
     }
 
     public function getDataTable(){
-        $user = User::with(['office', 'department', 'division', 'position'])
-        ->get();
+        $user = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])
+        ->orderBy('created_at', 'desc');
         
         $data = new DataTables;
 
@@ -39,24 +41,23 @@ class UserController extends Controller
     }
 
     public function viewEditData($guid){
-        return view('dashboard.humanresources.user.user_edit.index');
+        return view('dashboard.humanresources.user.edit');
     }
 
     public function getData($guid){
-        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position'])->first();
+        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
 
 
         return response()->json(['data' => $data]);
     }
 
     public function viewDetailData($guid){
-        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position'])->first();
+        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
 
         return view('dashboard.humanresources.user.detail', compact('guid', 'data'));
     }
 
     public function addData(InsertUserRequest $request){
-
         $password = null;
         // CHECK GENERATED PASSWORD OR NOT
         if($request->has('is_generate_password')){
@@ -140,6 +141,21 @@ class UserController extends Controller
             }
         }
 
+        //SAVE IMAGE
+        $file = $request->file('photo_url');
+        if ($file) {
+            $userImage = User::where('email', $request->input('email'))->first();
+
+            $path = 'files/personal';
+            $name = $file->hashName();
+            $file->storeAs($path, $name, 'public');
+    
+            $url = asset('storage/' .  $path . '/' . $name);
+    
+            $userImage->url_photo = $url;
+            $userImage->save();
+        }
+
         return redirect()->route('hr.user.view.data')->with('success', 'created data successfully');
     }
 
@@ -175,6 +191,18 @@ class UserController extends Controller
         $data->end_contract = $request->input('end_contract');
         $data->status_user_id = $request->input('status_user_id');
         $data->status_type_id = $request->input('status_type_id');
+
+        $file = $request->file('photo_url');
+        if ($file) {
+            $path = 'files/personal';
+            $name = $file->hashName();
+            $file->storeAs($path, $name, 'public');
+    
+            $url = asset('storage/' .  $path . '/' . $name);
+    
+            $data->url_photo = $url;
+        }
+
         $data->updated_by = Auth::user()->guid;
         $data->save();
 
@@ -186,7 +214,6 @@ class UserController extends Controller
         $user = User::where('guid', $guid)->first();
 
         $file = $request->file('file');
-        // return $request;
         if (!$file) {
             return redirect()->route('hr.user.view.detail.data')->with('errors', 'File not found');
         }
@@ -196,86 +223,56 @@ class UserController extends Controller
 
         $url = asset('storage/' .  $path . '/' . $name);
 
-        $user->photo_url = $url;
+        $user->url_photo = $url;
         $user->save();
 
         return response()->json(['data' => $user]);
     }
 
-    //FAMILY
-    public function getFamilyDataTable(){
-        $family = [];
-        
-        $data = new DataTables;
+    public function deleteData($guid){
+        $user = User::where('guid', $guid)->first();
 
-        return $data::of($family)
-                ->addIndexColumn()
-                ->make(true);
+        if (!$user) {
+            return back()->with('errors', 'Data not found');
+        }
+
+        $user->delete();
+        return redirect()->route('hr.user.view.data')->with('success', 'deleted data successfully');
     }
 
-    //SKILL
-    public function getSkillDataTable(){
-        $skill = [];
+    public function filterData(FilterUserRequest $request){
+        $isFilter = $request->input('isFilter');
+
+        $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
+
+        //COUNT FILTER DATA
+        $countFilter = 0;
+        $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
+            $query->where('guid', $request->input('user'));
+            $countFilter += 1;
+        });
         
-        $data = new DataTables;
-
-        return $data::of($skill)
-                ->addIndexColumn()
-                ->make(true);
-    }
-
-    //WORK HISTORY
-    public function getWorkHistoryDataTable(){
-        $workHistory = [];
+        $data->when($request->filled('department'), function ($query) use ($request, &$countFilter) {
+            $query->where('department_guid', $request->input('department'));
+            $countFilter += 1;
+        });
         
-        $data = new DataTables;
-
-        return $data::of($workHistory)
-                ->addIndexColumn()
-                ->make(true);
-    }
-
-    //PROJECT HISTORY
-    public function getProjectkHistoryDataTable(){
-        $projectHistory = [];
+        $data->when($request->filled('office'), function ($query) use ($request, &$countFilter) {
+            $query->where('office_guid', $request->input('office'));
+            $countFilter += 1;
+        });
         
-        $data = new DataTables;
-
-        return $data::of($projectHistory)
-                ->addIndexColumn()
-                ->make(true);
-    }
-
-    //ORGANIZATION
-    public function getOrganizationDataTable($guid){
-        $organization = [];
+        $data->when($request->filled('status'), function ($query) use ($request, &$countFilter) {
+            $query->where('status_user_id', $request->input('status'));
+            $countFilter += 1;
+        });
         
-        $data = new DataTables;
+        $data->orderBy('created_at', 'desc');
 
-        return $data::of($organization)
-                ->addIndexColumn()
-                ->make(true);
-    }
-
-    //EDUCATION
-    public function getEducationDataTable($guid){
-        $education = [];
-        
-        $data = new DataTables;
-
-        return $data::of($education)
-                ->addIndexColumn()
-                ->make(true);
-    }
-
-    //COURSE
-    public function getCourseDataTable($guid){
-        $course = [];
-        
-        $data = new DataTables;
-
-        return $data::of($course)
-                ->addIndexColumn()
-                ->make(true);
+        return response()->json([
+            'data' => DataTables::of($data)->addIndexColumn()->make(true)->getData(),
+            'isFilter' => $isFilter, 
+            'countFilter' => $countFilter, 
+        ]);
     }
 }

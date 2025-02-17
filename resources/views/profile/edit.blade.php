@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Profile | ')
+    @section('title', 'Profile')
     @push('page-css')
         <style>
 
@@ -8,11 +8,11 @@
 
     <!-- Content Start -->
     <div>
-        <div
+        <!-- <div
             class="group-data-[sidebar-size=lg]:ltr:md:ml-vertical-menu group-data-[sidebar-size=lg]:rtl:md:mr-vertical-menu group-data-[sidebar-size=md]:ltr:ml-vertical-menu-md group-data-[sidebar-size=md]:rtl:mr-vertical-menu-md group-data-[sidebar-size=sm]:ltr:ml-vertical-menu-sm group-data-[sidebar-size=sm]:rtl:mr-vertical-menu-sm pt-[calc(theme('spacing.header')_*_1)] pb-[calc(theme('spacing.header')_*_0.8)] px-4 group-data-[navbar=bordered]:pt-[calc(theme('spacing.header')_*_1.3)] group-data-[navbar=hidden]:pt-0 group-data-[layout=horizontal]:mx-auto group-data-[layout=horizontal]:max-w-screen-2xl group-data-[layout=horizontal]:px-0 group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:ltr:md:ml-auto group-data-[layout=horizontal]:group-data-[sidebar-size=lg]:rtl:md:mr-auto group-data-[layout=horizontal]:md:pt-[calc(theme('spacing.header')_*_1.6)] group-data-[layout=horizontal]:px-3 group-data-[layout=horizontal]:group-data-[navbar=hidden]:pt-[calc(theme('spacing.header')_*_0.9)]">
-            <div class="container-fluid group-data-[content=boxed]:max-w-boxed mx-auto">
+            <div class="container-fluid group-data-[content=boxed]:max-w-boxed mx-auto"> -->
 
-                <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
+                <!-- <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
                     <div class="grow">
                         <h5 class="text-16">Profile</h5>
                     </div>
@@ -25,7 +25,7 @@
                             Edit Profile
                         </li>
                     </ul>
-                </div>
+                </div> -->
 
                 @if ($errors->any())
                     <div class="p-3 mb-5 text-base text-red-500 border border-red-200 rounded-md bg-red-50">
@@ -74,57 +74,31 @@
                                 <div class="flex gap-3 mb-4">
                                     <p class="text-slate-500 dark:text-zink-200"><i data-lucide="user-circle"
                                             class="inline-block size-4 ltr:mr-1 rtl:ml-1 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500"></i>
-                                        CEO & Founder</p>
+                                            @if (!empty($user->department)) {{ $user->department->department_name }} @else - @endif</p>
                                     <p class="text-slate-500 dark:text-zink-200"><i data-lucide="map-pin"
                                             class="inline-block size-4 ltr:mr-1 rtl:ml-1 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500"></i>
-                                        Los Angeles, California</p>
+                                            @if (!empty($user->office)) {{ $user->office->office_name }} @else - @endif</p>
                                 </div>
                                 <ul
                                     class="flex flex-wrap gap-3 mt-4 text-center divide-x divide-slate-200 dark:divide-zink-500 rtl:divide-x-reverse">
                                     <li class="px-5">
-                                        <h5>1542</h5>
-                                        <p class="text-slate-500 dark:text-zink-200">Following</p>
+                                        <h5><i data-lucide="mail" class="inline-block size-4 ltr:mr-1 rtl:ml-1 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500"></i></h5>
+                                        <p class="text-slate-500 dark:text-zink-200">{{ $user->email }}</p>
                                     </li>
                                     <li class="px-5">
-                                        <h5>10.65k</h5>
-                                        <p class="text-slate-500 dark:text-zink-200">Followers</p>
+                                        <h5><i data-lucide="phone-call" class="inline-block size-4 ltr:mr-1 rtl:ml-1 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500"></i></h5>
+                                        <p class="text-slate-500 dark:text-zink-200">@if (!empty($user->phone_number)) {{ $user->phone_number }} @else - @endif</p>
                                     </li>
                                     <li class="px-5">
-                                        <h5>115+</h5>
-                                        <p class="text-slate-500 dark:text-zink-200">Products</p>
+                                        <h5>
+                                        <i id="iconStatus" 
+                                            data-lucide="{{ !empty($user->status_user->icon) ? $user->status_user->icon : 'check-circle' }}" 
+                                            class="inline-block size-4 ltr:mr-1 rtl:ml-1 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500">
+                                            </i>
+                                        </h5>
+                                        <p class="text-slate-500 dark:text-zink-200">{{ $user->status_user->value1 }}</p>
                                     </li>
                                 </ul>
-                                <p class="mt-4 text-slate-500 dark:text-zink-200">Strong leader and negotiator adept at
-                                    driving collaboration and innovation. Highly accomplished CEO & Founder with 10+
-                                    years of experience creating, launching and leading successful business ventures.
-                                    Proven ability to build relationships, drive customer loyalty and increase
-                                    profitability.</p>
-                                <div class="flex gap-2 mt-4">
-                                    <a href="#!"
-                                        class="flex items-center justify-center transition-all duration-200 ease-linear rounded size-9 text-sky-500 bg-sky-100 hover:bg-sky-200 dark:bg-sky-500/20 dark:hover:bg-sky-500/30">
-                                        <i data-lucide="facebook" class="size-4"></i>
-                                    </a>
-                                    <a href="#!"
-                                        class="flex items-center justify-center text-pink-500 transition-all duration-200 ease-linear bg-pink-100 rounded size-9 hover:bg-pink-200 dark:bg-pink-500/20 dark:hover:bg-pink-500/30">
-                                        <i data-lucide="instagram" class="size-4"></i>
-                                    </a>
-                                    <a href="#!"
-                                        class="flex items-center justify-center text-red-500 transition-all duration-200 ease-linear bg-red-100 rounded size-9 hover:bg-red-200 dark:bg-red-500/20 dark:hover:bg-red-500/30">
-                                        <i data-lucide="globe" class="size-4"></i>
-                                    </a>
-                                    <a href="#!"
-                                        class="flex items-center justify-center transition-all duration-200 ease-linear rounded text-custom-500 bg-custom-100 size-9 hover:bg-custom-200 dark:bg-custom-500/20 dark:hover:bg-custom-500/30">
-                                        <i data-lucide="linkedin" class="size-4"></i>
-                                    </a>
-                                    <a href="#!"
-                                        class="flex items-center justify-center text-pink-500 transition-all duration-200 ease-linear bg-pink-100 rounded size-9 hover:bg-pink-200 dark:bg-pink-500/20 dark:hover:bg-pink-500/30">
-                                        <i data-lucide="dribbble" class="size-4"></i>
-                                    </a>
-                                    <a href="#!"
-                                        class="flex items-center justify-center transition-all duration-200 ease-linear rounded size-9 text-slate-500 bg-slate-100 hover:bg-slate-200 dark:bg-zink-600 dark:hover:bg-zink-500">
-                                        <i data-lucide="github" class="size-4"></i>
-                                    </a>
-                                </div>
                             </div>
                             <div class="hidden lg:col-span-12 2xl:col-span-2">
                                 <div class="flex gap-2 2xl:justify-end">
@@ -174,7 +148,7 @@
                                     class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border-b border-transparent group-[.active]:text-custom-500 dark:group-[.active]:text-custom-500 group-[.active]:border-b-custom-500 hover:text-custom-500 dark:hover:text-custom-500 active:text-custom-500 dark:active:text-custom-500 -mb-[1px]">Personal
                                     Info</a>
                             </li>
-                            <li class="group @if ($section == 'change-password') active @endif">
+                            <li hidden class="group @if ($section == 'change-password') active @endif">
                                 <a href="javascript:void(0);" data-tab-toggle data-target="changePasswordTabs"
                                     class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border-b border-transparent group-[.active]:text-custom-500 dark:group-[.active]:text-custom-500 group-[.active]:border-b-custom-500 hover:text-custom-500 dark:hover:text-custom-500 active:text-custom-500 dark:active:text-custom-500 -mb-[1px]">Change
                                     Password</a>
@@ -184,21 +158,18 @@
                 </div><!--end card-->
 
                 <div class="tab-content">
-
                     @include('profile.partials.update-profile-information-form')
-
-                    @include('profile.partials.update-password-form')
-
                 </div>
-            </div>
+            <!-- </div> -->
             <!-- container-fluid -->
-        </div>
+        <!-- </div> -->
     </div>
     <!-- Content End -->
 
     @push('page-js')
         <script>
             // Toggle visibility for old password
+            lucide.createIcon();
             $('#toggleOldPassword').click(function() {
                 var passwordInput = $('#oldpasswordInput');
                 var icon = $(this).find('i');

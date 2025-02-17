@@ -199,6 +199,56 @@ class PermissionSeeder extends Seeder
                 'created_by' => null,
                 'updated_by' => null,
             ],
+            [
+                'name' => 'parameter-master',
+                "id" => 8,
+                "code" => "MENU-008",
+                'text_sidebar' => 'Parameter Master',
+                "icon" => "bookmark",
+                "has_page" => true,
+                "is_label" => false,
+                "url_path" => "/parameter-master",
+                "slug" => "parameter-master",
+                "level_sidebar" => 1,
+                "order_number" => 8,
+                "parent_id" => null,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
+                'name' => 'parameter-detail',
+                "id" => 9,
+                "code" => "MENU-009",
+                'text_sidebar' => 'Parameter Detail',
+                "icon" => "bookmark",
+                "has_page" => true,
+                "is_label" => false,
+                "url_path" => "/parameter-detail",
+                "slug" => "parameter-detail",
+                "level_sidebar" => 1,
+                "order_number" => 9,
+                "parent_id" => null,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
         ];
 
         $currentTime = Carbon::now();
@@ -211,28 +261,6 @@ class PermissionSeeder extends Seeder
                     'updated_at' => $currentTime,
                 ])
             );
-
-            // Assign permissions to Super Admin role
-            $roleSuperAdmin = Role::where('guid', '191f864a-32d3-4441-a4d7-43b7f590b538')->first();
-
-            if ($permission && $roleSuperAdmin) {
-                DB::table('role_has_permissions')->insert([
-                    'permission_id' => $permission->id,
-                    'role_guid' => $roleSuperAdmin->guid,
-                    'is_create' => true,
-                    'is_read' => true,
-                    'is_update' => true,
-                    'is_delete' => true,
-                    'is_custom1' => true,
-                    'is_custom2' => true,
-                    'is_custom3' => true,
-                    'is_custom4' => true,
-                    'is_custom5' => true,
-                ]);
-            }
-
-            $currentTime = $currentTime->addSeconds(1);
-
             // Assign permissions to Admin role
             $roleAdmin = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
 

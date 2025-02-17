@@ -100,6 +100,7 @@ class ParameterDetailSeeder extends Seeder
             ['id' => 63, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Top Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
             ['id' => 64, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Middle Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
             ['id' => 65, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'First Line Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            ['id' => 67, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Staf', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 4]
         ];
 
         foreach ($parameterDetails as $parameterDetail) {

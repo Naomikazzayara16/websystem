@@ -11,20 +11,20 @@
                     class="items-center justify-center hidden px-5 text-center h-header group-data-[layout=horizontal]:md:flex group-data-[layout=horizontal]:ltr::pl-0 group-data-[layout=horizontal]:rtl:pr-0">
                     <a href="{{ route('dashboard') }}">
                         <span class="hidden">
-                            <img src="{{ asset('./assets/images/logo-circle.png')}}"
+                            <img src="/assets/images/logo-circle.png"
                                 alt="" class="h-6 mx-auto">
                         </span>
                         <span class="group-data-[topbar=dark]:hidden group-data-[topbar=brand]:hidden">
-                            <img src="{{ asset('./assets/images/logo-dark.png')}}" alt="" class="h-6 mx-auto">
+                            <img src="/assets/images/logo-dark.png" alt="" class="h-6 mx-auto">
                         </span>
                     </a>
                     <a href="{{ route('dashboard') }}" class="hidden group-data-[topbar=dark]:block group-data-[topbar=brand]:block">
                         <span class="group-data-[topbar=dark]:hidden group-data-[topbar=brand]:hidden">
-                            <img src="{{ asset('./assets/images/logo-circle.png')}}"
+                            <img src="/assets/images/logo-circle.png"
                                 alt="" class="h-6 mx-auto">
                         </span>
                         <span class="group-data-[topbar=dark]:block group-data-[topbar=brand]:block">
-                            <img src="{{ asset('./assets/images/logo-light.png')}}" alt="" class="h-6 mx-auto">
+                            <img src="/assets/images/logo-light.png" alt="" class="h-6 mx-auto">
                         </span>
                     </a>
                 </div>
@@ -217,8 +217,6 @@
                         </button>
                         <div class="absolute z-50 hidden p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[14rem] dark:bg-zink-600"
                             aria-labelledby="dropdownMenuButton">
-                            <h6 class="mb-2 text-sm font-normal text-slate-500 dark:text-zink-300">Welcome to W. System
-                            </h6>
                             <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
                                     <div class="rounded bg-slate-100 dark:bg-zink-500">
@@ -226,8 +224,6 @@
                                 @else {{ asset('./assets/images/avatar-6.png') }} @endif"
                                             alt="" class="w-12 h-12 rounded object-cover object-center">
                                     </div>
-                                    <span
-                                        class="-top-1 ltr:-right-1 rtl:-left-1 absolute w-2.5 h-2.5 bg-green-400 border-2 border-white rounded-full dark:border-zink-600"></span>
                                 </div>
                                 <div>
                                     <h6 class="mb-1 text-15">{{ auth()->user()->name }}</h6>
@@ -242,14 +238,14 @@
                                 </li>
                                 <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500"
-                                        href="{{ route('profile.edit.view', ['section' => 'change-password']) }}"><i data-lucide="key"
+                                        href="{{ route('profile.change-password.view') }}"><i data-lucide="key"
                                             class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i> Change Password</a>
                                 </li>
                                 <li class="pt-2 mt-2 border-t border-slate-200 dark:border-zink-500">
                                     <a href="{{ route('logout') }}"
                                         onclick="event.preventDefault();
                                                     document.getElementById('logout-form').submit();"
-                                        class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500">
+                                        class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-red-400 dropdown-item hover:text-red-600 focus:text-red-600 dark:text-zink-200 dark:hover:text-red-600 dark:focus:text-red-600">
                                         <i data-lucide="log-out" class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i>
                                         <span class="align-middle">Sign Out</span>
                                         <form id="logout-form" action="{{ route('logout') }}" method="POST"

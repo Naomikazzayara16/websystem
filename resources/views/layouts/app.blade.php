@@ -5,7 +5,7 @@ return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}
 }
 
 function formatSegment($text) {
-return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
+return ucwords(str_replace('-', ' ', $text));
 }
 @endphp
 <!-- END -->
@@ -27,11 +27,6 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
 
     <!-- Layout config Js -->
     <script src="{{ asset('./assets/js/layout.js') }}"></script>
-
-    <!-- Icons CSS -->
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/fontawesome.css') }}" />
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/tabler-icons.css') }}" />
-    <link rel="stylesheet" href="{{ asset('./assets/libs/fonts/flag-icons.css') }}" />
 
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="{{ asset('./assets/css/tailwind2.css') }}">
@@ -58,39 +53,40 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
                     <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
                         <div class="grow">
                             <h5>@yield('title')</h5>
-                        </div>
-                        <ul class="flex items-center gap-2 text-sm font-normal shrink-0">
-                            <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
-                                <a href="#!" class="text-slate-400 dark:text-zink-200">Dashboard</a>
-                            </li>
-                            @foreach(Request::segments() as $segment)
-                            @php
-                            $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
-                                @endphp
-
-                                @if (isGuid($segment))
-                                @if (!$loop->last && !isGuid($nextSegment))
-                                <li class="breadcrumb-item active" aria-current="page">{{ formatSegment($nextSegment) }}</li>
-                                @endif
-                                @break
-                                @elseif($loop->last || isGuid($nextSegment))
-                                <li class="text-slate-700 dark:text-zink-100">{{ formatSegment($segment) }}</li>
-                                @else
-                                <li class="text-slate-700 dark:text-zink-100">
-                                    <a href="{{ url(implode('/', array_slice(Request::segments(), 0, $loop->iteration))) }}">
-                                        {{ formatSegment($segment) }}
-                                    </a>
+                            <ul class="flex items-center gap-2 text-sm font-normal shrink-0 mt-2">
+                                <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
+                                    <a href="#!" class="text-slate-400 dark:text-zink-200">Dashboard</a>
                                 </li>
-                                @endif
-                                @endforeach
-                        </ul>
+                                @foreach(Request::segments() as $segment)
+                                @php
+                                $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
+                                    @endphp
+
+                                    @if (isGuid($segment))
+                                    @if (!$loop->last && !isGuid($nextSegment))
+                                    <li class="breadcrumb-item active" aria-current="page">{{ formatSegment($nextSegment) }}</li>
+                                    @endif
+                                    @break
+                                    @elseif($loop->last || isGuid($nextSegment))
+                                    <li class="text-slate-700 dark:text-zink-100">{{ formatSegment($segment) }}</li>
+                                    @else
+                                    <li class="text-slate-700 dark:text-zink-100">
+                                        <a href="{{ url(implode('/', array_slice(Request::segments(), 0, $loop->iteration))) }}">
+                                            {{ formatSegment($segment) }}
+                                        </a>
+                                    </li>
+                                    @endif
+                                    @endforeach
+                            </ul>
+                        </div>
+                        @yield('title-right')
                     </div>
                     <!-- END -->
                     <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDrawerMain"></div>
                     {{ $slot }}
 
                     @include('layouts.footer')
-                    <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div>
+                    <!-- <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div> -->
                     <div id="spinner" class="hidden z-[1049] fixed inset-0 flex items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
                         <div class="inline-block border-2 border-custom-800 rounded-full size-12 animate-spin border-l-transparent"></div>
                     </div>
@@ -371,6 +367,7 @@ return str_replace(' ', '-', ucwords(str_replace('-', ' ', $text)));
     <script src="{{ asset('./assets/libs/simplebar/simplebar.min.js') }}"></script>
     <script src="{{ asset('./assets/libs/prismjs/prism.js') }}"></script>
     <script src="{{ asset('./assets/libs/lucide/umd/lucide.js') }}"></script>
+    <script src="{{ asset('assets/libs/flatpickr/flatpickr.min.js') }}"></script>
     <script src="{{ asset('./assets/js/tailwick.bundle.js') }}"></script>
 
     <!-- Core JS End -->
