@@ -154,7 +154,9 @@
                     var formattedDate = birthDate.toLocaleDateString('id-ID');
                     $('#birth').text(response.data.birth_place != null ? (response.data.birth_place + ", " + formattedDate) : formattedDate);
 
-                    $('.user-profile-image').attr('src', response.data.url_photo);
+                    if(response.data.url_photo != null){
+                        $('.user-profile-image').attr('src', response.data.url_photo);
+                    }
 
                     $('#iconStatus').attr('data-lucide', response.data.icon != null ? response.data.icon : 'check-circle');
                     lucide.createIcons();
@@ -162,7 +164,7 @@
                     $('#nik').text(response.data.nik != null ? response.data.nik : "-");
 
                     $('#labelStatus').text(response.data.status_user.value1);
-                    $('#gender').text(response.data.gender);
+                    $('#gender').text(response.data.gender != null ? response.data.gender.charAt(0).toUpperCase() + response.data.gender.slice(1) : "-");
 
                     $('#bank').text(response.data.bank_account != null ? response.data.account_number != null ? (response.data.bank_account + " / " + response.data.account_number) : response.data.bank_account : response.data.account_number != null ? response.data.account_number : "-");
                     

@@ -208,15 +208,15 @@ class PermissionController extends Controller
         $data->order_number = $request->input('order_number_edit');
         $data->parent_id = $request->input('parent_id_edit');
         $data->updated_by = $request->user()->guid;
-        $data->has_create = isset($request['has_create']) ? filter_var($request['has_create'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_read = isset($request['has_read']) ? filter_var($request['has_read'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_update = isset($request['has_update']) ? filter_var($request['has_update'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_delete = isset($request['has_delete']) ? filter_var($request['has_delete'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_custom1 = isset($request['has_custom1']) ? filter_var($request['has_custom1'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_custom2 = isset($request['has_custom2']) ? filter_var($request['has_custom2'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_custom3 = isset($request['has_custom3']) ? filter_var($request['has_custom3'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_custom4 = isset($request['has_custom4']) ? filter_var($request['has_custom4'], FILTER_VALIDATE_BOOLEAN) : false;
-        $data->has_custom5 = isset($request['has_custom5']) ? filter_var($request['has_custom5'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_create = isset($request['has_create_edit']) ? filter_var($request['has_create_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_read = isset($request['has_read_edit']) ? filter_var($request['has_read_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_update = isset($request['has_update_edit']) ? filter_var($request['has_update_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_delete = isset($request['has_delete_edit']) ? filter_var($request['has_delete_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_custom1 = isset($request['has_custom1_edit']) ? filter_var($request['has_custom1_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_custom2 = isset($request['has_custom2_edit']) ? filter_var($request['has_custom2_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_custom3 = isset($request['has_custom3_edit']) ? filter_var($request['has_custom3_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_custom4 = isset($request['has_custom4_edit']) ? filter_var($request['has_custom4_edit'], FILTER_VALIDATE_BOOLEAN) : false;
+        $data->has_custom5 = isset($request['has_custom5_edit']) ? filter_var($request['has_custom5_edit'], FILTER_VALIDATE_BOOLEAN) : false;
         $data->save();
 
         return redirect()->route('navbar.view.data')->with('success', 'updated data successfully');
