@@ -97,6 +97,7 @@ class UserController extends Controller
                 'password' => Hash::make($password),
                 'status_type_id' => $request->input('status_type_id'),
                 'status_user_id' => $request->input('status_user_id'),
+                'phone_number' => $request->input('phone'),
                 'created_by' => Auth::user()->guid
             ]);
 

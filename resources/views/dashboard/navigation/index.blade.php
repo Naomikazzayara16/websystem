@@ -1138,7 +1138,7 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
@@ -1182,10 +1182,13 @@
                 });
 
                 $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
-                    'height': '2.5rem',
-                    'line-height': '2.5rem'
                 });
             }
 
@@ -1239,10 +1242,12 @@
                     },
                 });
 
-                setTimeout(() => {
-                    const iconsInChoices = elementChoices.closest('.choices').querySelectorAll('[data-lucide]');
-                    lucide.createIcons(iconsInChoices);
-                }, 0);
+                elementChoices.addEventListener('change', function() {
+                    setTimeout(() => {
+                        const iconsInChoices = elementChoices.closest('.choices').querySelectorAll('[data-lucide]');
+                        lucide.createIcons(iconsInChoices);
+                    }, 0);
+                });
             }
 
             function listParent(level, tipe) {

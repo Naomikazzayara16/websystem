@@ -47,191 +47,186 @@
     @endpush
 
     <!-- CONTENT START-->
-    <div>
-        <div>
-            <ul class="flex flex-wrap w-full text-sm font-medium text-center border-b border-slate-200 dark:border-zink-500 nav-tabs">
-                <li class="group" id="office-tab">
-                    <a href="/masterdata/office" data-tab-toggle data-target="office" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border border-transparent border-t-2 group-[.active]:text-custom-500 group-[.active]:border-slate-200 dark:group-[.active]:border-zink-500 group-[.active]:border-t-custom-500 dark:group-[.active]:border-t-custom-500 group-[.active]:border-b-white dark:group-[.active]:border-b-zink-700 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 -mb-[1px]"><i data-lucide="building" class="inline-block mr-1 size-4"></i> <span class="align-middle">Office</span></a>
-                </li>
-                <li class="group" id="department-tab">
-                    <a href="/masterdata/department" data-tab-toggle data-target="department" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border border-transparent border-t-2 group-[.active]:text-custom-500 group-[.active]:border-slate-200 dark:group-[.active]:border-zink-500 group-[.active]:border-t-custom-500 dark:group-[.active]:border-t-custom-500 group-[.active]:border-b-white dark:group-[.active]:border-b-zink-700 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 -mb-[1px]"><i data-lucide="bar-chart4" class="inline-block mr-1 size-4"></i> <span class="align-middle">Department</span></a>
-                </li>
-                <li class="group active" id="division-tab">
-                    <a href="/masterdata/division" data-tab-toggle data-target="division" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border border-transparent border-t-2 group-[.active]:text-custom-500 group-[.active]:border-slate-200 dark:group-[.active]:border-zink-500 group-[.active]:border-t-custom-500 dark:group-[.active]:border-t-custom-500 group-[.active]:border-b-white dark:group-[.active]:border-b-zink-700 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 -mb-[1px]"><i data-lucide="bar-chart-horizontal" class="inline-block mr-1 size-4"></i> <span class="align-middle">Division</span></a>
-                </li>
-                <li class="group" id="position-tab">
-                    <a href="/masterdata/position" data-tab-toggle data-target="position" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-t-md text-slate-500 dark:text-zink-200 border border-transparent border-t-2 group-[.active]:text-custom-500 group-[.active]:border-slate-200 dark:group-[.active]:border-zink-500 group-[.active]:border-t-custom-500 dark:group-[.active]:border-t-custom-500 group-[.active]:border-b-white dark:group-[.active]:border-b-zink-700 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 -mb-[1px]"><i data-lucide="bar-chart4" class="inline-block mr-1 size-4"></i> <span class="align-middle">Position</span></a>
-                </li>
-            </ul>
-
-            <div class="mt-5 tab-content">
-                <div class="block tab-pane" id="division">
-                    <div class="card lg:w-1/2">
-                        <div class="card-body">
-                            <table id="division_tables" class="table-data display hover group" style="width:100%">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 50px;">NO</th>
-                                        <th style="width: 25px;">NAME</th>
-                                        <th style="width: 25%;">DEPARTMENT NAME</th>
-                                        <th style="width: 25%;">HEAD DIVISION</th>
-                                        <th style="width: 25%;">DESCRIPTION</th>
-                                        <th style="width: 15px;">ACTION</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
-                            </table>
+    <div class="grid grid-cols-12 xl:flex-row gap-x-5">
+        <div class="col-span-12 lg:col-span-3 2xl:col-span-2 shrink-0 card">
+            <div class="card-body">
+                <ul>
+                    <li id="office-tab">
+                        <a href="/masterdata/office" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="building" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Office</span></a>
+                    </li>
+                    <li class="group" id="department-tab">
+                        <a href="/masterdata/department" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart4" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Department</span></a>
+                    </li>
+                    <li class="group" id="division-tab">
+                        <a href="/masterdata/division" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart-horizontal" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Division</span></a>
+                    </li>
+                    <li class="group" id="position-tab">
+                        <a href="/masterdata/position" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart4" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Position</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-span-12 lg:col-span-9 2xl:col-span-10 grow card">
+            <div class="card-body">
+                <table id="division_tables" class="table-data display hover group" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">NO</th>
+                            <th style="width: 25px;">NAME</th>
+                            <th style="width: 25%;">DEPARTMENT NAME</th>
+                            <th style="width: 25%;">HEAD DIVISION</th>
+                            <th style="width: 25%;">DESCRIPTION</th>
+                            <th style="width: 15px;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="drawer-edit-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Edit Division</h4>
+            <button data-drawer-close="drawer-edit-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formEdit3" action="{{ route('masterdata.division.edit.data') }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="division_name_edit" class="inline-block mb-2 text-base font-medium">Division Name <span class="text-red-400 ">*</span></label>
+                                <input id="guid_division" type="hidden" name="guid_division" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('division_name_edit') }}" id="division_name_edit" type="text" name="division_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Division name">
+                            </div>
                         </div>
-                    </div>
-
-                    <div id="drawer-edit-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-                        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-                            <h4>Edit Division</h4>
-                            <button data-drawer-close="drawer-edit-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="department_guid_edit" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid_edit" id="department_guid_edit">
+                                </select>
+                            </div>
                         </div>
-                        <div class="h-full p-4 overflow-y-auto">
-                            <div class="card-body">
-                                <form id="formEdit3" action="{{ route('masterdata.division.edit.data') }}" method="POST">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="division_name_edit" class="inline-block mb-2 text-base font-medium">Division Name <span class="text-red-400 ">*</span></label>
-                                                <input id="guid_division" type="hidden" name="guid_division" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                                <input value="{{ old('division_name_edit') }}" id="division_name_edit" type="text" name="division_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Division name">
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="department_guid_edit" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
-                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid_edit" id="department_guid_edit">
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="head_division_guid_edit" class="inline-block mb-2 text-base font-medium">Head Division<span class="text-red-400">*</span></label>
-                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid_edit" id="head_division_guid_edit">
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-right justify-end gap-2 mt-4">
-                                        <button type="reset" id="close-drawer" data-drawer-close="drawer-edit-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
-
-                                        <button id="buttonEdit3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                            <div id="loadingUpdate3" class="hidden">
-                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                </svg>
-                                            </div>
-                                            Submit
-                                        </button>
-                                    </div>
-                                </form>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="head_division_guid_edit" class="inline-block mb-2 text-base font-medium">Head Division<span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid_edit" id="head_division_guid_edit">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
 
-                    <div id="drawer-add-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-                        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-                            <h4>Add Division</h4>
-                            <button data-drawer-close="drawer-add-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-edit-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+
+                        <button id="buttonEdit3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingUpdate3" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="drawer-add-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
+        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+            <h4>Add Division</h4>
+            <button data-drawer-close="drawer-add-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+        </div>
+        <div class="h-full p-4 overflow-y-auto">
+            <div class="card-body">
+                <form id="formAdd3" action="{{ route('masterdata.division.add.data') }}" method="POST">
+                    @csrf
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="division_name" class="inline-block mb-2 text-base font-medium">Division Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('division_name') }}" id="division_name" type="text" name="division_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Division name">
+                            </div>
                         </div>
-                        <div class="h-full p-4 overflow-y-auto">
-                            <div class="card-body">
-                                <form id="formAdd3" action="{{ route('masterdata.division.add.data') }}" method="POST">
-                                    @csrf
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="division_name" class="inline-block mb-2 text-base font-medium">Division Name <span class="text-red-400 ">*</span></label>
-                                                <input value="{{ old('division_name') }}" id="division_name" type="text" name="division_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Division name">
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
-                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="head_division_guid" class="inline-block mb-2 text-base font-medium">Head Division</label>
-                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid" id="head_division_guid">
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
-                                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-right justify-end gap-2 mt-4">
-                                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
-
-                                        <button id="buttonAdd3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                            <div id="loadingAdd3" class="hidden">
-                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                </svg>
-                                            </div>
-                                            Submit
-                                        </button>
-                                    </div>
-                                </form>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="head_division_guid" class="inline-block mb-2 text-base font-medium">Head Division</label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid" id="head_division_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
-                    <!-- MODAL VIEW -->
-                        <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-                            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                                    <h5 class="text-16">Detail</h5>
-                                    <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-                                </div>
-                                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                                    <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                                        <tbody>
-                                            <tr>
-                                                <th class="py-2 font-semibold ps-0" scope="row">Division Name</th>
-                                                <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="division_name_view"></label></td>
-                                            </tr>
-                                            <tr>
-                                                <th class="py-2 font-semibold ps-0" scope="row">Department Name</th>
-                                                <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="department_name_view"></label></td>
-                                            </tr>
-                                            <tr>
-                                                <th class="py-2 font-semibold ps-0" scope="row">Head Division</th>
-                                                <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="head_division_view"></label></td>
-                                            </tr>
-                                            <tr>
-                                                <th class="py-2 font-semibold ps-0" scope="row">Description</th>
-                                                <td colspan="2" class="py-2 ps-4 text-right text-slate-500 dark:text-zink-200 align-top">
-                                                    <label id="description_view"></label>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+
+                        <button id="buttonAdd3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingAdd3" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
                             </div>
-                        </div>
-                        <!-- MODAL FILTER -->
-                </div>
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL VIEW -->
+    <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Detail</h5>
+                <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
+                    <tbody>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Division Name</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="division_name_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Department Name</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="department_name_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Head Division</th>
+                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="head_division_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Description</th>
+                            <td colspan="2" class="py-2 ps-4 text-right text-slate-500 dark:text-zink-200 align-top">
+                                <label id="description_view"></label>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -274,7 +269,7 @@
                     success: function(response) {
                         $('#division_name_edit').val(response.data.division_name);
                         $('#guid_division').val(guid);
-                        $('#description_edit3').val(response.data.description);
+                        $('#description_edit').val(response.data.description);
 
                         headDivisionSelected = response.data.user != null ? response.data.user.guid : "";
                         departmentSelected = response.data.department_guid;
@@ -359,7 +354,7 @@
                     success: function(response) {
                         $('#division_name_edit').val(response.data.division_name);
                         $('#guid_division').val(guid);
-                        $('#description_edit3').val(response.data.description);
+                        $('#description_edit').val(response.data.description);
 
                         headDivisionSelected = response.data.user != null ? response.data.user.guid : "";
                         departmentSelected = response.data.department_guid;
@@ -367,7 +362,7 @@
                         listUser("edit");
 
                         document.body.classList.add("overflow-hidden");
-                        toggleElementState('drawer-edit-division', treu, 0);
+                        toggleElementState('drawer-edit-division', true, 0);
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -470,7 +465,7 @@
                 toggleElementState('drawer-add-division', true, 0);
             }
 
-            function initialDataTable(isFilter){
+            function initialDataTable(isFilter) {
                 $('#division_tables').DataTable({
                     destroy: true,
                     processing: true,
@@ -544,7 +539,7 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
@@ -586,10 +581,13 @@
                 });
 
                 $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
-                    'height': '2.5rem',
-                    'line-height': '2.5rem'
                 });
             }
 

@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'User Edit')
     @section('title-right')
-        <a href="/user"><i data-lucide="arrow-right" class="font-bold ri-5x text-red-400 hover:text-red-600 dark:text-zink-200 fill-red-100 dark:fill-zink-500"></i></a>
+        <a href="/user" class="flex items-center text-red-400 hover:text-red-600 dark:text-zink-200 text-[16px]"><span>Back</span><span><i data-lucide="arrow-right" class="ml-2 fill-red-100 dark:fill-zink-500"></i></span></a>
     @endsection
 
     @push('page-css')
@@ -344,7 +344,9 @@
                     url: '/user/' + guid,
                     method: 'GET',
                     success: function(response) {
-                        $('.user-profile-image').attr('src', response.data.url_photo);
+                        if(response.data.url_photo != null){
+                            $('.user-profile-image').attr('src', response.data.url_photo);
+                        }
                         $('#name').val(response.data.name);
                         $('#guid').val(response.data.guid);
                         $('#place_birth').val(response.data.place_birth);
