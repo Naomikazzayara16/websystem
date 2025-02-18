@@ -36,6 +36,7 @@ class ParameterDetail extends Model
         'value1',
         'value2',
         'value3',
+        'icon',
         'description',
         'order_number'
     ];

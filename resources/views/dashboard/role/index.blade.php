@@ -633,7 +633,7 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between p-2"l<"flex justify-start"f><"flex justify-end p-2"B>>t<"flex justify-between items-center p-2"ip>>',
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['role']['is_create'] ? [{
                         text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
                         className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
@@ -680,10 +680,13 @@
                 });
 
                 $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
-                    'height': '2.5rem',
-                    'line-height': '2.5rem'
                 });
             }
 

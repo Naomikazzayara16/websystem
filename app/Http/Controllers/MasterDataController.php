@@ -216,7 +216,7 @@ class MasterDataController extends Controller
          $data = Department::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.view')->with('errors', 'data not found');
+             return redirect()->route('masterdata.department.view')->with('errors', 'data not found');
          }
  
          $data->department_name = $request->input('department_name_edit');
@@ -225,7 +225,7 @@ class MasterDataController extends Controller
  
          $data->save();
  
-         return redirect()->route('masterdata.view')->with('success', 'updated data successfully');
+         return redirect()->route('masterdata.department.view')->with('success', 'updated data successfully');
      }
  
      public function deleteDataDepartment($guid){
