@@ -22,7 +22,8 @@ class InsertDepartmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'department_name' => 'string|required'
+            'department_name' => 'required',
+            'code' => 'required | unique:departments,code'
         ];
     }
 }

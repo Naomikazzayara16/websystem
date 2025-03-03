@@ -38,7 +38,8 @@ class ParameterDetail extends Model
         'value3',
         'icon',
         'description',
-        'order_number'
+        'order_number',
+        'is_default'
     ];
 
     /**

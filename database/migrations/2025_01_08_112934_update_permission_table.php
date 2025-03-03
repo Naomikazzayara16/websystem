@@ -50,6 +50,8 @@ return new class extends Migration
         });
 
         Schema::table('roles', function(Blueprint $table){
+            $table->string('created_by')->nullable()->after('guard_name');
+            $table->string('updated_by')->nullable()->after('created_by');
             $table->softDeletes();
         });
     }

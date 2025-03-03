@@ -22,7 +22,8 @@ class EditDivisionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'division_name_edit' => 'required|string',
+            'code_edit' => 'required',
+            'division_name_edit' => 'required',
             'department_guid_edit' => 'required'
         ];
     }

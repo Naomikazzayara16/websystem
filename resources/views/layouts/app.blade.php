@@ -1,12 +1,17 @@
 <!-- Menghilangkan Guid di breadcrumb -->
 @php
-function isGuid($segment) {
-return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/', $segment);
-}
+    function isGuid($segment) {
+        return preg_match('/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/', $segment);
+    }
 
-function formatSegment($text) {
-return ucwords(str_replace('-', ' ', $text));
-}
+    function formatSegment($text) {
+        return ucwords(str_replace('-', ' ', $text));
+    }
+
+    $errors = session('errors');
+
+    $errorData = $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->toArray() : [];
+
 @endphp
 <!-- END -->
 
@@ -391,41 +396,41 @@ return ucwords(str_replace('-', ' ', $text));
 
     <script>
         const sessionMessages = {
-            success: "{{ session('success', '') }}",
+            success: "{{ session('success') }}",
             error: "{{ session('errors', '') }}"
         };
 
         if (sessionMessages.success) {
             document.getElementById('backDropDiv').classList.add('hidden');
             document.getElementById('spinner').classList.add('hidden');
-            showToast('success', sessionMessages.success);
+            showToast('success', `<p>${sessionMessages.success}</p>`);
         }
-        if (sessionMessages.error) {
+        else if(sessionMessages.error){
+            var error = @json($errorData);
+            let messageParagraphs = '';
+
+            Object.values(error).forEach(errorArray => {
+                if (Array.isArray(errorArray)) {
+                    messageParagraphs += errorArray.map(msg => `<p>${msg}</p>`).join('');
+                }
+            });
+
             document.getElementById('backDropDiv').classList.add('hidden');
             document.getElementById('spinner').classList.add('hidden');
-            showToast('error', sessionMessages.error);
+            showToast('error', messageParagraphs);
         }
 
         function showToast(type, message) {
-            let messageParagraphs = '';
-
-            if (Array.isArray(message)) {
-                message.forEach(msg => {
-                    messageParagraphs += `<p>${msg}</p>`;
-                });
-            } else {
-                messageParagraphs = `<p>${message}</p>`;
-            }
 
             Toastify({
-                text: messageParagraphs,
+                text: message,
                 duration: 4000,
                 gravity: "bottom",
                 position: "right",
-                backgroundColor: type === 'success' ? "green" : "red",
                 close: true,
                 escapeMarkup: false,
                 style: {
+                    background: type === 'success' ? "green" : "red",
                     width: "300px",
                     maxWidth: "90%",
                     borderRadius: "8px",

@@ -18,13 +18,15 @@ return new class extends Migration
             $table->string('code')->nullable();
             $table->string('icon')->nullable();
             $table->string('value1');
-            $table->string('value2')->nullable()->default(null);
-            $table->string('value3')->nullable()->default(null);
+            $table->string('value2')->nullable();
+            $table->string('value3')->nullable();
             $table->text('description')->nullable();
             $table->integer('order_number');
+            $table->boolean('is_default')->default(false);
             $table->string('created_by')->nullable();
-            $table->string('update_by')->nullable();
+            $table->string('updated_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('parent_id')->references('id')->on('parameter_details')->onDelete('cascade');
             $table->foreign('parameter_master_id')->references('id')->on('parameter_masters')->onDelete('cascade');

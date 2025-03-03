@@ -4,23 +4,27 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ParameterMaster\EditParameterMasterRequest;
 use App\Http\Requests\ParameterMaster\InsertParameterMasterRequest;
+use App\Http\Requests\ParameterMaster\SearchRequest;
+use App\Models\ParameterDetail;
 use App\Models\ParameterMaster;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
 class ParameterMasterController extends Controller
 {
-    public function index(){
-        return view('dashboard.parameter.parameter-master');
+    public function index(Request $request){
+        $data = ParameterMaster::with('parameter_details')->get();
+        $id = $request->query('id');
+
+        $data_master = ParameterMaster::where('id', $id)->with('parameter_details')->first();
+        
+        return view('dashboard.parameter.index', compact('data', 'data_master'));
     }
 
-    public function getDataTable()
+    public function getDataTableV2(SearchRequest $request)
      {
-         $parameter = ParameterMaster::select(
-            'id',
-            'parameter_master_name'
-         )->orderBy('created_at', 'desc');
- 
+         $parameter = ParameterDetail::where('parameter_master_id', $request->input('id'))->orderBy('order_number', 'asc');
+
          $data = new DataTables;
  
          return $data::of($parameter)
@@ -35,14 +39,33 @@ class ParameterMasterController extends Controller
          return response()->json(['data' => $parameter]);
      }
  
-     public function addData(InsertParameterMasterRequest $request)
+     public function create(InsertParameterMasterRequest $request)
      {
-        ParameterMaster::create([
-             'parameter_master_name' => $request->input('parameter_master_name'),
-             'created_by' => $request->user()->guid
-         ]);
+        $data_master = ParameterMaster::where('id', $request->input('parameter_master_id'))->first();
+
+        $data_master->parameter_master_name = $request->input('parameter_master_name');
+        $data_master->updated_by = $request->user()->guid;
+        $data_master->save();
+
+        foreach($request->input('parameter_detail') as $detail){
+            ParameterDetail::create([
+                'parameter_master_id' => $data_master->id,
+                'value1' => $detail['value1'],
+                'value2' => $detail['value2'],
+                'value3' => $detail['value3'],
+                'icon' => $detail['icon'],
+                'order_number' => $detail['order_number'],
+                'created_by' => $request->user()->guid
+            ]);
+        }
  
-         return redirect()->route('parameter-master.view.data')->with('success', 'created data successfully');
+        session()->flash('success', 'Created data successfully');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Created data successfully',
+            'id' => $data_master->id
+        ], 200);
      }
  
      public function viewData($id)
@@ -52,21 +75,7 @@ class ParameterMasterController extends Controller
          return response()->json(['data' => $data]);
      }
  
-     public function editData(EditParameterMasterRequest $request)
-     {
-         $data = ParameterMaster::where('id', $request->input('id'))->first();
- 
-         if (!$data) {
-             return redirect()->route('parameter-master.view.data')->with('errors', 'data not found');
-         }
- 
-         $data->parameter_master_name = $request->input('parameter_master_name_edit');
-         $data->save();
- 
-         return redirect()->route('parameter-master.view.data')->with('success', 'updated data successfully');
-     }
- 
-     public function deleteData($id){
+     public function destroy($id){
          $data = ParameterMaster::where('id', $id)->first();
  
          if(!$data){

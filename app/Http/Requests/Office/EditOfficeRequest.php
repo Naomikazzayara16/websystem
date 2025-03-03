@@ -23,13 +23,11 @@ class EditOfficeRequest extends FormRequest
     {
         return [
             'office_name_edit' => 'required|string|max:100',
-            'city_edit' => 'required|string|max:20',
-            'district_edit' => 'required|string|max:30',
+            'country_edit' => 'required|exists:regions,id',
+            'province_edit' => 'required|exists:regions,id',
+            'city_edit' => 'required|exists:regions,id',
             'address_edit' => 'required|string|max:255',
             'phone_edit' => 'nullable|string|max:20',
-            'village_edit' => 'nullable|string|max:255',
-            'province_edit' => 'nullable|string|max:255',
-            'country_edit' => 'nullable|string|max:50',
             'website_edit' => 'nullable|string|max:100',
             'socmed1_edit' => 'nullable|string|max:50',
             'socmed2_edit' => 'nullable|string|max:50',

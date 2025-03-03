@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('divisions', function (Blueprint $table) {
             $table->uuid('guid')->primary();
-            $table->String('code', 50)->nullable()->unique();
+            $table->string('code', 50)->unique();
             $table->char('department_guid', 36);
             $table->char('parent_guid', 36)->nullable();
             $table->char('head_division_guid', 36)->nullable();
@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('department_guid')->references('guid')->on('departments')->onDelete('cascade');
             $table->foreign('parent_guid')->references('guid')->on('divisions')->onDelete('cascade');
