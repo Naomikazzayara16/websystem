@@ -38156,6 +38156,10 @@ td.gridjs-td:last-child {
     color: rgb(29 78 216 / var(--tw-text-opacity))
 }
 
+.\[\&\.active\]\:pl-5.active {
+    padding-left:1.25rem;
+}
+
 .group[data-layout=horizontal] .group-data-\[layout\=horizontal\]\:\[\&\.active\]\:bg-transparent.active {
     background-color: transparent
 }

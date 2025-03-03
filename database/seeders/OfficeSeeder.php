@@ -14,12 +14,13 @@ class OfficeSeeder extends Seeder
     public function run(): void
     {
         Office::create([
+            "guid" => "9c9e0522-6e07-4ea3-b832-40b66edc5986",
             "office_name" => "WIT.ID",
-            "city" => "Bandung",
-            "district" => "Sukajadi",
+            "country_id" => 1,
+            "province_id" => 6,
+            "city_id" => 2,
             "address" => "Jl. Sukakarya II No.40",
             "phone" => "0222000289",
-            "guid" => "9c9e0522-6e07-4ea3-b832-40b66edc5986",
             "latitude" => "-6.914744",
             "longitude" => "107.609810"
         ]);

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\ParameterMaster;
+namespace App\Http\Requests\Client;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class EditParameterMasterRequest extends FormRequest
+class InsertClientRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,11 @@ class EditParameterMasterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'parameter_master_name_edit' => 'required | string'
+            'code' => 'required | unique:clients,code',
+            'company_guid' => 'required | exists:companies,guid',
+            'client_name' => 'required | string',
+            'phone_number' => 'nullable',
+            'email' => 'nullable | email'
         ];
     }
 }

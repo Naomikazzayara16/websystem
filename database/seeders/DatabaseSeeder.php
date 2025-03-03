@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(RegionSeeder::class);
         $this->call(OfficeSeeder::class);
         $this->call(RoleSeeder::class);
         $this->call(PermissionSeeder::class);

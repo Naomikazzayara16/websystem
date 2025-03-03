@@ -100,7 +100,7 @@
                                     <a href="#!"
                                         class="flex gap-3 p-4 product-item hover:bg-slate-50 dark:hover:bg-zink-500 follower">
                                         <div class="w-10 h-10 rounded-md shrink-0 bg-slate-100">
-                                            <img src="{{ asset('./assets/images/avatar-3.png')}}" alt="" class="rounded-md">
+                                            <img src="{{ asset('./assets/images/avatar-3.png')}}" alt="" class="rounded-md ">
                                         </div>
                                         <div class="grow">
                                             <h6 class="mb-1 font-medium"><b>@willie_passem</b> followed you</h6>
@@ -219,10 +219,10 @@
                             aria-labelledby="dropdownMenuButton">
                             <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
-                                    <div class="rounded bg-slate-100 dark:bg-zink-500">
+                                    <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
                                         <img src="@if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
                                 @else {{ asset('./assets/images/avatar-6.png') }} @endif"
-                                            alt="" class="w-12 h-12 rounded object-cover object-center">
+                                            alt="" class="w-12 h-12 object-cover border-0 rounded-full img-thumbnail object-center">
                                     </div>
                                 </div>
                                 <div>

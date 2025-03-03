@@ -46,10 +46,10 @@
                             <th style="width: 50px;">NO</th>
                             <th style="width: 30%;">NAME</th>
                             <th style="width: 20%;">DEPARTMENT</th>
-                            <th style="width: 10%;">EMAIL</th>
-                            <th style="width: 10%;">OFFICE</th>
+                            <th style="width: 15%;">EMAIL</th>
+                            <th style="width: 15%;">OFFICE</th>
                             <th>STATUS</th>
-                            <th>ACTION</th>
+                            <th style="width: 15px;">ACTION</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
@@ -63,6 +63,14 @@
                 </div>
             </div>
         </div>
+        <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
+            <li>
+                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+            </li>
+            <li>
+                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Export</a>
+            </li>
+        </ul>
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
@@ -236,6 +244,41 @@
         </div>
     </div>
     <!-- Modal Filter End -->
+     <!-- MODAL IMPORT -->
+    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Import Data User</h5>
+                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <div class="mb-4">
+                    <a href="{{ route('import.user.download') }}" class="text-green-500 hover:underline">
+                        Download Template
+                    </a>
+                </div>
+                <form id="formImport" action="{{ route('import.user.data') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-5">
+                        <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4">
+                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingImport" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Import
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL IMPORT -->
     <!-- Content End -->
 
     @push('page-js')
@@ -243,6 +286,7 @@
     <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
     <script>
         var access = <?php echo json_encode(session('permission_access')); ?>;
+        let isOpen = false;
 
         $(document).ready(function() {
             var elementDepartment = document.getElementById('department_guid');
@@ -500,6 +544,22 @@
                 }
             });
 
+            $('#formImport').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('loadingImport').classList.remove('hidden');
+                $('#btn-import').prop('disabled', true);
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            $(document).on('click', '.dropdown-item-import', function(e) {
+                e.preventDefault();
+                toggleElementState('importModal', true, 0);
+            });
+
             //FUNCTION
             function initialDataTable(isFilter){
                 let listFilter = [];
@@ -555,13 +615,13 @@
                                      html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
                                      html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
                                 } else {
-                                    let inisial = data['name'].substring(0, 2);
+                                    let inisial = data['name'].substring(0, 2).toUpperCase();
                                     html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
                                 }
 
                                 html += '<div class="grow">'
                                 html += '<h6 class="mb-1">' + data['name'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "") + '</p>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "-") + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -574,7 +634,7 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "") + '</h6>'
+                                html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "-") + '</h6>'
                                 html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
                                 html += '</div>'
 
@@ -589,7 +649,7 @@
 
                                 html += '<div class="grow">'
                                 html += '<h6 class="mb-1">' + data['email'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "") + '</p>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "-") + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -642,7 +702,7 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['user']['is_create'] ? [{
                             text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
                             className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-custom-500 border-custom-500 hover:text-white hover:bg-custom-500 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
@@ -653,6 +713,13 @@
                                 $(node).attr('data-modal-target', 'filterModal');
                             }
 
+                        },
+                        {
+                            text: '<span class="align-middle">Excel</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            action: function(e, dt, node, config) {
+                                listExcel();
+                            }
                         },
                         {
                             text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
@@ -726,6 +793,9 @@
                                 `);
                             });
                         }
+
+                        $('#excelWrapper').addClass('relative dropdown')
+                        $(".btn-excel").appendTo("#excelWrapper");
                     },
                     displayLength: 7,
                     lengthChange: false
@@ -740,6 +810,22 @@
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
                 });
+            }
+
+            function listExcel() {
+                setTimeout(() => {
+                    let dropdown = $('#element-excel');
+                    dropdown.appendTo('#excelWrapper');
+
+                    if (isOpen) {
+                        dropdown.removeClass('block').addClass('hidden')
+                        isOpen = false;
+                    } else {
+                        dropdown.removeClass('hidden').addClass('block');
+                        isOpen = true;
+                    }
+
+                }, 100);
             }
 
             function openDrawerAdd() {
@@ -902,6 +988,7 @@
                     url: '/masterdata/division/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
+                        division.append(new Option('', undefined, false, false))
                         response.data.forEach(function(divisions) {
                             const option = new Option(divisions.division_name, divisions.guid, false, false);
                             division.append(option);

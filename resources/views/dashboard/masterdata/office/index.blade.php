@@ -19,65 +19,101 @@
             width: 100%;
         }
 
+        #image_view {
+            width: 20%;
+            height: auto;
+        }
+
         @media (min-width: 768px) {
             #drawerEnd-office {
-                width: 60%;
+                width: 35%;
             }
 
             #drawer-add-office {
-                width: 60%;
+                width: 35%;
             }
         }
 
         @media (min-width: 1024px) {
             #drawerEnd-office {
-                width: 60%;
+                width: 35%;
             }
 
             #drawer-add-office {
-                width: 60%;
+                width: 35%;
             }
         }
     </style>
     @endpush
 
     <!-- Content Start -->
-        <div class="grid grid-cols-12 xl:flex-row gap-x-5">
-            <div class="col-span-12 lg:col-span-3 2xl:col-span-2 shrink-0 card">
-                <div class="card-body flex-1 overflow-auto">
-                    <ul>
-                        <li class="group" id="office-tab">
-                            <a href="/masterdata/office" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="building" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Office</span></a>
-                        </li>
-                        <li class="group" id="department-tab">
-                            <a href="/masterdata/department" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart4" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Department</span></a>
-                        </li>
-                        <li class="group" id="division-tab">
-                            <a href="/masterdata/division" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart-horizontal" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Division</span></a>
-                        </li>
-                        <li class="group" id="position-tab">
-                            <a href="/masterdata/position" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-2 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><i data-lucide="bar-chart4" class="inline-block align-middle size-4 rtl:ml-2 ltr:mr-2"></i> <span class="align-middle">Position</span></a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-span-12 lg:col-span-9 2xl:col-span-10 grow card">
-                <div class="card-body">
-                    <table id="basic_tables" class="display hover group">
-                        <thead>
-                            <tr>
-                                <th style="width: 50px;">NO</th>
-                                <th style="width: 32%;">NAME</th>
-                                <th style="width: 32%;">ADDRESS</th>
-                                <th style="width: 21%;">PHONE</th>
-                                <th style="width: 15px">ACTION</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
-                    </table>
-                </div>
+    <div class="grid grid-cols-12 xl:flex-row gap-x-5">
+        <div class="col-span-12 lg:col-span-3 2xl:col-span-2 shrink-0 card">
+            <div class="card-body flex-1 overflow-auto">
+                <ul>
+                    <li class=" text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">STRUCTURE</span>
+                    </li>
+                    <li class="active" id="office-tab">
+                        <a href="/masterdata/office" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Office</span></a>
+                    </li>
+                    <li class="group" id="department-tab">
+                        <a href="/masterdata/department" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Department</span></a>
+                    </li>
+                    <li class="group" id="division-tab">
+                        <a href="/masterdata/division" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
+                    </li>
+                    <li class="group" id="position-tab">
+                        <a href="/masterdata/position" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
+                    </li>
+                    <li class=" text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">PROJECT</span>
+                    </li>
+                    @foreach($data as $item)
+                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Project '))
+                    <li class="group">
+                        <a href="/parameter?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
+                    </li>
+                    @endif
+                    @endforeach
+                    <li class=" text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">EMPLOYEE</span>
+                    </li>
+                    @foreach($data as $item)
+                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Employee '))
+                    <li class="group">
+                        <a href="/parameter?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
+                    </li>
+                    @endif
+                    @endforeach
+                </ul>
             </div>
         </div>
+        <div class="col-span-12 lg:col-span-9 2xl:col-span-10 grow card">
+            <div class="card-body">
+                <table id="basic_tables" class="display hover group">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">NO</th>
+                            <th style="width: 32%;">NAME</th>
+                            <th style="width: 32%;">ADDRESS</th>
+                            <th style="width: 21%;">PHONE</th>
+                            <th style="width: 15px">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
+                </table>
+            </div>
+        </div>
+        <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
+            <li>
+                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+            </li>
+            <li>
+                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Export</a>
+            </li>
+        </ul>
+    </div>
     <div id="drawerEnd-office" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
             <h4>Edit Office</h4>
@@ -89,125 +125,87 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-12">
+                            <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
+                                <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
+                                <div class="div-inisial hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950"><label id="labelInisial"></label></div>
+                                <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
+                                    <input id="profile-img-file-input" name="url_image_edit" type="file" class="hidden profile-img-file-input">
+                                    <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
+                                        <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="office_name_edit" class="inline-block mb-2 text-base font-medium">Office Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('office_name_edit') }}" id="office_name_edit" type="text" name="office_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Office name">
-                                <input id="hiddenImageEdit" type="hidden" name="url_image_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <input id="guid_edit" type="hidden" name="guid_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="address_edit" class="inline-block mb-2 text-base font-medium">Address <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('address_edit') }}" name="address_edit" id="address_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="city_edit" value="{{ old('city_edit') }}" id="city_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="City">
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city_edit" id="city_edit">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="district_edit" class="inline-block mb-2 text-base font-medium">District <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('district_edit') }}" name="district_edit" id="district_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="District">
-                            </div>
+                        <div class="xl:col-span-6">
+                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province_edit" id="province_edit">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="village_edit" class="inline-block mb-2 text-base font-medium">Village <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('village_edit') }}" name="village_edit" id="village_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Village">
-                            </div>
+                        <div class="xl:col-span-6">
+                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country_edit" id="country_edit">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="province_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('province_edit') }}" name="province_edit" id="province_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Province">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="country_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('country_edit') }}" name="country_edit" id="country_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Country">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="latitude_edit" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('latitude_edit') }}" name="latitude_edit" id="latitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="longitude_edit" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('longitude_edit') }}" name="longitude_edit" id="longitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="phone_edit" class="inline-block mb-2 text-base font-medium">Phone <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('phone_edit') }}" name="phone_edit" id="phone_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="website_edit" class="inline-block mb-2 text-base font-medium">Website</label>
                                 <input type="text" value="{{ old('website_edit') }}" name="website_edit" id="website_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Website">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed1_edit" class="inline-block mb-2 text-base font-medium">Socmed 1</label>
                                 <input type="text" value="{{ old('socmed1_edit') }}" name="socmed1_edit" id="socmed1_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 1">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 ">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed2_edit" class="inline-block mb-2 text-base font-medium">Socmed 2</label>
                                 <input type="text" value="{{ old('socmed2_edit') }}" name="socmed2_edit" id="socmed2_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 2">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed3_edit" class="inline-block mb-2 text-base font-medium">Socmed 3</label>
                                 <input type="text" value="{{ old('socmed3_edit') }}" name="socmed3_edit" id="socmed3_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 3">
                             </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <label for="image" class="inline-block mb-2 text-base font-medium">Image</label>
-                            <div class="flex items-center justify-center border rounded-md cursor-pointer bg-slate-100 dropzone2 border-slate-200 dark:bg-zink-600 dark:border-zink-500">
-                                <div class="fallback">
-                                    <input id="image_dropzone_edit" name="image_dropzon_edit" type="file" multiple="multiple" accept="image/*">
-                                </div>
-                                <div class="w-full py-5 text-lg text-center dz-message needsclick">
-                                    <div class="mb-3">
-                                        <i data-lucide="upload-cloud" class="block mx-auto size-12 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
-                                    </div>
-
-                                    <h5 class="mb-0 font-normal text-slate-500 text-15">Drag and drop your files or <a href="#!">browse</a> your files</h5>
-                                </div>
-                            </div>
-                            <ul class="mb-0" id="dropzone-preview2">
-                                <li class="mt-2" id="dropzone-preview-list2">
-                                    <div class="border rounded border-slate-200 dark:border-zink-500">
-                                        <div class="p-2 text-center">
-                                            <div>
-                                                <div class="p-2 mx-auto rounded-md size-14 bg-slate-100 dark:bg-zink-600">
-                                                    <img data-dz-thumbnail class="block w-full h-full rounded-md" src="data:image/png;base64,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" alt="Dropzone-Image">
-                                                </div>
-                                            </div>
-                                            <div class="pt-3">
-                                                <h5 class="mb-1 text-15" data-dz-name>&nbsp;</h5>
-                                                <p class="mb-0 text-slate-500 dark:text-zink-200" data-dz-size></p>
-                                                <strong class="error text-danger" data-dz-errormessage></strong>
-                                            </div>
-                                            <div class="mt-2">
-                                                <button data-dz-remove class="px-2 py-1.5 text-xs text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">Delete</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
@@ -238,126 +236,85 @@
                 <form id="formAdd1" action="{{ route('masterdata.office.add.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-12">
+                            <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
+                                <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image-new">
+                                <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
+                                    <input id="profile-img-file-input-new" name="url_image" type="file" class="hidden profile-img-file-input-new">
+                                    <label for="profile-img-file-input-new" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
+                                        <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="office_name" class="inline-block mb-2 text-base font-medium">Office Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('office_name') }}" id="office_name" type="text" name="office_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Office name">
-                                <input id="hiddenImage" type="hidden" name="url_image" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="address" class="inline-block mb-2 text-base font-medium">Address <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('address') }}" name="address" id="address" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
-                            <label for="city" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="city" value="{{ old('city') }}" id="city" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="City">
+                        <div class="xl:col-span-6">
+                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city" id="city">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="district" class="inline-block mb-2 text-base font-medium">District <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('district') }}" name="district" id="district" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="District">
-                            </div>
+                        <div class="xl:col-span-6">
+                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province" id="province">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="village" class="inline-block mb-2 text-base font-medium">Village <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('village') }}" name="village" id="village" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Village">
-                            </div>
+                        <div class="xl:col-span-6">
+                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
+                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country" id="country">
+                            </select>
                         </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="province" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('province') }}" name="province" id="province" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Province">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-4">
-                            <div>
-                                <label for="country" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('country') }}" name="country" id="country" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Country">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="latitude" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('latitude') }}" name="latitude" id="latitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="longitude" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('longitude') }}" name="longitude" id="longitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="phone" class="inline-block mb-2 text-base font-medium">Phone <span class="text-red-400 ">*</span></label>
                                 <input type="text" value="{{ old('phone') }}" name="phone" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="website" class="inline-block mb-2 text-base font-medium">Website</label>
                                 <input type="text" value="{{ old('website') }}" name="website" id="website" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Website">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed1" class="inline-block mb-2 text-base font-medium">Socmed 1</label>
                                 <input type="text" value="{{ old('socmed1') }}" name="socmed1" id="socmed1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 1">
                             </div>
                         </div>
-                        <div class="xl:col-span-4 ">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed2" class="inline-block mb-2 text-base font-medium">Socmed 2</label>
                                 <input type="text" value="{{ old('socmed2') }}" name="socmed2" id="socmed2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 2">
                             </div>
                         </div>
-                        <div class="xl:col-span-4">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed3" class="inline-block mb-2 text-base font-medium">Socmed 3</label>
                                 <input type="text" value="{{ old('socmed3') }}" name="socmed3" id="socmed3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 3">
                             </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <label for="image" class="inline-block mb-2 text-base font-medium">Image</label>
-                            <div class="flex items-center justify-center border rounded-md cursor-pointer bg-slate-100 dropzone border-slate-200 dark:bg-zink-600 dark:border-zink-500">
-                                <div class="fallback">
-                                    <input id="image_dropzone" name="image_dropzon" type="file" multiple="multiple" accept="image/*">
-                                </div>
-                                <div class="w-full py-5 text-lg text-center dz-message needsclick">
-                                    <div class="mb-3">
-                                        <i data-lucide="upload-cloud" class="block mx-auto size-12 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
-                                    </div>
-
-                                    <h5 class="mb-0 font-normal text-slate-500 text-15">Drag and drop your files or <a href="#!">browse</a> your files</h5>
-                                </div>
-                            </div>
-                            <ul class="mb-0" id="dropzone-preview">
-                                <li class="mt-2" id="dropzone-preview-list">
-                                    <div class="border rounded border-slate-200 dark:border-zink-500">
-                                        <div class="flex p-2">
-                                            <div class="shrink-0 me-3">
-                                                <div class="p-2 rounded-md size-14 bg-slate-100 dark:bg-zink-600">
-                                                    <img data-dz-thumbnail class="block w-full h-full rounded-md" src="data:image/png;base64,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" alt="Dropzone-Image">
-                                                </div>
-                                            </div>
-                                            <div class="grow">
-                                                <div class="pt-1">
-                                                    <h5 class="mb-1 text-15" data-dz-name>&nbsp;</h5>
-                                                    <p class="mb-0 text-slate-500 dark:text-zink-200" data-dz-size></p>
-                                                    <strong class="error text-danger" data-dz-errormessage></strong>
-                                                </div>
-                                            </div>
-                                            <div class="shrink-0 ms-3">
-                                                <button data-dz-remove class="px-2 py-1.5 text-xs text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">Delete</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
                         </div>
                     </div>
 
@@ -390,7 +347,7 @@
                 <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
                     <tbody>
                         <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Office Name</th>
+                            <th class="py-2 font-semibold ps-0" scope="row">Name</th>
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="office_name_view"></label></td>
                         </tr>
                         <tr>
@@ -406,16 +363,23 @@
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="website_view"></label></td>
                         </tr>
                         <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Socmed 1</th>
+                            <th class="py-2 font-semibold ps-0" scope="row">Socmed1</th>
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="socmed1_view"></label></td>
                         </tr>
                         <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Socmed 2</th>
+                            <th class="py-2 font-semibold ps-0" scope="row">Socmed2</th>
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="socmed2_view"></label></td>
                         </tr>
                         <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Socmed 3</th>
+                            <th class="py-2 font-semibold ps-0" scope="row">Socmed3</th>
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="socmed3_view"></label></td>
+                        </tr>
+                        <tr>
+                            <th class="py-2 font-semibold ps-0" scope="row">Image</th>
+                            <td colspan="2" class="py-2 flex justify-end text-slate-500 dark:text-zink-200">
+                                <img alt="" id="image_view" class="hidden">
+                                <label id="label_image"></label>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -423,6 +387,41 @@
         </div>
     </div>
     <!-- MODAL VIEW -->
+    <!-- MODAL IMPORT -->
+    <div id="importModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Import Data Office</h5>
+                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <div class="mb-4">
+                    <a href="{{ route('import.office.download') }}" class="text-green-500 hover:underline">
+                        Download Template
+                    </a>
+                </div>
+                <form id="formImport" action="{{ route('import.office.data') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-5">
+                        <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4">
+                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingImport" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Import
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL IMPORT -->
     <!-- Content End -->
 
     @push('page-js')
@@ -432,6 +431,23 @@
         $(document).ready(function() {
             var access = <?php echo json_encode(session('permission_access')); ?>;
             const urlParams = new URLSearchParams(window.location.search);
+            var elementCountryEdit = document.getElementById('country_edit');
+            const countryEdit = $('#country_edit');
+            var elementProvinceEdit = document.getElementById('province_edit');
+            const provinceEdit = $('#province_edit');
+            var elementCityEdit = document.getElementById('city_edit');
+            const cityEdit = $('#city_edit');
+            var elementCountry = document.getElementById('country');
+            const country = $('#country');
+            var elementProvince = document.getElementById('province');
+            const province = $('#province');
+            var elementCity = document.getElementById('city');
+            const city = $('#city');
+            var provinceSelected = null;
+            var countrySelected = null;
+            var citySelected = null;
+            var url = null;
+            let isOpen = false;
 
             initialDataTable(false);
 
@@ -450,14 +466,23 @@
                     url: '/masterdata/office/view/' + guid,
                     method: 'GET',
                     success: function(response) {
+                        if(response.data.url_image != null){
+                            $('.user-profile-image').attr('src', response.data.url_image);
+                            $('.user-profile-image').removeClass('hidden');
+                            $('.div-inisial').addClass('hidden');
+                        }
+                        else{
+                            let inisial = response.data.office_name.substring(0, 2).toUpperCase();
+                            $('.user-profile-image').addClass('hidden');
+                            $('.div-inisial').removeClass('hidden');
+                            $('#labelInisial').text(inisial);
+                        }
+
                         $('#office_name_edit').val(response.data.office_name);
                         $('#guid_edit').val(response.data.guid);
                         $('#address_edit').val(response.data.address);
-                        $('#city_edit').val(response.data.city);
                         $('#district_edit').val(response.data.district);
                         $('#village_edit').val(response.data.village);
-                        $('#province_edit').val(response.data.province)
-                        $('#country_edit').val(response.data.country);
                         $('#phone_edit').val(response.data.phone);
                         $('#website_edit').val(response.data.website);
                         $('#socmed1_edit').val(response.data.socmed1);
@@ -466,6 +491,14 @@
                         $('#hiddenImageEdit').val(response.data.url_image);
                         $('#latitude_edit').val(response.data.latitude);
                         $('#longitude_edit').val(response.data.longitude);
+                        $('#hiddenImageEdit').val(response.data.url_image);
+                        countrySelected = response.data.country_id;
+                        provinceSelected = response.data.province_id;
+                        citySelected = response.data.city_id;
+
+                        listCity('edit');
+                        listProvince('edit');
+                        listCountry('edit');
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd-office', true, 0);
@@ -489,22 +522,37 @@
                     url: '/masterdata/office/view/' + guid,
                     method: 'GET',
                     success: function(response) {
+
+                        if(response.data.url_image != null){
+                            $('.user-profile-image').attr('src', response.data.url_image);
+                            $('.user-profile-image').removeClass('hidden');
+                            $('.div-inisial').addClass('hidden');
+                        }
+                        else{
+                            let inisial = response.data.office_name.substring(0, 2);
+                            $('.user-profile-image').addClass('hidden');
+                            $('.div-inisial').removeClass('hidden');
+                            $('#labelInisial').text(inisial);
+                        }
+
                         $('#office_name_edit').val(response.data.office_name);
                         $('#guid_edit').val(response.data.guid);
                         $('#address_edit').val(response.data.address);
-                        $('#city_edit').val(response.data.city);
-                        $('#district_edit').val(response.data.district);
-                        $('#village_edit').val(response.data.village);
-                        $('#province_edit').val(response.data.province)
-                        $('#country_edit').val(response.data.country);
                         $('#phone_edit').val(response.data.phone);
                         $('#website_edit').val(response.data.website);
                         $('#socmed1_edit').val(response.data.socmed1);
                         $('#socmed2_edit').val(response.data.socmed2);
                         $('#socmed3_edit').val(response.data.socmed3);
-                        $('#hiddenImageEdit').val(response.data.url_image);
                         $('#latitude_edit').val(response.data.latitude);
                         $('#longitude_edit').val(response.data.longitude);
+
+                        countrySelected = response.data.country_id;
+                        provinceSelected = response.data.province_id;
+                        citySelected = response.data.city_id;
+
+                        listCity('edit');
+                        listProvince('edit');
+                        listCountry('edit');
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd-office', true, 0);
@@ -599,6 +647,17 @@
                 }, 500);
             });
 
+            $('#formImport').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('loadingImport').classList.remove('hidden');
+                $('#btn-import').prop('disabled', true);
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
             //LISTENER DELETE OFFICE
             $("#basic_tables").on("click", ".delete-data", function(e) {
                 e.preventDefault();
@@ -654,11 +713,66 @@
                 });
             });
 
+            //UPLOADING IMAGE
+            document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
+                $('.div-inisial').addClass('hidden');
+                $('.user-profile-image').removeClass('hidden');
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.user-profile-image').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            document.getElementById('profile-img-file-input-new').addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.user-profile-image-new').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            //RENDER CHOICES
+            var elementIconNew = document.getElementById('icon-new1');
+            if (elementIconNew) {
+                renderChoicesDefault(elementIconNew);
+            }
+
+            $(document).on('click', '.dropdown-item-import', function(e) {
+                e.preventDefault();
+                toggleElementState('importModal', true, 0);
+            });
 
             //FUNCTION
             function openDrawerAdd() {
+                listCity('add');
+                listProvince('add');
+                listCountry('add');
                 document.body.classList.add("overflow-hidden");
                 toggleElementState('drawer-add-office', true, 0);
+            }
+
+            function listExcel() {
+                setTimeout(() => {
+                    let dropdown = $('#element-excel');
+                    dropdown.appendTo('#excelWrapper');
+
+                    if(isOpen){
+                        dropdown.removeClass('block').addClass('hidden')
+                        isOpen = false;
+                    }
+                    else{
+                        dropdown.removeClass('hidden').addClass('block');
+                        isOpen = true;
+                    }
+
+                }, 100);
             }
 
             function initialDataTable(isFilter) {
@@ -682,14 +796,31 @@
                             searchable: false
                         },
                         {
-                            data: 'office_name',
+                            data: null,
                             orderable: false,
+                            render: function(data, type, row){
+                                let html = '';
+                                html += '<div class="flex items-center gap-2">'
+                                if (data['url_image'] != null) {
+                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                     html += '<img src="' + data['url_image'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                } else {
+                                    let inisial = data['office_name'].substring(0, 2).toUpperCase();
+                                    html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                }
+
+                                html += '<div class="grow">'
+                                html += '<h6 class="mb-1">' + data['office_name'] + '</h6>'
+                                html += '</div>'
+
+                                return html;
+                            }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['address'] + '<br><b>' + data['city'] + ', ' + data['district'] + '</b>'
+                                return data['address'] + '<br><b>' + data['city']['region_name'] + ', ' + data['province']['region_name'] + '</b>'
                             }
                         },
                         {
@@ -738,7 +869,22 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+                    buttons: access['masterdata']['is_create'] ? [{
+                            text: '<span class="align-middle">Excel</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            action: function(e, dt, node, config) {
+                                listExcel();
+                            }
+                        },
+                        {
+                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            }
+                        }
+                    ] : [],
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
@@ -755,14 +901,11 @@
                                     </svg>
                                 </div>
                             `);
+
+                        $('#excelWrapper').addClass('relative dropdown')
+                        $(".btn-excel").appendTo("#excelWrapper");
+
                     },
-                    buttons: access['masterdata']['is_create'] ? [{
-                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
-                        }
-                    }] : [],
                     displayLength: 10,
                     lengthChange: false
                 });
@@ -784,12 +927,20 @@
                     method: 'GET',
                     success: function(response) {
                         $('#office_name_view').text(response.data.office_name);
-                        $('#address_view').text(response.data.address + ', ' + response.data.city + ', ' + response.data.district);
+                        $('#address_view').text(response.data.address + ', ' + response.data.city.region_name + ', ' + response.data.province.region_name);
                         $('#phone_view').text(response.data.phone);
                         $('#website_view').text(response.data.website != null ? response.data.website : '-');
                         $('#socmed1_view').text(response.data.socmed1 != null ? response.data.socmed1 : '-');
                         $('#socmed2_view').text(response.data.socmed2 != null ? response.data.socmed2 : '-');
                         $('#socmed3_view').text(response.data.socmed3 != null ? response.data.socmed3 : '-');
+
+                        if (response.data.url_image) {
+                            $('#image_view').removeClass('hidden');
+                            $('#image_view').attr('src', response.data.url_image);
+                        } else {
+                            $('#image_view').addClass('hidden');
+                            $('#label_image').text('-');
+                        }
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('viewModal', true, 0);
@@ -847,94 +998,173 @@
                 });
             }
 
-            Dropzone.autoDiscover = false;
+            function listCountry(tipe) {
+                country.empty();
+                countryEdit.empty();
 
-            var dropzonePreviewNode = document.querySelector("#dropzone-preview-list");
-            dropzonePreviewNode.id = "";
+                $.ajax({
+                    url: '/region/list/country',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.region_name, item.id, false, false);
+                            if (tipe === "add") {
+                                country.append(option);
+                            } else if (tipe === "edit") {
+                                countryEdit.append(option);
+                            }
+                        });
 
-            if (dropzonePreviewNode) {
-                var previewTemplate = dropzonePreviewNode.parentNode.innerHTML;
-                dropzonePreviewNode.parentNode.removeChild(dropzonePreviewNode);
+                        if (tipe == "add") {
+                            // Inisialisasi ulang Choices
+                            const $element = $(elementCountry);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
 
-                var dropzone = new Dropzone(".dropzone", {
-                    url: '/masterdata/office/upload',
-                    method: "post",
-                    previewTemplate: previewTemplate,
-                    previewsContainer: "#dropzone-preview",
-                    sending: function(file, xhr, formData) {
-                        formData.append('_token', '{{ csrf_token() }}');
-                    },
-                    success: function(file, response) {
-                        $('#hiddenImage').val(response);
-                    },
-                    removedfile: function(file) {
-                        var filePath = file.name;
-                        console.log(filePath);
-
-                        fetch("/masterdata/office/imagedelete", {
-                                method: "DELETE",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                },
-                                body: JSON.stringify({
-                                    file: "files/office/" + filePath
-                                })
-                            })
-                            .then(response => {
-                                if (response.ok) {
-                                    file.previewElement.remove();
-                                    $('#hiddenImage').val("");
-                                }
-                            })
-                            .catch(error => {
-                                console.error("Error deleting file:", error);
+                            const newChoicesInstance = new Choices(country[0], {
+                                placeholderValue: 'Select Country',
+                                searchEnabled: true,
                             });
+                            country.data('choices', newChoicesInstance);
+                        } else if (tipe == "edit") {
+                            const $element = $(elementCountryEdit);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(countryEdit[0], {
+                                placeholderValue: 'Select Country',
+                                searchEnabled: true,
+                            });
+                            countryEdit.data('choices', newChoicesInstance);
+
+                            if (countrySelected) {
+                                const choicesInstance = countryEdit.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(countrySelected.toString());
+                                }
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
                     }
                 });
             }
 
-            var dropzonePreviewNode2 = document.querySelector("#dropzone-preview-list2");
-            dropzonePreviewNode2.id = "";
+            function listProvince(tipe) {
+                province.empty();
+                provinceEdit.empty();
 
-            if (dropzonePreviewNode2) {
-                var previewTemplate = dropzonePreviewNode2.parentNode.innerHTML;
-                dropzonePreviewNode2.parentNode.removeChild(dropzonePreviewNode2);
+                $.ajax({
+                    url: '/region/list/province',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.region_name, item.id, false, false);
+                            if (tipe === "add") {
+                                province.append(option);
+                            } else if (tipe === "edit") {
+                                provinceEdit.append(option);
+                            }
+                        });
 
-                var dropzone = new Dropzone(".dropzone2", {
-                    url: '/masterdata/office/upload',
-                    method: "post",
-                    previewTemplate: previewTemplate,
-                    previewsContainer: "#dropzone-preview2",
-                    sending: function(file, xhr, formData) {
-                        formData.append('_token', '{{ csrf_token() }}');
-                    },
-                    success: function(file, response) {
-                        $('#hiddenImageEdit').val(response);
-                    },
-                    removedfile: function(file) {
-                        var filePath = file.name;
-                        console.log(filePath);
+                        if (tipe == "add") {
+                            // Inisialisasi ulang Choices
+                            const $element = $(elementProvince);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
 
-                        fetch("/masterdata/office/imagedelete", {
-                                method: "DELETE",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                },
-                                body: JSON.stringify({
-                                    file: "files/office/" + filePath
-                                })
-                            })
-                            .then(response => {
-                                if (response.ok) {
-                                    file.previewElement.remove();
-                                    $('#hiddenImageEdit').val("");
-                                }
-                            })
-                            .catch(error => {
-                                console.error("Error deleting file:", error);
+                            const newChoicesInstance = new Choices(province[0], {
+                                placeholderValue: 'Select Province',
+                                searchEnabled: true,
                             });
+                            province.data('choices', newChoicesInstance);
+                        } else if (tipe == "edit") {
+                            const $element = $(elementProvinceEdit);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(provinceEdit[0], {
+                                placeholderValue: 'Select Province',
+                                searchEnabled: true,
+                            });
+                            provinceEdit.data('choices', newChoicesInstance);
+
+                            if (provinceSelected) {
+                                const choicesInstance = provinceEdit.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(provinceSelected.toString());
+                                }
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function listCity(tipe) {
+                city.empty();
+                cityEdit.empty();
+
+                $.ajax({
+                    url: '/region/list/city',
+                    method: 'GET',
+                    success: function(response) {
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.region_name, item.id, false, false);
+                            if (tipe === "add") {
+                                city.append(option);
+                            } else if (tipe === "edit") {
+                                cityEdit.append(option);
+                            }
+                        });
+
+                        if (tipe == "add") {
+                            // Inisialisasi ulang Choices
+                            const $element = $(elementCity);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(city[0], {
+                                placeholderValue: 'Select City',
+                                searchEnabled: true,
+                            });
+                            city.data('choices', newChoicesInstance);
+                        } else if (tipe == "edit") {
+                            const $element = $(elementCityEdit);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(cityEdit[0], {
+                                placeholderValue: 'Select Province',
+                                searchEnabled: true,
+                            });
+                            cityEdit.data('choices', newChoicesInstance);
+
+                            if (citySelected) {
+                                const choicesInstance = cityEdit.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(citySelected.toString());
+                                }
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
                     }
                 });
             }

@@ -16,7 +16,7 @@
 
         .padding-level-2 {
             padding-left: 2rem;
-            padding-right: 2rem;
+            padding-right: 2%;
         }
 
         .padding-level-3 {
@@ -1023,14 +1023,12 @@
                             orderable: false,
                             render: function(data, type, row) {
                                 let paddingClass = "";
-                                if (row.level_sidebar === 1) {
+                                if (row.level_sidebar === 1 && !row.is_label) {
                                     paddingClass = "padding-level-1";
                                 } else if (row.level_sidebar === 2) {
                                     paddingClass = "padding-level-2";
                                 } else if (row.level_sidebar === 3) {
                                     paddingClass = "padding-level-3";
-                                } else {
-                                    paddingClass = "padding-default";
                                 }
 
                                 return `<span class="${paddingClass}">${row.is_label ? `<strong>${data.toUpperCase()}</strong>` : data}</span>`;
@@ -1040,7 +1038,7 @@
                             data: 'icon',
                             orderable: false,
                             render: function(data, type, row) {
-                                return `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${row.icon ? row.is_label ? "" : `<i data-lucide="${row.icon}" class="items-center stroke-2 text-gray-400"> </i>` : ""}</td>`
+                                return `<td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 icon">${row.icon ? row.is_label ? "" : `<i data-lucide="${row.icon}" class="items-center stroke-2 text-gray-400 size-4"> </i>` : ""}</td>`
                             }
                         },
                         {
@@ -1051,63 +1049,63 @@
                             data: 'has_read',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_read ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_read ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_create',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_create ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_update',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_update ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_update ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_delete',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_delete ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_delete ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_custom1',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom1 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom1 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_custom2',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom2 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom2 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_custom3',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom3 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom3 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_custom4',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${row.has_custom4 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_custom4">${row.has_custom4 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {
                             data: 'has_custom5',
                             orderable: false,
                             render: function(data, type, row) {
-                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom5 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500"></i>` : ""}</td>`;
+                                return ` <td class="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500 flex-column items-center justify-center has_create">${row.has_custom5 ? row.is_label ? "" : `<i data-lucide="check" class="items-center stroke-2 text-green-500 size-4"></i>` : row.is_label ? "" : "-"}</td>`;
                             }
                         },
                         {

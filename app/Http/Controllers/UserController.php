@@ -57,7 +57,7 @@ class UserController extends Controller
         return view('dashboard.humanresources.user.detail', compact('guid', 'data'));
     }
 
-    public function addData(InsertUserRequest $request){
+    public function create(InsertUserRequest $request){
         $password = null;
         // CHECK GENERATED PASSWORD OR NOT
         if($request->has('is_generate_password')){
@@ -160,7 +160,7 @@ class UserController extends Controller
         return redirect()->route('hr.user.view.data')->with('success', 'created data successfully');
     }
 
-    public function editData(EditUserRequest $request){
+    public function update(EditUserRequest $request){
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
         
@@ -172,24 +172,15 @@ class UserController extends Controller
         $data->division_guid = $request->input('division_guid');
         $data->name = $request->input('name');
         $data->birth_date = $request->input('birth_date');
-        $data->birth_place = $request->input('birth_place');
         $data->religion = $request->input('religion');
         $data->gender = $request->input('gender');
         $data->address = $request->input('address');
-        $data->address_type = $request->input('address_type');
         $data->is_main_address = filter_var($request->input('is_main_address'), FILTER_VALIDATE_BOOLEAN);
-        $data->village = $request->input('village');
-        $data->city = $request->input('city');
-        $data->postal_code = $request->input('postal_code');
-        $data->marital_status = filter_var($request->input('marital_status'), FILTER_VALIDATE_BOOLEAN);
         $data->email =$request->input('email');
         $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
         $data->url_signature = $request->input('url_signature');
-        $data->leave_entitlement = $request->input('leave_entitlement');
-        $data->start_contract = $request->input('start_contract');
-        $data->end_contract = $request->input('end_contract');
         $data->status_user_id = $request->input('status_user_id');
         $data->status_type_id = $request->input('status_type_id');
 
@@ -230,7 +221,7 @@ class UserController extends Controller
         return response()->json(['data' => $user]);
     }
 
-    public function deleteData($guid){
+    public function destroy($guid){
         $user = User::where('guid', $guid)->first();
 
         if (!$user) {

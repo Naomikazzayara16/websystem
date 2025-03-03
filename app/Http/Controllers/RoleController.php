@@ -36,7 +36,7 @@ class RoleController extends Controller
                 ->make(true);
     }
 
-    public function deleteData($guid)
+    public function destroy($guid)
     {
         $role = Role::where('guid', '=', $guid)->first();
 
@@ -114,7 +114,7 @@ class RoleController extends Controller
         return response()->json(['data' => $data, 'access' => $access]);
     }
 
-    public function addData(InsertRoleRequest $request)
+    public function create(InsertRoleRequest $request)
     {
         $role = Role::create([
             'name' => $request->input('role'),
@@ -143,7 +143,7 @@ class RoleController extends Controller
         return redirect()->route('role.view.data')->with('success', 'Role created and permissions assigned successfully');
     }
 
-    public function editData(EditRoleRequest $request)
+    public function update(EditRoleRequest $request)
     {
         $role = Role::where('guid', '=', $request['guid'])->first();
 

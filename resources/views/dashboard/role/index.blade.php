@@ -49,7 +49,7 @@
                         <tr>
                             <th style="width: 50px;">NO</th>
                             <th>NAME</th>
-                            <th style="width: 15%;">ACTIONS</th>
+                            <th style="width: 10%;">ACTIONS</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
@@ -606,7 +606,6 @@
                         },
                         {
                             data: null,
-                            title: "Actions",
                             render: function(data, type, full, meta) {
                                 let html = '';
 

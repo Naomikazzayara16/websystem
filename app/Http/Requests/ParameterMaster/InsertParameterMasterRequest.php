@@ -22,7 +22,9 @@ class InsertParameterMasterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'parameter_master_name' => 'required | string'
+            'parameter_master_name' => 'required',
+            'parameter_master_id' => 'required',
+            'parameter_detail' => 'array'
         ];
     }
 }
