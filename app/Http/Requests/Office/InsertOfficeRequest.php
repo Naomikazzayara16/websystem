@@ -23,13 +23,12 @@ class InsertOfficeRequest extends FormRequest
     {
         return [
             'office_name' => 'required|string|max:100',
-            'city' => 'required|string|max:20',
-            'district' => 'required|string|max:30',
+            'country' => 'required|exists:regions,id',
+            'province' => 'required|exists:regions,id',
+            'city' => 'required|exists:regions,id',
             'address' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'village' => 'nullable|string|max:255',
-            'province' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:50',
             'website' => 'nullable|string|max:100',
             'socmed1' => 'nullable|string|max:50',
             'socmed2' => 'nullable|string|max:50',

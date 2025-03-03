@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('guid')->primary();
             $table->text('fcm_token')->nullable();
-            $table->string('role_guid')->nullable();
+            $table->char('role_guid', 36);
             $table->char('office_guid', 36)->nullable();
             $table->char('department_guid', 36)->nullable();
             $table->char('division_guid', 36)->nullable();
@@ -23,27 +23,17 @@ return new class extends Migration
             $table->string('nik')->nullable();
             $table->string('name')->nullable();
             $table->date('birth_date')->nullable();
-            $table->string('birth_place')->nullable();
             $table->string('religion')->nullable();
             $table->string('gender')->nullable();
             $table->string('npwp', 255)->nullable();
-            $table->text('information')->nullable();
             $table->string('bank_account', 255)->nullable();
             $table->string('account_number')->nullable();
             $table->text('address')->nullable();
-            $table->char('address_type', 36)->nullable();
             $table->boolean('is_main_address')->default(false);
-            $table->string('village')->nullable();
-            $table->string('city')->nullable();
-            $table->string('postal_code', 5)->nullable();
-            $table->boolean('marital_status')->default(false);
             $table->string('email')->unique();
             $table->string('phone_number')->nullable();
             $table->string('url_photo')->nullable();
             $table->string('url_signature')->nullable()->default(null);
-            $table->integer('leave_entitlement')->default(15)->nullable();
-            $table->date('start_contract')->nullable();
-            $table->date('end_contract')->nullable();
             $table->unsignedInteger('status_user_id');
             $table->unsignedInteger('status_type_id');
             $table->timestamp('email_verified_at')->nullable();

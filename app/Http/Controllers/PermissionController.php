@@ -82,7 +82,7 @@ class PermissionController extends Controller
         return response()->json(['data' => $navbar]);
     }
 
-    public function addData(InsertNavigationRequest $request){
+    public function create(InsertNavigationRequest $request){
         /// VALIDATE LEVEL SIDEBAR
        $level_sidebar = $request->input('navbar_level');
 
@@ -157,7 +157,7 @@ class PermissionController extends Controller
         return redirect()->route('navbar.view.data')->with('success', 'Created permission successfully');
     }
 
-    public function editData(EditNavigationRequest $request) {
+    public function update(EditNavigationRequest $request) {
 
         // GET DATA
         $data = Permission::where('id', '=', $request['id'])->first();
@@ -222,7 +222,7 @@ class PermissionController extends Controller
         return redirect()->route('navbar.view.data')->with('success', 'updated data successfully');
     }
 
-    public function deleteData($id)
+    public function destroy($id)
     {
         $data = Permission::where('id', $id)->first();
 

@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Personal Detail')
     @section('title-right')
-        <a href="/user"><i data-lucide="arrow-right" class="font-bold ri-5x text-red-400 hover:text-red-600 dark:text-zink-200 fill-red-100 dark:fill-zink-500"></i></a>
+    <a href="/user" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
     @push('page-css')
     <style>
@@ -78,24 +78,12 @@
                                                         <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="division"></label></td>
                                                     </tr>
                                                     <tr>
-                                                        <th class="py-2 font-semibold ps-0" scope="row">Start Contract</th>
-                                                        <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="start">-</label></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="py-2 font-semibold ps-0" scope="row">End Contract</th>
-                                                        <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="end">-</label></td>
-                                                    </tr>
-                                                    <tr>
                                                         <th class="py-2 font-semibold ps-0" scope="row">Bank Account Number</th>
                                                         <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="bank"></label></td>
                                                     </tr>
                                                     <tr>
                                                         <th class="py-2 font-semibold ps-0" scope="row">Gender</th>
                                                         <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="gender"></label></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="py-2 font-semibold ps-0" scope="row">Marital Status</th>
-                                                        <td class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="marital"></label></td>
                                                     </tr>
                                                     <tr>
                                                         <th class="py-2 font-semibold ps-0" scope="row">Birth of Date</th>
@@ -148,11 +136,11 @@
 
                     $('#labelPhone').text(response.data.phone_number != null ? response.data.phone_number : "-");
                     $('#labelEmail').text(response.data.email);
-                    $('#address').text(response.data.address);
+                    $('#address').text(response.data.address != null ? response.data.address : "-");
 
                     var birthDate = new Date(response.data.birth_date);
                     var formattedDate = birthDate.toLocaleDateString('id-ID');
-                    $('#birth').text(response.data.birth_place != null ? (response.data.birth_place + ", " + formattedDate) : formattedDate);
+                    $('#birth').text(response.data.birth_date != null ? formattedDate : "-");
 
                     if(response.data.url_photo != null){
                         $('.user-profile-image').attr('src', response.data.url_photo);
@@ -167,20 +155,6 @@
                     $('#gender').text(response.data.gender != null ? response.data.gender.charAt(0).toUpperCase() + response.data.gender.slice(1) : "-");
 
                     $('#bank').text(response.data.bank_account != null ? response.data.account_number != null ? (response.data.bank_account + " / " + response.data.account_number) : response.data.bank_account : response.data.account_number != null ? response.data.account_number : "-");
-                    
-                   if(response.data.start_contract){
-                        var startDate = new Date(response.data.start_contract);
-                        var formattedDate = startDate.toLocaleDateString('id-ID');
-                        $('#start').text(formattedDate);
-                   }
-
-                   if(response.data.end_contract){
-                        var endDate = new Date(response.data.end_contract);
-                        var formattedDate2 = endDate.toLocaleDateString('id-ID');
-                        $('#end').text(formattedDate2);
-                   }
-
-                    $('#marital').text(response.data.marital_status == 1 ? "Merried" : "Single");
                 },
                 error: function(xhr) {
                     alert('Failed to fetch data. Please try again.');

@@ -56,4 +56,9 @@ class ParameterMaster extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime'
     ];
+
+    public function parameter_details()
+    {
+        return $this->hasMany(ParameterDetail::class, 'parameter_master_id', 'id');
+    }
 }

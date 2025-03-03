@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'User Edit')
     @section('title-right')
-        <a href="/user" class="flex items-center text-red-400 hover:text-red-600 dark:text-zink-200 text-[16px]"><span>Back</span><span><i data-lucide="arrow-right" class="ml-2 fill-red-100 dark:fill-zink-500"></i></span></a>
+        <a href="/user" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
 
     @push('page-css')
@@ -27,6 +27,7 @@
                         <div class="xl:col-span-12 mb-2">
                             <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
                                 <img src="data:image/jpeg;base64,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" alt="" class="object-cover object-center w-full h-full border-0 rounded-full user-profile-image">
+                                <div class="div-inisial hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950"><label id="labelInisial"></label></div>
                                 <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
                                     <input id="profile-img-file-input" name="photo_url" type="file" class="hidden profile-img-file-input">
                                     <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
@@ -45,12 +46,6 @@
                         <div class="xl:col-span-3">
                             <label for="nik" class="inline-block mb-2 text-base font-medium">NIK<span class="text-red-400 ">*</span></label>
                             <input type="text" name="nik" value="{{ old('nik') }}" id="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="NIK">
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="birth_place" class="inline-block mb-2 text-base font-medium">Place Of Birth<span class="text-red-400">*</span></label>
-                                <input type="text" name="birth_place" value="{{ old('birth_place') }}" id="birth_place" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Place Of Birt">
-                            </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
@@ -100,43 +95,18 @@
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="marital_status" class="inline-block mb-2 text-base font-medium">Marital Status</label>
-                                <select value="{{ old('marital_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="marital_status" id="marital_status">
-                                    <option value="false">Single</option>
-                                    <option value="true">Married</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="is_main_address" class="inline-block mb-2 text-base font-medium">Address Type</label>
-                                <input type="hidden" name="address_type" value="{{ old('address_type') }}" id="address_type" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <select value="{{ old('is_main_address') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_main_address" id="is_main_address">
-                                    <option value="true">Main Address</option>
-                                    <option value="false">Other Address</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
                                 <label for="address" class="inline-block mb-2 text-base font-medium">Address</label>
                                 <input type="text" name="address" value="{{ old('address') }}" id="address" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="city" class="inline-block mb-2 text-base font-medium">City</label>
-                            <input type="text" name="city" value="{{ old('city') }}" id="city" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="City">
-                        </div>
-                        <div class="xl:col-span-3">
                             <div>
-                                <label for="village" class="inline-block mb-2 text-base font-medium">Village</label>
-                                <input type="text" value="{{ old('village') }}" name="village" id="village" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Village">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="postal_code" class="inline-block mb-2 text-base font-medium">Postal Code</label>
-                                <input type="text" value="{{ old('postal_code') }}" name="postal_code" id="postal_code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Postal Code">
+                                <label for="is_main_address" class="inline-block mb-2 text-base font-medium">Main Address</label>
+                                <input type="hidden" name="address_type" value="{{ old('address_type') }}" id="address_type" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <select value="{{ old('is_main_address') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_main_address" id="is_main_address">
+                                    <option value="true">True</option>
+                                    <option value="false">False</option>
+                                </select>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -196,24 +166,6 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="leave_entitlement" class="inline-block mb-2 text-base font-medium">Leave Entitlement</label>
-                                <input type="text" value="{{ old('leave_entitlement') }}" name="leave_entitlement" id="leave_entitlement" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Leave Entitlement">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="start_contract" class="inline-block mb-2 text-base font-medium">Start Contract</label>
-                                <input type="text" name="start_contract" id="start_contract" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="end_contract" class="inline-block mb-2 text-base font-medium">End Contract</label>
-                                <input type="text" name="end_contract" id="end_contract" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                            </div>
-                        </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
                         <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
@@ -245,8 +197,6 @@
             var elementPosition = document.getElementById('position_guid');
             var elementRole = document.getElementById('role_guid');
             var elementOffice = document.getElementById('office_guid');
-            var elementType = document.getElementById('type');
-            var elementMaritalStatus = document.getElementById('marital_status');
             var elementAddresType = document.getElementById('is_main_address');
             var elementStatusType = document.getElementById('status_type_id');
             var elementStatusUser = document.getElementById('status_user_id');
@@ -259,9 +209,7 @@
             const position = $('#position_guid');
             const role = $('#role_guid');
             const office = $('#office_guid');
-            const type = $('#type');
             const address = $('#is_main_address');
-            const marital = $('#marital_status');
             const gender = $('#gender');
             const religion = $('#religion');
             var officeSelected = null;
@@ -271,10 +219,6 @@
             var roleSelected = null;
             var statusUserSelected = null;
             var statusTypeSelected = null;
-
-            if (elementMaritalStatus) {
-                renderChoices(elementMaritalStatus, "Select Marital Status");
-            }
 
             if (elementAddresType) {
                 renderChoices(elementAddresType, "Select Address Type");
@@ -300,16 +244,6 @@
                 listDivision(department.val());
             });
 
-            address.on('change', function() {
-                if ($('#is_main_address').val() == "true") {
-                    $('#address_type').val("Main Address");
-                } else {
-                    $('#address_type').val("Other Address");
-                }
-            });
-
-            $('#address_type').val("Main Address");
-
             $('#formEdit').on('submit', function(e) {
                 e.preventDefault();
 
@@ -325,6 +259,8 @@
 
             //UPLOADING IMAGE
             document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
+                $('.div-inisial').addClass('hidden');
+                $('.user-profile-image').removeClass('hidden');
                 const file = event.target.files[0];
                 if (file) {
                     const reader = new FileReader();
@@ -346,10 +282,18 @@
                     success: function(response) {
                         if(response.data.url_photo != null){
                             $('.user-profile-image').attr('src', response.data.url_photo);
+                            $('.user-profile-image').removeClass('hidden');
+                            $('.div-inisial').addClass('hidden');
                         }
+                        else{
+                            let inisial = response.data.name.substring(0, 2).toUpperCase();
+                            $('.user-profile-image').addClass('hidden');
+                            $('.div-inisial').removeClass('hidden');
+                            $('#labelInisial').text(inisial);
+                        }
+                        
                         $('#name').val(response.data.name);
                         $('#guid').val(response.data.guid);
-                        $('#place_birth').val(response.data.place_birth);
 
                         officeSelected = response.data.office_guid;
                         departmentSelected = response.data.department_guid;
@@ -379,33 +323,6 @@
                             });
                         }
 
-                        if (response.data.start_contract) {
-                            let dateOfBirth = response.data.start_contract;
-
-                            // Tentukan elemen input date
-                            const datePicker = document.getElementById("start_contract");
-                            datePicker.value = dateOfBirth;
-
-                            flatpickr(datePicker, {
-                                dateFormat: "Y-m-d",
-                                defaultDate: dateOfBirth,
-                            });
-                        }
-
-                        if (response.data.end_contract) {
-                            let dateOfBirth = response.data.end_contract;
-
-                            // Tentukan elemen input date
-                            const datePicker = document.getElementById("end_contract");
-                            datePicker.value = dateOfBirth;
-
-                            flatpickr(datePicker, {
-                                dateFormat: "Y-m-d",
-                                defaultDate: dateOfBirth,
-                            });
-                        }
-
-                        $('#birth_place').val(response.data.birth_place);
                         $('#nik').val(response.data.nik);
                         $('#email').val(response.data.email);
                         $('#phone').val(response.data.phone_number);
@@ -414,37 +331,7 @@
                         $('#account_number').val(response.data.account_number);
 
                         $('#address').val(response.data.address);
-                        $('#address_type').val(response.data.address_type);
                         $('#postal_code').val(response.data.postal_code);
-                        $('#city').val(response.data.city);
-                        $('#village').val(response.data.village);
-                        $('#leave_entitlement').val(response.data.leave_entitlement);
-
-                        //MARITAL
-                        const $element1 = $('#marital_status');
-                        const choicesInstance1 = $element1.data('choices');
-
-                        if (choicesInstance1) {
-                            choicesInstance1.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance1 = new Choices($element1[0], {
-                            searchEnabled: true
-                        });
-                        $element1.data('choices', newChoicesInstance1);
-
-                        if (response.data.marital_status) {
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue("true");
-                            }
-                        } else {
-                            const choicesInstance = $element1.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue("false");
-                            }
-                        }
 
                         const $element2 = $('#is_main_address');
                         const choicesInstance2 = $element2.data('choices');
@@ -651,6 +538,7 @@
                     url: '/masterdata/division/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
+                        division.append(new Option('', undefined, false, false))
                         response.data.forEach(function(divisions) {
                             const option = new Option(divisions.division_name, divisions.guid, false, false);
                             division.append(option);

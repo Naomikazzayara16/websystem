@@ -22,7 +22,8 @@ class InsertDivisionRequest extends FormRequest
     public function rules(): array
     {
         return [
-           'division_name' => 'required|string',
+           'code' => 'required | unique:divisions,code',
+           'division_name' => 'required',
            'department_guid' => 'required'
         ];
     }

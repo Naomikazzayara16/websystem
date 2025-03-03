@@ -20,14 +20,6 @@ class ParameterMasterSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         ParameterMaster::create([
-            'id' => 1,
-            'parameter_master_name' => 'Leave Type'
-        ]);
-        ParameterMaster::create([
-            'id' => 2,
-            'parameter_master_name' => 'Leave Status Approval'
-        ]);
-        ParameterMaster::create([
             'id' => 3,
             'parameter_master_name' => 'Project Level'
         ]);
@@ -46,26 +38,6 @@ class ParameterMasterSeeder extends Seeder
         ParameterMaster::create([
             'id' => 7,
             'parameter_master_name' => 'Project Job Employee'
-        ]);
-        ParameterMaster::create([
-            'id' => 8,
-            'parameter_master_name' => 'Server Type'
-        ]);
-        ParameterMaster::create([
-            'id' => 9,
-            'parameter_master_name' => 'Reimburse Approval'
-        ]);
-        ParameterMaster::create([
-            'id' => 10,
-            'parameter_master_name' => 'Reimburse Status'
-        ]);
-        ParameterMaster::create([
-            'id' => 11,
-            'parameter_master_name' => 'Report Project Status Progress'
-        ]);
-        ParameterMaster::create([
-            'id' => 12,
-            'parameter_master_name' => 'Report Project Status Intensity'
         ]);
         ParameterMaster::create([
             'id' => 13,

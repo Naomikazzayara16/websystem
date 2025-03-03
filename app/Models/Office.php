@@ -32,13 +32,11 @@ class Office extends Model
      */
     protected $fillable = [
         'office_name',
-        'city',
-        'district',
+        'country_id',
+        'province_id',
+        'city_id',
         'address',
         'phone',
-        'village',
-        'province',
-        'country',
         'website',
         'socmed1',
         'socmed2',
@@ -70,4 +68,19 @@ class Office extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime'
     ];
+
+    public function country()
+    {
+        return $this->belongsTo(Region::class, 'country_id');
+    }
+
+    public function province()
+    {
+        return $this->belongsTo(Region::class, 'province_id');
+    }
+
+    public function city()
+    {
+        return $this->belongsTo(Region::class, 'city_id');
+    }
 }

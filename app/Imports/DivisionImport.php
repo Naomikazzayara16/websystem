@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Imports;
+
+use App\Models\Department;
+use App\Models\Division;
+use App\Models\Role;
+use App\Models\User;
+use Maatwebsite\Excel\Concerns\ToModel;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithValidation;
+
+class DivisionImport implements ToModel, WithHeadingRow, WithValidation
+{
+    /**
+    * @param array $row
+    *
+    * @return \Illuminate\Database\Eloquent\Model|null
+    */
+    public function model(array $row)
+    {
+        $head_division = User::where('name', $row['head_division'])->first();
+        $role = Role::where('name', 'User')->first();
+        $password = Str::random(8);
+        $guid = null;
+
+        if($row['head_division'] != null && $head_division == null){
+            $head_division = User::create([
+                'name' => $row['head_division'],
+                'email' => strtolower(explode(' ', trim($row['head_division']))[0]) . '@wit.id',
+                'role_guid' => $role->guid,
+                'status_user_id' => 58,
+                'status_type_id' => 67,
+                'password' => Hash::make($password)
+            ])->refresh();
+
+            $guid = $head_division->guid;
+        }
+
+        $department = Department::where('department_name', $row['department'])->first();
+        $newCode = Department::count() + 1;
+
+        if($department == null){
+            $department = Department::create([
+                            'code' => 'DEP-' . $newCode,
+                            'department_name' => $row['department']
+                           ]);
+        }
+
+        return new Division([
+            'code' => $row['code'],
+            'division_name' => $row['division_name'],
+            'department_guid' => $department->guid,
+            'head_division_guid' => $guid,
+            'description' => $row['description']
+        ]);
+    }
+
+    public function rules(): array
+    {
+        return [
+            'code' => 'required | unique:divisions,code',
+            'division_name' => 'required',
+            'department' => 'required',
+            'head_division' => 'nullable',
+            'description' => 'nullable'
+        ];
+    }
+}

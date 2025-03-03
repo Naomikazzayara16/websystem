@@ -15,8 +15,9 @@ return new class extends Migration
             $table->increments('id');
             $table->string('parameter_master_name');
             $table->string('created_by')->nullable();
-            $table->string('update_by')->nullable();
+            $table->string('updated_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

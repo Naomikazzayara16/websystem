@@ -25,9 +25,9 @@ class InsertParameterDetailRequest extends FormRequest
             'parameter_master_id' => 'required',
             'order_number' => 'required',
             'value1' => 'required | string',
-            'value2' => 'string',
-            'value3' => 'string',
-            'icon' => 'string',
+            'value2' => 'nullable | string',
+            'value3' => 'nullable | string',
+            'icon' => 'nullable | string',
         ];
     }
 }
