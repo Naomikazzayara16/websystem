@@ -28,7 +28,7 @@ class ImportController extends Controller
         if (file_exists($file)) {
             return Response::download($file);
         } else {
-            return redirect()->route('masterdata.office.view.data')->with('errors', 'Template not found');
+            return redirect()->route('masterdata.office.view')->with('errors', 'Template not found');
         }
     }
 
@@ -36,7 +36,7 @@ class ImportController extends Controller
     {
         Excel::import(new OfficeImport, $request->file('file'));
 
-        return redirect()->route('masterdata.office.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('masterdata.office.view')->with('success', 'Import data successfully');
     }
 
     /********************
@@ -49,7 +49,7 @@ class ImportController extends Controller
         if (file_exists($file)) {
             return Response::download($file);
         } else {
-            return redirect()->route('masterdata.department.view.data')->with('errors', 'Template not found');
+            return redirect()->route('masterdata.department.view')->with('errors', 'Template not found');
         }
     }
 
@@ -57,7 +57,7 @@ class ImportController extends Controller
     {
         Excel::import(new DepartmentImport, $request->file('file'));
 
-        return redirect()->route('masterdata.department.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('masterdata.department.view')->with('success', 'Import data successfully');
     }
 
     /*************
@@ -70,7 +70,7 @@ class ImportController extends Controller
         if (file_exists($file)) {
             return Response::download($file);
         } else {
-            return redirect()->route('masterdata.division.view.data')->with('errors', 'Template not found');
+            return redirect()->route('masterdata.division.view')->with('errors', 'Template not found');
         }
     }
 
@@ -78,7 +78,7 @@ class ImportController extends Controller
     {
         Excel::import(new DivisionImport, $request->file('file'));
 
-        return redirect()->route('masterdata.division.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('masterdata.division.view')->with('success', 'Import data successfully');
     }
 
     /********************
@@ -91,7 +91,7 @@ class ImportController extends Controller
         if (file_exists($file)) {
             return Response::download($file);
         } else {
-            return redirect()->route('masterdata.position.view.data')->with('errors', 'Template not found');
+            return redirect()->route('masterdata.position.view')->with('errors', 'Template not found');
         }
     }
 
@@ -99,7 +99,7 @@ class ImportController extends Controller
     {
         Excel::import(new PositionImport, $request->file('file'));
 
-        return redirect()->route('masterdata.position.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('masterdata.position.view')->with('success', 'Import data successfully');
     }
 
     /************
