@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Exports\CompanyExport;
+use App\Exports\DepartmentExport;
+use App\Exports\DivisionExport;
+use App\Exports\OfficeExport;
+use App\Exports\PositionExport;
+use App\Exports\UserExport;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+
+class ExportController extends Controller
+{
+    public function exportOffice(){
+
+        return Excel::download(new OfficeExport, 'Office.xlsx');
+    }
+    
+    public function exportDepartment(){
+        
+        return Excel::download(new DepartmentExport, 'Department.xlsx');
+    }
+
+    public function exportDivision(){
+        
+        return Excel::download(new DivisionExport, 'Division.xlsx');
+    }
+
+    public function exportPosition(){
+        
+        return Excel::download(new PositionExport, 'Position.xlsx');
+    }
+
+    public function exportUser(){
+        
+        return Excel::download(new UserExport, 'User.xlsx');
+    }
+
+    public function exportCompany(){
+        
+        return Excel::download(new CompanyExport, 'Company.xlsx');
+    }
+}
