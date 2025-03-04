@@ -5,6 +5,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\OfficeController;
@@ -162,40 +163,24 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::delete('/company/{id}', [CompanyController::class, 'destroy'])->name('company.delete.data')->middleware('permission:company,is_delete');
 
     /*****************************
-     ** IMPORT POSITION ROUTES **
+     ** IMPORT ROUTES **
      *****************************/
-    Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('import.position.download');
     Route::post('/import-position', [ImportController::class, 'importPosition'])->name('import.position.data')->middleware('permission:masterdata,is_create');
-
-    /*****************************
-     ** IMPORT OFFICE ROUTES **
-     *****************************/
-    Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('import.office.download');
     Route::post('/import-office', [ImportController::class, 'importOffice'])->name('import.office.data')->middleware('permission:masterdata,is_create');
-
-    /*****************************
-     ** IMPORT DEPARTMENT ROUTES **
-     *****************************/
-    Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('import.department.download');
     Route::post('/import-department', [ImportController::class, 'importDepartment'])->name('import.department.data')->middleware('permission:masterdata,is_create');
-
-     /*****************************
-     ** IMPORT DIVISION ROUTES **
-     *****************************/
-    Route::get('/download-template-division', [ImportController::class, 'downloadDivision'])->name('import.division.download');
     Route::post('/import-division', [ImportController::class, 'importDivision'])->name('import.division.data')->middleware('permission:masterdata,is_create');
-
-    /*****************************
-     ** IMPORT USER ROUTES **
-     *****************************/
-    Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('import.user.download');
     Route::post('/import-user', [ImportController::class, 'importUser'])->name('import.user.data')->middleware('permission:masterdata,is_create');
+    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:company,is_create');
 
     /*****************************
-     ** IMPORT COMPANY ROUTES **
+     ** EXPORT ROUTES **
      *****************************/
-    Route::get('/download-template-company', [ImportController::class, 'downloadCompany'])->name('import.company.download');
-    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:company,is_create');
+    Route::get('/export-position', [ExportController::class, 'exportPosition'])->name('export.position.data')->middleware('permission:masterdata,is_create');
+    Route::get('/export-office', [ExportController::class, 'exportOffice'])->name('export.office.data')->middleware('permission:masterdata,is_create');
+    Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_create');
+    Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_create');
+    Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:masterdata,is_create');
+    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:company,is_create');
 });
 
 require __DIR__ . '/auth.php';
