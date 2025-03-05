@@ -29,7 +29,7 @@ class ParameterMasterSeeder extends Seeder
         ]);
         ParameterMaster::create([
             'id' => 5,
-            'parameter_master_name' => 'Project Checkpoint'
+            'parameter_master_name' => 'Project Type'
         ]);
         ParameterMaster::create([
             'id' => 6,
@@ -38,6 +38,10 @@ class ParameterMasterSeeder extends Seeder
         ParameterMaster::create([
             'id' => 7,
             'parameter_master_name' => 'Project Job Employee'
+        ]);
+        ParameterMaster::create([
+            'id' => 8,
+            'parameter_master_name' => 'Project Category'
         ]);
         ParameterMaster::create([
             'id' => 13,
