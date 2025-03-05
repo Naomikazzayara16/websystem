@@ -53,13 +53,12 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
         $position = Position::where('position_name', $row['position'])->first();
 
         if($position == null){
-            $position = Department::create([
+            $position = Position::create([
                             'position_name' => $row['position']
                            ]);
         }
 
         $office = Office::where('office_name', $row['office'])->first();
-
         $status_user = ParameterDetail::where('value1', $row['status_employee'])->first();
 
         $status_type = ParameterDetail::where('value1', $row['status_type'])->first();
@@ -76,7 +75,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             'department_guid' => $department->guid,
             'division_guid' => $division_guid,
             'position_guid' => $position->guid,
-            'office_guid' => $office->guid,
+            'office_guid' => $office->guid ?? null,
             'email' => $row['email'],
             'password' => Hash::make($row['password']),
             'status_user_id' => $status_user->id,
