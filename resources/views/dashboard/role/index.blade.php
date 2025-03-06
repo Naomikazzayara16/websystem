@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Role')
+    @section('title', 'Role List')
 
     @push('page-css')
     <style>

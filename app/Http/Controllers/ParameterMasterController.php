@@ -38,6 +38,13 @@ class ParameterMasterController extends Controller
  
          return response()->json(['data' => $parameter]);
      }
+
+     public function listDataDetail($id)
+     {
+         $parameter = ParameterDetail::where('parameter_master_id', $id);
+ 
+         return response()->json(['data' => $parameter]);
+     }
  
      public function create(InsertParameterMasterRequest $request)
      {

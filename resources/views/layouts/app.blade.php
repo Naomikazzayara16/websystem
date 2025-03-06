@@ -392,6 +392,7 @@
     <script src="{{ asset('./assets/js/datatables/buttons.print.min.js') }}"></script>
     <script src="{{ asset('./assets/js/datatables/datatables.init.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
     <!-- App JS End-->
 
     <script>

@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Navbar Settings')
+    @section('title', 'Menu Access List')
 
     @push('page-css')
     <style>
@@ -607,7 +607,7 @@
                             .then(data => {
                                 document.getElementById('backDropDiv').classList.add('hidden');
                                 document.getElementById('spinner').classList.add('hidden');
-                                window.location.href = '/navbar';
+                                window.location.href = '/menu-access';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -643,7 +643,7 @@
                 const id = urlParams.get("edit");
 
                 $.ajax({
-                    url: 'navbar/view/' + id,
+                    url: '/menu-access/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         console.log(response.data);
@@ -742,7 +742,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("navbar/" + id, {
+                        fetch("/menu-access/" + id, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -750,7 +750,7 @@
                                 }
                             })
                             .then(data => {
-                                window.location.href = '/navbar';
+                                window.location.href = '/menu-access';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -876,7 +876,7 @@
                 $('#Main').addClass('hidden');
                 $("#tabledetail tbody tr[id^='Permission']").remove();
                 $.ajax({
-                    url: 'navbar/view/' + id,
+                    url: '/menu-access/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         console.log(response.data);
@@ -1114,14 +1114,14 @@
                                 let html = '';
 
                                 html += '<div class="flex gap-2">'
-                                if (access['navbar']['is_read'] == true) {
+                                if (access['menu-access']['is_read'] == true) {
                                     html += '<a href="' + window.location.href + '?view=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
                                 }
-                                if (access['navbar']['is_update'] == true) {
+                                if (access['menu-access']['is_update'] == true) {
                                     html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                                 }
 
-                                if (access['navbar']['is_update'] == true) {
+                                if (access['menu-access']['is_update'] == true) {
                                     html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
@@ -1168,7 +1168,7 @@
 
                         updateOverflow();
                     },
-                    buttons: access['navbar']['is_create'] ? [{
+                    buttons: access['menu-access']['is_create'] ? [{
                         text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
                         className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
                         action: function(e, dt, node, config) {
@@ -1253,7 +1253,7 @@
                 parentIDEdit.empty();
 
                 $.ajax({
-                    url: '/navbar/list',
+                    url: '/menu-access/list',
                     method: 'GET',
                     success: function(response) {
                         if (level == 2) {
