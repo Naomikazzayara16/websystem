@@ -74,17 +74,16 @@ class ParameterDetailSeeder extends Seeder
             ['id' => 51, 'parameter_master_id' => 8, 'parent_id' => null, 'value1' => 'IoT', 'value2' => null, 'description' => null, 'order_number' => 6],
             
             //Employee Status
-            ['id' => 58, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Full Time', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 59, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Part Time', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 60, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Freelance', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
-            ['id' => 61, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Internship', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 4],
-            ['id' => 62, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Contract', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 5],
+            ['id' => 58, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Active', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            ['id' => 59, 'parameter_master_id' => 13, 'parent_id' => null, 'value1' => 'Not Active', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
 
             //Employee Type
-            ['id' => 63, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Top Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 64, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Middle Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 65, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'First Line Management', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
-            ['id' => 67, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Staf', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 4]
+            ['id' => 63, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Founder', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            ['id' => 64, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Tetap', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            ['id' => 65, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Contract', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            ['id' => 67, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Probation', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 4],
+            ['id' => 68, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Magang', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 5],
+            ['id' => 69, 'parameter_master_id' => 14, 'parent_id' => null, 'value1' => 'Resign', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 6]
         ];
 
         foreach ($parameterDetails as $parameterDetail) {

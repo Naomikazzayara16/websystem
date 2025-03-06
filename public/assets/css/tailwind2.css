@@ -38524,7 +38524,17 @@ td.gridjs-td:last-child {
     content: var(--tw-content)
 }
 
+.\[\&\.dropdown-button\]\:\[\&\.active\]\:before\:content-\[\'\\ea4e\'\].active.dropdown-button:before {
+    --tw-content: "";
+    content: var(--tw-content)
+}
+
 .\[\&\.dropdown-button\]\:\[\&\.show\]\:after\:content-\[\'\\ea4e\'\].show.dropdown-button:after {
+    --tw-content: "";
+    content: var(--tw-content)
+}
+
+.\[\&\.dropdown-button\]\:\[\&\.active\]\:after\:content-\[\'\\ea4e\'\].active.dropdown-button:after {
     --tw-content: "";
     content: var(--tw-content)
 }

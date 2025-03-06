@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'User Data')
+    @section('title', 'Employee List')
 
     @push('page-css')
     <style>
@@ -253,7 +253,7 @@
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                 <div class="mb-4">
-                    <a href="{{ asset('./assets/templates/User.xlsx') }}" download="User.xlsx" class="text-green-500 hover:underline">
+                    <a href="{{ asset('./assets/templates/employee.xlsx') }}" download="User.xlsx" class="text-green-500 hover:underline">
                         Download Template
                     </a>
                 </div>
@@ -355,7 +355,7 @@
                             },
                         });
 
-                        fetch("user/" + guid, {
+                        fetch("/employee/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -366,7 +366,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/user';
+                                window.location.href = '/employee';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -415,7 +415,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("user/" + guid, {
+                        fetch("/employee/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -426,7 +426,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/user';
+                                window.location.href = '/employee';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -680,14 +680,14 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['user']['is_read'] == true) {
-                                    html += '<a href="/user/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/employee/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['user']['is_update'] == true) {
-                                    html += '<a href="/user/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/employee/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                                 }
 
-                                if (access['role']['is_delete'] == true) {
+                                if (access['user']['is_delete'] == true) {
                                     html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
@@ -1149,7 +1149,7 @@
                 name_user.empty();
 
                 $.ajax({
-                    url: '/user/list',
+                    url: '/employee/list',
                     method: 'GET',
                     success: function(response) {
                         name_user.append(new Option('', '', false, false));

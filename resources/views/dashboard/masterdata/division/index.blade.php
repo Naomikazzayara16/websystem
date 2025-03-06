@@ -798,7 +798,7 @@
                 headDivisionEdit.empty();
 
                 $.ajax({
-                    url: '/user/list',
+                    url: '/employee/list',
                     method: 'GET',
                     success: function(response) {
                         headDivision.append(new Option('', undefined, false, false));
