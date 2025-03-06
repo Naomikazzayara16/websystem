@@ -1,7 +1,7 @@
 <x-app-layout>
-    @section('title', 'User Edit')
+    @section('title', 'Employee Edit')
     @section('title-right')
-        <a href="/user" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
+        <a href="/employee" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
 
     @push('page-css')
@@ -277,7 +277,7 @@
                 let guid = pathArray[pathArray.length - 1];
 
                 $.ajax({
-                    url: '/user/' + guid,
+                    url: '/employee/' + guid,
                     method: 'GET',
                     success: function(response) {
                         if(response.data.url_photo != null){

@@ -33,7 +33,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('phone_number')->nullable();
             $table->string('url_photo')->nullable();
-            $table->string('url_signature')->nullable()->default(null);
+            $table->string('url_signature')->nullable();
+            $table->string('url_document')->nullable();
             $table->unsignedInteger('status_user_id');
             $table->unsignedInteger('status_type_id');
             $table->timestamp('email_verified_at')->nullable();

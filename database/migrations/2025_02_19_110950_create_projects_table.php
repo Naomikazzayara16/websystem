@@ -18,8 +18,11 @@ return new class extends Migration
             $table->char('office_guid');
             $table->char('company_guid');
             $table->char('client_guid');
-            $table->unsignedInteger('category_project_id');
+            $table->char('commercial_guid');
+            $table->char('pic_guid');
+            $table->char('pm_guid');
             $table->unsignedInteger('type_project_id');
+            $table->unsignedInteger('category_project_id');
             $table->unsignedInteger('top_project_id');
             $table->dateTime('start_date');
             $table->dateTime('due_date');
@@ -27,7 +30,6 @@ return new class extends Migration
             $table->string('url_image')->nullable();
             $table->text('description')->nullable();
             $table->double('progress')->default(0.00);
-            $table->unsignedInteger('checkpoint_project_id')->nullable();
             $table->unsignedInteger('status_project_id')->nullable();
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
@@ -38,10 +40,12 @@ return new class extends Migration
             $table->foreign('office_guid')->references('guid')->on('offices')->onDelete('cascade');
             $table->foreign('company_guid')->references('guid')->on('companies')->onDelete('cascade');
             $table->foreign('client_guid')->references('guid')->on('clients')->onDelete('cascade');
+            $table->foreign('commercial_guid')->references('guid')->on('users')->onDelete('cascade');
+            $table->foreign('pic_guid')->references('guid')->on('users')->onDelete('cascade');
+            $table->foreign('pm_guid')->references('guid')->on('users')->onDelete('cascade');
             $table->foreign('category_project_id')->references('id')->on('parameter_details')->onDelete('cascade');
             $table->foreign('type_project_id')->references('id')->on('parameter_details')->onDelete('cascade');
             $table->foreign('top_project_id')->references('id')->on('parameter_details')->onDelete('cascade');
-            $table->foreign('checkpoint_project_id')->references('id')->on('parameter_details')->onDelete('cascade');
             $table->foreign('status_project_id')->references('id')->on('parameter_details')->onDelete('cascade');
         });
     }

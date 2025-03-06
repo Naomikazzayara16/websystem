@@ -3,15 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Import\ImportRequest;
-use App\Imports\CompanyImport;
-
-;
-
-use App\Imports\DepartmentImport;
-use App\Imports\DivisionImport;
-use App\Imports\OfficeImport;
-use App\Imports\PositionImport;
-use App\Imports\UserImport;
+use App\Imports\MainCompanyImport;
+use App\Imports\MainDepartmentImport;
+use App\Imports\MainDivisionImport;
+use App\Imports\MainOfficeImport;
+use App\Imports\MainPositionImport;
+use App\Imports\MainUserImport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
@@ -34,7 +31,7 @@ class ImportController extends Controller
 
     public function importOffice(ImportRequest $request)
     {
-        Excel::import(new OfficeImport, $request->file('file'));
+        Excel::import(new MainOfficeImport, $request->file('file'));
 
         return redirect()->route('masterdata.office.view')->with('success', 'Import data successfully');
     }
@@ -55,7 +52,7 @@ class ImportController extends Controller
 
     public function importDepartment(ImportRequest $request)
     {
-        Excel::import(new DepartmentImport, $request->file('file'));
+        Excel::import(new MainDepartmentImport, $request->file('file'));
 
         return redirect()->route('masterdata.department.view')->with('success', 'Import data successfully');
     }
@@ -76,7 +73,7 @@ class ImportController extends Controller
 
     public function importDivision(ImportRequest $request)
     {
-        Excel::import(new DivisionImport, $request->file('file'));
+        Excel::import(new MainDivisionImport, $request->file('file'));
 
         return redirect()->route('masterdata.division.view')->with('success', 'Import data successfully');
     }
@@ -97,7 +94,7 @@ class ImportController extends Controller
 
     public function importPosition(ImportRequest $request)
     {
-        Excel::import(new PositionImport, $request->file('file'));
+        Excel::import(new MainPositionImport, $request->file('file'));
 
         return redirect()->route('masterdata.position.view')->with('success', 'Import data successfully');
     }
@@ -118,7 +115,7 @@ class ImportController extends Controller
 
     public function importUser(ImportRequest $request)
     {
-        Excel::import(new UserImport, $request->file('file'));
+        Excel::import(new MainUserImport, $request->file('file'));
 
         return redirect()->route('hr.user.view.data')->with('success', 'Import data successfully');
     }
@@ -139,7 +136,7 @@ class ImportController extends Controller
 
     public function importCompany(ImportRequest $request)
     {
-        Excel::import(new CompanyImport, $request->file('file'));
+        Excel::import(new MainCompanyImport, $request->file('file'));
 
         return redirect()->route('company.view.data')->with('success', 'Import data successfully');
     }

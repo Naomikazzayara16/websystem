@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', $data_master->parameter_master_name)
+    @section('title', $data_master->parameter_master_name . ' List')
 
     @push('page-css')
     <style>
