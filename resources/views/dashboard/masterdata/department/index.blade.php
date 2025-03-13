@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Master Data')
+    @section('title', 'Department')
 
     @push('page-css')
     <style>
@@ -68,16 +68,16 @@
                         <span data-key="t-menu">STRUCTURE</span>
                     </li>
                     <li class="active" id="office-tab">
-                        <a href="/masterdata/office" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Office</span></a>
+                        <a href="/masterdata/office-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Office</span></a>
                     </li>
                     <li class="group" id="department-tab">
-                        <a href="/masterdata/department" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Department</span></a>
+                        <a href="/masterdata/department-list" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Department</span></a>
                     </li>
                     <li class="group" id="division-tab">
-                        <a href="/masterdata/division" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
+                        <a href="/masterdata/division-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
                     </li>
                     <li class="group" id="position-tab">
-                        <a href="/masterdata/position" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
+                        <a href="/masterdata/position-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
                     </li>
                     <li class=" text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
                         <span data-key="t-menu">PROJECT</span>
@@ -85,7 +85,7 @@
                     @foreach($data as $item)
                     @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Project '))
                     <li class="group">
-                        <a href="/parameter?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
+                        <a href="/parameter-list?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
                     </li>
                     @endif
                     @endforeach
@@ -95,7 +95,7 @@
                     @foreach($data as $item)
                     @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Employee '))
                     <li class="group">
-                        <a href="/parameter?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
+                        <a href="/parameter-list?id={{ $item->id }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
                     </li>
                     @endif
                     @endforeach
@@ -121,10 +121,10 @@
 
             <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
                 <li>
-                    <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+                    <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
                 </li>
                 <li>
-                    <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.department.data') }}">Export</a>
+                    <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.department.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
                 </li>
             </ul>
         </div>
@@ -284,14 +284,14 @@
                 </div>
                 <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                     <div class="mb-4">
-                        <a href="{{ asset('./assets/templates/Department.xlsx') }}" download="Department.xlsx" class="text-green-500 hover:underline">
+                        <a href="{{ asset('./assets/templates/department.xlsx') }}" download="Department.xlsx" class="text-green-500 hover:underline">
                             Download Template
                         </a>
                     </div>
                     <form id="formImport" action="{{ route('import.department.data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="mb-5">
-                            <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                            <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                         </div>
                         <div class="flex justify-end gap-2 mt-4">
                             <button type="reset" id="close-modal" data-modal-close="importDepartmentModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
@@ -340,7 +340,7 @@
                 const guid = $(this).data('guid');
 
                 $.ajax({
-                    url: '/masterdata/department/view/' + guid,
+                    url: '/masterdata/department-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#code_edit').val(response.data.code);
@@ -375,7 +375,7 @@
                 const guid = urlParams.get("edit");
 
                 $.ajax({
-                    url: '/masterdata/department/view/' + guid,
+                    url: '/masterdata/department-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#code_edit').val(response.data.code);
@@ -422,7 +422,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/masterdata/department/" + guid, {
+                        fetch("/masterdata/department-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
@@ -432,7 +432,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/masterdata/department';
+                                window.location.href = '/masterdata/department-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -502,7 +502,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/masterdata/department/" + guid, {
+                        fetch("/masterdata/department-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
@@ -512,7 +512,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/masterdata/department';
+                                window.location.href = '/masterdata/department-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -701,7 +701,7 @@
 
             function viewData(guid) {
                 $.ajax({
-                    url: '/masterdata/department/view/' + guid,
+                    url: '/masterdata/department-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#code_view').text(response.data.code);
@@ -786,7 +786,7 @@
                 headDepartmentEdit.empty();
 
                 $.ajax({
-                    url: '/employee/list',
+                    url: '/employee-list-list/list',
                     method: 'GET',
                     success: function(response) {
                         headDepartment.append(new Option('', undefined, false, false));

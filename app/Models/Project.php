@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Traits\Uuid;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
-    use HasFactory, Uuid , SoftDelete;
+    use HasFactory, Uuid, SoftDeletes;
 
     /**
      * The primary key associated with the table.
@@ -86,7 +87,7 @@ class Project extends Model
      */
     public function company()
     {
-        return $this->belongsTo(Commpany::class, 'company_guid');
+        return $this->belongsTo(Company::class, 'company_guid');
     }
 
     /**
@@ -94,7 +95,7 @@ class Project extends Model
      */
     public function client()
     {
-        return $this->belongsTo(Department::class, 'client_guid');
+        return $this->belongsTo(Client::class, 'client_guid');
     }
 
     /**
@@ -132,7 +133,7 @@ class Project extends Model
     /**
      * PM OBJECT
      */
-    public function pm()
+    public function project_pm()
     {
         return $this->belongsTo(User::class, 'pm_guid');
     }
@@ -140,7 +141,7 @@ class Project extends Model
      /**
      * PIC OBJECT
      */
-    public function pic()
+    public function project_pic()
     {
         return $this->belongsTo(User::class, 'pic_guid');
     }
@@ -148,8 +149,40 @@ class Project extends Model
     /**
      * COMMERCIAL OBJECT
      */
-    public function commercial()
+    public function project_commercial()
     {
         return $this->belongsTo(User::class, 'commercial_guid');
+    }
+
+     /**
+     * PROGRESS OBJECT
+     */
+    public function project_progress()
+    {
+        return $this->hasMany(ProjectRelationProgress::class, 'project_guid');
+    }
+
+    /**
+     * PLATFORM OBJECT
+     */
+    public function project_platform()
+    {
+        return $this->hasMany(ProjectRelationPlatform::class, 'project_guid');
+    }
+
+    /**
+     * INTEGRATION OBJECT
+     */
+    public function project_integration()
+    {
+        return $this->hasMany(ProjectRelationIntegration::class, 'project_guid');
+    }
+
+    /**
+     * MEMBER OBJECT
+     */
+    public function project_member()
+    {
+        return $this->hasMany(ProjectRelationMember::class, 'project_guid');
     }
 }

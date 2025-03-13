@@ -210,7 +210,7 @@
                             id="dropdownMenuButton" data-bs-toggle="dropdown">
                             <div class="bg-slate-100 rounded-full">
                                 <img src="
-                                @if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
+                                @if (!empty(auth()->user()->url_photo)) {{ auth()->user()->url_photo }}
                                 @else {{ asset('./assets/images/avatar-6.png') }} @endif"
                                     alt="" class="w-[37.5px] h-[37.5px] rounded-full object-cover object-center">
                             </div>
@@ -220,14 +220,14 @@
                             <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
                                     <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
-                                        <img src="@if (!empty(auth()->user()->photo_url)) {{ auth()->user()->photo_url }}
+                                        <img src="@if (!empty(auth()->user()->url_photo)) {{ auth()->user()->url_photo }}
                                 @else {{ asset('./assets/images/avatar-6.png') }} @endif"
                                             alt="" class="w-12 h-12 object-cover border-0 rounded-full img-thumbnail object-center">
                                     </div>
                                 </div>
                                 <div>
-                                    <h6 class="mb-1 text-15">{{ auth()->user()->name }}</h6>
-                                    <p class="text-slate-500 dark:text-zink-300">{{ auth()->user()->role->name }}</p>
+                                    <h6 class="mb-1 text-15">{{ auth()->user()->name ?? 'Guest' }}</h6>
+                                    <p class="text-slate-500 dark:text-zink-300">{{ auth()->user()->role->name  ?? '-' }}</p>
                                 </div>
                             </a>
                             <ul>

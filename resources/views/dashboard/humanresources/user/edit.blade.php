@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Employee Edit')
     @section('title-right')
-        <a href="/employee" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
+        <a href="/employee-list" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
 
     @push('page-css')
@@ -277,7 +277,7 @@
                 let guid = pathArray[pathArray.length - 1];
 
                 $.ajax({
-                    url: '/employee/' + guid,
+                    url: '/employee-list/' + guid,
                     method: 'GET',
                     success: function(response) {
                         if(response.data.url_photo != null){
@@ -455,7 +455,7 @@
                 department.empty();
 
                 $.ajax({
-                    url: '/masterdata/department/list',
+                    url: '/masterdata/department-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(depart) {
@@ -535,7 +535,7 @@
                 division.empty();
 
                 $.ajax({
-                    url: '/masterdata/division/list/' + department_guid,
+                    url: '/masterdata/division-list/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
                         division.append(new Option('', undefined, false, false))
@@ -576,7 +576,7 @@
                 office.empty();
 
                 $.ajax({
-                    url: '/masterdata/office/list',
+                    url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(office1) {
@@ -615,7 +615,7 @@
                 position.empty();
 
                 $.ajax({
-                    url: '/masterdata/position/list',
+                    url: '/masterdata/position-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(positions) {
@@ -654,7 +654,7 @@
                 role.empty();
 
                 $.ajax({
-                    url: '/role/list',
+                    url: '/role-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(roles) {

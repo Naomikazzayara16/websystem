@@ -6,10 +6,13 @@ use App\Models\Department;
 use App\Models\Division;
 use App\Models\Office;
 use App\Models\ParameterDetail;
+use App\Models\ParameterMaster;
 use App\Models\Position;
+use App\Models\Region;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\ToModel;
@@ -28,28 +31,47 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
         $role = Role::where('name', $row['role'])->first();
         $division_guid = null;
 
+        //START DEPARTMENT
         $department = Department::where('department_name', $row['department'])->first();
-        $newCode = Department::count() + 1;
 
         if($department == null){
+
+            $lastCodeDepartment = Department::withTrashed()->where('code', 'like', "DEP-%")->orderBy('created_at', 'desc')->value('code');
+
+            if($lastCodeDepartment){
+                $lastNumber = intval(substr($lastCodeDepartment, strlen("DEP-")));
+                $newCode = "DEP-" . $lastNumber + 1;
+            }
+
             $department = Department::create([
-                            'code' => 'DEP-' . $newCode,
+                            'code' => $newCode,
                             'department_name' => $row['department']
                            ]);
         }
+        //END DEPARTMENT
 
+        //START DIVISION
         $division = Division::where('division_name', $row['division'])->first();
-        $newCode = Division::count() + 1;
 
         if($row['division'] != null && $division == null){
+
+            $lastCodeDivision = Division::withTrashed()->where('code', 'like', "DIV-%")->orderBy('created_at', 'desc')->value('code');
+
+            if($lastCodeDivision){
+                $lastNumber = intval(substr($lastCodeDivision, strlen("DIV-")));
+                $newCode = "DIV-" . $lastNumber + 1;
+            }
+            
             $division = Division::create([
-                            'code' => 'DIV-' . $newCode,
+                            'code' => $newCode,
                             'division_name' => $row['division'],
                             'department_guid' => $department->guid
                            ]);
             $division_guid = $division->guid;
         }
+        //END DIVISION
 
+        //START POSITION
         $position = Position::where('position_name', $row['position'])->first();
 
         if($position == null){
@@ -57,11 +79,104 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
                             'position_name' => $row['position']
                            ]);
         }
+        //END POSITION
 
+        //START OFFICE
         $office = Office::where('office_name', $row['office'])->first();
+
+        if($office == null){
+            $prefix = explode(' ', $row['office']);
+            $city = isset($prefix[1]) ? $prefix[1] : null;
+
+            if($city == null){
+                throw ValidationException::withMessages([
+                    'office' => 'Office name not found',
+                ]);
+            }
+
+            $cities = Region::where('region_name', $city)->first();
+                if($city == null){
+                    $city = Region::create([
+                        'type' => 'city',
+                        'region_name' => $city
+                    ]);
+                }
+            
+                switch ($city) {
+                    case 'Bandung':
+                        $province = 'Jawa Barat';
+                        $latitude = -6.9147;
+                        $longitude = 107.6098;
+                        break;
+                    case 'Surabaya':
+                        $province = 'Jawa Timur';
+                        $latitude = -7.5361;
+                        $longitude = 112.2384;
+                        break;
+                    case 'Jakarta':
+                        $province = 'DKI Jakarta';
+                        $latitude = -6.2088;
+                        $longitude = 106.8456;
+                        break;
+                    default:
+                        $province = 'Bali';
+                        $latitude = -8.4095;
+                        $longitude = 115.1889;
+                }
+                
+
+            $provinces = Region::where('region_name', $province)->first();
+                if($provinces == null){
+                    $provinces = Region::create([
+                        'type' => 'province',
+                        'region_name' => $province
+                    ]);
+                }
+
+            $country = Region::where('region_name', 'Indonesia')->first();
+
+            $office = Office::create([
+                'office_name' => $row['office'],
+                'city_id' => $cities->id,
+                'province_id' => $provinces->id,
+                'country_id' => $country->id,
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+            ]);
+        }
+        //END OFFICE
+
+        //START STATUS
         $status_user = ParameterDetail::where('value1', $row['status_employee'])->first();
 
+        if($status_user == null){
+            
+            $paramMaster = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
+
+            $status_user = ParameterDetail::create([
+                'order_number' => $order_number->order_number + 1,
+                'parameter_master_id' => $paramMaster->id,
+                'value1' => $row['status_employee']
+            ]);
+        }
+        //END STATUS
+        
+        //START TYPE
         $status_type = ParameterDetail::where('value1', $row['status_type'])->first();
+
+        if($status_type == null){
+
+            $paramMaster = ParameterMaster::where('parameter_master_name', 'Employee Type')->first();
+            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
+
+            $status_type = ParameterDetail::create([
+                'order_number' => $order_number->order_number + 1,
+                'parameter_master_id' => $paramMaster->id,
+                'value1' => $row['status_type']
+            ]);
+        }
+        //END TYPE
 
         $birthDate = $row['birth_date'];
 

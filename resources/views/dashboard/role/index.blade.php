@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Role List')
+    @section('title', 'Role')
 
     @push('page-css')
     <style>
@@ -240,7 +240,7 @@
                 const guid = $(this).data('guid');
 
                 $.ajax({
-                    url: 'role/view/' + guid,
+                    url: '/role-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#role').val(response.data.name);
@@ -331,7 +331,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("role/" + guid, {
+                        fetch("role-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -344,7 +344,7 @@
                             .then(data => {
                                 document.getElementById('backDropDiv').classList.add('hidden');
                                 document.getElementById('spinner').classList.add('hidden');
-                                window.location.href = '/role';
+                                window.location.href = '/role-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -369,7 +369,7 @@
                 const guid = urlParams.get("edit");
 
                 $.ajax({
-                    url: 'role/view/' + guid,
+                    url: 'role-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#role').val(response.data.name);
@@ -451,7 +451,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("role/" + guid, {
+                        fetch("role-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -464,7 +464,7 @@
                             .then(data => {
                                 document.getElementById('backDropDiv').classList.add('hidden');
                                 document.getElementById('spinner').classList.add('hidden');
-                                window.location.href = '/role';
+                                window.location.href = '/role-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -526,7 +526,7 @@
             //FUNCTION
             function viewData(guid){
                 $.ajax({
-                    url: 'role/view/' + guid,
+                    url: 'role-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#label-role').text(response.data.name);
@@ -611,14 +611,14 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['role']['is_read'] == true) {
-                                    html += '<a href="' + window.location.href + '?view=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
+                                    html += '<a href="' + window.location.href + '?view=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
                                 }
                                 if (access['role']['is_update'] == true) {
-                                    html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" data-drawer-target="drawerEnd" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" data-drawer-target="drawerEnd" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                                 }
 
                                 if (access['role']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] +  '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] +  '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
                                 html += '</div>'
 
@@ -674,7 +674,7 @@
 
                         updateOverflow();
                     },
-                    displayLength: 10,
+                    displayLength: 20,
                     lengthChange: false
                 });
 
@@ -692,7 +692,7 @@
             function openDrawerAdd(){
 
                 $.ajax({
-                    url: 'role/insert',
+                    url: 'role-list/insert',
                     method: 'GET',
                     success: function(response) {
                         $('#navigationTable tbody').empty();

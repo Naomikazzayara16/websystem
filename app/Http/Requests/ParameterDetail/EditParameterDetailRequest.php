@@ -22,11 +22,11 @@ class EditParameterDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'order_number' => 'required',
-            'value1' => 'required | string',
-            'value2' => 'nullable | string',
-            'value3' => 'nullable | string',
-            'icon' => 'nullable | string',
+            'order_number_edit' => 'required',
+            'value1_edit' => 'required | string',
+            'value2_edit' => 'nullable | string',
+            'value3_edit' => 'nullable | string',
+            'icon_edit' => 'nullable | string',
         ];
     }
 }
