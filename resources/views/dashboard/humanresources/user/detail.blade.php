@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Employee Detail')
     @section('title-right')
-    <a href="/employee" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
+    <a href="/employee-list" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
     @push('page-css')
     <style>
@@ -111,7 +111,7 @@
     <script>
         $(document).ready(function() {
             $.ajax({
-                url: '/employee/{{ $guid }}',
+                url: '/employee-list/{{ $guid }}',
                 method: 'GET',
                 headers: {
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
@@ -169,7 +169,7 @@
                 formData.append('file', file);
 
                 $.ajax({
-                    url: '/employee/upload-profile-image/{{ $guid }}',
+                    url: '/employee-list/upload-profile-image/{{ $guid }}',
                     method: 'POST',
                     data: formData,
                     headers: {
@@ -178,7 +178,7 @@
                     contentType: false,
                     processData: false,
                     success: function(response) {
-                        window.location.href = '/employee/detail/{{ $guid }}'
+                        window.location.href = '/employee-list/detail/{{ $guid }}'
                     },
                     error: function(xhr, status, error) {
                         console.error(error);

@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Project List')
+    @section('title', 'Project')
 
     @push('page-css')
     <style>
@@ -44,13 +44,15 @@
                     <thead>
                         <tr class="text-center">
                             <th style="width: 50px;">NO</th>
-                            <th style="width: 30%;">NAME</th>
-                            <th>COMPANY</th>
-                            <th>CATEGORY</th>
-                            <th>PIC</th>
-                            <th>START DATE</th>
-                            <th>END DATE</th>
-                            <th>PROGRESS</th>
+                            <th style="width: 20%;">NAME</th>
+                            <th style="width:10%">TYPE</th>
+                            <th style="width:10%">CLIENT</th>
+                            <th style="width:10%">COMMERCIAL</th>
+                            <th style="width:10%">PIC</th>
+                            <th style="width:10%">PM</th>
+                            <th>PERIODE</th>
+                            <th style="width:10%">PROGRESS</th>
+                            <th>STATUS</th>
                             <th>ACTION</th>
                         </tr>
                     </thead>
@@ -67,10 +69,10 @@
         </div>
         <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
             <li>
-                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
             </li>
             <li>
-                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.user.data') }}">Export</a>
+                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.user.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
             </li>
         </ul>
     </div>
@@ -82,14 +84,14 @@
         </div>
         <div class="h-full p-4 overflow-y-auto">
             <div class="card-body">
-                <form id="formAdd" action="{{ route('project.add.data') }}" method="POST" enctype="multipart/form-data">
+                <form id="formAdd" action="{{ route('project-list.add.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
                                 <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
                                 <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                    <input id="profile-img-file-input" name="photo_url" type="file" class="hidden profile-img-file-input">
+                                    <input id="profile-img-file-input" name="url_image" type="file" class="hidden profile-img-file-input">
                                     <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
                                         <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
                                     </label>
@@ -108,64 +110,71 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Project Type</label>
+                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Project Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type" id="project_type">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Project Category</label>
+                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Project Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category" id="project_category">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office</label>
-                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company</label>
-                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client</label>
-                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC</label>
-                                <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Project Manager</label>
-                                <select value="{{ old('pm_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pm_guid" id="pm_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="project_top" class="inline-block mb-2 text-base font-medium">Project TOP</label>
+                                <label for="project_top" class="inline-block mb-2 text-base font-medium">Project TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top" id="project_top">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Project Status</label>
+                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Project Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status" id="project_status">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="commercial_guid" class="inline-block mb-2 text-base font-medium">Commercial<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('commercial_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="commercial_guid" id="commercial_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Project Manager<span class="text-red-400 ">*</span></label>
+                                <select value="{{ old('pm_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pm_guid" id="pm_guid">
                                 </select>
                             </div>
                         </div>
@@ -183,7 +192,7 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="end_date" class="inline-block mb-2 text-base font-medium">End Date<span class="text-red-400">*</span></label>
+                                <label for="end_date" class="inline-block mb-2 text-base font-medium">End Date</label>
                                 <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                             </div>
                         </div>
@@ -258,41 +267,6 @@
         </div>
     </div>
     <!-- Modal Filter End -->
-     <!-- MODAL IMPORT -->
-    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Import Data User</h5>
-                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <div class="mb-4">
-                    <a href="{{ asset('./assets/templates/employee.xlsx') }}" download="User.xlsx" class="text-green-500 hover:underline">
-                        Download Template
-                    </a>
-                </div>
-                <form id="formImport" action="{{ route('import.user.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-5">
-                        <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                    </div>
-                    <div class="flex justify-end gap-2 mt-4">
-                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
-                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                            <div id="loadingImport" class="hidden">
-                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </div>
-                            Import
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <!-- MODAL IMPORT -->
     <!-- Content End -->
 
     @push('page-js')
@@ -313,12 +287,14 @@
             var elementCompany = document.getElementById('company_guid');
             var elementClient = document.getElementById('client_guid');
             var elementOffice = document.getElementById('office_guid');
+            var elementCommercial = document.getElementById('commercial_guid');
             const project_type = $('#project_type');
             const project_category = $('#project_category');
             const project_status = $('#project_status');
             const project_top = $('#project_top');
             const pic = $('#pic_guid');
             const pm = $('#pm_guid');
+            const commercial = $('#commercial_guid');
             const company = $('#company_guid');
             const client = $('#client_guid');
             const office = $('#office_guid');
@@ -361,7 +337,7 @@
                             },
                         });
 
-                        fetch("/employee/" + guid, {
+                        fetch("/project-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -372,7 +348,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee';
+                                window.location.href = '/project-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -421,7 +397,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/employee/" + guid, {
+                        fetch("/project-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -432,7 +408,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee';
+                                window.location.href = '/project-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -524,7 +500,7 @@
                     order: [],
                     autoWidth: false,
                     ajax: {
-                        "url": "{{ route('project.get.data') }}",
+                        "url": "{{ route('project-list.get.data') }}",
                         "type": "GET"
                     },
                     columns: [{
@@ -539,10 +515,22 @@
                             render: function(data, type, row) {
                                 let html = '';
 
-                                html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + data['project_name'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['project_type'] != null ? data['project_type']['value1'] : "-") + '</p>'
-                                html += '</div>'
+                                html += '<div class="flex items-center gap-4">'
+
+                                if (data['url_image'] != null) {
+                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                     html += '<img src="' + data['url_image'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                } else {
+                                    let inisial = data['project_name'].substring(0, 2).toUpperCase();
+                                    html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                }
+
+
+                                html += '<div class="grow">';
+                                html += '<h6>' + data['project_name'] + '</h6>';
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['office'] != null ? data['office']['office_name'] : '-' + '</p>';
+                                html += '</div>';
+                                html += '</div>';
 
                                 return html;
                             }
@@ -554,18 +542,11 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + (data['company'] != null ? data['company']['company_name'] : "-") + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['client'] != null ? data['client']['client_name'] : "-") + '</p>'
+                                html += '<h6>' + data['project_type']['value1'] + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['project_category']['value1'] + '</p>';
                                 html += '</div>'
 
                                 return html;
-                            }
-                        },
-                        {
-                            data: null,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                return data['project_category'] != null ? data['project_category']['value1'] : "-";
                             }
                         },
                         {
@@ -573,10 +554,9 @@
                             orderable: false,
                             render: function(data, type, row) {
                                 let html = '';
-
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + data['project_pic'] != null ? data['project_pic']['name'] : "-" + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['project_pm'] != null ? data['project_pm']['name'] : "-") + '</p>'
+                                html += '<h6>' + (data['client'] != null ? data['client']['client_name'] : "-") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['company'] != null ? data['company']['company_name'] : "-") + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -586,21 +566,64 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return moment(data['start_date']).format('D MMMM YYYY');
+                                 return data['project_commercial'] != null ? data['project_commercial']['name'] : "-";
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return moment(data['end_date']).format('D MMMM YYYY');
+                                 return data['project_pic'] != null ? data['project_pic']['name'] : "-";
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['progress'];
+                                return data['project_pm'] != null ? data['project_pm']['name'] : "-";
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return moment(data['start_date']).format('D MMMM YYYY') + '  -  ' + moment(data['due_date']).format('D MMMM YYYY');
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            className: "text-center align-middle",
+                            render: function(data, type, row) {
+                                let html = '';
+
+                                if (data['progress'] != '0') {
+                                    html += '<div class="flex justify-center items-center w-full h-full">';
+                                    html += '<div class="w-24 h-3 rounded-full bg-slate-200 dark:bg-zink-600 relative">';
+                                    html += '<div class="absolute inset-0 flex justify-center items-center text-[8px] text-white">' + data['progress'] + '%</div>'; // Angka selalu di tengah
+                                    html += '<div class="bg-orange-500 h-3 rounded-full" style="width:' + data['progress'] + '%"></div>';
+                                    html += '</div>';
+                                    html += '</div>';
+                                } else {
+                                    html += '<div class="flex justify-center items-center w-full h-full">';
+                                    html += '<div class="w-24 h-3 rounded-full bg-slate-200 dark:bg-zink-600 text-[8px] text-white flex justify-center items-center">';
+                                    html += data['progress'] + '%';
+                                    html += '</div>';
+                                    html += '</div>';
+                                }
+
+                                return html;
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                if (data['project_status']['value2'] == null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                } else {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + (data['project_status']['value3'] == null ? '#FFFFFF' :  data['project_status']['value3']) + '"><i data-lucide="' + (data['project_status']['icon'] == null ? 'check-circle' : data['project_status']['icon']) + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                }
                             }
                         },
                         {
@@ -609,16 +632,16 @@
                                 let html = '';
 
                                 html += '<div class="flex gap-2">'
-                                if (access['project-list']['is_read'] == true) {
-                                    html += '<a href="/project-list/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                if (access['project-project-list']['is_read'] == true) {
+                                    html += '<a href="/project-list/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
-                                if (access['project-list']['is_update'] == true) {
-                                    html += '<a href="/project-list/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                if (access['project-project-list']['is_update'] == true) {
+                                    html += '<a href="/project-list/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                                 }
 
-                                if (access['project-list']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                if (access['project-project-list']['is_delete'] == true) {
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
                                 html += '</div>'
@@ -633,14 +656,7 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['project-list']['is_create'] ? [
-                        {
-                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
-                            action: function(e, dt, node, config) {
-                                listExcel();
-                            }
-                        },
+                    buttons: access['project-project-list']['is_create'] ? [
                         {
                             text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
                             className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
@@ -681,28 +697,11 @@
                         }
 
                         updateOverflow();
-                        $("#filterBtnWrapper").addClass('ml-2');
-                        $(".btn-filter").appendTo("#filterBtnWrapper");
-                        
-                        if(listFilter.length > 0){
-                            $("#listFilterBtnWrapper").html(`
-                                <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 ml-2 p-2 border border-yellow-200 bg-white rounded-md">
-                                </div>
-                            `);
-
-                            listFilter.forEach(function(item) {
-                                $("#listFilterContainer").append(`
-                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-yellow-100 border-yellow-200 text-yellow-500 dark:bg-yellow-500/20 dark:border-yellow-500/20">
-                                        ${item}
-                                    </span>
-                                `);
-                            });
-                        }
-
+                       
                         $('#excelWrapper').addClass('relative dropdown')
                         $(".btn-excel").appendTo("#excelWrapper");
                     },
-                    displayLength: 7,
+                    displayLength: 20,
                     lengthChange: false
                 });
 
@@ -738,7 +737,6 @@
                 listProjectCategory();
                 listOffice();
                 listCompany();
-                listClient(company.val());
                 listPICPM("add");
                 listProjectTop();
                 listProjectStatus();
@@ -750,19 +748,23 @@
             function listPICPM(tipe) {
                 pic.empty();
                 pm.empty();
+                commercial.empty();
 
                 $.ajax({
-                    url: '/employee/list',
+                    url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
                         pic.append(new Option('', undefined, false, false));
                         pm.append(new Option('', undefined, false, false));
+                        commercial.append(new Option('', undefined, false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
                             const option2 = new Option(user.name, user.guid, false, false);
+                            const option3 = new Option(user.name, user.guid, false, false);
                             if (tipe === "add") {
                                 pic.append(option);
-                                pim.append(option);
+                                pm.append(option2);
+                                commercial.append(option3);
                             }
                         });
 
@@ -776,8 +778,7 @@
 
                             const newChoicesInstance = new Choices(pic[0], {
                                 placeholderValue: 'Select Pic',
-                                searchEnabled: true,
-                                removeItemButton: true
+                                searchEnabled: true
                             });
                             pic.data('choices', newChoicesInstance);
 
@@ -790,33 +791,21 @@
                             const newChoicesInstance2 = new Choices(pm[0], {
                                 placeholderValue: 'Select PM',
                                 searchEnabled: true,
-                                removeItemButton: true
                             });
                             pm.data('choices', newChoicesInstance2);
+
+                            const $element3 = $(elementCommercial);
+                            const choicesInstance3 = $element3.data('choices');
+                            if (choicesInstance3) {
+                                choicesInstance3.destroy();
+                            }
+
+                            const newChoicesInstance3 = new Choices(commercial[0], {
+                                placeholderValue: 'Select Commercial',
+                                searchEnabled: true
+                            });
+                            commercial.data('choices', newChoicesInstance3);
                         }
-                        // } else if (tipe == "edit") {
-                        //     // Inisialisasi ulang Choices
-
-                        //     const $element = $(elementHeadDepartmentEdit);
-                        //     const choicesInstance = $element.data('choices');
-                        //     if (choicesInstance) {
-                        //         choicesInstance.destroy();
-                        //     }
-
-                        //     const newChoicesInstance = new Choices(headDepartmentEdit[0], {
-                        //         placeholderValue: 'Select Head Department',
-                        //         searchEnabled: true,
-                        //         removeItemButton: true
-                        //     });
-                        //     headDepartmentEdit.data('choices', newChoicesInstance);
-
-                        //     if (headDepartmentSelected) {
-                        //         const choicesInstance = headDepartmentEdit.data('choices');
-                        //         if (choicesInstance) {
-                        //             choicesInstance.setChoiceByValue(headDepartmentSelected.toString());
-                        //         }
-                        //     }
-                        // }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -828,7 +817,7 @@
                 project_type.empty();
 
                 $.ajax({
-                    url: '/parameter/detail/5',
+                    url: '/parameter-list/detail/5',
                     method: 'GET',
                     success: function(response) {
                         project_type.append(new Option('', undefined, false, false));
@@ -862,13 +851,14 @@
                 project_category.empty();
 
                 $.ajax({
-                    url: '/parameter/detail/8',
+                    url: '/parameter-list/detail/8',
                     method: 'GET',
                     success: function(response) {
+                        console.log("data ", response.data);
                         project_category.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
-                            project_type.append(option);
+                            project_category.append(option);
                         });
 
                         // Inisialisasi ulang Choices
@@ -896,7 +886,7 @@
                 project_top.empty();
 
                 $.ajax({
-                    url: '/parameter/detail/6',
+                    url: '/parameter-list/detail/6',
                     method: 'GET',
                     success: function(response) {
                         project_top.append(new Option('', undefined, false, false));
@@ -930,7 +920,7 @@
                 project_status.empty();
 
                 $.ajax({
-                    url: '/parameter/detail/4',
+                    url: '/parameter-list/detail/4',
                     method: 'GET',
                     success: function(response) {
                         project_status.append(new Option('', undefined, false, false));
@@ -945,7 +935,7 @@
                         if (choicesInstance) {
                             choicesInstance.destroy();
 
-                            project_top.removeData('choices');
+                            project_status.removeData('choices');
                         }
 
                         const newChoicesInstance = new Choices(project_status[0], {
@@ -964,17 +954,19 @@
                 company.empty();
 
                 $.ajax({
-                    url: '/company/list',
+                    url: '/company-list/list',
                     method: 'GET',
                     success: function(response) {
                         company.append(new Option('', undefined, false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.company_name, item.guid, false, false);
-                            company.append(option);
-                        });
+                        if(response.data){
+                                response.data.forEach(function(item) {
+                                const option = new Option(item.company_name, item.guid, false, false);
+                                company.append(option);
+                            });
+                        }
 
                         // Inisialisasi ulang Choices
-                        const $element = $(elementStatusUser);
+                        const $element = $(elementCompany);
                         const choicesInstance = $element.data('choices');
                         if (choicesInstance) {
                             choicesInstance.destroy();
@@ -997,14 +989,15 @@
 
             function listClient(company_guid) {
                 client.empty();
-
+                console.log("guid" , company_guid);
                 $.ajax({
                     url: '/client/list/'+ company_guid,
                     method: 'GET',
                     success: function(response) {
+                        console.log(response.data);
                         client.append(new Option('', undefined, false, false));
-                        response.data.forEach(function(client) {
-                            const option = new Option(client.client_name, client.guid, false, false);
+                        response.data.forEach(function(item) {
+                            const option = new Option(item.client_name, item.guid, false, false);
                             client.append(option);
                         });
 
@@ -1032,7 +1025,7 @@
                 office.empty();
 
                 $.ajax({
-                    url: '/masterdata/office/list',
+                    url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
                         office.append(new Option('', undefined, false, false));
@@ -1080,7 +1073,7 @@
                 name_user.empty();
 
                 $.ajax({
-                    url: '/employee/list',
+                    url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
                         name_user.append(new Option('', '', false, false));
@@ -1098,8 +1091,7 @@
 
                         const newChoicesInstance = new Choices(name_user[0], {
                             searchEnabled: true,
-                            placeholderValue: 'Select User Name',
-                            removeItemButton:true
+                            placeholderValue: 'Select User Name'
                         });
 
                         name_user.data('choices', newChoicesInstance);

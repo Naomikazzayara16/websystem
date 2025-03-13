@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', $data_master->parameter_master_name . ' List')
+    @section('title', $data_master->parameter_master_name)
 
     @push('page-css')
     <style>
@@ -21,21 +21,21 @@
 
         @media (min-width: 768px) {
             #drawer-new-parameter {
-                width: 50%;
+                width: 30%;
             }
 
             #drawer-edit-parameter {
-                width: 50%;
+                width: 30%;
             }
         }
 
         @media (min-width: 1024px) {
             #drawer-new-parameter {
-                width: 50%;
+                width: 30%;
             }
 
             #drawer-edit-parameter {
-                width: 50%;
+                width: 30%;
             }
         }
     </style>
@@ -50,16 +50,16 @@
                         <span data-key="t-menu">STRUCTURE</span>
                     </li>
                     <li class="active" id="office-tab">
-                        <a href="/masterdata/office" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2 [&.active]:pl-5"><span class="align-middle">Office</span></a>
+                        <a href="/masterdata/office-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2 [&.active]:pl-5"><span class="align-middle">Office</span></a>
                     </li>
                     <li class="group" id="department-tab">
-                        <a href="/masterdata/department" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2 [&.active]:pl-5"><span class="align-middle">Department</span></a>
+                        <a href="/masterdata/department-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2 [&.active]:pl-5"><span class="align-middle">Department</span></a>
                     </li>
                     <li class="group" id="division-tab">
-                        <a href="/masterdata/division" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
+                        <a href="/masterdata/division-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
                     </li>
                     <li class="group" id="position-tab">
-                        <a href="/masterdata/position" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
+                        <a href="/masterdata/position-list" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
                     </li>
                     <li class=" text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
                         <span data-key="t-menu">PROJECT</span>
@@ -67,7 +67,7 @@
                     @foreach($data as $item)
                     @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Project '))
                     <li class="group">
-                        <a href="/parameter?id={{ $item->id }}" class="{{ request('id') == $item->id ? 'active' : '' }} transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
+                        <a href="/parameter-list?id={{ $item->id }}" class="{{ request('id') == $item->id ? 'active' : '' }} transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
                     </li>
                     @endif
                     @endforeach
@@ -77,7 +77,7 @@
                     @foreach($data as $item)
                     @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Employee '))
                     <li class="group">
-                        <a href="/parameter?id={{ $item->id }}" class="{{ request('id') == $item->id ? 'active' : '' }} transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
+                        <a href="/parameter-list?id={{ $item->id }}" class="{{ request('id') == $item->id ? 'active' : '' }} transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
                     </li>
                     @endif
                     @endforeach
@@ -115,87 +115,41 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-12">
+                    <div class="xl:col-span-12">
                             <div>
-                                <label for="parameter_master_name" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('parameter_master_name', $data_master->parameter_master_name) }}" id="parameter_master_name" type="text" name="parameter_master_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name">
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('id') }}" type="hidden" name="id" id="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name" disabled>
                             </div>
                         </div>
                         <div class="xl:col-span-12">
-                            <div class="relative flex flex-col h-full border border-slate-100 rounded-md">
-                                <div class="card-body bg-slate-50 dark:bg-zink-600/50 p-4">
-                                    <div class="flex items-center justify-between">
-                                        <h6>{{ $data_master->parameter_master_name }} Detail</h6>
-                                    </div>
-                                </div>
-                                <div class="relative bg-white grow">
-                                    <div>
-                                        <div class="card-body flex flex-col gap-3">
-                                            <div id="container-param-detail">
-                                                <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-12 mt-4" style="margin-left: 1rem; margin-right: 1rem;">
-                                                    <div class="xl:col-span-3">
-                                                        <div>
-                                                            <label for="value1" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-3">
-                                                        <label for="icon" class="inline-block mb-2 text-base font-medium">Icon</label>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <label for="value1" class="inline-block mb-2 text-base font-medium">Value 2 </label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <label for="value3" class="inline-block mb-2 text-base font-medium">Value 3 </label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <label for="value3" class="inline-block mb-2 text-base font-medium">Order<span class="text-red-400 ">*</span></label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div id="entry-param-detail1" class="entry-param-detail grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-12 mb-4" style="margin-left: 1rem; margin-right:1rem;">
-                                                    <div class="xl:col-span-3">
-                                                        <div>
-                                                            <input type="hidden" name="id" id="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                                                            <input id="value1" type="text" name="value1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-3">
-                                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="icon"></select>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <input id="value2" type="text" name="value2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 2">
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <input id="value3" type="text" name="value3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 3">
-                                                        </div>
-                                                    </div>
-                                                    <div class="xl:col-span-2">
-                                                        <div>
-                                                            <input id="order_number" type="text" name="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                                        </div>
-                                                    </div>
-                                                    <div class="hidden xl:col-span-1 flex items-center justify-start">
-                                                        <div>
-                                                            <button class="btn-delete-row" data-index="1"><i data-lucide="trash2" class="ml-2 transition-all duration-200 size-5 ease-linear text-orange-500 hover:text-orange-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="hidden flex justify-start">
-                                    <button id="btn-add-row" class="ease-in-out w-auto inline-block mb-4 flex items-center" style="margin-left: 1rem;"><span><i data-lucide="plus" class="ml-1 transition-all size-5 duration-200 ease-linear text-green-500 hover:text-green-700 dark:text-zink-200 dark:hover:text-zink-50"></i></span><span class="transition-all duration-200 ease-linear text-green-500 hover:text-green-700">Add {{ $data_master->parameter_master_name }}</span></button>
-                                </div>
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{   old('value1_edit') }}" id="value1_edit" type="text" name="value1_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Icon</label>
+                                <select value="{{ old('icon_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon_edit" id="icon_edit"></select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 2</label>
+                                <input value="{{ old('value2_edit') }}" id="value2_edit" type="text" name="value2_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 2">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 3</label>
+                                <input value="{{ old('value3_edit') }}" id="value3_edit" type="text" name="value3_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 3">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('order_number_edit') }}" id="order_number_edit" type="number" name="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order Number">
                             </div>
                         </div>
                     </div>
@@ -263,110 +217,62 @@
         </div>
         <div class="h-full p-4 overflow-y-auto">
             <div class="card-body">
+                <form id="formAdd4" action="{{ route('parameter-detail.add.data') }}" method="POST">
                 @csrf
-                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
-                            <input value="{{ $data_master->id }}" type="hidden" name="parameter_master_id" id="parameter_master_id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                            <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ $data_master->id }}" type="hidden" name="parameter_master_id" id="parameter_master_id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name" disabled>
+                            </div>
                         </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div class="relative flex flex-col h-full border border-slate-100 rounded-md">
-                            <div class="card-body bg-slate-50 dark:bg-zink-600/50 p-4">
-                                <div class="flex items-center justify-between">
-                                    <h6>Parameter Detail</h6>
-                                </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{   old('value1') }}" id="value1" type="text" name="value1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
                             </div>
-                            <div class="relative bg-white grow">
-                                <div>
-                                    <div class="card-body flex flex-col gap-3">
-                                        <div id="container-param-detail-new">
-                                            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-12 mt-4" style="margin-left: 1rem;">
-                                                <div class="xl:col-span-3">
-                                                    <div>
-                                                        <label for="value1" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-3">
-                                                    <label for="icon" class="inline-block mb-2 text-base font-medium">Icon</label>
-                                                </div>
-                                                <div class="xl:col-span-2">
-                                                    <div>
-                                                        <label for="value1" class="inline-block mb-2 text-base font-medium">Value 2 </label>
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-2">
-                                                    <div>
-                                                        <label for="value3" class="inline-block mb-2 text-base font-medium">Value 3 </label>
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-1 flex items-center justify-center">
-                                                    <div>
-                                                        <label for="value3" class="inline-block mb-3 text-base font-medium">Order<span class="text-red-400 ">*</span></label>
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-1 flex items-center justify-center">
-                                                    <div>
-                                                        <label for="value3" class="inline-block mb-3 text-white font-medium">Action</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div id="entry-param-detail-new1" class="entry-param-detail-new grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-12 mb-4" style="margin-left: 1rem;">
-                                                <div class="xl:col-span-3">
-                                                    <div>
-                                                        <input value="{{   old('value1-new1') }}" id="value1-new1" type="text" name="value1-new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-3">
-                                                    <select value="{{ old('icon-new') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon-new" id="icon-new1"></select>
-                                                </div>
-                                                <div class="xl:col-span-2">
-                                                    <div>
-                                                        <input value="{{ old('value2-new1') }}" id="value2-new1')" type="text" name="value2-new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 2">
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-2">
-                                                    <div>
-                                                        <input value="{{ old('value3-new1') }}" id="value3-new1" type="text" name="value3-new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 3">
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-1">
-                                                    <div>
-                                                        <input value="{{ old('order_number_new') }}" id="order_number_new1" type="text" name="order_number_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                                    </div>
-                                                </div>
-                                                <div class="xl:col-span-1 flex items-center justify-start">
-                                                    <div>
-                                                        <button class="btn-delete-row-new" data-index="1"><i data-lucide="trash2" class="ml-2 transition-all duration-200 size-5 ease-linear text-orange-500 hover:text-orange-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Icon</label>
+                                <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="icon"></select>
                             </div>
-                            <div class="flex justify-start">
-                                <button id="btn-add-row-new" class="ease-in-out w-auto inline-block mb-4 flex items-center" style="margin-left: 1rem;"><span><i data-lucide="plus" class="ml-1 transition-all size-5 duration-200 ease-linear text-green-500 hover:text-green-700 dark:text-zink-200 dark:hover:text-zink-50"></i></span><span class="transition-all duration-200 ease-linear text-green-500 hover:text-green-700">Add New</span></button>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 2</label>
+                                <input value="{{ old('value2') }}" id="value2" type="text" name="value2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 2">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 3</label>
+                                <input value="{{ old('value3') }}" id="value3" type="text" name="value3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Value 3">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('order_number') }}" id="order_number" type="number" name="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order Number">
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="flex items-right justify-end gap-2 mt-4">
-                    <button type="reset" id="close-drawer" data-drawer-close="drawer-new-parameter" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-new-parameter" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
 
-                    <button id="buttonAdd4" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                        <div id="loadingAdd4" class="hidden">
-                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </div>
-                        Submit
-                    </button>
-                </div>
+                        <button id="buttonAdd4" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingAdd4" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Submit
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -385,6 +291,12 @@
 
             initialDataTable(false);
 
+            //RENDER CHOICES ICON
+            var elementIcon = document.getElementById('icon');
+            if (elementIcon) {
+                renderChoicesDefault(elementIcon);
+            }
+
             //DATATABLE
             $("#paremeter_tables").on('click', '.view-btn', function(e) {
                 e.preventDefault();
@@ -398,16 +310,16 @@
                 const id = $(this).data('id');
 
                 $.ajax({
-                    url: '/parameter-detail/view/' + id,
+                    url: '/parameter-list-detail/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         $('#id').val(response.data.id);
-                        $('#value1').val(response.data.value1);
-                        $('#value2').val(response.data.value2);
-                        $('#value3').val(response.data.value3);
-                        $('#order_number').val(response.data.order_number);
+                        $('#value1_edit').val(response.data.value1);
+                        $('#value2_edit').val(response.data.value2);
+                        $('#value3_edit').val(response.data.value3);
+                        $('#order_number_edit').val(response.data.order_number);
                         
-                        const icon = document.getElementById("icon");
+                        const icon = document.getElementById("icon_edit");
                         if (icon.choicesInstance) {
                             icon.choicesInstance.destroy();
                         }
@@ -453,14 +365,15 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/parameter-detail/" + id, {
+                        fetch("/parameter-list-detail/" + id, {
                                 method: 'DELETE',
                                 headers: {
                                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                                 }
                             })
                             .then(data => {
-                                window.location.href = '/parameter?id=' + id_master;
+                                sessionStorage.setItem('success', 'Deleted data successfully');
+                                window.location.href = '/parameter-list?id=' + id_master;
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -491,20 +404,23 @@
                 const id = urlParams.get("edit");
 
                 $.ajax({
-                    url: '/parameter-detail/view/' + id,
+                    url: '/parameter-list-detail/view/' + id,
                     method: 'GET',
                     success: function(response) {
-                        $('#value1').val(response.data.value1);
-                        $('#value2').val(response.data.value2);
-                        $('#value3').val(response.data.value3);
-                        $('#icon').val(response.data.icon);
-                        $('#order_number').val(response.data.order_number);
-                        $('#id').val(id);
+                        $('#id').val(response.data.id);
+                        $('#value1_edit').val(response.data.value1);
+                        $('#value2_edit').val(response.data.value2);
+                        $('#value3_edit').val(response.data.value3);
+                        $('#order_number_edit').val(response.data.order_number);
                         
-                        renderChoicesDefault(document.getElementById('icon'), response.data.icon);
+                        const icon = document.getElementById("icon_edit");
+                        if (icon.choicesInstance) {
+                            icon.choicesInstance.destroy();
+                        }
+                        icon.choicesInstance = null;
+                        
+                        renderChoicesDefault(icon, response.data.icon);
                         lucide.createIcons();
-
-                        document.body.classList.add("overflow-hidden");
                         toggleElementState('drawer-edit-parameter', true, 0);
                     },
                     error: function(xhr) {
@@ -542,14 +458,14 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/parameter-detail/" + id, {
+                        fetch("/parameter-list-detail/" + id, {
                                 method: 'DELETE',
                                 headers: {
                                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                                 }
                             })
                             .then(data => {
-                                window.location.href = '/parameter?id=' + id_master;
+                                window.location.href = '/parameter-list?id=' + id_master;
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -565,47 +481,17 @@
                 });
             }
 
-            //LISTENER SUBMIT FORM ADD AND EDIT
-            $('#buttonAdd4').click(function(e) {
+            $('#formAdd4').on('submit', function(e) {
                 e.preventDefault();
-
-                const id = urlParams.get('id');
 
                 document.getElementById('loadingAdd4').classList.remove('hidden');
                 $('#buttonAdd4').prop('disabled', true);
 
-                const parameterDetail = [];
-                $('#container-param-detail-new .entry-param-detail-new').each(function() {
-                    parameterDetail.push({
-                        value1: $(this).find('[name="value1-new"]').val(),
-                        icon: $(this).find('[name="icon-new"]').val(),
-                        value2: $(this).find('[name="value2-new"]').val(),
-                        value3: $(this).find('[name="value3-new"]').val(),
-                        order_number: $(this).find('[name="order_number_new"]').val()
-                    });
-                });
-
-
-                $.ajax({
-                    url: '/parameter/insert',
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                    },
-                    data: {
-                        'parameter_master_id':$('#parameter_master_id').val(),
-                        'parameter_master_name': $('#parameter_master_name_new').val(),
-                        'parameter_detail': parameterDetail
-                    },
-                    success: function(response) {
-                        window.location.href = '/parameter?id=' + response.id;
-                    },
-                    error: function(xhr) {
-                        console.error("Error fetching data", xhr);
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
+                setTimeout(function() {
+                    e.target.submit();
+                }, 100);
             });
+            
 
             $('#formEdit4').on('submit', function(e) {
                 e.preventDefault();
@@ -616,17 +502,6 @@
                 setTimeout(function() {
                     e.target.submit();
                 }, 100);
-            });
-
-            //RENDER CHOICES ICON
-            var elementIconNew = document.getElementById('icon-new1');
-            if (elementIconNew) {
-                renderChoicesDefault(elementIconNew);
-            }
-
-            //ADD DELETE ROW DINAMIS
-            $("#btn-add-row-new").click(function(e) {
-                loadRowNew();
             });
 
             $(document).on("click", ".btn-delete-row-new", function(e) {
@@ -644,7 +519,7 @@
                 let newOrder = isUp ? orderNumber - 1 : orderNumber + 1;
 
                 $.ajax({
-                    url: '/parameter-detail/order-number',
+                    url: '/parameter-list-detail/order-number',
                     type: 'PUT',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
@@ -731,13 +606,18 @@
 
             function viewData(id) {
                 $.ajax({
-                    url: '/parameter-detail/view/' + id,
+                    url: '/parameter-list-detail/view/' + id,
                     method: 'GET',
                     success: function(response) {
                         $('#parameter_detail_name_view').text(response.data.value1);
                         $('#parameter_master_view').text(response.data.parameter_master.parameter_master_name);
-                        $('#icon_view').html(`<div class="flex justify-end"><i data-lucide="${response.data.icon}" class="text-xs w-4 h-4 stroke-2 text-gray-400"></i></div>`);
-                        lucide.createIcons();
+                        if(response.data.icon != null){
+                            $('#icon_view').html(`<div class="flex justify-end"><i data-lucide="${response.data.icon}" class="text-xs w-4 h-4 stroke-2 text-gray-400"></i></div>`)
+                            lucide.createIcons();
+                        }
+                        else{
+                            $('#icon_view').text("-");
+                        }
                         $('#order_number_view').text(response.data.order_number);
                         $('#value2_view').text(response.data.value2 != null ? response.data.value2 : "-");
                         $('#value3_view').text(response.data.value3 != null ? response.data.value3 : "-");
@@ -1020,7 +900,7 @@
                 param.empty();
 
                 $.ajax({
-                    url: '/parameter-master/list',
+                    url: '/parameter-list-master/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(item) {

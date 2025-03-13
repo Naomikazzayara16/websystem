@@ -15,10 +15,10 @@ return new class extends Migration
             $table->uuid('guid')->primary();
             $table->text('fcm_token')->nullable();
             $table->char('role_guid', 36);
-            $table->char('office_guid', 36)->nullable();
-            $table->char('department_guid', 36)->nullable();
+            $table->char('office_guid', 36);
+            $table->char('department_guid', 36);
             $table->char('division_guid', 36)->nullable();
-            $table->char('position_guid', 36)->nullable();
+            $table->char('position_guid', 36);
             $table->char('parent_guid', 36)->nullable();
             $table->string('nik')->nullable();
             $table->string('name')->nullable();

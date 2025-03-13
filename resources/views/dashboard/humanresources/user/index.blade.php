@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Employee List')
+    @section('title', 'Employee')
 
     @push('page-css')
     <style>
@@ -65,10 +65,10 @@
         </div>
         <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
             <li>
-                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+                <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
             </li>
             <li>
-                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.user.data') }}">Export</a>
+                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.user.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
             </li>
         </ul>
     </div>
@@ -111,49 +111,49 @@
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
-                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="role_guid" id="role_guid">
+                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="role_guid" id="role_guid">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
-                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_guid" id="office_guid">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
-                                <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
+                                <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="department_guid" id="department_guid">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
-                                <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="division_guid" id="division_guid">
+                                <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="division_guid" id="division_guid">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
-                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="position_guid" id="position_guid">
+                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="position_guid" id="position_guid">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
-                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
+                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_user_id" id="status_user_id">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
-                                <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
+                                <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_type_id" id="status_type_id">
                                 </select>
                             </div>
                         </div>
@@ -210,28 +210,28 @@
                     <div class="xl:col-span-12">
                         <div>
                             <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
-                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="name_filter" id="name_filter">
+                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
                             </select>
                         </div>
                     </div>
                     <div class="xl:col-span-12">
                         <div>
                             <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department</label>
-                            <select value="{{ old('department_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_filter" id="department_filter">
+                            <select value="{{ old('department_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="department_filter" id="department_filter">
                             </select>
                         </div>
                     </div>
                     <div class="xl:col-span-12">
                         <div>
                             <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
-                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_filter" id="office_filter">
+                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_filter" id="office_filter">
                             </select>
                         </div>
                     </div>
                     <div class="xl:col-span-12">
                         <div>
                             <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_filter" id="status_filter">
+                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
                             </select>
                         </div>
                     </div>
@@ -244,8 +244,8 @@
         </div>
     </div>
     <!-- Modal Filter End -->
-     <!-- MODAL IMPORT -->
-    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+    <!-- MODAL IMPORT -->
+    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-[1050] -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Import Data User</h5>
@@ -260,7 +260,7 @@
                 <form id="formImport" action="{{ route('import.user.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-5">
-                        <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                        <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                     </div>
                     <div class="flex justify-end gap-2 mt-4">
                         <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
@@ -355,7 +355,7 @@
                             },
                         });
 
-                        fetch("/employee/" + guid, {
+                        fetch("/employee-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -366,7 +366,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee';
+                                window.location.href = '/employee-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -415,7 +415,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/employee/" + guid, {
+                        fetch("/employee-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -426,7 +426,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee';
+                                window.location.href = '/employee-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -609,7 +609,7 @@
                             render: function(data, type, row) {
                                 let html = '';
 
-                                html += '<div class="flex items-center gap-2">'
+                                html += '<div class="flex items-center gap-4">'
 
                                 if (data['url_photo'] != null) {
                                      html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
@@ -620,7 +620,7 @@
                                 }
 
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + data['name'] + '</h6>'
+                                html += '<h6>' + data['name'] + '</h6>'
                                 html += '<p class="text-slate-500 dark:text-zink-200">' + (data['nik'] != null ? data['nik'] : "-") + '</p>'
                                 html += '</div>'
 
@@ -680,15 +680,15 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['user']['is_read'] == true) {
-                                    html += '<a href="/employee/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/employee-list/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['user']['is_update'] == true) {
-                                    html += '<a href="/employee/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/employee-list/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['user']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
                                 html += '</div>'
@@ -705,7 +705,7 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['user']['is_create'] ? [{
                             text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                            className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-custom-500 border-custom-500 hover:text-white hover:bg-custom-500 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-custom-500 border-custom-500 hover:text-custom-500 hover:bg-custom-100 hover:border-custom-100",
                             action: function(e, dt, node, config) {
                                 openModal();
                             },
@@ -797,7 +797,7 @@
                         $('#excelWrapper').addClass('relative dropdown')
                         $(".btn-excel").appendTo("#excelWrapper");
                     },
-                    displayLength: 7,
+                    displayLength: 20,
                     lengthChange: false
                 });
 
@@ -935,7 +935,7 @@
                 department_filter.empty();
 
                 $.ajax({
-                    url: '/masterdata/department/list',
+                    url: '/masterdata/department-list/list',
                     method: 'GET',
                     success: function(response) {
                         department_filter.append(new Option('', '', false, false));
@@ -985,7 +985,7 @@
                 division.empty();
 
                 $.ajax({
-                    url: '/masterdata/division/list/' + department_guid,
+                    url: '/masterdata/division-list/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
                         division.append(new Option('', undefined, false, false))
@@ -1020,7 +1020,7 @@
                 office_filter.empty();
 
                 $.ajax({
-                    url: '/masterdata/office/list',
+                    url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
                         office_filter.append(new Option('', '', false, false));
@@ -1070,7 +1070,7 @@
                 position.empty();
 
                 $.ajax({
-                    url: '/masterdata/position/list',
+                    url: '/masterdata/position-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(positions) {
@@ -1102,7 +1102,7 @@
                 role.empty();
 
                 $.ajax({
-                    url: '/role/list',
+                    url: '/role-list/list',
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(roles) {
@@ -1149,7 +1149,7 @@
                 name_user.empty();
 
                 $.ajax({
-                    url: '/employee/list',
+                    url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
                         name_user.append(new Option('', '', false, false));

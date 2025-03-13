@@ -23340,12 +23340,16 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     z-index: 1049
 }
 
+.z-\[1050\] {
+    z-index: 1050
+}
+
 .z-\[20\] {
     z-index: 20
 }
 
 .z-drawer {
-    z-index: 1050
+    z-index: 1051
 }
 
 .order-1 {
@@ -26232,6 +26236,11 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 .border-t-slate-700 {
     --tw-border-opacity: 1;
     border-top-color: rgb(51 65 85 / var(--tw-border-opacity))
+}
+
+.border-t-white {
+    --tw-border-opacity: 1;
+    border-top-color: rgb(255 255 255 / var(--tw-border-opacity))
 }
 
 .\!bg-custom-100 {
@@ -30109,6 +30118,11 @@ td.gridjs-td:last-child {
     border-color: rgb(59 130 246 / var(--tw-border-opacity))
 }
 
+.hover\:border-custom-100:hover {
+    --tw-border-opacity: 1;
+    border-color: rgb(219 234 254 / var(--tw-border-opacity))
+}
+
 .hover\:border-custom-600:hover {
     --tw-border-opacity: 1;
     border-color: rgb(37 99 235 / var(--tw-border-opacity))
@@ -31841,6 +31855,11 @@ td.gridjs-td:last-child {
 .group.active .group-\[\.active\]\:border-t-custom-500 {
     --tw-border-opacity: 1;
     border-top-color: rgb(30 64 175 / var(--tw-bg-opacity))
+}
+
+.group.active .group-\[\.active\]\:border-t-white {
+    --tw-border-opacity: 1;
+    border-top-color: rgb(255 255 255 / var(--tw-bg-opacity))
 }
 
 .group\/item.active .group-\[\.active\]\/item\:bg-custom-500,

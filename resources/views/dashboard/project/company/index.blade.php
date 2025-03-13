@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Company')
+    @section('title', 'Client')
 
     @push('page-css')
     <style>
@@ -74,10 +74,10 @@
             </div>
             <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
                 <li>
-                    <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200">Import</a>
+                    <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
                 </li>
                 <li>
-                    <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.company.data') }}">Export</a>
+                    <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.company.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
                 </li>
             </ul>
         </div>
@@ -453,7 +453,7 @@
                 const guid = $(this).data('guid');
 
                 $.ajax({
-                    url: '/company/view/' + guid,
+                    url: '/company-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
 
@@ -532,7 +532,7 @@
                             },
                         });
 
-                        fetch("/company/" + guid, {
+                        fetch("/company-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -543,7 +543,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/company';
+                                window.location.href = '/company-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -591,7 +591,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/company/" + guid, {
+                        fetch("/company-list/" + guid, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -602,7 +602,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/company';
+                                window.location.href = '/company-list';
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -628,7 +628,7 @@
                 const guid = urlParams.get("edit");
 
                 $.ajax({
-                    url: '/company/view/' + guid,
+                    url: '/company-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         $('#code_edit').val(response.data.code);
@@ -1069,16 +1069,16 @@
                                 let html = '';
 
                                 html += '<div class="flex gap-2">'
-                                if (access['company']['is_read'] == true) {
-                                    html += '<a href="' + window.location.href + '?view=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-purple-500 hover:bg-purple-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                if (access['marketing-client']['is_read'] == true) {
+                                    html += '<a href="' + window.location.href + '?view=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
-                                if (access['company']['is_update'] == true) {
-                                    html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-slate-100 text-slate-500 hover:text-yellow-500 hover:bg-yellow-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                if (access['marketing-client']['is_update'] == true) {
+                                    html += '<a href="' + window.location.href + '?edit=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                                 }
 
-                                if (access['company']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-slate-100 text-slate-500 hover:text-red-500 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                if (access['marketing-client']['is_delete'] == true) {
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
                                 html += '</div>'
@@ -1093,7 +1093,7 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['company']['is_create'] ? [
+                    buttons: access['marketing-client']['is_create'] ? [
                     {
                         text: '<span class="align-middle">Excel</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
                         className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
@@ -1144,7 +1144,7 @@
                         $('#excelWrapper').addClass('relative dropdown')
                         $(".btn-excel").appendTo("#excelWrapper");
                     },
-                    displayLength: 10,
+                    displayLength: 20,
                     lengthChange: false
                 });
 
@@ -1183,7 +1183,7 @@
 
             function viewData(guid) {
                 $.ajax({
-                    url: '/company/view/' + guid,
+                    url: '/company-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
                         console.log(response.data);

@@ -31,6 +31,13 @@ class ClientController extends Controller
  
          return response()->json(['data' => $client]);
      }
+
+     public function listClient($guid)
+     {
+         $client = Client::where('company_guid', $guid)->get();
+ 
+         return response()->json(['data' => $client]);
+     }
  
      public function addData(InsertClientRequest $request)
      {
