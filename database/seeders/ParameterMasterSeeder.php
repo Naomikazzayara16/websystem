@@ -44,6 +44,14 @@ class ParameterMasterSeeder extends Seeder
             'parameter_master_name' => 'Project Category'
         ]);
         ParameterMaster::create([
+            'id' => 9,
+            'parameter_master_name' => 'Project Platform'
+        ]);
+        ParameterMaster::create([
+            'id' => 10,
+            'parameter_master_name' => 'Project Development'
+        ]);
+        ParameterMaster::create([
             'id' => 13,
             'parameter_master_name' => 'Employee Status'
         ]);

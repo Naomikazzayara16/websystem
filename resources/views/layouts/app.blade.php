@@ -67,14 +67,17 @@
                                     @endphp
 
                                     @if (isGuid($segment))
-                                    @if (!$loop->last && !isGuid($nextSegment))
-                                    <li class="breadcrumb-item active" aria-current="page">{{ formatSegment($nextSegment) }}</li>
-                                    @endif
-                                    @break
-                                    @elseif($loop->last || isGuid($nextSegment))
-                                    <li class="text-slate-700 dark:text-zink-100">{{ formatSegment($segment) }}</li>
+                                        @if ($loop->iteration == count(Request::segments()) && !isGuid($nextSegment))
+                                            <li class="breadcrumb-item active" aria-current="page">{{ formatSegment($nextSegment) }}</li>
+                                        @else
+                                            @continue
+                                        @endif
+                                    @elseif($loop->last == count(Request::segments()) || isGuid($nextSegment))
+                                        <li class="{{ $loop->last || (isGuid($nextSegment) && !Request::segment($loop->iteration + 2)) ? '' : 'relative before:content-[\'\ea54\'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200' }}">
+                                            {{ formatSegment($segment) }}
+                                        </li>
                                     @else
-                                    <li class="text-slate-700 dark:text-zink-100">
+                                    <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
                                         <a href="{{ url(implode('/', array_slice(Request::segments(), 0, $loop->iteration))) }}">
                                             {{ formatSegment($segment) }}
                                         </a>
@@ -90,7 +93,7 @@
                     <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDrawerMain"></div>
                     {{ $slot }}
 
-                    @include('layouts.footer')
+                    <!-- @include('layouts.footer') -->
                     <!-- <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDiv"></div> -->
                     <div id="spinner" class="hidden z-[1049] fixed inset-0 flex items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
                         <div class="inline-block border-2 border-custom-800 rounded-full size-12 animate-spin border-l-transparent"></div>

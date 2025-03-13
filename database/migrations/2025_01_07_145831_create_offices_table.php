@@ -17,8 +17,8 @@ return new class extends Migration
             $table->unsignedInteger('country_id');
             $table->unsignedInteger('province_id');
             $table->unsignedInteger('city_id');
-            $table->string('address');
-            $table->char('phone', 20);
+            $table->string('address')->nullable();
+            $table->char('phone', 20)->nullable();
             $table->String('website', 50)->nullable();
             $table->String('socmed1', 50)->nullable();
             $table->String('socmed2', 50)->nullable();

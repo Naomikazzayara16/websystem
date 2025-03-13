@@ -1,5 +1,5 @@
 @php
-    $sidebarMenu = session('sidebar_menu');
+    $sidebarMenu = session('sidebar_menu', []);
 
     function sortMenuByOrderNumber(&$menu) {
         usort($menu, function($a, $b) {

@@ -72,11 +72,10 @@ class ParameterDetailController extends Controller
              'value3' => $request->input('value3'),
              'icon' => $request->input('icon'),
              'order_number' => $request->input('order_number'),
-             'is_default' => filter_var($request['is_default'], FILTER_VALIDATE_BOOLEAN),
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('parameter-detail.view.data')->with('success', 'created data successfully');
+         return redirect()->back()->with('success', 'Created data successfully');
      }
  
      public function viewData($id)
@@ -94,17 +93,12 @@ class ParameterDetailController extends Controller
             return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
         }
 
-         $data->value1 = $request->input('value1');
-         $data->value2 = $request->input('value2');
-         $data->value3 = $request->input('value3');
-         $data->icon = $request->input('icon');
-         $data->order_number = $request->input('order_number');
+         $data->value1 = $request->input('value1_edit');
+         $data->value2 = $request->input('value2_edit');
+         $data->value3 = $request->input('value3_edit');
+         $data->icon = $request->input('icon_edit');
+         $data->order_number = $request->input('order_number_edit');
          $data->save();
-
-         //MASTER
-         $master = ParameterMaster::where('id', $data->parameter_master_id)->first();
-         $master->parameter_master_name = $request->input('parameter_master_name');
-         $master->save();
  
          return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('success', 'updated data successfully');
      }
@@ -118,25 +112,27 @@ class ParameterDetailController extends Controller
  
          $data->delete();
  
-         return redirect()->route('parameter-detail.view.data')->with('success', 'deleted data successfully');
+         return redirect()->back()->with('success', 'Deleted data successfully');
      }
 
      public function editOrderNumber(EditOrderNumberRequest $request)
      {
          $data = ParameterDetail::where('id', $request->input('id'))->first();
-         $dataPast = ParameterDetail::where('order_number', $request->input('order_number'))->first();
+         $dataPast = ParameterDetail::where('parameter_master_id', $data->parameter_master_id)->where('order_number', $request->input('order_number'))->first();
+         
+         $orderNew = $data->order_number;
 
         if(!$data){
             return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
         }
 
-        if($dataPast){
-                $dataPast->order_number = $data->order_number;
-                $dataPast->save();
-        }
+        $data->order_number = $request->input('order_number');
+        $data->save();
 
-         $data->order_number = $request->input('order_number');
-         $data->save();
+        if($dataPast){
+            $dataPast->order_number = $orderNew;
+            $dataPast->save();
+        }
  
          return response()->json([
             'success' => true,
