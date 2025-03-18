@@ -249,6 +249,12 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::post('/import-user', [ImportController::class, 'importUser'])->name('import.user.data')->middleware('permission:user,is_create');
     Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:company,is_create');
 
+    Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('download.template.user.data')->middleware('permission:user,is_create');
+    Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:office,is_create');
+    Route::get('/download-template-division', [ImportController::class, 'downloadDivision'])->name('download.template.division.data')->middleware('permission:division,is_create');
+    Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('download.template.department.data')->middleware('permission:department,is_create');
+    Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('download.template.position.data')->middleware('permission:position,is_create');
+
     /*****************************
      ** EXPORT ROUTES **
      *****************************/

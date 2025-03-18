@@ -6,11 +6,13 @@ use App\Http\Requests\UploadFile\UploadImageRequest;
 use App\Http\Requests\User\EditUserRequest;
 use App\Http\Requests\User\FilterUserRequest;
 use App\Http\Requests\User\InsertUserRequest;
+use App\Models\File;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Str;
 use Mailjet\Client;
@@ -19,151 +21,170 @@ use Yajra\DataTables\Contracts\DataTable;
 
 class UserController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('dashboard.humanresources.user.index');
     }
 
-    public function listData(){
+    public function listData()
+    {
         $data = User::all();
 
         return response()->json(['data' => $data]);
     }
 
-    public function getDataTable(){
+    public function getDataTable()
+    {
         $user = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])
-        ->orderBy('created_at', 'desc');
-        
+            ->orderBy('created_at', 'desc');
+
         $data = new DataTables;
 
         return $data::of($user)
-                ->addIndexColumn()
-                ->make(true);
+            ->addIndexColumn()
+            ->make(true);
     }
 
-    public function viewEditData($guid){
+    public function viewEditData($guid)
+    {
         return view('dashboard.humanresources.user.edit');
     }
 
-    public function getData($guid){
+    public function getData($guid)
+    {
         $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
 
 
         return response()->json(['data' => $data]);
     }
 
-    public function viewDetailData($guid){
+    public function viewDetailData($guid)
+    {
         $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
 
         return view('dashboard.humanresources.user.detail', compact('guid', 'data'));
     }
 
-    public function create(InsertUserRequest $request){
-        $password = null;
-        // CHECK GENERATED PASSWORD OR NOT
-        if($request->has('is_generate_password')){
-            if (filter_var($request->input('is_generate_password'), FILTER_VALIDATE_BOOLEAN)) {
-                $password = Str::random(8);
-            } else {
-                if(strlen($request->input('password')) >= 6){
-                    $password = $request->input('password');
-                }
-                else{
-                    return redirect()->route('hr.user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
-                }
-            }
-        }
-        else{
-            if(strlen($request->input('password')) >= 6){
-                $password = $request->input('password');
-            }
-            else{
-                return redirect()->route('hr.user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
-            }
-        }
-
-        // VALIDATE INPUT TYPE
+    public function create(InsertUserRequest $request)
+    {
 
         $role = Role::where('guid', $request->input('role_guid'))->first();
 
         $data = User::create([
-                'role_guid' => $request->input('role_guid'),
-                'position_guid' => $request->input('position_guid'),
-                'office_guid' => $request->input('office_guid'),
-                'department_guid' => $request->input('department_guid'),
-                'division_guid' => $request->input('division_guid'),
-                'name' => $request->input('name'),
-                'email' => $request->input('email'),
-                'phone_number' => $request->input('phone_number'),
-                'password' => Hash::make($password),
-                'status_type_id' => $request->input('status_type_id'),
-                'status_user_id' => $request->input('status_user_id'),
-                'phone_number' => $request->input('phone'),
-                'created_by' => Auth::user()->guid
-            ]);
+            'role_guid' => $request->input('role_guid'),
+            'position_guid' => $request->input('position_guid'),
+            'office_guid' => $request->input('office_guid'),
+            'department_guid' => $request->input('department_guid'),
+            'division_guid' => $request->input('division_guid'),
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'phone_number' => $request->input('phone_number'),
+            'password' => Hash::make('12345'),
+            'status_type_id' => $request->input('status_type_id'),
+            'status_user_id' => $request->input('status_user_id'),
+            'phone_number' => $request->input('phone'),
+            'created_by' => Auth::user()->guid
+        ]);
 
         $data->assignRole($role->name);
 
+        //SAVE IMAGE
+        $fileData = $request->file('photo_url');
+        if ($fileData) {
+            $fileSize = $fileData->getSize();
+
+            $path = 'files/employee/images/';
+            $source_name = $fileData->hashName();
+            $save_name = $request->input('name') . '.' . $fileData->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            File::create([
+                'type' => 'employee-image',
+                'source_name' => $source_name,
+                'save_name' => $save_name,
+                'path' => $path,
+                'size' => $fileSize,
+                'extension' => $fileData->extension(),
+                'references_guid' => $data->guid,
+                'url' => $url,
+                'created_by' => $request->user()->guid
+            ]);
+
+            $fileData->storeAs($path, $save_name, 'public');
+
+            $data->url_photo = $url;
+            $data->save();
+        }
+
+        //SAVE DOCUMENT
+        $document = $request->file('url_document');
+        if ($document) {
+            $fileSize = $document->getSize();
+
+            $path = 'files/employee/document/';
+            $source_name = $document->hashName();
+            $url = asset('storage/' . $path . $source_name);
+
+            File::create([
+                'type' => 'employee-document',
+                'source_name' => $source_name,
+                'save_name' => $source_name,
+                'path' => $path,
+                'size' => $fileSize,
+                'extension' => $document->extension(),
+                'references_guid' => $data->guid,
+                'url' => $url,
+                'created_by' => $request->user()->guid
+            ]);
+
+            $document->storeAs($path, $source_name, 'public');
+
+            $data->url_document = $url;
+            $data->save();
+        }
+
         // SEND EMAIL
-        
-        if($request->has('is_notify_to_email')){
-            if (filter_var($request->input('is_notify_to_email'), FILTER_VALIDATE_BOOLEAN)) {
-                $firstname = strtok($request->input('name'), " ");
-                $mj = new Client(
-                    env('MAILJET_API_KEY'),
-                    env('MAILJET_SECRET_KEY'),
-                    true,
-                    ['version' => 'v3.1']
-                );
-                $body = [
-                    'Messages' => [
+        $firstname = strtok($request->input('name'), " ");
+        $mj = new Client(
+            env('MAILJET_API_KEY'),
+            env('MAILJET_SECRET_KEY'),
+            true,
+            ['version' => 'v3.1']
+        );
+        $body = [
+            'Messages' => [
+                [
+                    'From' => [
+                        'Email' => 'albyariahari@wit.id',
+                        'Name' => 'WIT.ID'
+                    ],
+                    'To' => [
                         [
-                            'From' => [
-                                'Email' => 'albyariahari@wit.id',
-                                'Name' => 'WIT.ID'
-                            ],
-                            'To' => [
-                                [
-                                    'Email' => $request->input('email'),
-                                    'Name' => $request->input('name')
-                                ]
-                            ],
-                            'TemplateID' => 4451740,
-                            'TemplateLanguage' => true,
-                            'Subject' => "W. System Account Registration",
-                            'Variables' => json_decode('{
+                            'Email' => $request->input('email'),
+                            'Name' => $request->input('name')
+                        ]
+                    ],
+                    'TemplateID' => 4451740,
+                    'TemplateLanguage' => true,
+                    'Subject' => "W. System Account Registration",
+                    'Variables' => json_decode('{
                                 "title": "W. System Account Registration",
                                 "firstname": "' . $firstname . '",
-                                "content": "Password Anda untuk masuk kedalam aplikasi adalah: ' . $password . '"
+                                "content": "Password Anda untuk masuk kedalam aplikasi adalah: 12345"
                             }', true)
-                        ]
-                    ]
-                ];
-                $response = $mj->post(Resources::$Email, ['body' => $body]);
-            }
-        }
-
-        //SAVE IMAGE
-        $file = $request->file('photo_url');
-        if ($file) {
-            $userImage = User::where('email', $request->input('email'))->first();
-
-            $path = 'files/personal';
-            $name = $file->hashName();
-            $file->storeAs($path, $name, 'public');
-    
-            $url = asset('storage/' .  $path . '/' . $name);
-    
-            $userImage->url_photo = $url;
-            $userImage->save();
-        }
+                ]
+            ]
+        ];
+        $response = $mj->post(Resources::$Email, ['body' => $body]);
 
         return redirect()->route('hr.user.view.data')->with('success', 'created data successfully');
     }
 
-    public function update(EditUserRequest $request){
+    public function update(EditUserRequest $request)
+    {
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
-        
+
         $data->nik = $request->input('nik');
         $data->role_guid = $request->input('role_guid');
         $data->position_guid = $request->input('position_guid');
@@ -176,7 +197,7 @@ class UserController extends Controller
         $data->gender = $request->input('gender');
         $data->address = $request->input('address');
         $data->is_main_address = filter_var($request->input('is_main_address'), FILTER_VALIDATE_BOOLEAN);
-        $data->email =$request->input('email');
+        $data->email = $request->input('email');
         $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
@@ -184,16 +205,100 @@ class UserController extends Controller
         $data->status_user_id = $request->input('status_user_id');
         $data->status_type_id = $request->input('status_type_id');
 
-        $file = $request->file('photo_url');
-        if ($file) {
-            $path = 'files/personal';
-            $name = $file->hashName();
-            $file->storeAs($path, $name, 'public');
+        //SAVE IMAGE
+        $fileData = $request->file('photo_url');
+        if ($fileData) {
+
+            $fileSize = $fileData->getSize();
+
+            $path = 'files/employee/images/';
+            $source_name = $fileData->hashName();
+            $save_name = $request->input('name') . '.' . $fileData->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            $file = File::where('references_guid', $request->input('guid'))->where('type', 'employee-image')->first();
+            if(isset($file)){
+                $file->source_name = $source_name;
+                $file->save_name = $save_name;
+                $file->size = $fileSize;
+                $file->path = $path;
+                $file->url = $url;
+                $file->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
+                }
+
+                $fileData->storeAs($path, $save_name, 'public');
+                $file->save();
+            }
+            else{
+
+                File::create([
+                    'type' => 'employee-image',
+                    'source_name' => $source_name,
+                    'save_name' => $save_name,
+                    'path' => $path,
+                    'size' => $fileSize,
+                    'extension' => $fileData->extension(),
+                    'references_guid' => $data->guid,
+                    'url' => $url,
+                    'created_by' => $request->user()->guid
+                ]);
     
-            $url = asset('storage/' .  $path . '/' . $name);
-    
+                $fileData->storeAs($path, $save_name, 'public');
+            }
+
             $data->url_photo = $url;
+            $data->save();
         }
+
+        //SAVE DOCUMENT
+        $document = $request->file('url_document');
+        if ($document) {
+            $fileSize = $document->getSize();
+
+            $path = 'files/employee/document/';
+            $source_name = $document->hashName();
+            $url = asset('storage/' . $path . $source_name);
+
+            $fileDocument = File::where('references_guid', $request->input('guid'))->where('type', 'employee-document')->first();
+
+            if(isset($fileDocument)){
+
+                $fileDocument->source_name = $source_name;
+                $fileDocument->save_name = $source_name;
+                $fileDocument->size = $fileSize;
+                $fileDocument->path = $path;
+                $fileDocument->url = $url;
+                $fileDocument->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $source_name)) {
+                    Storage::disk('public')->delete($path . $source_name);
+                }
+
+                $fileDocument->storeAs($path, $source_name, 'public');
+                $fileDocument->save();
+            }
+            else{
+                File::create([
+                    'type' => 'employee-document',
+                    'source_name' => $source_name,
+                    'save_name' => $source_name,
+                    'path' => $path,
+                    'size' => $fileSize,
+                    'extension' => $document->extension(),
+                    'references_guid' => $data->guid,
+                    'url' => $url,
+                    'created_by' => $request->user()->guid
+                ]);
+    
+                $document->storeAs($path, $source_name, 'public');
+            }
+        }
+
+        $data->url_document = $url;
+        $data->save();
 
         $data->updated_by = Auth::user()->guid;
         $data->save();
@@ -201,7 +306,8 @@ class UserController extends Controller
         return redirect()->route('hr.user.view.data')->with('success', 'updated data successfully');
     }
 
-    public function uploadImage($guid, UploadImageRequest $request){
+    public function uploadImage($guid, UploadImageRequest $request)
+    {
 
         $user = User::where('guid', $guid)->first();
 
@@ -221,7 +327,8 @@ class UserController extends Controller
         return response()->json(['data' => $user]);
     }
 
-    public function destroy($guid){
+    public function destroy($guid)
+    {
         $user = User::where('guid', $guid)->first();
 
         if (!$user) {
@@ -232,7 +339,8 @@ class UserController extends Controller
         return redirect()->route('hr.user.view.data')->with('success', 'deleted data successfully');
     }
 
-    public function filterData(FilterUserRequest $request){
+    public function filterData(FilterUserRequest $request)
+    {
         $isFilter = $request->input('isFilter');
 
         $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
@@ -243,28 +351,28 @@ class UserController extends Controller
             $query->where('guid', $request->input('user'));
             $countFilter += 1;
         });
-        
+
         $data->when($request->filled('department'), function ($query) use ($request, &$countFilter) {
             $query->where('department_guid', $request->input('department'));
             $countFilter += 1;
         });
-        
+
         $data->when($request->filled('office'), function ($query) use ($request, &$countFilter) {
             $query->where('office_guid', $request->input('office'));
             $countFilter += 1;
         });
-        
+
         $data->when($request->filled('status'), function ($query) use ($request, &$countFilter) {
             $query->where('status_user_id', $request->input('status'));
             $countFilter += 1;
         });
-        
+
         $data->orderBy('created_at', 'desc');
 
         return response()->json([
             'data' => DataTables::of($data)->addIndexColumn()->make(true)->getData(),
-            'isFilter' => $isFilter, 
-            'countFilter' => $countFilter, 
+            'isFilter' => $isFilter,
+            'countFilter' => $countFilter,
         ]);
     }
 }

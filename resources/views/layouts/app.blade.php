@@ -58,13 +58,36 @@
                     <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
                         <div class="grow">
                             <ul class="flex items-center gap-2 text-sm font-normal shrink-0">
-                                <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
-                                    <a href="#!" class="text-slate-400 dark:text-zink-200">Dashboard</a>
-                                </li>
+                                @php
+                                    $sidebar = session('sidebar_menu', []);
+                                    $currentSegment = '/' . Request::segment(1);
+
+                                    function findParentMenu($sidebar, $currentSegment) {
+                                        foreach ($sidebar as $menu) {
+                                            if (!empty($menu['sub_menu'])) {
+                                                foreach ($menu['sub_menu'] as $submenu) {
+                                                    if ($submenu['url_path'] === $currentSegment) {
+                                                        return $menu;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        return null;
+                                    }
+
+                                    $parentMenu = findParentMenu($sidebar, $currentSegment);
+                                @endphp
+                                
+                                @if($parentMenu)
+                                    <li class="relative before:content-['\ea54'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200">
+                                        <a class="text-slate-400 dark:text-zink-200 no-pointer">{{ $parentMenu['text_sidebar'] }}</a>
+                                    </li>
+                                @endif
+
                                 @foreach(Request::segments() as $segment)
                                 @php
-                                $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
-                                    @endphp
+                                    $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
+                                @endphp
 
                                     @if (isGuid($segment))
                                         @if ($loop->iteration == count(Request::segments()) && !isGuid($nextSegment))
