@@ -14,27 +14,6 @@
         .choices__list {
             padding-left: 0px;
         }
-
-        /* .choices__inner {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        .choices__item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-right: 24px;
-            position: relative;
-        }
-
-        .choices__item[data-value] .choices__button {
-            justify-content: end;
-            right: 5px;
-            top: 50%;
-            transform: translateY(-50%);
-        } */
     </style>
     @endpush
 

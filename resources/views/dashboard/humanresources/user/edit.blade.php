@@ -166,10 +166,17 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="url_document" class="inline-block mb-2 text-base font-medium">Document</label>
+                                <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                            </div>
+                        </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
-
+                        <a href="/employee-list" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">
+                            Cancel
+                        </a>
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -290,6 +297,11 @@
                             $('.user-profile-image').addClass('hidden');
                             $('.div-inisial').removeClass('hidden');
                             $('#labelInisial').text(inisial);
+                        }
+
+                        if(response.data.url_document != null){
+                            let fileName = response.data.url_document.split('/').pop();
+                            $('#url_document').text(fileName);
                         }
                         
                         $('#name').val(response.data.name);
