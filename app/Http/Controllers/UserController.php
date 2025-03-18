@@ -68,7 +68,7 @@ class UserController extends Controller
                     $password = $request->input('password');
                 }
                 else{
-                    return redirect()->route('user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
+                    return redirect()->route('hr.user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
                 }
             }
         }
@@ -77,7 +77,7 @@ class UserController extends Controller
                 $password = $request->input('password');
             }
             else{
-                return redirect()->route('user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
+                return redirect()->route('hr.user.view.data')->with('errors', 'The passoword field must be at least 6 characters');
             }
         }
 

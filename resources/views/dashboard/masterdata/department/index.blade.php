@@ -786,7 +786,7 @@
                 headDepartmentEdit.empty();
 
                 $.ajax({
-                    url: '/employee-list-list/list',
+                    url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
                         headDepartment.append(new Option('', undefined, false, false));

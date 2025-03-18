@@ -60,4 +60,8 @@ class Role extends SpatieRole
         return $this->belongsToMany(Permission::class, 'role_has_permissions', 'role_guid', 'permission_id')
                     ->withPivot('is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5');
     }
+
+    public function user(){
+        return $this->hasMany(User::class, 'role_guid');
+    }
 }
