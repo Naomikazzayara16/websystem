@@ -23,7 +23,7 @@ class InsertClientRequest extends FormRequest
     {
         return [
             'code' => 'required | unique:clients,code',
-            'company_guid' => 'required | exists:companies,guid',
+            'company' => 'required | exists:companies,guid',
             'client_name' => 'required | string',
             'phone_number' => 'nullable',
             'email' => 'nullable | email'
