@@ -38,6 +38,12 @@ class Company extends Model
         'phone_number',
         'email',
         'url_image',
+        'npwp',
+        'url_website',
+        'url_legal',
+        'country_id',
+        'city_id',
+        'province_id',
         'created_by',
         'updated_by'
     ];
@@ -64,5 +70,17 @@ class Company extends Model
 
     public function client(){
         return $this->hasMany(Client::class, 'company_guid', 'guid');
+    }
+
+    public function city(){
+        return $this->belongsTo(Region::class, 'city_id', 'id');
+    }
+
+    public function province(){
+        return $this->belongsTo(Region::class, 'province_id', 'id');
+    }
+
+    public function country(){
+        return $this->belongsTo(Region::class, 'country_id', 'id');
     }
 }

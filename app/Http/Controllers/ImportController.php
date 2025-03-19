@@ -12,6 +12,7 @@ use App\Imports\MainUserImport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
+use Maatwebsite\Excel\Validators\ValidationException as ExcelValidationException;
 
 class ImportController extends Controller
 {
@@ -138,6 +139,6 @@ class ImportController extends Controller
     {
         Excel::import(new MainCompanyImport, $request->file('file'));
 
-        return redirect()->route('company.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('company-list.view.data')->with('success', 'Import data successfully');
     }
 }

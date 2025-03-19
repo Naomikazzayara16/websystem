@@ -169,13 +169,13 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     /************************
      ** COMPANY ROUTES **
      *************************/
-    Route::get('/marketing-client-list', [CompanyController::class, 'index'])->name('company.view.data')->middleware('permission:marketing-client,is_read');
-    Route::get('/company-list/list', [CompanyController::class, 'listData'])->name('company.get.all.data')->middleware('permission:marketing-client,is_read');
-    Route::get('/company-list/datatable', [CompanyController::class, 'getDataTable'])->name('company.get.data')->middleware('permission:marketing-client,is_read');
-    Route::post('/company-list/insert', [CompanyController::class, 'create'])->name('company.add.data')->middleware('permission:marketing-client,is_create');
-    Route::put('/company-list/edit', [CompanyController::class, 'update'])->name('company.edit.data')->middleware('permission:marketing-client,is_update');
-    Route::get('/company-list/view/{id}', [CompanyController::class, 'viewData'])->name('company.view')->middleware('permission:marketing-client,is_read');
-    Route::delete('/company-list/{id}', [CompanyController::class, 'destroy'])->name('company.delete.data')->middleware('permission:marketing-client,is_delete');
+    Route::get('/company-list', [CompanyController::class, 'index'])->name('company-list.view.data')->middleware('permission:marketing-company,is_read');
+    Route::get('/company-list/list', [CompanyController::class, 'listData'])->name('company-list.get.all.data')->middleware('permission:marketing-company,is_read');
+    Route::get('/company-list/datatable', [CompanyController::class, 'getDataTable'])->name('company-list.get.data')->middleware('permission:marketing-company,is_read');
+    Route::post('/company-list/insert', [CompanyController::class, 'create'])->name('company-list.add.data')->middleware('permission:marketing-company,is_create');
+    Route::put('/company-list/edit', [CompanyController::class, 'update'])->name('company-list.edit.data')->middleware('permission:marketing-company,is_update');
+    Route::get('/company-list/view/{id}', [CompanyController::class, 'viewData'])->name('company-list.view')->middleware('permission:marketing-company,is_read');
+    Route::delete('/company-list/{id}', [CompanyController::class, 'destroy'])->name('company-list.delete.data')->middleware('permission:marketing-company,is_delete');
     
     /************************
      ** CLIENT ROUTES **
@@ -247,13 +247,14 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::post('/import-department', [ImportController::class, 'importDepartment'])->name('import.department.data')->middleware('permission:masterdata,is_create');
     Route::post('/import-division', [ImportController::class, 'importDivision'])->name('import.division.data')->middleware('permission:masterdata,is_create');
     Route::post('/import-user', [ImportController::class, 'importUser'])->name('import.user.data')->middleware('permission:user,is_create');
-    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:company,is_create');
+    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:marketing-company,is_create');
 
     Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('download.template.user.data')->middleware('permission:user,is_create');
-    Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:office,is_create');
-    Route::get('/download-template-division', [ImportController::class, 'downloadDivision'])->name('download.template.division.data')->middleware('permission:division,is_create');
-    Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('download.template.department.data')->middleware('permission:department,is_create');
-    Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('download.template.position.data')->middleware('permission:position,is_create');
+    Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-division', [ImportController::class, 'downloadDivision'])->name('download.template.division.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('download.template.department.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('download.template.position.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-company', [ImportController::class, 'downloadCompany'])->name('download.template.company.data')->middleware('permission:marketing-company,is_create');
 
     /*****************************
      ** EXPORT ROUTES **
@@ -263,7 +264,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_create');
     Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_create');
     Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:user,is_create');
-    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:company,is_create');
+    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:marketing-company,is_create');
 });
 
 require __DIR__ . '/auth.php';
