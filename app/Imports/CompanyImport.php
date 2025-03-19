@@ -4,45 +4,73 @@ namespace App\Imports;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\Region;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 
-class CompanyImport implements ToModel, WithHeadingRow
+class CompanyImport implements ToModel, WithHeadingRow, WithValidation
 {
     /**
     * @param array $row
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-    protected static $company = null;
     public function model(array $row)
     {
-        if ($row['company_name'] != null) {
-            self::$company = Company::firstOrCreate(
-                ['code' => $row['code']],
-                [
-                    'company_name' => $row['company_name'],
-                    'institute' => $row['institute'],
-                    'address' => $row['address'],
-                    'email' => $row['email'],
-                    'phone_number' => $row['phone_number']
-                ]
-            );
+
+        $city = Region::where('region_name', $row['city'])->first();
+        if($city == null){
+            $city = Region::create([
+                'type' => 'city',
+                'region_name' => $row['city']
+            ]);
         }
 
-        if ($row['client_code'] != null) {
-            Client::firstOrCreate(
-                ['code' => $row['client_code']],
-                [
-                    'company_guid' => self::$company->guid ?? null,
-                    'client_name' => $row['client_name'],
-                    'email' => $row['client_email'],
-                    'phone_number' => !empty($row['client_phone']) || $row['client_phone'] != null ? $row['client_phone'] : null
-                ]
-            );
+        $province = Region::where('region_name', $row['province'])->first();
+        if($province == null){
+            $province = Region::create([
+                'type' => 'province',
+                'region_name' => $row['province']
+            ]);
         }
 
-        return self::$company;
+        $country = Region::where('region_name', $row['country'])->first();
+        if($country == null){
+            $country = Region::create([
+                'type' => 'country',
+                'region_name' => $row['country']
+            ]);
+        }
+
+        return new Company([
+            'code' => $row['code'],
+            'company_name' => $row['company_name'],
+            'institute' => $row['institute'],
+            'address' => $row['address'],
+            'city_id' => $city->id,
+            'province_id' => $province->id,
+            'country_id' => $country->id,
+            'email' => $row['email'],
+            'phone_number' => $row['phone_number'],
+            'npwp' => $row['npwp'],
+            'url_website' => $row['website'],
+            'url_legal' => $row['url_legal'],
+        ]);
+    }
+
+    public function rules(): array
+    {
+        return [
+            'code' => 'required | unique:companies,code',
+            'company_name' => 'required | string',
+            'institute'=> 'required | string',
+            'address' => 'required' ,
+            'email' => 'nullable | unique:companies,email',
+            'phone_number' => 'nullable',
+            'city' => 'required',
+            'province' => 'required',
+            'country' => 'required'
+        ];
     }
 }

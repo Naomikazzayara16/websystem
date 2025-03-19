@@ -17,12 +17,12 @@ class CompanyController extends Controller
 {
     public function index()
     {
-        return view('dashboard.project.company.index');
+        return view('dashboard.marketing.company.index');
     }
 
     public function getDataTable()
     {
-        $company = Company::with('client')->orderBy('created_at', 'desc');
+        $company = Company::with('city', 'country', 'province')->orderBy('created_at', 'desc');
 
         $data = new DataTables;
 
@@ -40,27 +40,108 @@ class CompanyController extends Controller
 
     public function create(InsertCompanyRequest $request)
     {
-        DB::beginTransaction();
+        $data = Company::create([
+            'code' => $request->input('code'),
+            'company_name' => $request->input('company_name'),
+            'institute' => $request->input('institute'),
+            'address' => $request->input('address'),
+            'country_id' => $request->input('country'),
+            'province_id' => $request->input('province'),
+            'city_id' => $request->input('city'),
+            'phone_number' => $request->input('phone_number'),
+            'email' => $request->input('email'),
+            'url_website' => $request->input('url_website'),
+            'url_legal' => $request->input('url_legal'),
+            'npwp' => $request->input('npwp'),
+            'created_by' => $request->user()->guid,
+        ]);
 
-        try {
-            $data = Company::create([
-                'code' => $request->input('code'),
-                'company_name' => $request->input('company_name'),
-                'institute' => $request->input('institute'),
-                'address' => $request->input('address'),
-                'phone_number' => $request->input('phone_number'),
-                'email' => $request->input('email'),
-                'created_by' => $request->user()->guid,
+        $fileData = $request->file('url_image');
+
+        if ($fileData) {
+            $fileSize = $fileData->getSize();
+
+            $path = 'files/company/';
+            $source_name = $fileData->hashName();
+            $save_name = 'company' . '-' . $request->input('company_name') . '.' . $fileData->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            File::create([
+                'type' => 'company',
+                'source_name' => $source_name,
+                'save_name' => $save_name,
+                'path' => $path,
+                'size' => $fileSize,
+                'extension' => $fileData->extension(),
+                'references_guid' => $data->guid,
+                'url' => $url,
+                'created_by' => $request->user()->guid
             ]);
 
-            $fileData = $request->file('url_image');
+            $fileData->storeAs($path, $save_name, 'public');
 
-            if ($fileData) {
+            $data->url_image = $url;
+            $data->save();
+        }
+
+        return redirect()->route('company-list.view.data')->with('success', 'Created data successfully');
+    }
+
+    public function viewData($guid)
+    {
+        $data = Company::with('city', 'country', 'province')->where('guid', $guid)->first();
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function update(EditCompanyRequest $request)
+    {
+        $data = Company::where('guid', $request->input('guid'))->first();
+
+        $data->code = $request->input('code_edit');
+        $data->company_name = $request->input('company_name_edit');
+        $data->institute = $request->input('institute_edit');
+        $data->address = $request->input('address_edit');
+        $data->phone_number = $request->input('phone_number_edit');
+        $data->email = $request->input('email_edit');
+        $data->npwp = $request->input('npwp_edit');
+        $data->city_id = $request->input('city_edit');
+        $data->country_id = $request->input('country_edit');
+        $data->province_id = $request->input('province_edit');
+        $data->url_website = $request->input('url_website_edit');
+        $data->url_legal = $request->input('url_legal_edit');
+
+        $fileData = $request->file('url_image_edit');
+
+        if ($fileData) {
+            $fileSize = $fileData->getSize();
+
+            $path = 'files/company/';
+            $source_name = $fileData->hashName();
+            $save_name = 'company' . '-' . $request->input('company_name_edit') . '.' . $fileData->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            $file = File::where('references_guid', $request->input('guid'))->first();
+            if (isset($file)) {
+                $file->source_name = $source_name;
+                $file->save_name = $save_name;
+                $file->size = $fileSize;
+                $file->path = $path;
+                $file->url = $url;
+                $file->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
+                }
+
+                $fileData->storeAs($path, $save_name, 'public');
+                $file->save();
+            } else {
                 $fileSize = $fileData->getSize();
 
                 $path = 'files/company/';
                 $source_name = $fileData->hashName();
-                $save_name = 'company' . '-' . $request->input('company_name') . '.' . $fileData->extension();
+                $save_name = 'company' . '-' . $request->input('company_name_edit') . '.' . $fileData->extension();
                 $url = asset('storage/' . $path . $save_name);
 
                 File::create([
@@ -76,161 +157,16 @@ class CompanyController extends Controller
                 ]);
 
                 $fileData->storeAs($path, $save_name, 'public');
-
-                $data->url_image = $url;
-                $data->save();
             }
 
-            if ($request->has('clients')) {
-                $clients = json_decode($request->input('clients'), true);
-                foreach ($clients as $item) {
-                    Client::create([
-                        'code' => $item['code'],
-                        'client_name' => $item['client_name'],
-                        'company_guid' => $data->guid,
-                        'email' => $item['email'],
-                        'phone_number' => !empty($item['phone_number']) || $item['phone_number'] != null ? $item['phone_number'] : null,
-                        'created_at' => $request->user()->guid
-                    ]);
-                }
-            }
-
-            DB::commit();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Created data successfully'
-            ], 200);
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage()
-            ], 422);
+            $data->url_image = $url;
         }
-    }
 
-    public function viewData($guid)
-    {
-        $data = Company::with('client')->where('guid', $guid)->first();
 
-        return response()->json(['data' => $data]);
-    }
 
-    public function update(EditCompanyRequest $request)
-    {
-        try {
-            $data = Company::where('guid', $request->input('guid'))->first();
+        $data->save();
 
-            $data->code = $request->input('code');
-            $data->company_name = $request->input('company_name');
-            $data->institute = $request->input('institute');
-            $data->address = $request->input('address');
-            $data->phone_number = $request->input('phone_number');
-            $data->email = $request->input('email');
-
-            $fileData = $request->file('url_image');
-
-            if ($fileData) {
-                $fileSize = $fileData->getSize();
-
-                $path = 'files/company/';
-                $source_name = $fileData->hashName();
-                $save_name = 'company' . '-' . $request->input('company_name') . '.' . $fileData->extension();
-                $url = asset('storage/' . $path . $save_name);
-
-                $file = File::where('references_guid', $request->input('guid'))->first();
-                if (isset($file)) {
-                    $file->source_name = $source_name;
-                    $file->save_name = $save_name;
-                    $file->size = $fileSize;
-                    $file->path = $path;
-                    $file->url = $url;
-                    $file->updated_by = $request->user()->guid;
-
-                    if (Storage::disk('public')->exists($path . $save_name)) {
-                        Storage::disk('public')->delete($path . $save_name);
-                    }
-
-                    $fileData->storeAs($path, $save_name, 'public');
-                    $file->save();
-                } else {
-                    $fileSize = $fileData->getSize();
-
-                    $path = 'files/company/';
-                    $source_name = $fileData->hashName();
-                    $save_name = 'company' . '-' . $request->input('company_name') . '.' . $fileData->extension();
-                    $url = asset('storage/' . $path . $save_name);
-
-                    File::create([
-                        'type' => 'company',
-                        'source_name' => $source_name,
-                        'save_name' => $save_name,
-                        'path' => $path,
-                        'size' => $fileSize,
-                        'extension' => $fileData->extension(),
-                        'references_guid' => $data->guid,
-                        'url' => $url,
-                        'created_by' => $request->user()->guid
-                    ]);
-
-                    $fileData->storeAs($path, $save_name, 'public');
-                }
-
-                $data->url_image = $url;
-            }
-
-            if ($request->has('clients')) {
-                $clients = json_decode($request->input('clients'), true);
-                $clientIdsFromRequest = array_column($clients, 'guid');
-                $existingClientIds = DB::table('clients')->where('company_guid', $data->guid)->pluck('guid')->toArray();
-
-                $clientsToDelete = array_diff($existingClientIds, $clientIdsFromRequest);
-
-                if (!empty($clientsToDelete)) {
-                    DB::table('clients')->whereIn('guid', $clientsToDelete)->delete();
-                }
-
-                foreach ($clients as $item) {
-                    if (!empty($item['guid'])) {
-                        $client = Client::where('guid', $item['guid'])->first();
-                        $client->code = $item['code'];
-                        $client->company_guid =  $data->guid;
-                        $client->client_name = $item['client_name'];
-                        $client->phone_number = !empty($item['phone_number']) || $item['phone_number'] != null ? $item['phone_number'] : null;
-                        $client->email = $item['email'];
-                        $client->updated_by = $request->user()->guid;
-
-                        $client->save();
-                    } else {
-                        Client::create([
-                            'code' => $item['code'],
-                            'company_guid' => $data->guid,
-                            'client_name' => $item['client_name'],
-                            'phone_number' => !empty($item['phone_number']) || $item['phone_number'] != null ? $item['phone_number'] : null,
-                            'email' => $item['email'] ?? null,
-                            'created_by' => $request->user()->guid,
-                        ]);
-                    }
-                }
-            }
-
-            $data->save();
-
-            session()->flash('success', 'Updated data successfully');
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Created data successfully'
-            ], 200);
-        } catch (\Exception $e) {
-
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage()
-            ], 422);
-        }
+        return redirect()->route('company-list.view.data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -238,11 +174,11 @@ class CompanyController extends Controller
         $data = Company::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('company.view.data')->with('errors', 'data not found');
+            return redirect()->route('company-list.view.data')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('company.view.data')->with('success', 'deleted data successfully');
+        return redirect()->route('company-list.view.data')->with('success', 'deleted data successfully');
     }
 }
