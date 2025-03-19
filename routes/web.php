@@ -181,6 +181,13 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      ** CLIENT ROUTES **
      *************************/
     Route::get('/client/list/{guid}', [ClientController::class, 'listClient'])->name('client.get.data');
+    Route::get('/client-list', [ClientController::class, 'index'])->name('client-list.view.data')->middleware('permission:marketing-client,is_read');
+    Route::get('/client-list/list', [ClientController::class, 'listData'])->name('client-list.get.all.data')->middleware('permission:marketing-client,is_read');
+    Route::get('/client-list/datatable', [ClientController::class, 'getDataTable'])->name('client-list.get.data')->middleware('permission:marketing-client,is_read');
+    Route::post('/client-list/insert', [ClientController::class, 'create'])->name('client-list.add.data')->middleware('permission:marketing-client,is_create');
+    Route::put('/client-list/edit', [ClientController::class, 'update'])->name('client-list.edit.data')->middleware('permission:marketing-client,is_update');
+    Route::get('/client-list/view/{guid}', [ClientController::class, 'viewData'])->name('client-list.view')->middleware('permission:marketing-client,is_read');
+    Route::delete('/client-list/{guid}', [ClientController::class, 'destroy'])->name('client-list.delete.data')->middleware('permission:marketing-client,is_delete');
 
     /*****************************
      ** PROJECT ROUTES **
@@ -248,6 +255,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::post('/import-division', [ImportController::class, 'importDivision'])->name('import.division.data')->middleware('permission:masterdata,is_create');
     Route::post('/import-user', [ImportController::class, 'importUser'])->name('import.user.data')->middleware('permission:user,is_create');
     Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:marketing-company,is_create');
+    Route::post('/import-client', [ImportController::class, 'importClient'])->name('import.client.data')->middleware('permission:marketing-client,is_create');
 
     Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('download.template.user.data')->middleware('permission:user,is_create');
     Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:masterdata,is_create');
@@ -255,16 +263,18 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('download.template.department.data')->middleware('permission:masterdata,is_create');
     Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('download.template.position.data')->middleware('permission:masterdata,is_create');
     Route::get('/download-template-company', [ImportController::class, 'downloadCompany'])->name('download.template.company.data')->middleware('permission:marketing-company,is_create');
+    Route::get('/download-template-client', [ImportController::class, 'downloadClient'])->name('download.template.client.data')->middleware('permission:marketing-client,is_create');
 
     /*****************************
      ** EXPORT ROUTES **
      *****************************/
-    Route::get('/export-position', [ExportController::class, 'exportPosition'])->name('export.position.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-office', [ExportController::class, 'exportOffice'])->name('export.office.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:user,is_create');
-    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:marketing-company,is_create');
+    Route::get('/export-position', [ExportController::class, 'exportPosition'])->name('export.position.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-office', [ExportController::class, 'exportOffice'])->name('export.office.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:user,is_read');
+    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:marketing-company,is_read');
+    Route::get('/export-client', [ExportController::class, 'exportClient'])->name('export.client.data')->middleware('permission:marketing-company,is_read');
 });
 
 require __DIR__ . '/auth.php';

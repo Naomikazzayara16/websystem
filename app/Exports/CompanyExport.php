@@ -17,48 +17,30 @@ class CompanyExport implements FromCollection, WithHeadings, WithStyles, ShouldA
      */
     public function collection()
     {
-        $data = [];
-
-        Company::with('client')->orderBy('created_at', 'asc')->get()->each(function ($company, $index) use (&$data) {
-            $clients = $company->client;
-
-            $data[] = [
-                'No' => $index + 1,
-                'Code' => $company->code,
-                'Company Name' => $company->company_name,
-                'Institute' => $company->institute,
-                'Address' => $company->address,
-                'Email' => $company->email ?? '-',
-                'Phone Number' => $company->phone_number ?? '-',
-                'Client Code' => $clients->isNotEmpty() ? $clients[0]->code : '-',
-                'Client Name' => $clients->isNotEmpty() ? $clients[0]->client_name : '-',
-                'Client Email' => $clients->isNotEmpty() ? ($clients[0]->email ?? '-') : '-',
-                'Client Phone' => $clients->isNotEmpty() ? ($clients[0]->phone ?? '-') : '-',
-            ];
-
-            foreach ($clients->skip(1) as $client) {
-                $data[] = [
-                    'No' => '',
-                    'Code' => '',
-                    'Company Name' => '',
-                    'Institute' => '',
-                    'Address' => '',
-                    'Email' => '',
-                    'Phone Number' => '',
-                    'Client Code' => $client->code,
-                    'Client Name' => $client->client_name,
-                    'Client Email' => $client->email ?? '-',
-                    'Client Phone' => $client->phone ?? '-',
-                ];
-            }
+        return Company::with('city', 'province', 'country')
+        ->get()
+        ->map(function ($company, $index){
+             return[
+                 'No' => $index + 1,
+                 'Code' => $company->code,
+                 'Company Name' => $company->company_name,
+                 'Institute' => $company->Institute ?? '-',
+                 'Address' => $company->address ?? '-',
+                 'Country' => $company->country->region_name ?? '-',
+                 'Province' => $company->province->region_name ?? '-',
+                 'City' => $company->city->region_name ?? '-',
+                 'Phone Number' => $company->phone_number ?? '-',
+                 'Email' => $company->email ?? '-',
+                 'NPWP' => $company->npwp ?? '-',
+                 'Website' => $company->website ?? '-',
+                 'Url Legal' => $company->url_legal ?? '-'
+             ];
         });
-
-        return collect($data);
     }
 
     public function headings(): array
     {
-        return ['No', 'Code', 'Company Name', 'Institute', 'Address', 'Email', 'Phone Number', 'Client Code', 'Client Name', 'Client Email', 'Client Phone'];
+        return ['No', 'Code', 'Company Name', 'Institute', 'Address', 'Country', 'Province', 'City', 'Phone Number', 'Email', 'NPWP', 'Website', 'Url Legal'];
     }
 
     public function styles(Worksheet $sheet)

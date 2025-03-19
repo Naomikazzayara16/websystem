@@ -23,7 +23,7 @@ class EditClientRequest extends FormRequest
     {
         return [
             'code_edit' => 'required',
-            'company_guid_edit' => 'required | exists:companies,guid',
+            'company_edit' => 'required | exists:companies,guid',
             'client_name_edit' => 'required | string',
             'phone_number_edit' => 'nullable',
             'email_edit' => 'nullable | email'

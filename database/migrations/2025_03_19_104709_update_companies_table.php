@@ -15,7 +15,7 @@ return new class extends Migration
             $table->unsignedInteger('country_id')->after('address');
             $table->unsignedInteger('province_id')->after('country_id');
             $table->unsignedInteger('city_id')->after('province_id');
-            $table->string('npwp')->after('phone_number')->nullable();
+            $table->string('npwp', 50)->after('phone_number')->nullable();
             $table->string('url_website')->after('url_image')->nullable();
             $table->string('url_legal')->after('url_website')->nullable();
 
