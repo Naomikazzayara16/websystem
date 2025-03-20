@@ -6,6 +6,7 @@ use App\Exports\ClientExport;
 use App\Exports\CompanyExport;
 use App\Exports\DepartmentExport;
 use App\Exports\DivisionExport;
+use App\Exports\LeadsExport;
 use App\Exports\NetworkExport;
 use App\Exports\OfficeExport;
 use App\Exports\PositionExport;
@@ -53,5 +54,10 @@ class ExportController extends Controller
     public function exportNetwork(){
         
         return Excel::download(new NetworkExport, 'Network.xlsx');
+    }
+
+    public function exportLeads(){
+        
+        return Excel::download(new LeadsExport, 'Leads.xlsx');
     }
 }

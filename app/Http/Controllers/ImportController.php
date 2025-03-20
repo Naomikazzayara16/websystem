@@ -7,6 +7,7 @@ use App\Imports\MainClientImport;
 use App\Imports\MainCompanyImport;
 use App\Imports\MainDepartmentImport;
 use App\Imports\MainDivisionImport;
+use App\Imports\MainLeadsImport;
 use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
 use App\Imports\MainPositionImport;
@@ -182,5 +183,26 @@ class ImportController extends Controller
         Excel::import(new MainNetworkImport, $request->file('file'));
 
         return redirect()->route('network-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** LEADS **
+     ************/
+    public function downloadLeads()
+    {
+        $file = storage_path('app/public/templates/Leads.xlsx');
+
+        if (file_exists($file)) {
+            return Response::download($file);
+        } else {
+            return redirect()->route('leads-list.view.data')->with('errors', 'Template not found');
+        }
+    }
+
+    public function importLeads(ImportRequest $request)
+    {
+        Excel::import(new MainLeadsImport, $request->file('file'));
+
+        return redirect()->route('leads-list.view.data')->with('success', 'Import data successfully');
     }
 }
