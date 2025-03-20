@@ -7,6 +7,7 @@ use App\Imports\MainClientImport;
 use App\Imports\MainCompanyImport;
 use App\Imports\MainDepartmentImport;
 use App\Imports\MainDivisionImport;
+use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
 use App\Imports\MainPositionImport;
 use App\Imports\MainUserImport;
@@ -160,5 +161,26 @@ class ImportController extends Controller
         Excel::import(new MainClientImport, $request->file('file'));
 
         return redirect()->route('client-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** NETWORK **
+     ************/
+    public function downloadNetwork()
+    {
+        $file = storage_path('app/public/templates/Network.xlsx');
+
+        if (file_exists($file)) {
+            return Response::download($file);
+        } else {
+            return redirect()->route('network-list.view.data')->with('errors', 'Template not found');
+        }
+    }
+
+    public function importNetwork(ImportRequest $request)
+    {
+        Excel::import(new MainNetworkImport, $request->file('file'));
+
+        return redirect()->route('network-list.view.data')->with('success', 'Import data successfully');
     }
 }
