@@ -41,7 +41,7 @@ class ParameterMasterController extends Controller
 
      public function listDataDetail($id)
      {
-         $parameter = ParameterDetail::where('parameter_master_id', $id)->get();
+         $parameter = ParameterDetail::where('parameter_master_id', $id)->orderBy('order_number', 'asc')->get();
  
          return response()->json(['data' => $parameter]);
      }

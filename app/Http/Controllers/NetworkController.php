@@ -26,7 +26,7 @@ class NetworkController extends Controller
 
     public function listData()
     {
-        $network = Network::all();
+        $network = Network::get();
 
         return response()->json(['data' => $network]);
     }

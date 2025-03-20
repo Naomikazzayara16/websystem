@@ -59,5 +59,13 @@ class ParameterMasterSeeder extends Seeder
             'id' => 14,
             'parameter_master_name' => 'Employee Type'
         ]);
+        ParameterMaster::create([
+            'id' => 15,
+            'parameter_master_name' => 'Leads Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 16,
+            'parameter_master_name' => 'Leads Detail Type'
+        ]);
     }
 }
