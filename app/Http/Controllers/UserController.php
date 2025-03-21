@@ -295,11 +295,9 @@ class UserController extends Controller
     
                 $document->storeAs($path, $source_name, 'public');
             }
+
+            $data->url_document = $url;
         }
-
-        $data->url_document = $url;
-        $data->save();
-
         $data->updated_by = Auth::user()->guid;
         $data->save();
 

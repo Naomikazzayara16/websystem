@@ -50,7 +50,7 @@
                             <th style="width:10%">NETWORK</th>
                             <th style="width:10%">PIC</th>
                             <th>STATUS</th>
-                            <th>ACTION</th>
+                            <th style="width: 10%;">ACTION</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
@@ -1109,7 +1109,7 @@
                     success: function(response) {
                         client.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
-                            const option = new Option(item.client_name, item.guid, false, false);
+                            const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
                             client.append(option);
                         });
 

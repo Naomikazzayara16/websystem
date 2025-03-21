@@ -211,7 +211,7 @@
                 <h5 class="text-16">Filtering Data</h5>
                 <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                     <div class="xl:col-span-12">
                         <div>
@@ -871,7 +871,9 @@
 
                         const newChoicesInstance = new Choices(status_type[0], {
                             searchEnabled: true,
-                            placeholderValue: 'Select User Type'
+                            placeholderValue: 'Select User Type',
+                            shouldSort:false,
+                            shouldSortItem:false
                         });
 
                     },
@@ -908,7 +910,9 @@
 
                         const newChoicesInstance = new Choices(status_user[0], {
                             searchEnabled: true,
-                            placeholderValue: 'Select Status User'
+                            placeholderValue: 'Select Status User',
+                            shouldSort:false,
+                            shouldSortItem:false
                         });
 
                         status_user.data('choices', newChoicesInstance);
@@ -924,7 +928,9 @@
                         const newChoicesInstance2 = new Choices(status_filter[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Status User',
-                            removeItemButton:true
+                            removeItemButton:true,
+                            shouldSort:false,
+                            shouldSortItem:false
                         });
 
                         status_filter.data('choices', newChoicesInstance2);

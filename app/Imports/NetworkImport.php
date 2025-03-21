@@ -3,11 +3,12 @@
 namespace App\Imports;
 
 use App\Models\Network;
+use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 
-class NetworkImport implements ToModel, WithHeadingRow, WithValidation
+class NetworkImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyRows
 {
     /**
     * @param array $row
@@ -18,7 +19,7 @@ class NetworkImport implements ToModel, WithHeadingRow, WithValidation
     {
         return new Network([
             'network_name' => $row['name'],
-            'phone_number' => $row['phone number'],
+            'phone_number' => $row['phone_number'],
             'email' => $row['email']
         ]);
     }
@@ -26,7 +27,7 @@ class NetworkImport implements ToModel, WithHeadingRow, WithValidation
     public function rules(): array
     {
         return [
-            'network_name' => 'required',
+            'name' => 'required',
             'email' => 'nullable | email'
         ];
     }

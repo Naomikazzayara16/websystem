@@ -548,7 +548,7 @@
                     success: function(response) {
                         client.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
-                            const option = new Option(item.client_name, item.guid, false, false);
+                            const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
                             client.append(option);
                         });
 

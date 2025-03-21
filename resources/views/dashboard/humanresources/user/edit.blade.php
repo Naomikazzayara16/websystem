@@ -18,7 +18,7 @@
 
     <!-- Content Start -->
     <div>
-        <div class="card rounded-lg overflow-y-auto" id="customerList">
+        <div class="card rounded-lg" id="customerList">
             <div class="card-body rounded-lg">
                 <form id="formEdit" action="{{ route('hr.user.edit.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
@@ -484,7 +484,9 @@
 
                         const newChoicesInstance = new Choices(department[0], {
                             searchEnabled: true,
-                            placeholderValue: 'Select Department'
+                            placeholderValue: 'Select Department',
+                            shouldSort:false,
+                            shouldSortItem:false
                         });
 
                         department.data('choices', newChoicesInstance);
@@ -525,7 +527,9 @@
 
                         const newChoicesInstance = new Choices(status_user[0], {
                             searchEnabled: true,
-                            placeholderValue: 'Select User Status'
+                            placeholderValue: 'Select User Status',
+                            shouldSort:false,
+                            shouldSortItem:false
                         });
 
                         status_user.data('choices', newChoicesInstance);
