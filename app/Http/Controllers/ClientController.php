@@ -34,7 +34,7 @@ class ClientController extends Controller
 
      public function listClient($guid)
      {
-         $client = Client::where('company_guid', $guid)->get();
+         $client = Client::where('company_guid', $guid)->with('company')->get();
  
          return response()->json(['data' => $client]);
      }

@@ -42,7 +42,7 @@ class ParameterDetailController extends Controller
          $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
          
          if(isset($param_parent)){
-            $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+            $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->orderBy('order_number', 'asc')->get();
             return response()->json(['data' => $param_detail]);
          }
          else{
@@ -55,7 +55,7 @@ class ParameterDetailController extends Controller
         $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Type')->first();
          
         if(isset($param_parent)){
-           $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->get();
+           $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->orderBy('order_number', 'asc')->get();
            return response()->json(['data' => $param_detail]);
         }
         else{

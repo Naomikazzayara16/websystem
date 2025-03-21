@@ -5,15 +5,17 @@ namespace App\Imports;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Lead;
+use App\Models\Network;
 use App\Models\Office;
 use App\Models\ParameterDetail;
 use App\Models\ParameterMaster;
 use App\Models\User;
+use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 
-class LeadsImport implements ToModel, WithHeadingRow, WithValidation
+class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyRows
 {
     /**
      * @param array $row
@@ -81,15 +83,15 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation
         }
 
         //STATUS
-        $status = ParameterDetail::where('value1', $row['status'])->first();
+        $paramMasterLeads = ParameterMaster::where('parameter_master_name', 'Leads Status')->first();
+        $status = ParameterDetail::where('value1', $row['status'])->where('parameter_master_id', $paramMasterLeads->id)->first();
         if ($status == null) {
 
-            $paramMaster = ParameterMaster::where('parameter_master_name', 'Leads Status')->first();
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
+            $order_number = ParameterDetail::where('parameter_master_id', $paramMasterLeads->id)->orderByDesc('order_number')->first();
 
             $status = ParameterDetail::create([
                 'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMaster->id,
+                'parameter_master_id' => $paramMasterLeads->id,
                 'value1' => $row['status']
             ]);
         }
@@ -107,7 +109,7 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation
         $pic = User::where('name', $row['pic'])->first();
 
         //NETWORK
-        $network = User::where('network_name', $row['network'])->first();
+        $network = Network::where('network_name', $row['network'])->first();
 
         return new Lead([
             'leads_number' => $row['leads_number'],

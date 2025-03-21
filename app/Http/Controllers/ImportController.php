@@ -64,7 +64,7 @@ class ImportController extends Controller
      **************/
     public function downloadDivision()
     {
-        $file = storage_path('app/templates/Division.xlsx');
+        $file = storage_path('app/public/templates/Division.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
