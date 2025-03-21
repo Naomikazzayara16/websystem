@@ -28,7 +28,10 @@ class InsertCompanyRequest extends FormRequest
             'address' => 'required' ,
             'email' => 'nullable | unique:companies,email',
             'phone_number' => 'nullable',
-            'url_image' => 'nullable'
+            'url_image' => 'nullable',
+            'city' => 'required | exists:regions,id',
+            'province' => 'required | exists:regions,id',
+            'country' => 'required | exists:regions,id'
         ];
     }
 }

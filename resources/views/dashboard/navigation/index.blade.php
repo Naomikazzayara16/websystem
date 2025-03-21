@@ -1114,14 +1114,14 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['menu-access']['is_read'] == true) {
-                                    html += '<a href="' + window.location.href + '?view=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
+                                    html += '<a href="' + window.location.href + '?view=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" data-modal-target="viewModal" class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-100 text-purple-500 hover:text-purple-500 hover:bg-purple-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i></a>';
                                 }
                                 if (access['menu-access']['is_update'] == true) {
-                                    html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?edit=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="pencil" class="size-4"></i></a>';
                                 }
 
                                 if (access['menu-access']['is_update'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?delete=' + data['id'] + '" target="_blank" data-id="' + data['id'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
                                 html += '</div>'

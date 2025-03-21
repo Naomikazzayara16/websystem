@@ -8,6 +8,9 @@ use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\LeadController;
+use App\Http\Controllers\LeadDetailController;
+use App\Http\Controllers\NetworkController;
 use App\Http\Controllers\OfficeController;
 use App\Http\Controllers\ParameterDetailController;
 use App\Http\Controllers\PermissionController;
@@ -22,6 +25,7 @@ use App\Http\Controllers\ProjectMemberController;
 use App\Http\Controllers\ProjectPlatformController;
 use App\Http\Controllers\ProjectProgressController;
 use App\Http\Controllers\RegionController;
+use App\Http\Controllers\RoleManagementController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -112,6 +116,24 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/masterdata/status-user/list', [ParameterDetailController::class, 'listDataStatusUser'])->name('masterdata.status.get.list.data');
         Route::get('/masterdata/status-type/list', [ParameterDetailController::class, 'listDataStatusTypeUser'])->name('masterdata.type.get.list.data');
 
+        //PARAMETER MASTER
+        Route::get('/parameter-list/datatable-master', [ParameterMasterController::class, 'getDataTable'])->name('parameter-master.get.data')->middleware('permission:masterdata,is_read');
+        Route::get('/parameter-list/detail/{id}', [ParameterMasterController::class, 'listDataDetail'])->name('parameter-master.get.detail.data');
+        Route::post('/parameter-list/insert', [ParameterMasterController::class, 'create'])->name('parameter-master.add.data')->middleware('permission:masterdata,is_create');
+        Route::delete('/parameter-list/{id}', [ParameterMasterController::class, 'destroy'])->name('parameter-master.delete.data')->middleware('permission:masterdata,is_delete');
+        
+        Route::get('/parameter-list', [ParameterMasterController::class, 'index'])->name('parameter.view.data')->middleware('permission:masterdata,is_read');
+        Route::get('/parameter-list/datatable', [ParameterMasterController::class, 'getDataTableV2'])->name('parameter.get.data')->middleware('permission:masterdata,is_read');
+        Route::put('/parameter-list/edit', [ParameterMasterController::class, 'update'])->name('parameter.edit.data')->middleware('permission:masterdata,is_update');
+
+        //PARAMETER DETAIL
+        Route::get('/parameter-list-detail/view/{id}', [ParameterDetailController::class, 'index'])->name('parameter-detail.view.data')->middleware('permission:masterdata,is_read');
+        Route::get('/parameter-list-detail/datatable', [ParameterDetailController::class, 'getDataTable'])->name('parameter-detail.get.data')->middleware('permission:masterdata,is_read');
+        Route::put('/parameter-list-detail/edit', [ParameterDetailController::class, 'update'])->name('parameter-detail.edit.data')->middleware('permission:masterdata,is_update');
+        Route::post('/parameter-list-detail/insert', [ParameterDetailController::class, 'create'])->name('parameter-detail.add.data')->middleware('permission:masterdata,is_create');
+        Route::put('/parameter-list-detail/order-number', [ParameterDetailController::class, 'editOrderNumber'])->name('parameter-detail.edit.order.data')->middleware('permission:masterdata,is_update');
+        Route::delete('/parameter-list-detail/{id}', [ParameterDetailController::class, 'destroy'])->name('parameter-detail.delete.data')->middleware('permission:masterdata,is_delete');
+
         //REGION
         Route::get('/region/list/{type}', [RegionController::class, 'listDataRegion'])->name('region.get.all.data');
 
@@ -131,48 +153,63 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::delete('/employee-list/{guid}', [UserController::class, 'destroy'])->name('hr.user.delete.data')->middleware('permission:user,is_delete');
         Route::post('/employee-list/upload-profile-image/{guid}', [UserController::class, 'uploadImage'])->name('hr.user.upload.image.data')->middleware('permission:user,is_create');
 
+        //ROLE MANAGEMENT
+        Route::get('/role-management-list', [RoleManagementController::class, 'index'])->name('hr.role-management.view.data')->middleware('permission:role-management,is_read');
+        Route::get('/role-management-list/datatable', [RoleManagementController::class, 'getDataTable'])->name('hr.role-management.get.data')->middleware('permission:role-management,is_read');
+        Route::get('/role-management-list/edit/{guid}', [RoleManagementController::class, 'edit'])->name('hr.role-management.edit.view.data')->middleware('permission:role-management,is_update');
+        Route::get('/role-management-list/view/{guid}', [RoleManagementController::class, 'viewData'])->name('hr.role-management.view.detail.data')->middleware('permission:role-management,is_read');
+        Route::put('/role-management-list/edit/{guid}', [RoleManagementController::class, 'update'])->name('hr.role-management.edit.data')->middleware('permission:role-management,is_update');
+
     /************************
-     ** PARAMETER MASTER ROUTES **
+     ** MARKETING ROUTES **
      *************************/
-    Route::get('/parameter-list/datatable-master', [ParameterMasterController::class, 'getDataTable'])->name('parameter-master.get.data')->middleware('permission:masterdata,is_read');
-    Route::get('/parameter-list/detail/{id}', [ParameterMasterController::class, 'listDataDetail'])->name('parameter-master.get.detail.data');
-    Route::post('/parameter-list/insert', [ParameterMasterController::class, 'create'])->name('parameter-master.add.data')->middleware('permission:masterdata,is_create');
-    Route::delete('/parameter-list/{id}', [ParameterMasterController::class, 'destroy'])->name('parameter-master.delete.data')->middleware('permission:masterdata,is_delete');
+
+        //COMPANY
+        Route::get('/company-list', [CompanyController::class, 'index'])->name('company-list.view.data')->middleware('permission:marketing-company,is_read');
+        Route::get('/company-list/list', [CompanyController::class, 'listData'])->name('company-list.get.all.data')->middleware('permission:marketing-company,is_read');
+        Route::get('/company-list/datatable', [CompanyController::class, 'getDataTable'])->name('company-list.get.data')->middleware('permission:marketing-company,is_read');
+        Route::post('/company-list/insert', [CompanyController::class, 'create'])->name('company-list.add.data')->middleware('permission:marketing-company,is_create');
+        Route::put('/company-list/edit', [CompanyController::class, 'update'])->name('company-list.edit.data')->middleware('permission:marketing-company,is_update');
+        Route::get('/company-list/view/{id}', [CompanyController::class, 'viewData'])->name('company-list.view')->middleware('permission:marketing-company,is_read');
+        Route::delete('/company-list/{id}', [CompanyController::class, 'destroy'])->name('company-list.delete.data')->middleware('permission:marketing-company,is_delete');
     
-    Route::get('/parameter-list', [ParameterMasterController::class, 'index'])->name('parameter.view.data')->middleware('permission:masterdata,is_read');
-    Route::get('/parameter-list/datatable', [ParameterMasterController::class, 'getDataTableV2'])->name('parameter.get.data')->middleware('permission:masterdata,is_read');
-    Route::put('/parameter-list/edit', [ParameterMasterController::class, 'update'])->name('parameter.edit.data')->middleware('permission:masterdata,is_update');
+        //CLIENT
+        Route::get('/client/list/{guid}', [ClientController::class, 'listClient'])->name('client.get.data');
+        Route::get('/client-list', [ClientController::class, 'index'])->name('client-list.view.data')->middleware('permission:marketing-client,is_read');
+        Route::get('/client-list/list', [ClientController::class, 'listData'])->name('client-list.get.all.data')->middleware('permission:marketing-client,is_read');
+        Route::get('/client-list/datatable', [ClientController::class, 'getDataTable'])->name('client-list.get.data')->middleware('permission:marketing-client,is_read');
+        Route::post('/client-list/insert', [ClientController::class, 'create'])->name('client-list.add.data')->middleware('permission:marketing-client,is_create');
+        Route::put('/client-list/edit', [ClientController::class, 'update'])->name('client-list.edit.data')->middleware('permission:marketing-client,is_update');
+        Route::get('/client-list/view/{guid}', [ClientController::class, 'viewData'])->name('client-list.view')->middleware('permission:marketing-client,is_read');
+        Route::delete('/client-list/{guid}', [ClientController::class, 'destroy'])->name('client-list.delete.data')->middleware('permission:marketing-client,is_delete');
 
-    /************************
-     ** PARAMETER DETAIL ROUTES **
-     *************************/
-    Route::get('/parameter-list-detail/view/{id}', [ParameterDetailController::class, 'index'])->name('parameter-detail.view.data')->middleware('permission:masterdata,is_read');
-    Route::get('/parameter-list-detail/datatable', [ParameterDetailController::class, 'getDataTable'])->name('parameter-detail.get.data')->middleware('permission:masterdata,is_read');
-    Route::put('/parameter-list-detail/edit', [ParameterDetailController::class, 'update'])->name('parameter-detail.edit.data')->middleware('permission:masterdata,is_update');
-    Route::post('/parameter-list-detail/insert', [ParameterDetailController::class, 'create'])->name('parameter-detail.add.data')->middleware('permission:masterdata,is_create');
-    Route::put('/parameter-list-detail/order-number', [ParameterDetailController::class, 'editOrderNumber'])->name('parameter-detail.edit.order.data')->middleware('permission:masterdata,is_update');
-    Route::delete('/parameter-list-detail/{id}', [ParameterDetailController::class, 'destroy'])->name('parameter-detail.delete.data')->middleware('permission:masterdata,is_delete');
+        //NETWORK
+        Route::get('/network-list', [NetworkController::class, 'index'])->name('network-list.view.data')->middleware('permission:marketing-network,is_read');
+        Route::get('/network-list/list', [NetworkController::class, 'listData'])->name('network-list.get.all.data')->middleware('permission:marketing-network,is_read');
+        Route::get('/network-list/datatable', [NetworkController::class, 'getDataTable'])->name('network-list.get.data')->middleware('permission:marketing-network,is_read');
+        Route::post('/network-list/insert', [NetworkController::class, 'create'])->name('network-list.add.data')->middleware('permission:marketing-network,is_create');
+        Route::put('/network-list/edit', [NetworkController::class, 'update'])->name('network-list.edit.data')->middleware('permission:marketing-network,is_update');
+        Route::get('/network-list/view/{guid}', [NetworkController::class, 'viewData'])->name('network-list.view')->middleware('permission:marketing-network,is_read');
+        Route::delete('/network-list/{guid}', [NetworkController::class, 'destroy'])->name('network-list.delete.data')->middleware('permission:marketing-network,is_delete');
 
-    /************************
-     ** UPLOAD FILE ROUTES **
-     *************************/
-    Route::post('/file/upload-image', [FileController::class, 'uploadImage'])->name('file.upload.image');
+        //LEADS
+        Route::get('/leads-list', [LeadController::class, 'index'])->name('leads-list.view.data')->middleware('permission:marketing-leads,is_read');
+        Route::get('/leads-list/list', [LeadController::class, 'listData'])->name('leads-list.get.all.data')->middleware('permission:marketing-leads,is_read');
+        Route::get('/leads-list/datatable', [LeadController::class, 'getDataTable'])->name('leads-list.get.data')->middleware('permission:marketing-leads,is_read');
+        Route::post('/leads-list/insert', [LeadController::class, 'create'])->name('leads-list.add.data')->middleware('permission:marketing-leads,is_create');
+        Route::put('/leads-list/edit', [LeadController::class, 'update'])->name('leads-list.edit.data')->middleware('permission:marketing-leads,is_update');
+        Route::get('/leads-list/edit/{guid}', [LeadController::class, 'edit'])->name('leads-list.edit.view.data')->middleware('permission:marketing-leads,is_update');
+        Route::get('/leads-list/view/{guid}', [LeadController::class, 'viewData'])->name('leads-list.view')->middleware('permission:marketing-leads,is_read');
+        Route::delete('/leads-list/{guid}', [LeadController::class, 'destroy'])->name('leads-list.delete.data')->middleware('permission:marketing-leads,is_delete');
 
-    /************************
-     ** COMPANY ROUTES **
-     *************************/
-    Route::get('/marketing-client-list', [CompanyController::class, 'index'])->name('company.view.data')->middleware('permission:marketing-client,is_read');
-    Route::get('/company-list/list', [CompanyController::class, 'listData'])->name('company.get.all.data')->middleware('permission:marketing-client,is_read');
-    Route::get('/company-list/datatable', [CompanyController::class, 'getDataTable'])->name('company.get.data')->middleware('permission:marketing-client,is_read');
-    Route::post('/company-list/insert', [CompanyController::class, 'create'])->name('company.add.data')->middleware('permission:marketing-client,is_create');
-    Route::put('/company-list/edit', [CompanyController::class, 'update'])->name('company.edit.data')->middleware('permission:marketing-client,is_update');
-    Route::get('/company-list/view/{id}', [CompanyController::class, 'viewData'])->name('company.view')->middleware('permission:marketing-client,is_read');
-    Route::delete('/company-list/{id}', [CompanyController::class, 'destroy'])->name('company.delete.data')->middleware('permission:marketing-client,is_delete');
-    
-    /************************
-     ** CLIENT ROUTES **
-     *************************/
-    Route::get('/client/list/{guid}', [ClientController::class, 'listClient'])->name('client.get.data');
+        //LEADS DETAIL
+        Route::get('/leads-list/edit/{leads_guid}/detail-list', [LeadDetailController::class, 'index'])->name('leads-detail-list.view.data')->middleware('permission:marketing-leads,is_read');
+        Route::get('/leads-list/edit/{leads_guid}/detail-list/list', [LeadDetailController::class, 'listData'])->name('leads-detail-list.get.all.data')->middleware('permission:marketing-leads,is_read');
+        Route::get('/leads-list/edit/{leads_guid}/detail-list/datatable', [LeadDetailController::class, 'getDataTable'])->name('leads-detail-list.get.data')->middleware('permission:marketing-leads,is_read');
+        Route::post('/leads-list/edit/{leads_guid}/detail-list/insert', [LeadDetailController::class, 'create'])->name('leads-detail-list.add.data')->middleware('permission:marketing-leads,is_create');
+        Route::put('/leads-list/edit/{leads_guid}/detail-list/edit', [LeadDetailController::class, 'update'])->name('leads-detail-list.edit.data')->middleware('permission:marketing-leads,is_update');
+        Route::get('/leads-list/edit/{leads_guid}/detail-list/view/{leads_detail_guid}', [LeadDetailController::class, 'viewData'])->name('leads-detail-list.view')->middleware('permission:marketing-leads,is_read');
+        Route::delete('/leads-list/edit/{leads_guid}/detail-list/{leads_detail_guid}', [LeadDetailController::class, 'destroy'])->name('leads-detail-list.delete.data')->middleware('permission:marketing-leads,is_delete');
 
     /*****************************
      ** PROJECT ROUTES **
@@ -239,17 +276,33 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::post('/import-department', [ImportController::class, 'importDepartment'])->name('import.department.data')->middleware('permission:masterdata,is_create');
     Route::post('/import-division', [ImportController::class, 'importDivision'])->name('import.division.data')->middleware('permission:masterdata,is_create');
     Route::post('/import-user', [ImportController::class, 'importUser'])->name('import.user.data')->middleware('permission:user,is_create');
-    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:company,is_create');
+    Route::post('/import-company', [ImportController::class, 'importCompany'])->name('import.company.data')->middleware('permission:marketing-company,is_create');
+    Route::post('/import-client', [ImportController::class, 'importClient'])->name('import.client.data')->middleware('permission:marketing-client,is_create');
+    Route::post('/import-network', [ImportController::class, 'importNetwork'])->name('import.network.data')->middleware('permission:marketing-network,is_create');
+    Route::post('/import-leads', [ImportController::class, 'importLeads'])->name('import.leads.data')->middleware('permission:marketing-network,is_create');
+
+    Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('download.template.user.data')->middleware('permission:user,is_create');
+    Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-division', [ImportController::class, 'downloadDivision'])->name('download.template.division.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-department', [ImportController::class, 'downloadDepartment'])->name('download.template.department.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-position', [ImportController::class, 'downloadPosition'])->name('download.template.position.data')->middleware('permission:masterdata,is_create');
+    Route::get('/download-template-company', [ImportController::class, 'downloadCompany'])->name('download.template.company.data')->middleware('permission:marketing-company,is_create');
+    Route::get('/download-template-client', [ImportController::class, 'downloadClient'])->name('download.template.client.data')->middleware('permission:marketing-client,is_create');
+    Route::get('/download-template-network', [ImportController::class, 'downloadNetwork'])->name('download.template.network.data')->middleware('permission:marketing-network,is_create');
+    Route::get('/download-template-leads', [ImportController::class, 'downloadLeads'])->name('download.template.leads.data')->middleware('permission:marketing-leads,is_create');
 
     /*****************************
      ** EXPORT ROUTES **
      *****************************/
-    Route::get('/export-position', [ExportController::class, 'exportPosition'])->name('export.position.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-office', [ExportController::class, 'exportOffice'])->name('export.office.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_create');
-    Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:user,is_create');
-    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:company,is_create');
+    Route::get('/export-position', [ExportController::class, 'exportPosition'])->name('export.position.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-office', [ExportController::class, 'exportOffice'])->name('export.office.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-department', [ExportController::class, 'exportDepartment'])->name('export.department.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-division', [ExportController::class, 'exportDivision'])->name('export.division.data')->middleware('permission:masterdata,is_read');
+    Route::get('/export-user', [ExportController::class, 'exportUser'])->name('export.user.data')->middleware('permission:user,is_read');
+    Route::get('/export-company', [ExportController::class, 'exportCompany'])->name('export.company.data')->middleware('permission:marketing-company,is_read');
+    Route::get('/export-client', [ExportController::class, 'exportClient'])->name('export.client.data')->middleware('permission:marketing-company,is_read');
+    Route::get('/export-network', [ExportController::class, 'exportNetwork'])->name('export.network.data')->middleware('permission:marketing-network,is_read');
+    Route::get('/export-leads', [ExportController::class, 'exportLeads'])->name('export.leads.data')->middleware('permission:marketing-leads,is_read');
 });
 
 require __DIR__ . '/auth.php';

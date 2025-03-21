@@ -3,13 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Import\ImportRequest;
+use App\Imports\MainClientImport;
 use App\Imports\MainCompanyImport;
 use App\Imports\MainDepartmentImport;
 use App\Imports\MainDivisionImport;
+use App\Imports\MainLeadsImport;
+use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
 use App\Imports\MainPositionImport;
 use App\Imports\MainUserImport;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -62,7 +64,7 @@ class ImportController extends Controller
      **************/
     public function downloadDivision()
     {
-        $file = storage_path('app/templates/Division.xlsx');
+        $file = storage_path('app/public/templates/Division.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -130,7 +132,7 @@ class ImportController extends Controller
         if (file_exists($file)) {
             return Response::download($file);
         } else {
-            return redirect()->route('company.view.data')->with('errors', 'Template not found');
+            return redirect()->route('company-list.view.data')->with('errors', 'Template not found');
         }
     }
 
@@ -138,6 +140,69 @@ class ImportController extends Controller
     {
         Excel::import(new MainCompanyImport, $request->file('file'));
 
-        return redirect()->route('company.view.data')->with('success', 'Import data successfully');
+        return redirect()->route('company-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** CLIENT **
+     ************/
+    public function downloadClient()
+    {
+        $file = storage_path('app/public/templates/Client.xlsx');
+
+        if (file_exists($file)) {
+            return Response::download($file);
+        } else {
+            return redirect()->route('client-list.view.data')->with('errors', 'Template not found');
+        }
+    }
+
+    public function importClient(ImportRequest $request)
+    {
+        Excel::import(new MainClientImport, $request->file('file'));
+
+        return redirect()->route('client-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** NETWORK **
+     ************/
+    public function downloadNetwork()
+    {
+        $file = storage_path('app/public/templates/Network.xlsx');
+
+        if (file_exists($file)) {
+            return Response::download($file);
+        } else {
+            return redirect()->route('network-list.view.data')->with('errors', 'Template not found');
+        }
+    }
+
+    public function importNetwork(ImportRequest $request)
+    {
+        Excel::import(new MainNetworkImport, $request->file('file'));
+
+        return redirect()->route('network-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** LEADS **
+     ************/
+    public function downloadLeads()
+    {
+        $file = storage_path('app/public/templates/Leads.xlsx');
+
+        if (file_exists($file)) {
+            return Response::download($file);
+        } else {
+            return redirect()->route('leads-list.view.data')->with('errors', 'Template not found');
+        }
+    }
+
+    public function importLeads(ImportRequest $request)
+    {
+        Excel::import(new MainLeadsImport, $request->file('file'));
+
+        return redirect()->route('leads-list.view.data')->with('success', 'Import data successfully');
     }
 }

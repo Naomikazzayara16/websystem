@@ -11,8 +11,6 @@ class Client extends Model
 {
     use HasFactory, Uuid, SoftDeletes;
 
-    protected $table = 'clients';
-
     /**
      * The primary key associated with the table.
      *
@@ -38,6 +36,9 @@ class Client extends Model
         'client_name',
         'phone_number',
         'email',
+        'npwp',
+        'id_card',
+        'url_legal',
         'created_by',
         'updated_by'
     ];

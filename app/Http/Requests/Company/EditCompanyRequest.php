@@ -22,12 +22,15 @@ class EditCompanyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'company_name' => 'required|string',
-            'institute' => 'required|string',
-            'address' => 'required',
-            'email' => 'nullable|email',
-            'phone_number' => 'nullable',
-            'url_image' => 'nullable'
+            'company_name_edit' => 'required|string',
+            'institute_edit' => 'required|string',
+            'address_edit' => 'required',
+            'email_edit' => 'nullable|email',
+            'phone_number_edit' => 'nullable',
+            'url_image_edit' => 'nullable',
+            'city_edit' => 'required | exists:regions,id',
+            'province_edit' => 'required | exists:regions,id',
+            'country_edit' => 'required | exists:regions,id'
         ];        
     }
 }
