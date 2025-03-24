@@ -30,6 +30,7 @@ class ProjectController extends Controller
     {
         $data = Project::create([
                 'project_number' => $request->input('project_number'),
+                'leads_guid' => $request->input('leads_guid'),
                 'project_name' => $request->input('project_name'),
                 'type_project_id' => $request->input('project_type'),
                 'category_project_id' => $request->input('project_category'),
@@ -99,9 +100,11 @@ class ProjectController extends Controller
     }
 
     public function update(EditProjectRequest $request){
+
         $data = Project::where('guid', $request->input('guid'))->first();
 
         $data->project_number = $request->input('project_number');
+        $data->leads_guid = $request->input('leads_guid');
         $data->project_name = $request->input('project_name');
         $data->office_guid = $request->input('office_guid');
         $data->company_guid = $request->input('company_guid');

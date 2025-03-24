@@ -47,9 +47,10 @@ class Project extends Model
         'end_date',
         'information',
         'url_image',
-        'proggress',
+        'progress',
         'description',
         'status_project_id',
+        'leads_guid',
         'created_by',
         'updated_by'
     ];
@@ -152,6 +153,14 @@ class Project extends Model
     public function project_commercial()
     {
         return $this->belongsTo(User::class, 'commercial_guid');
+    }
+
+     /**
+     * LEADS OBJECT
+     */
+    public function leads()
+    {
+        return $this->belongsTo(Lead::class, 'leads_guid');
     }
 
      /**

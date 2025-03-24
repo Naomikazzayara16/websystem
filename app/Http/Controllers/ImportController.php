@@ -11,6 +11,7 @@ use App\Imports\MainLeadsImport;
 use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
 use App\Imports\MainPositionImport;
+use App\Imports\MainProjectImport;
 use App\Imports\MainUserImport;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
@@ -22,7 +23,7 @@ class ImportController extends Controller
      **************/
     public function downloadOffice()
     {
-        $file = storage_path('app/public/templates/Office.xlsx');
+        $file = public_path('storage/templates/Office.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -43,7 +44,7 @@ class ImportController extends Controller
      ********************/
     public function downloadDepartment()
     {
-        $file = storage_path('app/public/templates/Department.xlsx');
+        $file = public_path('storage/templates/Department.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -64,7 +65,7 @@ class ImportController extends Controller
      **************/
     public function downloadDivision()
     {
-        $file = storage_path('app/public/templates/Division.xlsx');
+        $file = public_path('storage/templates/Division.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -85,7 +86,7 @@ class ImportController extends Controller
      ********************/
     public function downloadPosition()
     {
-        $file = storage_path('app/public/templates/Position.xlsx');
+        $file = public_path('storage/templates/Position.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -106,7 +107,7 @@ class ImportController extends Controller
      ************/
     public function downloadUser()
     {
-        $file = storage_path('app/public/templates/User.xlsx');
+        $file = public_path('storage/templates/User.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -127,7 +128,7 @@ class ImportController extends Controller
      ************/
     public function downloadCompany()
     {
-        $file = storage_path('app/public/templates/Company.xlsx');
+        $file = public_path('storage/templates/Company.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -148,7 +149,7 @@ class ImportController extends Controller
      ************/
     public function downloadClient()
     {
-        $file = storage_path('app/public/templates/Client.xlsx');
+        $file = public_path('storage/templates/Client.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -169,7 +170,7 @@ class ImportController extends Controller
      ************/
     public function downloadNetwork()
     {
-        $file = storage_path('app/public/templates/Network.xlsx');
+        $file = public_path('storage/templates/Network.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -190,7 +191,7 @@ class ImportController extends Controller
      ************/
     public function downloadLeads()
     {
-        $file = storage_path('app/public/templates/Leads.xlsx');
+        $file = public_path('storage/templates/Leads.xlsx');
 
         if (file_exists($file)) {
             return Response::download($file);
@@ -204,5 +205,15 @@ class ImportController extends Controller
         Excel::import(new MainLeadsImport, $request->file('file'));
 
         return redirect()->route('leads-list.view.data')->with('success', 'Import data successfully');
+    }
+
+     /************
+     ** PROJECT **
+     ************/
+    public function importProject(ImportRequest $request)
+    {
+        Excel::import(new MainProjectImport, $request->file('file'));
+
+        return redirect()->route('project-list.view.data')->with('success', 'Import data successfully');
     }
 }
