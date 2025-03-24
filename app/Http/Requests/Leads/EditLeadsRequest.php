@@ -23,7 +23,6 @@ class EditLeadsRequest extends FormRequest
     {
         return [
             'leads_number' => 'required',
-            'description' => 'required',
             'leads_name' => 'required',
             'company_guid' => 'required | exists:companies,guid',
             'office_guid' => 'required | exists:offices,guid',

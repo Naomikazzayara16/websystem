@@ -27,7 +27,7 @@ class ClientController extends Controller
 
      public function listData()
      {
-         $client = Client::all();
+         $client = Client::with('company')->get();
  
          return response()->json(['data' => $client]);
      }

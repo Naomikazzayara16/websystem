@@ -23,7 +23,7 @@ return new class extends Migration
             $table->unsignedInteger('type_leads_id');
             $table->unsignedInteger('category_leads_id');
             $table->unsignedInteger('top_leads_id');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->unsignedInteger('status_leads_id');
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
