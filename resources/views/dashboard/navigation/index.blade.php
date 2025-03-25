@@ -111,29 +111,29 @@
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('id') }}" id="id_edit" type="hidden" name="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <input value="{{ old('name_edit') }}" id="name_edit" type="text" name="name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
+                                <input value="{{ old('name_edit') }}" id="name_edit" type="text" name="name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="navbar_text_edit" value="{{ old('navbar_text_edit') }}" id="navbar_text_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
+                            <input type="text" name="navbar_text_edit" value="{{ old('navbar_text_edit') }}" id="navbar_text_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Navbar Text">
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('slug_edit') }}" name="slug_edit" id="slug_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
+                                <input type="text" value="{{ old('slug_edit') }}" name="slug_edit" id="slug_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Slug">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
+                                <label for="icon" class="inline-block mb-2 text-base font-medium">Icon<span class="text-red-400">*</span></label>
                                 <select value="{{ old('icon_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon_edit" id="choices-navbar-icon-edit">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
+                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Level<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level_edit" id="choices-navbar-level-edit">
                                     <option value="1" {{ old('navbar_level') == 1? 'selected' : '' }}>1</option>
                                     <option value="2" {{ old('navbar_level') == 2 ? 'selected' : '' }}>2</option>
@@ -149,7 +149,7 @@
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
-                                <input type="number" value="{{ old('order_number') }}" name="order_number_edit" id="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
+                                <input type="number" value="{{ old('order_number') }}" name="order_number_edit" id="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -174,7 +174,7 @@
                         <div class="xl:col-span-6" id="container-url-edit">
                             <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
                             <input type="hidden" name="url_path" id="url_path_hidden_edit" value="{{ old('url_path_edit') }}">
-                            <input value="{{ old('url_path') }}" name="url_path_edit" type="text" id="url_path_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
+                            <input value="{{ old('url_path') }}" name="url_path_edit" type="text" id="url_path_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Url path">
                         </div>
 
                         <div class="xl:col-span-6 grid grid-cols-2 gap-4" id="container-permission-edit">
@@ -263,29 +263,29 @@
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar name">
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <label for="navbar_text" class="inline-block mb-2 text-base font-medium">Navbar Text <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Navbar text">
+                            <input type="text" name="navbar_text" value="{{ old('navbar_text') }}" id="navbar_text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Navbar Text">
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="slug" class="inline-block mb-2 text-base font-medium">Slug <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('slug') }}" name="slug" id="slug" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Slug">
+                                <input type="text" value="{{ old('slug') }}" name="slug" id="slug" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Slug">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="icon" class="inline-block mb-2 text-base font-medium">Navbar Icon<span class="text-red-400">*</span></label>
+                                <label for="icon" class="inline-block mb-2 text-base font-medium">Icon<span class="text-red-400">*</span></label>
                                 <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="choices-navbar-icon">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Navbar Level<span class="text-red-400">*</span></label>
+                                <label for="level_sidebar" class="inline-block mb-2 text-base font-medium">Level<span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="navbar_level" id="choices-navbar-level">
                                     <option value="1" {{ old('navbar_level') == 1 ? 'selected' : '' }}>1</option>
                                     <option value="2" {{ old('navbar_level') == 2 ? 'selected' : '' }}>2</option>
@@ -301,7 +301,7 @@
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="order_number" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
-                                <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Order number">
+                                <input type="number" value="{{ old('order_number') }}" name="order_number" id="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -326,7 +326,7 @@
                         <div class="xl:col-span-6" id="container-url">
                             <label for="url_path" class="inline-block mb-2 text-base font-medium">Url Path</label>
                             <input type="hidden" name="url_path" id="url_path_hidden" value="{{ old('has_page') }}">
-                            <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url path">
+                            <input value="{{ old('url_path') }}" name="url_path" type="text" id="url_path" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Url path">
                         </div>
 
                         <div class="xl:col-span-6 grid grid-cols-2 gap-4 mb-3" id="container-permission">

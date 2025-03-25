@@ -81,8 +81,35 @@ class CompanyController extends Controller
             $fileData->storeAs($path, $save_name, 'public');
 
             $data->url_image = $url;
-            $data->save();
         }
+
+         //SAVE DOCUMENT
+         $document = $request->file('url_legal');
+         if ($document) {
+             $fileSize = $document->getSize();
+
+             $path = 'files/company/document legal/';
+             $source_name = $document->hashName();
+             $save_name = 'Document Legal ' . '- ' . $request->input('company_name') . '.' . $document->extension();
+             $url = asset('storage/' . $path . $save_name);
+
+             File::create([
+                 'type' => 'company-legal',
+                 'source_name' => $source_name,
+                 'save_name' => $save_name,
+                 'path' => $path,
+                 'size' => $fileSize,
+                 'extension' => $document->extension(),
+                 'references_guid' => $data->guid,
+                 'url' => $url,
+                 'created_by' => $request->user()->guid
+             ]);
+
+             $document->storeAs($path, $save_name, 'public');
+
+             $data->url_legal = $url;
+        }
+        $data->save();
 
         return redirect()->route('company-list.view.data')->with('success', 'Created data successfully');
     }
@@ -162,6 +189,51 @@ class CompanyController extends Controller
             $data->url_image = $url;
         }
 
+        //SAVE DOCUMENT
+        $document = $request->file('url_legal_edit');
+        if ($document) {
+            $fileSize = $document->getSize();
+
+            $path = 'files/company/document legal/';
+            $source_name = $document->hashName();
+            $save_name = 'Document Legal ' . '- ' . $request->input('company_name_edit') . '.' . $document->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            $file = File::where('references_guid', $request->input('guid'))->where('type', 'company-legal')->first();
+
+            if(isset($file)){
+                $file->source_name = $source_name;
+                $file->save_name = $save_name;
+                $file->size = $fileSize;
+                $file->path = $path;
+                $file->url = $url;
+                $file->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
+                }
+
+                $document->storeAs($path, $save_name, 'public');
+                $file->save();
+            }
+            else{
+                File::create([
+                    'type' => 'company-legal',
+                    'source_name' => $source_name,
+                    'save_name' => $save_name,
+                    'path' => $path,
+                    'size' => $fileSize,
+                    'extension' => $document->extension(),
+                    'references_guid' => $data->guid,
+                    'url' => $url,
+                    'created_by' => $request->user()->guid
+                ]);
+
+                $document->storeAs($path, $save_name, 'public');
+
+                $data->url_legal = $url;
+            }
+       }
 
 
         $data->save();

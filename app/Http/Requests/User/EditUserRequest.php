@@ -35,7 +35,6 @@ class EditUserRequest extends FormRequest
             'bank_account' => 'nullable|string|max:255',
             'account_number' => 'nullable|string|max:15',
             'signature_url' => 'nullable|string|max:255',
-            'status_user_id' => 'required|integer',
             'status_type_id' => 'required|integer'
         ];
     }

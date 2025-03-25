@@ -101,8 +101,8 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Project Number <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Number <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -112,34 +112,34 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                        <div class="xl:col-span-12">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Project Type<span class="text-red-400 ">*</span></label>
+                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type" id="project_type">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Project Category<span class="text-red-400 ">*</span></label>
+                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category" id="project_category">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_top" class="inline-block mb-2 text-base font-medium">Project TOP<span class="text-red-400 ">*</span></label>
+                                <label for="project_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top" id="project_top">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Project Status<span class="text-red-400 ">*</span></label>
+                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status" id="project_status">
                                 </select>
                             </div>
@@ -228,53 +228,6 @@
             </div>
         </div>
     </div>
-
-    <!-- MODAL FILTER -->
-    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Filtering Data</h5>
-                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
-                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="name_filter" id="name_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department</label>
-                            <select value="{{ old('department_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_filter" id="department_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
-                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_filter" id="office_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_filter" id="status_filter">
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter" class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
-                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
-            </div>
-        </div>
-    </div>
-    <!-- Modal Filter End -->
      <!-- MODAL IMPORT -->
     <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-[1050] -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
@@ -353,12 +306,6 @@
             var picSelected = null;
 
             initialDataTable(false);
-
-            $("#filterBtnWrapper").on("click", ".btn-filter", function() {
-                setTimeout(() => {
-                    document.getElementById('filterModal').classList.remove('hidden');
-                }, 500);
-            });
 
             $("#basic_tables").on("click", ".delete-data", function(e) {
                 e.preventDefault();
@@ -567,6 +514,30 @@
                             alert('Failed to fetch data. Please try again.');
                         }
                     });
+               }
+               else{
+                    $('#project_name').val('');
+                    $('#leads_number').val('');
+                    $('#guid').val('');
+
+                    officeSelected = null;
+                    companySelected = null;
+                    clientSelected = null;
+                    picSelected = null;
+                    leadsType = null;
+                    leadsTop = null;
+                    leadsCategory = null;
+
+                    $('#description').val('');
+
+                    listProjectType();
+                    listProjectCategory();
+                    listProjectTop();
+                    listProjectStatus();
+                    listOffice();
+                    listCompany();
+                    listClient(null);
+                    listPICPM("add");
                }
             });
 
