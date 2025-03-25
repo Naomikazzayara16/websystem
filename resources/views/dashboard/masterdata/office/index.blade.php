@@ -147,17 +147,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <div>
-                                <label for="office_name_edit" class="inline-block mb-2 text-base font-medium">Office Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('office_name_edit') }}" id="office_name_edit" type="text" name="office_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Office name">
+                                <label for="office_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('office_name_edit') }}" id="office_name_edit" type="text" name="office_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                                 <input id="guid_edit" type="hidden" name="guid_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="address_edit" class="inline-block mb-2 text-base font-medium">Address <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('address_edit') }}" name="address_edit" id="address_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -170,51 +164,57 @@
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province_edit" id="province_edit">
                             </select>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country_edit" id="country_edit">
                             </select>
                         </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="address_edit" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address_edit" name="address_edit" rows="3"></textarea>
+                            </div>
+                        </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="latitude_edit" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('latitude_edit') }}" name="latitude_edit" id="latitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
+                                <input type="text" value="{{ old('latitude_edit') }}" name="latitude_edit" id="latitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Latitude">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="longitude_edit" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('longitude_edit') }}" name="longitude_edit" id="longitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
+                                <input type="text" value="{{ old('longitude_edit') }}" name="longitude_edit" id="longitude_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Longitude">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="phone_edit" class="inline-block mb-2 text-base font-medium">Phone <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('phone_edit') }}" name="phone_edit" id="phone_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
+                                <input type="text" value="{{ old('phone_edit') }}" name="phone_edit" id="phone_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="website_edit" class="inline-block mb-2 text-base font-medium">Website</label>
-                                <input type="text" value="{{ old('website_edit') }}" name="website_edit" id="website_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Website">
+                                <input type="text" value="{{ old('website_edit') }}" name="website_edit" id="website_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed1_edit" class="inline-block mb-2 text-base font-medium">Socmed 1</label>
-                                <input type="text" value="{{ old('socmed1_edit') }}" name="socmed1_edit" id="socmed1_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 1">
+                                <input type="text" value="{{ old('socmed1_edit') }}" name="socmed1_edit" id="socmed1_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Socmed 1">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed2_edit" class="inline-block mb-2 text-base font-medium">Socmed 2</label>
-                                <input type="text" value="{{ old('socmed2_edit') }}" name="socmed2_edit" id="socmed2_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 2">
+                                <input type="text" value="{{ old('socmed2_edit') }}" name="socmed2_edit" id="socmed2_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Inpur Socmed 2">
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <div>
                                 <label for="socmed3_edit" class="inline-block mb-2 text-base font-medium">Socmed 3</label>
-                                <input type="text" value="{{ old('socmed3_edit') }}" name="socmed3_edit" id="socmed3_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 3">
+                                <input type="text" value="{{ old('socmed3_edit') }}" name="socmed3_edit" id="socmed3_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Socmed 3">
                             </div>
                         </div>
                     </div>
@@ -257,16 +257,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <div>
-                                <label for="office_name" class="inline-block mb-2 text-base font-medium">Office Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('office_name') }}" id="office_name" type="text" name="office_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Office name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="address" class="inline-block mb-2 text-base font-medium">Address <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('address') }}" name="address" id="address" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
+                                <label for="office_name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('office_name') }}" id="office_name" type="text" name="office_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -279,51 +273,57 @@
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province" id="province">
                             </select>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country" id="country">
                             </select>
                         </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="address" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address" name="address" rows="3"></textarea>
+                            </div>
+                        </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="latitude" class="inline-block mb-2 text-base font-medium">Latitude<span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('latitude') }}" name="latitude" id="latitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Latitude">
+                                <input type="text" value="{{ old('latitude') }}" name="latitude" id="latitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Latitude">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="longitude" class="inline-block mb-2 text-base font-medium">Longitude<span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('longitude') }}" name="longitude" id="longitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Longitude">
+                                <input type="text" value="{{ old('longitude') }}" name="longitude" id="longitude" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Longitude">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="phone" class="inline-block mb-2 text-base font-medium">Phone <span class="text-red-400 ">*</span></label>
-                                <input type="text" value="{{ old('phone') }}" name="phone" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
+                                <input type="text" value="{{ old('phone') }}" name="phone" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="website" class="inline-block mb-2 text-base font-medium">Website</label>
-                                <input type="text" value="{{ old('website') }}" name="website" id="website" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Website">
+                                <input type="text" value="{{ old('website') }}" name="website" id="website" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed1" class="inline-block mb-2 text-base font-medium">Socmed 1</label>
-                                <input type="text" value="{{ old('socmed1') }}" name="socmed1" id="socmed1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 1">
+                                <input type="text" value="{{ old('socmed1') }}" name="socmed1" id="socmed1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Socmed 1">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="socmed2" class="inline-block mb-2 text-base font-medium">Socmed 2</label>
-                                <input type="text" value="{{ old('socmed2') }}" name="socmed2" id="socmed2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 2">
+                                <input type="text" value="{{ old('socmed2') }}" name="socmed2" id="socmed2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Socmed 2">
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-12">
                             <div>
                                 <label for="socmed3" class="inline-block mb-2 text-base font-medium">Socmed 3</label>
-                                <input type="text" value="{{ old('socmed3') }}" name="socmed3" id="socmed3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Socmed 3">
+                                <input type="text" value="{{ old('socmed3') }}" name="socmed3" id="socmed3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Socmed 3">
                             </div>
                         </div>
                     </div>
@@ -406,7 +406,7 @@
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                 <div class="mb-4">
-                    <a href="{{ route('download.template.office.data') }}" class="text-green-500 hover:underline">
+                    <a href="https://drive.google.com/uc?id=1seqJQWEFEY2fj7R0ss62lqVhdUFv1ZRv&export=downloads" class="text-green-500 hover:underline">
                         Download Template
                     </a>
                 </div>
@@ -830,7 +830,14 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['address'] != null ? data['address'] + '<br><b>' + data['city']['region_name'] + ', ' + data['province']['region_name'] + '</b>' : '-'
+                                let html = '';
+                                
+                                html += '<div class="grow">'
+                                html += '<h6>' + (data['address'] != null ? data['address'] : '-')+ '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['city']['region_name'] + ', ' + data['province']['region_name'] + ', ' + data['country']['region_name'] + '</p>'
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {

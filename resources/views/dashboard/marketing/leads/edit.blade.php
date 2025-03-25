@@ -37,39 +37,39 @@
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Leads Number<span class="text-red-400 ">*</span></label>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Number<span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
-                                <input value="{{ old('leads_number') }}" id="leads_number" type="text" name="leads_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Leads Number">
+                                <input value="{{ old('leads_number') }}" id="leads_number" type="text" name="leads_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Leads Name</label>
-                            <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Leads Name">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Name</label>
+                            <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="leads_type" class="inline-block mb-2 text-base font-medium">Leads Type<span class="text-red-400 ">*</span></label>
+                                <label for="leads_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_type" id="leads_type">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Leads Category<span class="text-red-400 ">*</span></label>
+                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="leads_top" class="inline-block mb-2 text-base font-medium">Leads TOP<span class="text-red-400 ">*</span></label>
+                                <label for="leads_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_top" id="leads_top">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Leads Status<span class="text-red-400 ">*</span></label>
+                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
                                 </select>
                             </div>
@@ -224,7 +224,7 @@
                         listLeadsStatus();
                         listOffice();
                         listCompany();
-                        listClient(companySelected);
+                        listClient();
                         listPIC("add");
                         listNetwork();
                         $('#description').val(response.data.description);
@@ -243,7 +243,6 @@
                     url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
-                        pic.append(new Option('', undefined, false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
                             if (tipe === "add") {
@@ -286,7 +285,6 @@
                     url: '/network-list/list',
                     method: 'GET',
                     success: function(response) {
-                        network.append(new Option('', undefined, false, false));
 
                         if (response.data != null) {
                             response.data.forEach(function(item) {
@@ -328,7 +326,6 @@
                     url: '/parameter-list/detail/5',
                     method: 'GET',
                     success: function(response) {
-                        leads_type.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             leads_type.append(option);
@@ -371,7 +368,6 @@
                     url: '/parameter-list/detail/8',
                     method: 'GET',
                     success: function(response) {
-                        leads_category.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             leads_category.append(option);
@@ -415,7 +411,6 @@
                     url: '/parameter-list/detail/6',
                     method: 'GET',
                     success: function(response) {
-                        leads_top.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             leads_top.append(option);
@@ -459,7 +454,6 @@
                     url: '/parameter-list/detail/15',
                     method: 'GET',
                     success: function(response) {
-                        leads_status.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             leads_status.append(option);
@@ -503,7 +497,6 @@
                     url: '/company-list/list',
                     method: 'GET',
                     success: function(response) {
-                        company.append(new Option('', undefined, false, false));
                         if (response.data) {
                             response.data.forEach(function(item) {
                                 const option = new Option(item.company_name, item.guid, false, false);
@@ -540,13 +533,12 @@
                 });
             }
 
-            function listClient(company_guid) {
+            function listClient() {
                 client.empty();
                 $.ajax({
-                    url: '/client/list/' + company_guid,
+                    url: '/client-list/list',
                     method: 'GET',
                     success: function(response) {
-                        client.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
                             client.append(option);
@@ -586,7 +578,6 @@
                     url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
-                        office.append(new Option('', undefined, false, false));
                         response.data.forEach(function(office1) {
                             const option = new Option(office1.office_name, office1.guid, false, false);
                             office.append(option);

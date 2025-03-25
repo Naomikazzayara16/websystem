@@ -54,8 +54,7 @@ class CompanyImport implements ToModel, WithHeadingRow, WithValidation
             'email' => $row['email'],
             'phone_number' => $row['phone_number'],
             'npwp' => $row['npwp'],
-            'url_website' => $row['website'],
-            'url_legal' => $row['url_legal'],
+            'url_website' => $row['website']
         ]);
     }
 
