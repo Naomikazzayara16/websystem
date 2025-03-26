@@ -96,36 +96,43 @@
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Project Number <span class="text-red-400 ">*</span></label>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Number <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
-                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
+                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                            <div>
+                                <label for="leads_guid" class="inline-block mb-2 text-base font-medium">Leads</label>
+                                <select value="{{ old('leads_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid" id="leads_guid">
+                                </select>
+                            </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="project_type" class="inline-block mb-2 text-base font-medium">Project Type<span class="text-red-400 ">*</span></label>
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                        </div>
+                        <div class="xl:col-span-3">
+                            <label for="project_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                             <select value="{{ old('project_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type" id="project_type">
                             </select>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <div>
-                                    <label for="project_category" class="inline-block mb-2 text-base font-medium">Project Category<span class="text-red-400 ">*</span></label>
+                                    <label for="project_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                     <select value="{{ old('project_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category" id="project_category">
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="project_top" class="inline-block mb-2 text-base font-medium">Project TOP<span class="text-red-400 ">*</span></label>
+                            <label for="project_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                             <select value="{{ old('project_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top" id="project_top">
                             </select>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="project_status" class="inline-block mb-2 text-base font-medium">Project Status<span class="text-red-400 ">*</span></label>
+                            <label for="project_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                             <select value="{{ old('project_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status" id="project_status">
                             </select>
                         </div>
@@ -155,7 +162,7 @@
                             </select>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Project Manager<span class="text-red-400 ">*</span></label>
+                            <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Manager<span class="text-red-400 ">*</span></label>
                             <select value="{{ old('pm_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pm_guid" id="pm_guid">
                             </select>
                         </div>
@@ -167,7 +174,7 @@
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date<span class="text-red-400">*</span></label>
                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                         </div>
-                        <div class="xl:col-span-3">
+                        <div class="xl:col-span-3" hidden>
                             <div>
                                 <label for="end_date" class="inline-block mb-2 text-base font-medium">End Date<span class="text-red-400">*</span></label>
                                 <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
@@ -179,7 +186,7 @@
                                 <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
                                     <input type="range" id="projectProgress" value="{{ $progress->progress}}" min="0" max="100" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full">
                                     <small id="progressValue" class="text-muted">{{ $progress->progress }}</small><span class="text-muted">%</span>
-                                    <input value="{{ $progress->progress}}"  id="progress" type="hidden" name="progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
+                                    <input value="{{ $progress->progress}}" id="progress" type="hidden" name="progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
                                 </div>
                             </div>
                         </div>
@@ -189,8 +196,9 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="reset-filter" class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
-
+                        <a href="/project-list" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">
+                            Cancel
+                        </a>
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
                                 <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -224,6 +232,8 @@
             var elementClient = document.getElementById('client_guid');
             var elementOffice = document.getElementById('office_guid');
             var elementCommercial = document.getElementById('commercial_guid');
+            var elementLeads = document.getElementById('leads_guid');
+            const leads = $('#leads_guid');
             const project_type = $('#project_type');
             const project_category = $('#project_category');
             const project_status = $('#project_status');
@@ -244,6 +254,8 @@
             var pmSelected = null;
             var picSelected = null;
             var commercialSelected = null;
+            var leadsSelected = null;
+            var projectNumber = null;
 
             const slider = document.getElementById('projectProgress');
 
@@ -267,18 +279,10 @@
                 updateProgressValue();
             });
 
-            // RENDER CHOICES DIVISION
-            const initialChoicesInstance = new Choices(client[0], {
-                placeholderValue: 'Select Client',
-                searchEnabled: true,
-                removeItemButton: true
-            });
-            client.data('choices', initialChoicesInstance);
-
             //UPDATE LIST DIVISION SESUAI DEPARTMENT
-            company.on('change', function() {
-                listClient(company.val());
-            });
+            // company.on('change', function() {
+            //     listClient(company.val());
+            // });
 
             $('#formEdit').on('submit', function(e) {
                 e.preventDefault();
@@ -307,6 +311,131 @@
                 }
             });
 
+            leads.on('change', function() {
+                if (leads.val()) {
+                    $.ajax({
+                        url: '/leads-list/view/' + leads.val(),
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_number').val(projectNumber);
+                            $('#project_name').val(response.data.leads_name);
+                            $('#leads_number').val(response.data.leads_number);
+
+                            officeSelected = response.data.office_guid;
+                            companySelected = response.data.company_guid;
+                            clientSelected = response.data.client_guid;
+                            picSelected = response.data.pic_guid;
+                            projectType = response.data.type_leads_id;
+                            projectTop = response.data.top_leads_id;
+                            projectCategory = response.data.category_leads_id;
+
+                            listProjectType();
+                            listProjectCategory();
+                            listProjectTop();
+                            listOffice();
+                            listCompany();
+                            listClient();
+                            listPICPM("add");
+                            $('#description').val(response.data.description);
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching data", xhr);
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                } else {
+                    $.ajax({
+                        url: '/project-list/view/{{ $guid }}',
+                        method: 'GET',
+                        success: function(response) {
+                            if (response.data.url_image != null) {
+                                $('.user-profile-image').attr('src', response.data.url_image);
+                                $('.user-profile-image').removeClass('hidden');
+                                $('.div-inisial').addClass('hidden');
+                            } else {
+                                let inisial = response.data.project_name.substring(0, 2).toUpperCase();
+                                $('.user-profile-image').addClass('hidden');
+                                $('.div-inisial').removeClass('hidden');
+                                $('#labelInisial').text(inisial);
+                            }
+
+                            $('#project_name').val(response.data.project_name);
+                            $('#project_number').val(response.data.project_number);
+                            projectNumber = response.data.project_number;
+                            $('#guid').val(response.data.guid);
+
+                            officeSelected = response.data.office_guid;
+                            companySelected = response.data.company_guid;
+                            clientSelected = response.data.client_guid;
+                            picSelected = response.data.pic_guid;
+                            pmSelected = response.data.pm_guid;
+                            commercialSelected = response.data.commercial_guid;
+                            projectType = response.data.type_project_id;
+                            projectTop = response.data.top_project_id;
+                            projectCategory = response.data.category_project_id;
+                            projectStatus = response.data.status_project_id;
+                            leadsSelected = response.data.leads_guid;
+                            listLeads();
+                            listProjectType();
+                            listProjectCategory();
+                            listProjectTop();
+                            listProjectStatus();
+                            listOffice();
+                            listCompany();
+                            listClient();
+                            listPICPM("add");
+
+
+                            if (response.data.start_date) {
+                                let date = response.data.start_date;
+
+                                // Tentukan elemen input date
+                                const datePicker = document.getElementById("start_date");
+                                datePicker.value = date;
+
+                                flatpickr(datePicker, {
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
+                            if (response.data.due_date) {
+                                let date = response.data.due_date;
+
+                                // Tentukan elemen input date
+                                const datePicker = document.getElementById("due_date");
+                                datePicker.value = date;
+
+                                flatpickr(datePicker, {
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
+                            if (response.data.end_date) {
+                                let date = response.data.end_date;
+
+                                // Tentukan elemen input date
+                                const datePicker = document.getElementById("end_date");
+                                datePicker.value = date;
+
+                                flatpickr(datePicker, {
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
+                            updateSliderBackground();
+                            $('#description').val(response.data.description);
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching data", xhr);
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                }
+            });
+
             //FUNCTION
             function getData() {
 
@@ -327,6 +456,7 @@
 
                         $('#project_name').val(response.data.project_name);
                         $('#project_number').val(response.data.project_number);
+                        projectNumber = response.data.project_number;
                         $('#guid').val(response.data.guid);
 
                         officeSelected = response.data.office_guid;
@@ -339,13 +469,15 @@
                         projectTop = response.data.top_project_id;
                         projectCategory = response.data.category_project_id;
                         projectStatus = response.data.status_project_id;
+                        leadsSelected = response.data.leads_guid;
+                        listLeads();
                         listProjectType();
                         listProjectCategory();
                         listProjectTop();
                         listProjectStatus();
                         listOffice();
                         listCompany();
-                        listClient(companySelected);
+                        listClient();
                         listPICPM("add");
 
 
@@ -398,6 +530,52 @@
                 });
             }
 
+            function listLeads() {
+                leads.empty();
+
+                $.ajax({
+                    url: '/leads-list/list',
+                    method: 'GET',
+                    success: function(response) {
+
+                        if (response.data.length >= 0) {
+                            leads.append(new Option(' - No Selected - ', '', false, false));
+                            response.data.forEach(function(item) {
+                                const option = new Option(item.leads_name, item.guid, false, false);
+                                leads.append(option);
+                            });
+                        }
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementLeads);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            leads.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(leads[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Leads',
+                            shouldSort: false,
+                            shouldSortItems: false
+                        });
+                        leads.data('choices', newChoicesInstance);
+
+                        if (leadsSelected) {
+                            const choicesInstance = leads.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(leadsSelected.toString());
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
             function listPICPM(tipe) {
                 pic.empty();
                 pm.empty();
@@ -407,9 +585,6 @@
                     url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
-                        pic.append(new Option('', undefined, false, false));
-                        pm.append(new Option('', undefined, false, false));
-                        commercial.append(new Option('', undefined, false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
                             const option2 = new Option(user.name, user.guid, false, false);
@@ -494,7 +669,6 @@
                     url: '/parameter-list/detail/5',
                     method: 'GET',
                     success: function(response) {
-                        project_type.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_type.append(option);
@@ -537,7 +711,6 @@
                     url: '/parameter-list/detail/8',
                     method: 'GET',
                     success: function(response) {
-                        project_category.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_category.append(option);
@@ -580,7 +753,6 @@
                     url: '/parameter-list/detail/6',
                     method: 'GET',
                     success: function(response) {
-                        project_top.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_top.append(option);
@@ -623,7 +795,6 @@
                     url: '/parameter-list/detail/4',
                     method: 'GET',
                     success: function(response) {
-                        project_status.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_status.append(option);
@@ -666,7 +837,6 @@
                     url: '/company-list/list',
                     method: 'GET',
                     success: function(response) {
-                        company.append(new Option('', undefined, false, false));
                         if (response.data) {
                             response.data.forEach(function(item) {
                                 const option = new Option(item.company_name, item.guid, false, false);
@@ -703,15 +873,14 @@
                 });
             }
 
-            function listClient(company_guid) {
+            function listClient() {
                 client.empty();
                 $.ajax({
-                    url: '/client/list/' + company_guid,
+                    url: '/client-list/list',
                     method: 'GET',
                     success: function(response) {
-                        client.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
-                            const option = new Option(item.client_name, item.guid, false, false);
+                            const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
                             client.append(option);
                         });
 
@@ -749,7 +918,6 @@
                     url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
-                        office.append(new Option('', undefined, false, false));
                         response.data.forEach(function(office1) {
                             const option = new Option(office1.office_name, office1.guid, false, false);
                             office.append(option);

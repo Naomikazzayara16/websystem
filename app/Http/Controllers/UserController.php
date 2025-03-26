@@ -7,6 +7,8 @@ use App\Http\Requests\User\EditUserRequest;
 use App\Http\Requests\User\FilterUserRequest;
 use App\Http\Requests\User\InsertUserRequest;
 use App\Models\File;
+use App\Models\ParameterDetail;
+use App\Models\ParameterMaster;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -67,10 +69,21 @@ class UserController extends Controller
 
     public function create(InsertUserRequest $request)
     {
+        $status = filter_var($request->input('status'));
+
+        if($status){
+            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Active')->first();
+        }
+        else{
+            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Not Active')->first();
+        }
 
         $role = Role::where('guid', $request->input('role_guid'))->first();
 
         $data = User::create([
+            'nik' => $request->input('nik'),
             'role_guid' => $request->input('role_guid'),
             'position_guid' => $request->input('position_guid'),
             'office_guid' => $request->input('office_guid'),
@@ -81,7 +94,7 @@ class UserController extends Controller
             'phone_number' => $request->input('phone_number'),
             'password' => Hash::make('12345'),
             'status_type_id' => $request->input('status_type_id'),
-            'status_user_id' => $request->input('status_user_id'),
+            'status_user_id' => $status->id,
             'phone_number' => $request->input('phone'),
             'created_by' => Auth::user()->guid
         ]);
@@ -182,6 +195,16 @@ class UserController extends Controller
 
     public function update(EditUserRequest $request)
     {
+        $status = filter_var($request->input('status'));
+
+        if($status){
+            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Active')->first();
+        }
+        else{
+            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Not Active')->first();
+        }
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
 
@@ -202,7 +225,7 @@ class UserController extends Controller
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
         $data->url_signature = $request->input('url_signature');
-        $data->status_user_id = $request->input('status_user_id');
+        $data->status_user_id = $status->id;
         $data->status_type_id = $request->input('status_type_id');
 
         //SAVE IMAGE

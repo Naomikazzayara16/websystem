@@ -38,14 +38,57 @@
                         </div>
                         <div class="xl:col-span-3">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
+                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                </select>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
-                            <label for="nik" class="inline-block mb-2 text-base font-medium">NIK<span class="text-red-400 ">*</span></label>
-                            <input type="text" name="nik" value="{{ old('nik') }}" id="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="NIK">
+                            <label for="nik" class="inline-block mb-2 text-base font-medium">NIP<span class="text-red-400 ">*</span></label>
+                            <input type="text" name="nik" value="{{ old('nik') }}" id="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-3">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                        </div>
+                        <div class="xl:col-span-3">
+                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
+                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
+                                <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
+                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="position_guid" id="position_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
+                                <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="division_guid" id="division_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
+                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="role_guid" id="role_guid">
+                                </select>
+                            </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
@@ -78,25 +121,19 @@
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="url_signature" class="inline-block mb-2 text-base font-medium">Signature Url</label>
-                                <input type="text" name="url_signature" value="{{ old('url_signature') }}" id="url_signature" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Signature Url">
+                                <input type="text" name="url_signature" value="{{ old('url_signature') }}" id="url_signature" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Signature Url">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="bank" class="inline-block mb-2 text-base font-medium">Bank</label>
-                                <input type="text" name="bank" value="{{ old('bank') }}" id="bank" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Bank">
+                                <input type="text" name="bank" value="{{ old('bank') }}" id="bank" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Bank">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="account_number" class="inline-block mb-2 text-base font-medium">Bank Account Number</label>
-                                <input type="text" name="account_number" value="{{ old('account_number') }}" id="account_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Bank Account Number">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="address" class="inline-block mb-2 text-base font-medium">Address</label>
-                                <input type="text" name="address" value="{{ old('address') }}" id="address" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Address">
+                                <input type="text" name="account_number" value="{{ old('account_number') }}" id="account_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Bank Account Number">
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -109,54 +146,10 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-3">
-                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
-                        </div>
-                        <div class="xl:col-span-3">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
-                        </div>
-                        <div class="xl:col-span-3">
+                        <div class="xl:col-span-6">
                             <div>
-                                <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
-                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="role_guid" id="role_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
-                                <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
-                                <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
-                                <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="division_guid" id="division_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
-                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="position_guid" id="position_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
-                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_user_id" id="status_user_id">
-                                </select>
+                                <label for="address" class="inline-block mb-2 text-base font-medium">Address</label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address" name="address" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -167,6 +160,15 @@
                             </div>
                         </div>
                         <div class="xl:col-span-3">
+                            <label for="status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
+                            <div class="flex items-center">
+                                <div class="relative inline-block w-10 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
+                                    <input type="checkbox" name="status" id="status" class="absolute block size-5 transition duration-300 ease-linear border-2 border-slate-200 dark:border-zink-500 rounded-full appearance-none cursor-pointer bg-white/80 dark:bg-zink-600 peer/published checked:bg-white dark:checked:bg-white ltr:checked:right-0 rtl:checked:left-0 checked:bg-none checked:border-green-500 dark:checked:border-green-500 arrow-none after:absolute after:text-slate-500 dark:after:text-zink-200 after:content-['\eb99'] after:text-xs after:inset-0 after:flex after:items-center after:justify-center after:font-remix after:leading-none checked:after:text-green-500 dark:checked:after:text-green-500 checked:after:content-['\eb7b']" checked>
+                                    <label for="customIconSwitch" class="block h-5 overflow-hidden duration-300 ease-linear border rounded-full cursor-pointer cursor-pointertransition border-slate-200 dark:border-zink-500 bg-slate-200 dark:bg-zink-600 peer-checked/published:bg-green-500 peer-checked/published:border-green-500"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="url_document" class="inline-block mb-2 text-base font-medium">Document</label>
                                 <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
@@ -299,28 +301,26 @@
                             $('#labelInisial').text(inisial);
                         }
 
-                        if(response.data.url_document != null){
-                            let fileName = response.data.url_document.split('/').pop();
-                            $('#url_document').text(fileName);
-                        }
+                        officeSelected = response.data.office_guid;
+                        listOffice();
                         
+                        $('#nik').val(response.data.nik);
                         $('#name').val(response.data.name);
                         $('#guid').val(response.data.guid);
+                        $('#email').val(response.data.email);
+                        $('#phone').val(response.data.phone_number);
 
-                        officeSelected = response.data.office_guid;
                         departmentSelected = response.data.department_guid;
-                        divisionSelected = response.data.division_guid;
-                        positionSelected = response.data.position_guid;
-                        roleSelected = response.data.role_guid;
-                        statusUserSelected = response.data.status_user_id;
-                        statusTypeSelected = response.data.status_type_id;
-                        listOffice();
-                        listRole();
                         listDepartment();
-                        listDivision(response.data.department_guid);
+
+                        positionSelected = response.data.position_guid;
                         listPosition();
-                        listStatusUser();
-                        listStatusType();
+
+                        divisionSelected = response.data.division_guid;
+                        listDivision(response.data.department_guid);
+
+                        roleSelected = response.data.role_guid;
+                        listRole();
 
                         if (response.data.birth_date) {
                             let dateOfBirth = response.data.birth_date;
@@ -335,43 +335,8 @@
                             });
                         }
 
-                        $('#nik').val(response.data.nik);
-                        $('#email').val(response.data.email);
-                        $('#phone').val(response.data.phone_number);
-                        $('#url_signature').val(response.data.url_signature);
-                        $('#bank').val(response.data.bank_account);
-                        $('#account_number').val(response.data.account_number);
-
-                        $('#address').val(response.data.address);
-                        $('#postal_code').val(response.data.postal_code);
-
-                        const $element2 = $('#is_main_address');
-                        const choicesInstance2 = $element2.data('choices');
-
-                        if (choicesInstance2) {
-                            choicesInstance2.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance2 = new Choices($element2[0], {
-                            searchEnabled: true
-                        });
-                        $element2.data('choices', newChoicesInstance2);
-
-                        if (response.data.is_main_address) {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("true");
-                            }
-                        } else {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("false");
-                            }
-                        }
-
-                        //GENDER
-                        const $element3 = $('#gender');
+                          //GENDER
+                          const $element3 = $('#gender');
                         const choicesInstance3 = $element3.data('choices');
 
                         if (choicesInstance3) {
@@ -413,6 +378,50 @@
                                 choicesInstance.setChoiceByValue(response.data.religion);
                             }
                         }
+
+                        $('#url_signature').val(response.data.url_signature);
+                        $('#bank').val(response.data.bank_account);
+                        $('#account_number').val(response.data.account_number);
+
+                        const $element2 = $('#is_main_address');
+                        const choicesInstance2 = $element2.data('choices');
+
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+                        }
+
+                        // Inisialisasi ulang Choices
+                        const newChoicesInstance2 = new Choices($element2[0], {
+                            searchEnabled: true
+                        });
+                        $element2.data('choices', newChoicesInstance2);
+
+                        if (response.data.is_main_address) {
+                            const choicesInstance3 = $element2.data('choices');
+                            if (choicesInstance3) {
+                                choicesInstance3.setChoiceByValue("true");
+                            }
+                        } else {
+                            const choicesInstance3 = $element2.data('choices');
+                            if (choicesInstance3) {
+                                choicesInstance3.setChoiceByValue("false");
+                            }
+                        }
+
+
+                        $('#address').val(response.data.address);
+                        
+                        statusTypeSelected = response.data.status_type_id;
+                        
+                        listStatusType();
+
+                        if(response.data.status_user.value1 == 'Active'){
+                            $('#status').prop('checked', true);
+                        }
+                        else{
+                            $('#status').prop('checked', false);
+                        }
+                      
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -554,7 +563,7 @@
                     url: '/masterdata/division-list/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
-                        division.append(new Option('', undefined, false, false))
+                        division.append(new Option('- Not Selected -', '', false, false))
                         response.data.forEach(function(divisions) {
                             const option = new Option(divisions.division_name, divisions.guid, false, false);
                             division.append(option);

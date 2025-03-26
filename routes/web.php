@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
@@ -160,6 +161,14 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/role-management-list/view/{guid}', [RoleManagementController::class, 'viewData'])->name('hr.role-management.view.detail.data')->middleware('permission:role-management,is_read');
         Route::put('/role-management-list/edit/{guid}', [RoleManagementController::class, 'update'])->name('hr.role-management.edit.data')->middleware('permission:role-management,is_update');
 
+        
+         //ATTENDANCE
+         Route::get('/attendance-list', [AttendanceController::class, 'index'])->name('hr.attendance.view.data')->middleware('permission:attendance,is_read');
+         Route::get('/attendance-list/datatable', [AttendanceController::class, 'getDataTable'])->name('hr.attendance.get.data')->middleware('permission:attendance,is_read');
+         Route::post('/attendance-list/insert', [AttendanceController::class, 'create'])->name('hr.attendance.add.data')->middleware('permission:attendance,is_create');
+         Route::put('/attendance-list/{guid}', [AttendanceController::class, 'update'])->name('hr.attendance.edit.data')->middleware('permission:attendance,is_update');
+         Route::get('/attendance-list/view/{guid}', [AttendanceController::class, 'viewData'])->name('hr.attendance.view')->middleware('permission:attendance,is_read');
+
     /************************
      ** MARKETING ROUTES **
      *************************/
@@ -280,6 +289,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::post('/import-client', [ImportController::class, 'importClient'])->name('import.client.data')->middleware('permission:marketing-client,is_create');
     Route::post('/import-network', [ImportController::class, 'importNetwork'])->name('import.network.data')->middleware('permission:marketing-network,is_create');
     Route::post('/import-leads', [ImportController::class, 'importLeads'])->name('import.leads.data')->middleware('permission:marketing-network,is_create');
+    Route::post('/import-project', [ImportController::class, 'importProject'])->name('import.project.data')->middleware('permission:project-project-list,is_create');
 
     Route::get('/download-template-user', [ImportController::class, 'downloadUser'])->name('download.template.user.data')->middleware('permission:user,is_create');
     Route::get('/download-template-office', [ImportController::class, 'downloadOffice'])->name('download.template.office.data')->middleware('permission:masterdata,is_create');
@@ -303,6 +313,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/export-client', [ExportController::class, 'exportClient'])->name('export.client.data')->middleware('permission:marketing-company,is_read');
     Route::get('/export-network', [ExportController::class, 'exportNetwork'])->name('export.network.data')->middleware('permission:marketing-network,is_read');
     Route::get('/export-leads', [ExportController::class, 'exportLeads'])->name('export.leads.data')->middleware('permission:marketing-leads,is_read');
+    Route::get('/export-project', [ExportController::class, 'exportProject'])->name('export.project.data')->middleware('permission:project-project-list,is_read');
 });
 
 require __DIR__ . '/auth.php';

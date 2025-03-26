@@ -96,27 +96,6 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
-                        </div>
-                        <div class="xl:col-span-6">
-                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone">
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
-                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="role_guid" id="role_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_guid" id="office_guid">
                                 </select>
@@ -124,8 +103,36 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">NIP <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                        </div>
+                        <div class="xl:col-span-6">
+                            <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
+                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                        </div>
+                        <div class="xl:col-span-6">
+                            <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
                                 <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="department_guid" id="department_guid">
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
+                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="position_guid" id="position_guid">
                                 </select>
                             </div>
                         </div>
@@ -138,15 +145,8 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
-                                <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="position_guid" id="position_guid">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-6">
-                            <div>
-                                <label for="status_user_id" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
-                                <select value="{{ old('status_user_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_user_id" id="status_user_id">
+                                <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
+                                <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="role_guid" id="role_guid">
                                 </select>
                             </div>
                         </div>
@@ -158,6 +158,15 @@
                             </div>
                         </div>
                         <div class="xl:col-span-6">
+                            <label for="status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
+                            <div class="flex items-center">
+                                <div class="relative inline-block w-10 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
+                                    <input type="checkbox" name="status" id="status" class="absolute block size-5 transition duration-300 ease-linear border-2 border-slate-200 dark:border-zink-500 rounded-full appearance-none cursor-pointer bg-white/80 dark:bg-zink-600 peer/published checked:bg-white dark:checked:bg-white ltr:checked:right-0 rtl:checked:left-0 checked:bg-none checked:border-green-500 dark:checked:border-green-500 arrow-none after:absolute after:text-slate-500 dark:after:text-zink-200 after:content-['\eb99'] after:text-xs after:inset-0 after:flex after:items-center after:justify-center after:font-remix after:leading-none checked:after:text-green-500 dark:checked:after:text-green-500 checked:after:content-['\eb7b']" checked>
+                                    <label for="customIconSwitch" class="block h-5 overflow-hidden duration-300 ease-linear border rounded-full cursor-pointer cursor-pointertransition border-slate-200 dark:border-zink-500 bg-slate-200 dark:bg-zink-600 peer-checked/published:bg-green-500 peer-checked/published:border-green-500"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
                             <div>
                                 <label for="url_document" class="inline-block mb-2 text-base font-medium">Document</label>
                                 <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
@@ -259,7 +268,7 @@
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                 <div class="mb-4">
-                    <a href="{{ route('download.template.user.data') }}" class="text-green-500 hover:underline">
+                    <a href="https://drive.google.com/uc?id=1d6HBfARqJ_E-ewpGWtOfQSP2QHcwanGX&export=downloads" class="text-green-500 hover:underline">
                         Download Template
                     </a>
                 </div>
@@ -640,7 +649,7 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + (data['department'] != null ? data['department']['department_name'] : "-") + '</h6>'
+                                html += '<h6>' + (data['department'] != null ? data['department']['department_name'] : "-") + '</h6>'
                                 html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
                                 html += '</div>'
 
@@ -654,7 +663,7 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6 class="mb-1">' + data['email'] + '</h6>'
+                                html += '<h6>' + data['email'] + '</h6>'
                                 html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "-") + '</p>'
                                 html += '</div>'
 
@@ -709,7 +718,7 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['user']['is_create'] ? [{
+                    buttons: access['user']['is_create'] ?  access['user']['is_read'] ?  [{
                             text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
                             className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
                             action: function(e, dt, node, config) {
@@ -736,6 +745,36 @@
                             init: function(dt, node, config) {
                                 $(node).attr('data-drawer-target', 'drawer-add');
                             }
+                        }
+                    ] : [
+                        {
+                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            action: function(e, dt, node, config) {
+                                listExcel();
+                            }
+                        },
+                        {
+                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-drawer-target', 'drawer-add');
+                            }
+                        }
+                    ] : access['user']['is_read'] ? [
+                        {
+                            text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                            action: function(e, dt, node, config) {
+                                openModal();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-modal-target', 'filterModal');
+                            }
+
                         }
                     ] : [],
                     initComplete: function() {
@@ -835,14 +874,14 @@
             }
 
             function openDrawerAdd() {
-                $('#password_manual').hide();
-                $('#address_type').val("Main Address");
+                // $('#password_manual').hide();
+                // $('#address_type').val("Main Address");
                 listOffice();
-                listRole();
                 listDepartment();
-                listDivision(department.val());
                 listPosition();
-                listStatusUser();
+                listDivision(department.val());
+                listRole();
+                // listStatusUser();
                 listStatusType();
                 document.body.classList.add("overflow-hidden");
                 toggleElementState('drawer-add', true, 0);
@@ -891,7 +930,7 @@
                     url: '/masterdata/status-user/list',
                     method: 'GET',
                     success: function(response) {
-                        status_filter.append(new Option('', '', false, false));
+                        status_filter.append(new Option(' - No Selected -', '', false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             const option2 = new Option(item.value1, item.id, false, false);
@@ -934,7 +973,7 @@
                         });
 
                         status_filter.data('choices', newChoicesInstance2);
-                        status_filter.data('choices').setChoiceByValue('');
+                        // status_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -950,7 +989,7 @@
                     url: '/masterdata/department-list/list',
                     method: 'GET',
                     success: function(response) {
-                        department_filter.append(new Option('', '', false, false));
+                        department_filter.append(new Option('- No Selected -', '', false, false));
                         response.data.forEach(function(depart) {
                             const option = new Option(depart.department_name, depart.guid, false, false);
                             const option2 = new Option(depart.department_name, depart.guid, false, false);
@@ -985,7 +1024,7 @@
                         });
 
                         department_filter.data('choices', newChoicesInstance2);
-                        department_filter.data('choices').setChoiceByValue('');
+                        // department_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1000,7 +1039,7 @@
                     url: '/masterdata/division-list/list/' + department_guid,
                     method: 'GET',
                     success: function(response) {
-                        division.append(new Option('', undefined, false, false))
+                        division.append(new Option('- No Selected -', '', false, false))
                         response.data.forEach(function(divisions) {
                             const option = new Option(divisions.division_name, divisions.guid, false, false);
                             division.append(option);
@@ -1035,7 +1074,7 @@
                     url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
-                        office_filter.append(new Option('', '', false, false));
+                        office_filter.append(new Option('- No Selected - ', '', false, false));
                         response.data.forEach(function(office1) {
                             const option = new Option(office1.office_name, office1.guid, false, false);
                             const option2 = new Option(office1.office_name, office1.guid, false, false);
@@ -1070,7 +1109,7 @@
                         });
 
                         office_filter.data('choices', newChoicesInstance2);
-                        office_filter.data('choices').setChoiceByValue('');
+                        // office_filter.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1164,7 +1203,7 @@
                     url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
-                        name_user.append(new Option('', '', false, false));
+                        name_user.append(new Option('- No Selected -', '', false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
                             name_user.append(option);
@@ -1184,7 +1223,7 @@
                         });
 
                         name_user.data('choices', newChoicesInstance);
-                        name_user.data('choices').setChoiceByValue('');
+                        // name_user.data('choices').setChoiceByValue('');
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');

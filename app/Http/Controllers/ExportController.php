@@ -10,6 +10,7 @@ use App\Exports\LeadsExport;
 use App\Exports\NetworkExport;
 use App\Exports\OfficeExport;
 use App\Exports\PositionExport;
+use App\Exports\ProjectExport;
 use App\Exports\UserExport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -59,5 +60,10 @@ class ExportController extends Controller
     public function exportLeads(){
         
         return Excel::download(new LeadsExport, 'Leads.xlsx');
+    }
+
+    public function exportProject(){
+        
+        return Excel::download(new ProjectExport, 'Project.xlsx');
     }
 }

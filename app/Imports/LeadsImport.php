@@ -131,7 +131,6 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
     {
         return [
             'leads_number' => 'required | unique:leads,leads_number',
-            'description' => 'required',
             'leads_name' => 'required',
             'company' => 'required | exists:companies,company_name',
             'office' => 'required | exists:offices,office_name',

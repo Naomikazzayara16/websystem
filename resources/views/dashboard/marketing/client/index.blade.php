@@ -85,43 +85,45 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Code">
+                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="name_edit" class="inline-block mb-2 text-base font-medium">Client Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('client_name_edit') }}" id="client_name_edit" type="text" name="client_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="company_edit" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_edit" id="company_edit">
                             </select>
                         </div>
                         <div class="xl:col-span-12">
+                            <div>
+                                <label for="name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('client_name_edit') }}" id="client_name_edit" type="text" name="client_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <label for="npwp_edit" class="inline-block mb-2 text-base font-medium">NPWP</label>
-                            <input type="text" name="npwp_edit" value="{{ old('npwp_edit') }}" id="npwp_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Npwp">
+                            <input type="text" name="npwp_edit" value="{{ old('npwp_edit') }}" id="npwp_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="id_card_edit" class="inline-block mb-2 text-base font-medium">ID Card</label>
-                            <input type="text" name="id_card_edit" value="{{ old('id_card_edit') }}" id="id_card_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="ID Card">
+                            <input type="text" name="id_card_edit" value="{{ old('id_card_edit') }}" id="id_card_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input ID Card">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
+                            <input type="text" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="phone_number_edit" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone_number_edit" value="{{ old('phone_number_edit') }}" id="phone_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone Number">
+                            <input type="text" name="phone_number_edit" value="{{ old('phone_number_edit') }}" id="phone_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
                         </div>
                         <div class="xl:col-span-12">
-                            <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
-                            <input type="text" name="url_legal_edit" value="{{ old('url_legal_edit') }}" id="url_legal_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url Legal">
+                            <div>
+                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
@@ -152,43 +154,44 @@
                 <form id="formAdd" action="{{ route('client-list.add.data') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Code">
+                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Client Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('client_name') }}" id="client_name" type="text" name="client_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="company" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company" id="company">
                             </select>
                         </div>
                         <div class="xl:col-span-12">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('client_name') }}" id="client_name" type="text" name="client_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            </div>
+                        </div>
+                        <div class="xl:col-span-6">
                             <label for="npwp" class="inline-block mb-2 text-base font-medium">NPWP</label>
-                            <input type="text" name="npwp" value="{{ old('npwp') }}" id="npwp" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Npwp">
+                            <input type="text" name="npwp" value="{{ old('npwp') }}" id="npwp" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="id_card" class="inline-block mb-2 text-base font-medium">ID Card</label>
-                            <input type="text" name="id_card" value="{{ old('id_card') }}" id="id_card" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="ID Card">
+                            <input type="text" name="id_card" value="{{ old('id_card') }}" id="id_card" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input ID Card">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Email">
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <label for="phone_number" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone_number" value="{{ old('phone_number') }}" id="phone_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Phone Number">
+                            <input type="text" name="phone_number" value="{{ old('phone_number') }}" id="phone_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
                         </div>
-                        
                         <div class="xl:col-span-12">
-                            <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
-                            <input type="text" name="url_legal" value="{{ old('url_legal') }}" id="url_legal" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Url Legal">
+                            <div>
+                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
@@ -247,10 +250,6 @@
                             <th class="py-2 font-semibold ps-0" scope="row">Email</th>
                             <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="email_view"></label></td>
                         </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Url Legal</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="url_legal_view"></label></td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -267,7 +266,7 @@
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                 <div class="mb-4">
-                    <a href="{{ route('download.template.client.data') }}" class="text-green-500 hover:underline">
+                    <a href="https://drive.google.com/uc?id=1UKGcjOlqXXVR6cQH6V8MqFd2mwRlwWaW&export=downloads" class="text-green-500 hover:underline">
                         Download Template
                     </a>
                 </div>
@@ -337,7 +336,6 @@
                         $('#guid').val(response.data.guid);
                         $('#phone_number_edit').val(response.data.phone_number);
                         $('#npwp_edit').val(response.data.npwp);
-                        $('#url_legal_edit').val(response.data.url_legal);
 
                         companySelected = response.data.company_guid;
 

@@ -6,6 +6,7 @@
         .form-input {
             padding-left: 15px;
         }
+
         .choices__list {
             padding-left: 0px;
         }
@@ -72,7 +73,7 @@
                 <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
             </li>
             <li>
-                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.user.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
+                <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-export hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.project.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
             </li>
         </ul>
     </div>
@@ -100,38 +101,45 @@
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Project Number <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Number <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('project_number') }}" id="project_number" type="text" name="project_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
                             </div>
                         </div>
                         <div class="xl:col-span-6">
-                            <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                            <div>
+                                <label for="leads_guid" class="inline-block mb-2 text-base font-medium">Leads</label>
+                                <select value="{{ old('leads_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid" id="leads_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <label for="email" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                            <input type="text" name="project_name" value="{{ old('project_name') }}" id="project_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Project Type<span class="text-red-400 ">*</span></label>
+                                <label for="project_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type" id="project_type">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Project Category<span class="text-red-400 ">*</span></label>
+                                <label for="project_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category" id="project_category">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_top" class="inline-block mb-2 text-base font-medium">Project TOP<span class="text-red-400 ">*</span></label>
+                                <label for="project_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top" id="project_top">
                                 </select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Project Status<span class="text-red-400 ">*</span></label>
+                                <label for="project_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status" id="project_status">
                                 </select>
                             </div>
@@ -190,7 +198,7 @@
                                 <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                             </div>
                         </div>
-                        <div class="xl:col-span-6">
+                        <div class="xl:col-span-6" hidden>
                             <div>
                                 <label for="end_date" class="inline-block mb-2 text-base font-medium">End Date</label>
                                 <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
@@ -220,53 +228,41 @@
             </div>
         </div>
     </div>
-
-    <!-- MODAL FILTER -->
-    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+     <!-- MODAL IMPORT -->
+    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-[1050] -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Filtering Data</h5>
-                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                <h5 class="text-16">Import Data Project</h5>
+                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
-                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="name_filter" id="name_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department</label>
-                            <select value="{{ old('department_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_filter" id="department_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
-                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_filter" id="office_filter">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_filter" id="status_filter">
-                            </select>
-                        </div>
-                    </div>
+                <div class="mb-4">
+                    <a href="https://drive.google.com/uc?id=1CMmDRm5UARgGrS2M-i_BisMMLUbLVhiI&export=downloads" class="text-green-500 hover:underline">
+                        Download Template
+                    </a>
                 </div>
-            </div>
-            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
-                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+                <form id="formImport" action="{{ route('import.project.data') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-5">
+                        <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4">
+                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingImport" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Import
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-    <!-- Modal Filter End -->
+    <!-- MODAL IMPORT -->
     <!-- Content End -->
 
     @push('page-js')
@@ -288,6 +284,8 @@
             var elementClient = document.getElementById('client_guid');
             var elementOffice = document.getElementById('office_guid');
             var elementCommercial = document.getElementById('commercial_guid');
+            var elementLeads = document.getElementById('leads_guid');
+            const leads = $('#leads_guid');
             const project_type = $('#project_type');
             const project_category = $('#project_category');
             const project_status = $('#project_status');
@@ -299,14 +297,15 @@
             const client = $('#client_guid');
             const office = $('#office_guid');
             const urlParams = new URLSearchParams(window.location.search);
+            var leadsType = null;
+            var leadsCategory = null;
+            var leadsTop = null;
+            var officeSelected = null;
+            var companySelected = null;
+            var clientSelected = null;
+            var picSelected = null;
 
             initialDataTable(false);
-
-            $("#filterBtnWrapper").on("click", ".btn-filter", function() {
-                setTimeout(() => {
-                    document.getElementById('filterModal').classList.remove('hidden');
-                }, 500);
-            });
 
             $("#basic_tables").on("click", ".delete-data", function(e) {
                 e.preventDefault();
@@ -324,8 +323,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -385,8 +383,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -447,18 +444,10 @@
                 }, 500);
             });
 
-            // RENDER CHOICES DIVISION
-            const initialChoicesInstance = new Choices(client[0], {
-                searchEnabled: true,
-                removeItemButton: true,
-                placeholderValue: "Select Cllent"
-            });
-            client.data('choices', initialChoicesInstance);
-
             //UPDATE LIST DIVISION SESUAI DEPARTMENT
-            company.on('change', function() {
-                listClient(company.val());
-            });
+            // company.on('change', function() {
+            //     listClient(company.val());
+            // });
 
             //UPLOADING IMAGE
             document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
@@ -488,8 +477,72 @@
                 toggleElementState('importModal', true, 0);
             });
 
+            leads.on('change', function() {
+                const guid = leads.val();
+
+               if(guid){
+                    $.ajax({
+                        url: '/leads-list/view/' + guid,
+                        method: 'GET',
+                        success: function(response) {
+
+                            $('#project_name').val(response.data.leads_name);
+                            $('#leads_number').val(response.data.leads_number);
+                            $('#guid').val(response.data.guid);
+
+                            officeSelected = response.data.office_guid;
+                            companySelected = response.data.company_guid;
+                            clientSelected = response.data.client_guid;
+                            picSelected = response.data.pic_guid;
+                            leadsType = response.data.type_leads_id;
+                            leadsTop = response.data.top_leads_id;
+                            leadsCategory = response.data.category_leads_id;
+
+                            listProjectType();
+                            listProjectCategory();
+                            listProjectTop();
+                            listProjectStatus();
+                            listOffice();
+                            listCompany();
+                            listClient(companySelected);
+                            listPICPM("add");
+
+                            $('#description').val(response.data.description);
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching data", xhr);
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+               }
+               else{
+                    $('#project_name').val('');
+                    $('#leads_number').val('');
+                    $('#guid').val('');
+
+                    officeSelected = null;
+                    companySelected = null;
+                    clientSelected = null;
+                    picSelected = null;
+                    leadsType = null;
+                    leadsTop = null;
+                    leadsCategory = null;
+
+                    $('#description').val('');
+
+                    listProjectType();
+                    listProjectCategory();
+                    listProjectTop();
+                    listProjectStatus();
+                    listOffice();
+                    listCompany();
+                    listClient(null);
+                    listPICPM("add");
+               }
+            });
+
             //FUNCTION
-            function initialDataTable(isFilter){
+            function initialDataTable(isFilter) {
 
                 $('#basic_tables').DataTable({
                     destroy: true,
@@ -518,8 +571,8 @@
                                 html += '<div class="flex items-center gap-4">'
 
                                 if (data['url_image'] != null) {
-                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
-                                     html += '<img src="' + data['url_image'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                    html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                    html += '<img src="' + data['url_image'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
                                 } else {
                                     let inisial = data['project_name'].substring(0, 2).toUpperCase();
                                     html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
@@ -566,14 +619,14 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                 return data['project_commercial'] != null ? data['project_commercial']['name'] : "-";
+                                return data['project_commercial'] != null ? data['project_commercial']['name'] : "-";
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                 return data['project_pic'] != null ? data['project_pic']['name'] : "-";
+                                return data['project_pic'] != null ? data['project_pic']['name'] : "-";
                             }
                         },
                         {
@@ -622,7 +675,7 @@
                                 if (data['project_status']['value2'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
                                 } else {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + (data['project_status']['value3'] == null ? '#FFFFFF' :  data['project_status']['value3']) + '"><i data-lucide="' + (data['project_status']['icon'] == null ? 'check-circle' : data['project_status']['icon']) + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + (data['project_status']['value3'] == null ? '#FFFFFF' : data['project_status']['value3']) + '"><i data-lucide="' + (data['project_status']['icon'] == null ? 'check-circle' : data['project_status']['icon']) + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
                                 }
                             }
                         },
@@ -633,15 +686,15 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['project-project-list']['is_read'] == true) {
-                                    html += '<a href="/project-list/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-500 text-white hover:text-white hover:bg-purple-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/project-list/detail/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-100 text-purple-500 hover:text-purple-500 hover:bg-purple-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['project-project-list']['is_update'] == true) {
-                                    html += '<a href="/project-list/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-500 text-white hover:text-white hover:bg-yellow-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="/project-list/edit/' + data['guid'] + '" class="flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['project-project-list']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-500 text-white hover:text-white hover:bg-red-600 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
 
                                 html += '</div>'
@@ -658,16 +711,22 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['project-project-list']['is_create'] ? [
                         {
-                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
                             action: function(e, dt, node, config) {
-                                openDrawerAdd();
-                            },
-                            init: function(dt, node, config) {
-                                $(node).attr('data-drawer-target', 'drawer-add');
+                                listExcel();
                             }
+                        },
+                        {
+                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        },
+                        init: function(dt, node, config) {
+                            $(node).attr('data-drawer-target', 'drawer-add');
                         }
-                    ] : [],
+                    }] : [],
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
@@ -697,7 +756,7 @@
                         }
 
                         updateOverflow();
-                       
+
                         $('#excelWrapper').addClass('relative dropdown')
                         $(".btn-excel").appendTo("#excelWrapper");
                     },
@@ -733,13 +792,15 @@
             }
 
             function openDrawerAdd() {
+                listLeads();
                 listProjectType();
                 listProjectCategory();
-                listOffice();
-                listCompany();
-                listPICPM("add");
                 listProjectTop();
                 listProjectStatus();
+                listOffice();
+                listCompany();
+                listClient();
+                listPICPM("add");
 
                 document.body.classList.add("overflow-hidden");
                 toggleElementState('drawer-add', true, 0);
@@ -754,8 +815,6 @@
                     url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
-                        pic.append(new Option('', undefined, false, false));
-                        pm.append(new Option('', undefined, false, false));
                         commercial.append(new Option('', undefined, false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
@@ -781,6 +840,13 @@
                                 searchEnabled: true
                             });
                             pic.data('choices', newChoicesInstance);
+
+                            if (picSelected) {
+                                const choicesInstance = pic.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(picSelected.toString());
+                                }
+                            }
 
                             const $element2 = $(elementPm);
                             const choicesInstance2 = $element2.data('choices');
@@ -820,7 +886,6 @@
                     url: '/parameter-list/detail/5',
                     method: 'GET',
                     success: function(response) {
-                        project_type.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_type.append(option);
@@ -840,6 +905,15 @@
                             placeholderValue: 'Select Project Type'
                         });
 
+                        project_type.data('choices', newChoicesInstance);
+
+                        if (leadsType) {
+                            const choicesInstance = project_type.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(leadsType.toString());
+                            }
+                        }
+
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -854,8 +928,6 @@
                     url: '/parameter-list/detail/8',
                     method: 'GET',
                     success: function(response) {
-                        console.log("data ", response.data);
-                        project_category.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_category.append(option);
@@ -875,6 +947,15 @@
                             placeholderValue: 'Select Project category'
                         });
 
+                        project_category.data('choices', newChoicesInstance);
+
+                        if (leadsCategory) {
+                            const choicesInstance = project_category.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(leadsCategory.toString());
+                            }
+                        }
+
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -889,7 +970,6 @@
                     url: '/parameter-list/detail/6',
                     method: 'GET',
                     success: function(response) {
-                        project_top.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_top.append(option);
@@ -909,6 +989,54 @@
                             placeholderValue: 'Select Project TOP'
                         });
 
+                        project_top.data('choices', newChoicesInstance);
+
+                        if (leadsTop) {
+                            const choicesInstance = project_top.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(leadsTop.toString());
+                            }
+                        }
+
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function listLeads() {
+                leads.empty();
+
+                $.ajax({
+                    url: '/leads-list/list',
+                    method: 'GET',
+                    success: function(response) {
+
+                        if (response.data.length >= 0) {
+                            leads.append(new Option('- No Selected -', '', false, false));
+                            response.data.forEach(function(item) {
+                                const option = new Option(item.leads_name, item.guid, false, false);
+                                leads.append(option);
+                            });
+                        }
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementLeads);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+
+                            leads.removeData('choices');
+                        }
+
+                        const newChoicesInstance = new Choices(leads[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Leads',
+                            shouldSort: false,
+                            shouldSortItems: false
+                        });
+                        leads.data('choices', newChoicesInstance);
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -923,7 +1051,6 @@
                     url: '/parameter-list/detail/4',
                     method: 'GET',
                     success: function(response) {
-                        project_status.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             project_status.append(option);
@@ -942,6 +1069,7 @@
                             searchEnabled: true,
                             placeholderValue: 'Select Project Status'
                         });
+                        project_status.data('choices', newChoicesInstance);
 
                     },
                     error: function(xhr) {
@@ -957,9 +1085,8 @@
                     url: '/company-list/list',
                     method: 'GET',
                     success: function(response) {
-                        company.append(new Option('', undefined, false, false));
-                        if(response.data){
-                                response.data.forEach(function(item) {
+                        if (response.data) {
+                            response.data.forEach(function(item) {
                                 const option = new Option(item.company_name, item.guid, false, false);
                                 company.append(option);
                             });
@@ -980,6 +1107,13 @@
                         });
 
                         company.data('choices', newChoicesInstance);
+
+                        if (companySelected) {
+                            const choicesInstance = company.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(companySelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -987,17 +1121,14 @@
                 });
             }
 
-            function listClient(company_guid) {
+            function listClient() {
                 client.empty();
-                console.log("guid" , company_guid);
                 $.ajax({
-                    url: '/client/list/'+ company_guid,
+                    url: '/client-list/list',
                     method: 'GET',
                     success: function(response) {
-                        console.log(response.data);
-                        client.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
-                            const option = new Option(item.client_name, item.guid, false, false);
+                            const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
                             client.append(option);
                         });
 
@@ -1014,6 +1145,13 @@
                         });
 
                         client.data('choices', newChoicesInstance);
+
+                        if (clientSelected) {
+                            const choicesInstance = client.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(clientSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1028,7 +1166,6 @@
                     url: '/masterdata/office-list/list',
                     method: 'GET',
                     success: function(response) {
-                        office.append(new Option('', undefined, false, false));
                         response.data.forEach(function(office1) {
                             const option = new Option(office1.office_name, office1.guid, false, false);
                             office.append(option);
@@ -1047,6 +1184,13 @@
                         });
 
                         office.data('choices', newChoicesInstance);
+
+                        if (officeSelected) {
+                            const choicesInstance = office.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(officeSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1054,7 +1198,7 @@
                 });
             }
 
-            function renderChoices(element) {
+            function renderChoices(element, placeholder) {
                 const $element = $(element);
 
                 const choicesInstance = $element.data('choices');
@@ -1064,7 +1208,8 @@
                 }
 
                 const newChoicesInstance = new Choices(element, {
-                    searchEnabled: false
+                    searchEnabled: false,
+                    placeholderValue: placeholder
                 });
                 $element.data('choices', newChoicesInstance);
             }
@@ -1076,7 +1221,6 @@
                     url: '/employee-list/list',
                     method: 'GET',
                     success: function(response) {
-                        name_user.append(new Option('', '', false, false));
                         response.data.forEach(function(user) {
                             const option = new Option(user.name, user.guid, false, false);
                             name_user.append(option);
@@ -1147,7 +1291,7 @@
                     }
                 }
 
-                backDropOverlay?.addEventListener('click', function () {
+                backDropOverlay?.addEventListener('click', function() {
                     if (openDrawerId) {
                         toggleElementState(openDrawerId, false, 0);
                     }

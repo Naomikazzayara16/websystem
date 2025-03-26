@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Client\EditClientRequest;
 use App\Http\Requests\Client\InsertClientRequest;
 use App\Models\Client;
+use App\Models\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
 class ClientController extends Controller
@@ -27,7 +29,7 @@ class ClientController extends Controller
 
      public function listData()
      {
-         $client = Client::all();
+         $client = Client::with('company')->get();
  
          return response()->json(['data' => $client]);
      }
@@ -52,6 +54,34 @@ class ClientController extends Controller
                     'url_legal' => $request->input('url_legal'),
                     'created_by' => $request->user()->guid,
                 ]);
+
+        //SAVE DOCUMENT
+        $document = $request->file('url_legal');
+        if ($document) {
+            $fileSize = $document->getSize();
+
+            $path = 'files/client/document legal/';
+            $source_name = $document->hashName();
+            $save_name = 'Document Legal ' . '- ' . $request->input('client_name') . '.' . $document->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            File::create([
+                'type' => 'client-legal',
+                'source_name' => $source_name,
+                'save_name' => $save_name,
+                'path' => $path,
+                'size' => $fileSize,
+                'extension' => $document->extension(),
+                'references_guid' => $data->guid,
+                'url' => $url,
+                'created_by' => $request->user()->guid
+            ]);
+
+            $document->storeAs($path, $save_name, 'public');
+
+            $data->url_legal = $url;
+       }
+       $data->save();
                 
         return redirect()->route('client-list.view.data')->with('success', 'created data successfully');
      }
@@ -78,7 +108,52 @@ class ClientController extends Controller
          $data->email = $request->input('email_edit');
          $data->npwp = $request->input('npwp_edit');
          $data->id_card = $request->input('id_card_edit');
-         $data->url_legal = $request->input('url_legal_edit');
+         
+          //SAVE DOCUMENT
+        $document = $request->file('url_legal_edit');
+        if ($document) {
+            $fileSize = $document->getSize();
+
+            $path = 'files/client/document legal/';
+            $source_name = $document->hashName();
+            $save_name = 'Document Legal ' . '- ' . $request->input('client_name_edit') . '.' . $document->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            $file = File::where('references_guid', $request->input('guid'))->where('type', 'client-legal')->first();
+
+            if(isset($file)){
+                $file->source_name = $source_name;
+                $file->save_name = $save_name;
+                $file->size = $fileSize;
+                $file->path = $path;
+                $file->url = $url;
+                $file->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
+                }
+
+                $document->storeAs($path, $save_name, 'public');
+                $file->save();
+            }
+            else{
+                File::create([
+                    'type' => 'client-legal',
+                    'source_name' => $source_name,
+                    'save_name' => $save_name,
+                    'path' => $path,
+                    'size' => $fileSize,
+                    'extension' => $document->extension(),
+                    'references_guid' => $data->guid,
+                    'url' => $url,
+                    'created_by' => $request->user()->guid
+                ]);
+
+                $document->storeAs($path, $save_name, 'public');
+
+                $data->url_legal = $url;
+            }
+       }
 
          $data->save();
  
