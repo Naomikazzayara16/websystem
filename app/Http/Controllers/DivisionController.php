@@ -14,7 +14,7 @@ class DivisionController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.masterdata.division.index', compact('data'));
+        return view('dashboard.configuration.masterdata.division.index', compact('data'));
     }
 
     public function getDataTable()

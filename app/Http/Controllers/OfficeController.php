@@ -15,7 +15,7 @@ class OfficeController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.masterdata.office.index', compact('data'));
+        return view('dashboard.configuration.masterdata.office.index', compact('data'));
     }
 
     public function listData(){

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\AttendanceExport;
 use App\Exports\ClientExport;
 use App\Exports\CompanyExport;
 use App\Exports\DepartmentExport;
@@ -65,5 +66,10 @@ class ExportController extends Controller
     public function exportProject(){
         
         return Excel::download(new ProjectExport, 'Project.xlsx');
+    }
+
+    public function exportAttendance(){
+        
+        return Excel::download(new AttendanceExport, 'Attendance.xlsx');
     }
 }
