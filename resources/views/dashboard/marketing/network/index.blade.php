@@ -416,7 +416,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -427,7 +427,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
-                $('#buttonEdit').prop('disabled', true);
+                $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();

@@ -30,7 +30,7 @@ class UserController extends Controller
 
     public function listData()
     {
-        $data = User::all();
+        $data = User::where('status_user_id', 49)->get();
 
         return response()->json(['data' => $data]);
     }

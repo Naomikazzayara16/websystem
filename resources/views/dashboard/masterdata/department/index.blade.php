@@ -463,7 +463,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd2').classList.remove('hidden');
-                $('#buttonAdd2').prop('disabled', true);
+                $('#buttonAdd2').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -474,7 +474,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate2').classList.remove('hidden');
-                $('#buttonEdit2').prop('disabled', true);
+                $('#buttonEdit2').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -605,8 +605,20 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['user'] != null ? data['user']['name'] : '-';
+                                
+                                if(data['user'] != null){
+                                    let html = '';
 
+                                    html += '<div class="grow">'
+                                    html += '<h6>' + (data['user'] != null ? data['user']['name']  : "-") + '</h6>'
+                                    html += '<p class="text-slate-500 dark:text-zink-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
+                                    html += '</div>'
+
+                                    return html;
+                                }
+                                else{
+                                    return '-';
+                                }
                             }
                         },
                         {

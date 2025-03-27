@@ -243,7 +243,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();

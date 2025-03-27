@@ -19,7 +19,7 @@ class DepartmentController extends Controller
 
     public function getDataTable()
      {
-        $department = Department::with('user')
+        $department = Department::with('user', 'user.position')
                     ->orderBy('created_at', 'desc');
 
          $data = new DataTables;

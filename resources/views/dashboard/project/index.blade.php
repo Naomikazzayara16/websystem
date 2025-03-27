@@ -426,7 +426,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -437,7 +437,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
-                $('#buttonEdit').prop('disabled', true);
+                $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -619,21 +619,42 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['project_commercial'] != null ? data['project_commercial']['name'] : "-";
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + (data['project_commercial'] != null ? data['project_commercial']['name']  : "-") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['project_commercial']['position'] != null ? data['project_commercial']['position']['position_name'] : '-') + '</p>';
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['project_pic'] != null ? data['project_pic']['name'] : "-";
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + (data['project_pic'] != null ? data['project_pic']['name']  : "-") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['project_pic']['position'] != null ? data['project_pic']['position']['position_name'] : '-') + '</p>';
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['project_pm'] != null ? data['project_pm']['name'] : "-";
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + (data['project_pm'] != null ? data['project_pm']['name']  : "-") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['project_pm']['position'] != null ? data['project_pm']['position']['position_name'] : '-') + '</p>';
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {
@@ -672,10 +693,17 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['project_status']['value2'] == null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
-                                } else {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + (data['project_status']['value3'] == null ? '#FFFFFF' : data['project_status']['value3']) + '"><i data-lucide="' + (data['project_status']['icon'] == null ? 'check-circle' : data['project_status']['icon']) + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                if (data['project_status']['value2'] == null && data['project_status']['icon'] != null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                } 
+                                else if(data['project_status']['value2'] == null && data['project_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['project_status']['value1'] + '</span>';
+                                }
+                                else if(data['project_status']['value2'] != null && data['project_status']['icon'] != null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + data['project_status']['value3'] + '"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                }
+                                else if(data['project_status']['value2'] != null && data['project_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + data['project_status']['value3'] + '">' + data['project_status']['value1'] + '</span>';
                                 }
                             }
                         },

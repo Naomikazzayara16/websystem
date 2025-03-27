@@ -15,7 +15,7 @@ class LeadController extends Controller
     }
 
     public function getDataTable(){
-        $leads = Lead::with('leads_type', 'leads_status', 'leads_top', 'leads_category', 'leads_pic', 'network', 'company', 'client', 'office')->orderBy('created_at', 'desc');
+        $leads = Lead::with('leads_type', 'leads_status', 'leads_top', 'leads_category', 'leads_pic', 'leads_pic.position', 'network', 'company', 'client', 'office')->orderBy('created_at', 'desc');
 
         $data = new DataTables;
 
