@@ -7,6 +7,7 @@ use App\Imports\MainClientImport;
 use App\Imports\MainCompanyImport;
 use App\Imports\MainDepartmentImport;
 use App\Imports\MainDivisionImport;
+use App\Imports\MainImportAttendance;
 use App\Imports\MainLeadsImport;
 use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
@@ -18,6 +19,11 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ImportController extends Controller
 {
+
+    public function index(){
+        return view('dashboard.configuration.import_data.index');
+    }
+
     /*************
      ** OFFICE **
      **************/
@@ -215,5 +221,15 @@ class ImportController extends Controller
         Excel::import(new MainProjectImport, $request->file('file'));
 
         return redirect()->route('project-list.view.data')->with('success', 'Import data successfully');
+    }
+
+    /************
+     ** ATTENDANCE **
+     ************/
+    public function importAttendance(ImportRequest $request)
+    {
+        Excel::import(new MainImportAttendance, $request->file('file'));
+
+        return redirect()->route('hr.attendance.view.data')->with('success', 'Import data successfully');
     }
 }

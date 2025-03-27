@@ -18,7 +18,7 @@ class ParameterMasterController extends Controller
 
         $data_master = ParameterMaster::where('id', $id)->with('parameter_details')->first();
         
-        return view('dashboard.parameter.index', compact('data', 'data_master'));
+        return view('dashboardconfiguration.masterdata.parameter.index', compact('data', 'data_master'));
     }
 
     public function getDataTableV2(SearchRequest $request)
