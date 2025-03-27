@@ -441,7 +441,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -452,7 +452,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate').classList.remove('hidden');
-                $('#buttonEdit').prop('disabled', true);
+                $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -562,17 +562,32 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                 return data['leads_pic'] != null ? data['leads_pic']['name'] : "-";
+
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + (data['leads_pic'] != null ? data['leads_pic']['name']  : "-") + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['leads_pic']['position'] != null ? data['leads_pic']['position']['position_name'] : '-') + '</p>';
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['leads_status']['value2'] == null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
-                                } else {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['leads_status']['value2'] + '; color:' + (data['leads_status']['value3'] == null ? '#FFFFFF' :  data['leads_status']['value3']) + '"><i data-lucide="' + (data['leads_status']['icon'] == null ? 'check-circle' : data['leads_status']['icon']) + '"class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
+                                if (data['leads_status']['value2'] == null && data['leads_status']['icon'] != null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['leads_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
+                                } 
+                                else if(data['leads_status']['value2'] == null && data['leads_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['leads_status']['value1'] + '</span>';
+                                }
+                                else if(data['leads_status']['value2'] != null && data['leads_status']['icon'] != null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['leads_status']['value2'] + '; color:' + data['leads_status']['value3'] + '"><i data-lucide="' + data['leads_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
+                                }
+                                else if(data['leads_status']['value2'] != null && data['leads_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['leads_status']['value2'] + '; color:' + data['leads_status']['value3'] + '">' + data['leads_status']['value1'] + '</span>';
                                 }
                             }
                         },
@@ -685,17 +700,33 @@
                             let typeDetail = response.data.leads_type;
                             let typeViewHTML = '';
 
-                            if (typeDetail.value2 == null) {
+                            if (typeDetail.value2 == null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                        <i data-lucide="check-circle" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                       ${typeDetail.value1}
                                     </span>
                                 `;
-                            } else {
+                            }
+                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
+                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon != null){
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon == null ? 'check-circle' : typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
+                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
+                                        ${typeDetail.value1}
                                     </span>
                                 `;
                             }
@@ -709,17 +740,33 @@
                             let typeDetail = response.data.leads_status;
                             let typeViewHTML = '';
 
-                            if (typeDetail.value2 == null) {
+                            if (typeDetail.value2 == null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                        <i data-lucide="check-circle" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                       ${typeDetail.value1}
                                     </span>
                                 `;
-                            } else {
+                            }
+                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
+                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon != null){
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon == null ? 'check-circle' : typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
+                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
+                                        ${typeDetail.value1}
                                     </span>
                                 `;
                             }
@@ -733,17 +780,33 @@
                             let typeDetail = response.data.leads_category;
                             let typeViewHTML = '';
 
-                            if (typeDetail.value2 == null) {
+                            if (typeDetail.value2 == null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                        <i data-lucide="check-circle" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                       ${typeDetail.value1}
                                     </span>
                                 `;
-                            } else {
+                            }
+                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
+                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon != null){
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon == null ? 'check-circle' : typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
+                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
+                                        ${typeDetail.value1}
                                     </span>
                                 `;
                             }
@@ -757,17 +820,33 @@
                             let typeDetail = response.data.leads_top;
                             let typeViewHTML = '';
 
-                            if (typeDetail.value2 == null) {
+                            if (typeDetail.value2 == null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                        <i data-lucide="check-circle" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                       ${typeDetail.value1}
                                     </span>
                                 `;
-                            } else {
+                            }
+                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
+                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon != null){
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon == null ? 'check-circle' : typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
+                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
+                                        ${typeDetail.value1}
                                     </span>
                                 `;
                             }
@@ -781,17 +860,33 @@
                             let typeDetail = response.data.leads_type;
                             let typeViewHTML = '';
 
-                            if (typeDetail.value2 == null) {
+                            if (typeDetail.value2 == null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                        <i data-lucide="check-circle" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                       ${typeDetail.value1}
                                     </span>
                                 `;
-                            } else {
+                            }
+                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
+                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon != null){
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon == null ? 'check-circle' : typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
+                                    </span>
+                                `;
+                            }
+                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                                typeViewHTML = `
+                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
+                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
+                                        ${typeDetail.value1}
                                     </span>
                                 `;
                             }

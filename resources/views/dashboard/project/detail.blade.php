@@ -42,7 +42,9 @@
                                     $textColor = $data->project_status->value3 ?? '#FFFFFF';
                                     @endphp
                                     style="background-color: {{ $backgroundColor }}; color: {{ $textColor }};">
-                                    <i data-lucide="{{ $data->project_status->icon ?? 'check-circle' }}" class="size-3 mr-1.5"></i>
+                                    @if($data->project_status->icon)
+                                        <i data-lucide="{{ $data->project_status->icon ?? 'check-circle' }}" class="size-3 mr-1.5"></i>
+                                    @endif
                                     {{ $data->project_status->value1 }}
                                 </span>
                             </div>

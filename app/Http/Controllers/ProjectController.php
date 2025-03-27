@@ -17,7 +17,7 @@ class ProjectController extends Controller
     }
 
     public function getDataTable(){
-        $project = Project::with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm')->orderBy('created_at', 'desc');
+        $project = Project::with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_pic.position', 'project_commercial', 'project_commercial.position', 'company', 'client', 'office', 'project_pm', 'project_pm.position')->orderBy('created_at', 'desc');
 
         $data = new DataTables;
 
