@@ -164,7 +164,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         
          //ATTENDANCE
          Route::get('/attendance-list', [AttendanceController::class, 'index'])->name('hr.attendance.view.data')->middleware('permission:attendance,is_read');
-         Route::get('/attendance-list/datatable', [AttendanceController::class, 'getDataTable'])->name('hr.attendance.get.data')->middleware('permission:attendance,is_read');
+         Route::get('/attendance-list/datatable', [AttendanceController::class, 'filterData'])->name('hr.attendance.get.data')->middleware('permission:attendance,is_read');
          Route::post('/attendance-list/insert', [AttendanceController::class, 'create'])->name('hr.attendance.add.data')->middleware('permission:attendance,is_create');
          Route::put('/attendance-list/{guid}', [AttendanceController::class, 'update'])->name('hr.attendance.edit.data')->middleware('permission:attendance,is_update');
          Route::get('/attendance-list/view/{guid}', [AttendanceController::class, 'viewData'])->name('hr.attendance.view')->middleware('permission:attendance,is_read');

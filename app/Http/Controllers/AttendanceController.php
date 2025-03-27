@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Attendance\EditAttendanceRequest;
+use App\Http\Requests\Attendance\FilterAttendanceRequest;
 use App\Http\Requests\Attendance\InsertAttendanceRequest;
 use App\Models\Attendance;
 use App\Models\AttendanceActivitie;
@@ -70,7 +71,7 @@ class AttendanceController extends Controller
     public function update(EditAttendanceRequest $request, $guid)
     {
 
-        $data = Attendance::where('guid', $guid)->where('user_guid', $request->input('user_guid'))->whereDate('check_in', Carbon::today())->first();
+        $data = Attendance::where('guid', $guid)->where('user_guid', $request->input('user_guid'))->first();
 
         $data->check_out = Carbon::now();
         $data->updated_by = $request->user()->guid;
@@ -88,5 +89,32 @@ class AttendanceController extends Controller
         session()->flash('success', 'User check out succsessfully');
 
         return response()->json(['success' => 'User check out succsessfully']);
+    }
+
+    public function filterData(FilterAttendanceRequest $request)
+    {
+        $isFilter = $request->input('isFilter');
+
+        $data = Attendance::with(['office', 'user', 'user.position']);
+
+        //COUNT FILTER DATA
+        $countFilter = 0;
+        $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
+            $query->where('user_guid', $request->input('user'));
+            $countFilter += 1;
+        });
+
+        $data->when($request->filled('office'), function ($query) use ($request, &$countFilter) {
+            $query->where('office_guid', $request->input('office'));
+            $countFilter += 1;
+        });
+
+        $data->orderBy('created_at', 'desc');
+
+        return response()->json([
+            'data' => DataTables::of($data)->addIndexColumn()->make(true)->getData(),
+            'isFilter' => $isFilter,
+            'countFilter' => $countFilter,
+        ]);
     }
 }
