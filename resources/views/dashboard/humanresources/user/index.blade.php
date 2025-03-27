@@ -332,6 +332,10 @@
             const name_user = $('#name_filter');
             const urlParams = new URLSearchParams(window.location.search);
             var countFilter = 0;
+            var nameSelected = null;
+            var officeSelected = null;
+            var departmentSelected = null;
+            var statuSelected = null;
 
             initialDataTable(false);
 
@@ -530,6 +534,10 @@
             //FILTERING
             $(document).on('click', '#reset-filter', function(e){
                 e.preventDefault();
+                officeSelected = null;
+                nameSelected = null;
+                departmentSelected = null;
+                statuSelected = null;
                 listUser();
                 listDepartment();
                 listOffice();
@@ -538,10 +546,17 @@
 
             $(document).on('click', '#apply-filter', function(e){
                 if(($('#name_filter').val() != '') || ($('#department_filter').val() != '') || ($('#office_filter').val() != '') || ($('#status_filter').val() != '')){
+
+                    officeSelected = office_filter.val();
+                    nameSelected = name_user.val();
+                    departmentSelected = department_filter.val();
+                    statuSelected = status_filter.val();
+
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 }
                 else{
+
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 }
@@ -980,7 +995,13 @@
                         });
 
                         status_filter.data('choices', newChoicesInstance2);
-                        // status_filter.data('choices').setChoiceByValue('');
+                        
+                        if(statuSelected){
+                            const choicesInstance = status_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(statuSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1031,7 +1052,13 @@
                         });
 
                         department_filter.data('choices', newChoicesInstance2);
-                        // department_filter.data('choices').setChoiceByValue('');
+                        
+                        if(departmentSelected){
+                            const choicesInstance = department_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(departmentSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1116,7 +1143,13 @@
                         });
 
                         office_filter.data('choices', newChoicesInstance2);
-                        // office_filter.data('choices').setChoiceByValue('');
+                        
+                        if(officeSelected){
+                            const choicesInstance = office_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(officeSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1230,7 +1263,13 @@
                         });
 
                         name_user.data('choices', newChoicesInstance);
-                        // name_user.data('choices').setChoiceByValue('');
+
+                        if(nameSelected){
+                            const choicesInstance = name_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(nameSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
