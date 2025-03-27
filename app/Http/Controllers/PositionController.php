@@ -14,7 +14,7 @@ class PositionController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.masterdata.position.index', compact('data'));
+        return view('dashboard.configuration.masterdata.position.index', compact('data'));
     }
 
      public function getDataTable()

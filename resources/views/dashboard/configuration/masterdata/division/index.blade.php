@@ -522,7 +522,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd3').classList.remove('hidden');
-                $('#buttonAdd3').prop('disabled', true);
+                $('#buttonAdd3').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -533,7 +533,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingUpdate3').classList.remove('hidden');
-                $('#buttonEdit3').prop('disabled', true);
+                $('#buttonEdit3').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -616,7 +616,19 @@
                             orderable: false,
                             render: function(data, type, row) {
 
-                                return data['user'] != null ? data['user']['name'] : "-";
+                                if(data['user'] != null){
+                                    let html = '';
+
+                                    html += '<div class="grow">'
+                                    html += '<h6>' + (data['user'] != null ? data['user']['name']  : "-") + '</h6>'
+                                    html += '<p class="text-slate-500 dark:text-zink-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
+                                    html += '</div>'
+
+                                    return html;
+                                }
+                                else{
+                                    return '-';
+                                }
 
                             }
                         },
@@ -658,10 +670,10 @@
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['masterdata']['is_create'] ? [{
-                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
                             className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
                             action: function(e, dt, node, config) {
-                                listExcel();
+                                window.location.href = "{{ route('export.division.data') }}";
                             }
                         },
                         {

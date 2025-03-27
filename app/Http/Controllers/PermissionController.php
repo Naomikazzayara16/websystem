@@ -11,7 +11,7 @@ use Yajra\DataTables\Facades\DataTables;
 class PermissionController extends Controller
 {
     public function index(){
-        return view('dashboard.navigation.index');
+        return view('dashboard.configuration.navigation.index');
     }
 
     public function getDataTable(){

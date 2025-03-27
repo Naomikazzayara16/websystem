@@ -14,12 +14,12 @@ class DivisionController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.masterdata.division.index', compact('data'));
+        return view('dashboard.configuration.masterdata.division.index', compact('data'));
     }
 
     public function getDataTable()
      {
-         $division = Division::with(['department', 'user'])->orderBy('created_at', 'desc');
+         $division = Division::with(['department', 'user', 'user.position'])->orderBy('created_at', 'desc');
  
          $data = new DataTables;
  

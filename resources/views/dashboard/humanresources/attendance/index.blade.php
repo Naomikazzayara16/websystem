@@ -176,6 +176,38 @@
         </div>
     </div>
     <!-- MODAL VIEW -->
+     <!-- MODAL FILTER -->
+    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Filtering Data</h5>
+                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Employee</label>
+                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
+                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_filter" id="office_filter">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
+                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Filter End -->
     <!-- Content End -->
 
     @push('page-js')
@@ -192,8 +224,21 @@
             const office = $('#office_guid');
             var elementUser = document.getElementById('user_guid');
             const user = $('#user_guid');
+            var elementUserFilter = document.getElementById('name_filter');
+            const name_user = $('#name_filter');
+            var elementOfficeFilter = document.getElementById('office_filter');
+            const office_filter = $('#office_filter');
+            var countFilter = 0;
+            var nameSelected = null;
+            var officeSelected = null;
 
             initialDataTable(false);
+
+            $("#filterBtnWrapper").on("click", ".btn-filter", function() {
+                setTimeout(() => {
+                    document.getElementById('filterModal').classList.remove('hidden');
+                }, 500);
+            });
 
             $("#basic_tables").on('click', '.view-btn', function(e) {
                 e.preventDefault();
@@ -243,7 +288,7 @@
                 e.preventDefault();
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -261,7 +306,37 @@
                 }, 500);
             });
 
+            //FILTERING
+            $(document).on('click', '#reset-filter', function(e){
+                e.preventDefault();
+                officeSelected = null;
+                nameSelected = null;
+                listUser();
+                listOffice();
+            });
+
+            $(document).on('click', '#apply-filter', function(e){
+                if(($('#name_filter').val() != '') || ($('#office_filter').val() != '')){
+
+                    officeSelected = office_filter.val();
+                    nameSelected = name_user.val();
+
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+                else{
+
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+            });
+
             function initialDataTable(isFilter) {
+
+                let listFilter = [];
+
+                if($('#name_filter').val()) listFilter.push($('#name_filter option:selected').text());
+                if($('#office_filter').val()) listFilter.push($('#office_filter option:selected').text());
 
                 $('#basic_tables').DataTable({
                     destroy: true,
@@ -273,7 +348,20 @@
                     ajax: {
                         "url": "{{ route('hr.attendance.get.data') }}",
                         "type": "GET",
-                        "data": {}
+                        "data": {
+                            'user': $('#name_filter').val(),
+                            'office': $('#office_filter').val(),
+                            'isFilter': isFilter
+                        },
+                        "dataSrc": function(json){
+                            countFilter = json.countFilter;
+                            
+                            if(countFilter > 0){
+                                $(".btn-filter span").find('span').text('Filter' + (isFilter ? " (" + countFilter + ")" : ""));
+                            }
+
+                            return json.data.data;
+                        }
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -321,12 +409,12 @@
 
                                     let date = new Date(data['check_in']);
 
-                                    let tanggal = date.toLocaleDateString('en-US', {
+                                    let tanggal = date.toLocaleDateString('en-GB', {
                                         weekday: 'short',
                                         day: '2-digit',
-                                        month: 'short',
+                                        month: 'long',
                                         year: 'numeric'
-                                    });
+                                    }).replace(/^(\w+)/, '$1,');
 
                                     let formattedTime = date.toLocaleTimeString('en-US', {
                                         hour: '2-digit',
@@ -356,12 +444,12 @@
 
                                     let date = new Date(data['check_out']);
 
-                                    let tanggal = date.toLocaleDateString('en-US', {
+                                    let tanggal = date.toLocaleDateString('en-GB', {
                                         weekday: 'short',
                                         day: '2-digit',
-                                        month: 'short',
+                                        month: 'long',
                                         year: 'numeric'
-                                    });
+                                    }).replace(/^(\w+)/, '$1,');
 
                                     let formattedTime = date.toLocaleTimeString('en-US', {
                                         hour: '2-digit',
@@ -415,21 +503,71 @@
                     drawCallback: function() {
                         lucide.createIcons();
                     },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['marketing-client']['is_create'] ? [{
-                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterDateWrapper"> <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+                    buttons: access['attendance']['is_create'] ?  access['attendance']['is_read'] ?  [{
+                            text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                            action: function(e, dt, node, config) {
+                                openModal();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-modal-target', 'filterModal');
+                            }
+
                         },
-                        init: function(dt, node, config) {
-                            $(node).attr('data-drawer-target', 'drawer-add');
+                        {
+                            text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            action: function(e, dt, node, config) {
+                                window.location.href = "{{ route('export.attendance.data') }}";
+                            }
+                        },
+                        {
+                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-drawer-target', 'drawer-add');
+                            }
                         }
-                    }] : [],
+                    ] : [
+                        {
+                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            action: function(e, dt, node, config) {
+                                listExcel();
+                            }
+                        },
+                        {
+                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-drawer-target', 'drawer-add');
+                            }
+                        }
+                    ] : access['attendance']['is_read'] ? [
+                        {
+                            text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                            action: function(e, dt, node, config) {
+                                openModal();
+                            },
+                            init: function(dt, node, config) {
+                                $(node).attr('data-modal-target', 'filterModal');
+                            }
+
+                        }
+                    ] : [],
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
+
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
                             .attr('placeholder', 'Search for ...')
@@ -460,18 +598,29 @@
                         $(".btn-excel").appendTo("#excelWrapper");
 
                         //FILTER DATE
+                        let today = new Date();
+                        let firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+                        let lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+                        let formatDate = (date) => {
+                            return date.toLocaleDateString('en-GB', {
+                                day: '2-digit',
+                                month: 'long',
+                                year: 'numeric'
+                            }).replace(/ /g, ' ');
+                        };
+
                         let dateFilter = `
-                                <div class="w-full relative xl:w-5/6">
                                     <input type="text" class="form-input w-full border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="dateFilter" data-provider="flatpickr" data-date-format="d M, Y" data-range-date="true" readonly="readonly" placeholder="Select Date">
-                                 </div>
                             `;
 
-                            $("#filterBtnWrapper").addClass('ml-2');
-                            $('#filterBtnWrapper').html(dateFilter);
+                            $("#filterDateWrapper").css('width', '300px').addClass('ml-2');
+                            $('#filterDateWrapper').html(dateFilter);
 
                             flatpickr("#dateFilter", {
                                 mode: "range",
-                                dateFormat: "d M, Y",
+                                dateFormat: "d F Y",
+                                defaultDate: [formatDate(firstDay), formatDate(lastDay)],
                                 onChange: function(selectedDates, dateStr, instance) {
                                     $('#basic_tables').DataTable().draw();
                                     $("#dateFilter").val(dateStr);
@@ -489,12 +638,31 @@
                                 let startDate = new Date(range[0]);
                                 let endDate = range[1] ? new Date(range[1]) : startDate;
 
-                                let cleanDateStr = data[1].replace(/([A-Za-z]{3}) (\d{1,2}), (\d{4}).*/, "$1 $2, $3").trim();
+                                let cleanDateStr = data[3].replace(/^\w+, (\d{1,2} \w+ \d{4}).*$/, "$1").trim();
 
                                 let checkInDate = new Date(cleanDateStr);
 
                                 return checkInDate >= startDate && checkInDate <= endDate;
                             });
+
+                            //MODAL FILTER
+                            $("#filterBtnWrapper").addClass('ml-2');
+                            $(".btn-filter").appendTo("#filterBtnWrapper");
+                            
+                            if(listFilter.length > 0){
+                                $("#listFilterBtnWrapper").html(`
+                                    <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 ml-2 p-2 border border-yellow-200 bg-white rounded-md">
+                                    </div>
+                                `);
+
+                                listFilter.forEach(function(item) {
+                                    $("#listFilterContainer").append(`
+                                        <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-yellow-100 border-yellow-200 text-yellow-500 dark:bg-yellow-500/20 dark:border-yellow-500/20">
+                                            ${item}
+                                        </span>
+                                    `);
+                                });
+                            }
                     },
                     displayLength: 20,
                     lengthChange: false
@@ -511,11 +679,133 @@
                 });
             }
 
+            function listUser() {
+                user.empty();
+                name_user.empty();
+
+                $.ajax({
+                    url: '/employee-list/list',
+                    method: 'GET',
+                    success: function(response) {
+                        user.append(new Option('- No Selected -', '', false, false));
+                        name_user.append(new Option('- No Selected -', '', false, false));
+                        response.data.forEach(function(users) {
+                            const option = new Option(users.name, users.guid, false, false);
+                            const option2 = new Option(users.name, users.guid, false, false);
+                            user.append(option);
+                            name_user.append(option2);
+                        });
+
+                        const $element2 = $(elementUser);
+                        const choicesInstance2 = $element2.data('choices');
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+                        }
+
+                        const newChoicesInstance2 = new Choices(user[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Employee',
+                            removeItemButton:true
+                        });
+
+                        user.data('choices', newChoicesInstance2);
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementUserFilter);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+                        }
+
+                        const newChoicesInstance = new Choices(name_user[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Employee',
+                            removeItemButton:true
+                        });
+
+                        name_user.data('choices', newChoicesInstance);
+
+                        if(nameSelected){
+                            const choicesInstance = name_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(nameSelected.toString());
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function listOffice() {
+                office.empty();
+                office_filter.empty();
+
+                $.ajax({
+                    url: '/masterdata/office-list/list',
+                    method: 'GET',
+                    success: function(response) {
+                        office_filter.append(new Option('- No Selected - ', '', false, false));
+                        response.data.forEach(function(office1) {
+                            const option = new Option(office1.office_name, office1.guid, false, false);
+                            const option2 = new Option(office1.office_name, office1.guid, false, false);
+                            office.append(option);
+                            office_filter.append(option2);
+                        });
+
+                        // Inisialisasi ulang Choices
+                        const $element = $(elementOffice);
+                        const choicesInstance = $element.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+                        }
+
+                        const newChoicesInstance = new Choices(office[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Office'
+                        });
+
+                        office.data('choices', newChoicesInstance);
+
+                        const $element2 = $(elementOfficeFilter);
+                        const choicesInstance2 = $element2.data('choices');
+                        if (choicesInstance2) {
+                            choicesInstance2.destroy();
+                        }
+
+                        const newChoicesInstance2 = new Choices(office_filter[0], {
+                            searchEnabled: true,
+                            placeholderValue: 'Select Office',
+                            removeItemButton:true
+                        });
+
+                        office_filter.data('choices', newChoicesInstance2);
+                        
+                        if(officeSelected){
+                            const choicesInstance = office_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(officeSelected.toString());
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+            
             function openDrawerAdd() {
                 listUser();
                 listOffice();
                 document.body.classList.add("overflow-hidden");
                 toggleElementState('drawer-add', true, 0);
+            }
+
+            function openModal() {
+                listUser();
+                listOffice();
+                toggleElementState('filterModal', true, 0);
             }
 
             function viewData(guid) {
@@ -585,67 +875,7 @@
                     }
                 });
             }
-
-            function listUser() {
-                user.empty();
-
-                $.ajax({
-                    url: '/employee-list/list',
-                    method: 'GET',
-                    success: function(response) {
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.name, item.guid, false, false);
-                            user.append(option);
-                        });
-
-                        const $element = $(elementUser);
-                        const choicesInstance = $element.data('choices');
-                        if (choicesInstance) {
-                            choicesInstance.destroy();
-                        }
-
-                        const newChoicesInstance = new Choices(user[0], {
-                            placeholderValue: 'Select Employee',
-                            searchEnabled: true,
-                        });
-                        user.data('choices', newChoicesInstance);
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listOffice() {
-                office.empty();
-
-                $.ajax({
-                    url: '/masterdata/office-list/list',
-                    method: 'GET',
-                    success: function(response) {
-                        office.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.office_name, item.guid, false, false);
-                            office.append(option);
-                        });
-
-                        const $element = $(elementOffice);
-                        const choicesInstance = $element.data('choices');
-                        if (choicesInstance) {
-                            choicesInstance.destroy();
-                        }
-
-                        const newChoicesInstance = new Choices(office[0], {
-                            placeholderValue: 'Select Office',
-                            searchEnabled: true,
-                        });
-                        office.data('choices', newChoicesInstance);
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
+            
             //FOR DRAWER AND MODAL
             function toggleElementState(elementId, show, delay) {
                 const bodyElement = document.body;

@@ -14,12 +14,12 @@ class DepartmentController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.masterdata.department.index', compact('data'));
+        return view('dashboard.configuration.masterdata.department.index', compact('data'));
     }
 
     public function getDataTable()
      {
-        $department = Department::with('user')
+        $department = Department::with('user', 'user.position')
                     ->orderBy('created_at', 'desc');
 
          $data = new DataTables;

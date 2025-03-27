@@ -332,6 +332,10 @@
             const name_user = $('#name_filter');
             const urlParams = new URLSearchParams(window.location.search);
             var countFilter = 0;
+            var nameSelected = null;
+            var officeSelected = null;
+            var departmentSelected = null;
+            var statuSelected = null;
 
             initialDataTable(false);
 
@@ -461,16 +465,16 @@
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
 
-                if (!$('#is_generate_password').prop('checked')) {
-                    $('#is_generate_password').val("false");
-                }
+                // if (!$('#is_generate_password').prop('checked')) {
+                //     $('#is_generate_password').val("false");
+                // }
 
-                if (!$('#is_notify_to_email').prop('checked')) {
-                    $('#is_notify_to_email').val("false");
-                }
+                // if (!$('#is_notify_to_email').prop('checked')) {
+                //     $('#is_notify_to_email').val("false");
+                // }
 
                 document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true);
+                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
@@ -530,6 +534,10 @@
             //FILTERING
             $(document).on('click', '#reset-filter', function(e){
                 e.preventDefault();
+                officeSelected = null;
+                nameSelected = null;
+                departmentSelected = null;
+                statuSelected = null;
                 listUser();
                 listDepartment();
                 listOffice();
@@ -538,10 +546,17 @@
 
             $(document).on('click', '#apply-filter', function(e){
                 if(($('#name_filter').val() != '') || ($('#department_filter').val() != '') || ($('#office_filter').val() != '') || ($('#status_filter').val() != '')){
+
+                    officeSelected = office_filter.val();
+                    nameSelected = name_user.val();
+                    departmentSelected = department_filter.val();
+                    statuSelected = status_filter.val();
+
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 }
                 else{
+
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 }
@@ -681,10 +696,17 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['status_user']['value2'] == null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                                } else {
+                                if (data['status_user']['value2'] == null && data['status_user']['icon'] != null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                } 
+                                else if(data['status_user']['value2'] == null && data['status_user']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>';
+                                }
+                                else if(data['status_user']['value2'] != null && data['status_user']['icon'] != null){
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                }
+                                else if(data['status_user']['value2'] != null && data['status_user']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '">' + data['status_user']['value1'] + '</span>';
                                 }
                             }
                         },
@@ -730,10 +752,10 @@
 
                         },
                         {
-                            text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
+                            text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
                             className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
                             action: function(e, dt, node, config) {
-                                listExcel();
+                                window.location.href = "{{ route('export.user.data') }}";
                             }
                         },
                         {
@@ -973,7 +995,13 @@
                         });
 
                         status_filter.data('choices', newChoicesInstance2);
-                        // status_filter.data('choices').setChoiceByValue('');
+                        
+                        if(statuSelected){
+                            const choicesInstance = status_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(statuSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1024,7 +1052,13 @@
                         });
 
                         department_filter.data('choices', newChoicesInstance2);
-                        // department_filter.data('choices').setChoiceByValue('');
+                        
+                        if(departmentSelected){
+                            const choicesInstance = department_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(departmentSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1109,7 +1143,13 @@
                         });
 
                         office_filter.data('choices', newChoicesInstance2);
-                        // office_filter.data('choices').setChoiceByValue('');
+                        
+                        if(officeSelected){
+                            const choicesInstance = office_filter.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(officeSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1223,7 +1263,13 @@
                         });
 
                         name_user.data('choices', newChoicesInstance);
-                        // name_user.data('choices').setChoiceByValue('');
+
+                        if(nameSelected){
+                            const choicesInstance = name_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(nameSelected.toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');

@@ -16,7 +16,7 @@ class RoleController extends Controller
 {
     public function index()
     {
-        return view('dashboard.role.index');
+        return view('dashboard.configuration.role.index');
     }
 
     public function listData(){
