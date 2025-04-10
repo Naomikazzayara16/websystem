@@ -73,7 +73,7 @@ RUN chmod 777 /var/www/html/storage && \
     chmod -R 777 /var/www/html/public && \
     chown -R www-data:www-data /var/www/html && \
     # Ensure nginx can access these directories
-    chgrp -R nginx /var/www/html/storage /var/www/html/public
+    chgrp -R www-data:www-data /var/www/html/storage /var/www/html/public
 
 # Generate application key
 RUN php artisan key:generate
