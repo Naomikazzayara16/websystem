@@ -23,7 +23,7 @@ RUN apk update && apk add --no-cache \
     libjpeg-turbo-dev \
     libpng-dev \
     zlib-dev \
-    shadow # Added shadow package for usermod command
+    shadow
 
 # Create necessary directories for supervisor
 RUN mkdir -p /var/log/supervisor && \
@@ -63,17 +63,15 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 # Create storage directory symlink
 RUN php artisan storage:link
 
-# Fix permissions for nginx and www-data
-RUN adduser -u 82 -D -S -G www-data nginx \
-    && chown -R www-data:www-data /var/www/html \
-    && chmod -R 775 /var/www/html/storage \
-    && chmod -R 775 /var/www/html/bootstrap/cache \
-    && chmod -R 775 /var/www/html/public \
-    && find /var/www/html/storage -type d -exec chmod 775 {} \; \
-    && find /var/www/html/storage -type f -exec chmod 664 {} \;
-
-# Add nginx to www-data group to ensure both can access files
-RUN usermod -a -G www-data nginx
+# Fix permissions by adding nginx to www-data group and setting proper permissions
+RUN getent group www-data || addgroup -g 82 www-data && \
+    adduser nginx www-data && \
+    chown -R www-data:www-data /var/www/html && \
+    chmod -R 775 /var/www/html/storage && \
+    chmod -R 775 /var/www/html/bootstrap/cache && \
+    chmod -R 775 /var/www/html/public && \
+    find /var/www/html/storage -type d -exec chmod 775 {} \; && \
+    find /var/www/html/storage -type f -exec chmod 664 {} \;
 
 # Generate application key
 RUN php artisan key:generate
