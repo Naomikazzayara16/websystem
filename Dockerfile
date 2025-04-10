@@ -66,10 +66,6 @@ RUN php artisan storage:link
 # Set proper permissions
 RUN mkdir -p /var/www/html/storage/app/public/files/employee/images && \
     chmod 777 /var/www/html/storage && \
-    chmod -R 777 /var/www/html/storage/app && \
-    chmod -R 777 /var/www/html/storage/app/public && \
-    chmod -R 777 /var/www/html/storage/framework && \
-    chmod -R 777 /var/www/html/storage/logs && \
     chmod -R 777 /var/www/html/bootstrap/cache && \
     chmod -R 777 /var/www/html/public && \
     chown -R www-data:www-data /var/www/html && \
