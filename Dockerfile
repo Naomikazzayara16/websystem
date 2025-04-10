@@ -63,9 +63,14 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 # Create storage directory symlink
 RUN php artisan storage:link
 
-# Set proper permissions (lebih secure)
-RUN chown -R www-data:www-data /var/www/html && \
-    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+# Set proper permissions
+RUN mkdir -p /var/www/html/storage/app/public/files/employee/images && \
+    chmod 777 /var/www/html/storage && \
+    chmod -R 777 /var/www/html/bootstrap/cache && \
+    chmod -R 777 /var/www/html/public && \
+    chown -R www-data:www-data /var/www/html && \
+    # Ensure nginx can access these directories
+    chgrp -R nginx /var/www/html/storage /var/www/html/public
 
 # Generate application key
 RUN php artisan key:generate
