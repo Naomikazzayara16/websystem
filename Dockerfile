@@ -63,15 +63,18 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 # Create storage directory symlink
 RUN php artisan storage:link
 
-# Fix permissions by adding nginx to www-data group and setting proper permissions
-RUN getent group www-data || addgroup -g 82 www-data && \
-    adduser nginx www-data && \
+# Set proper permissions
+RUN mkdir -p /var/www/html/storage/app/public/files/employee/images && \
+    chmod 777 /var/www/html/storage && \
+    chmod -R 777 /var/www/html/storage/app && \
+    chmod -R 777 /var/www/html/storage/app/public && \
+    chmod -R 777 /var/www/html/storage/framework && \
+    chmod -R 777 /var/www/html/storage/logs && \
+    chmod -R 777 /var/www/html/bootstrap/cache && \
+    chmod -R 777 /var/www/html/public && \
     chown -R www-data:www-data /var/www/html && \
-    chmod -R 775 /var/www/html/storage && \
-    chmod -R 775 /var/www/html/bootstrap/cache && \
-    chmod -R 775 /var/www/html/public && \
-    find /var/www/html/storage -type d -exec chmod 775 {} \; && \
-    find /var/www/html/storage -type f -exec chmod 664 {} \;
+    # Ensure nginx can access these directories
+    chgrp -R nginx /var/www/html/storage /var/www/html/public
 
 # Generate application key
 RUN php artisan key:generate
