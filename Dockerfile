@@ -22,7 +22,8 @@ RUN apk update && apk add --no-cache \
     freetype-dev \
     libjpeg-turbo-dev \
     libpng-dev \
-    zlib-dev
+    zlib-dev \
+    shadow # Added shadow package for usermod command
 
 # Create necessary directories for supervisor
 RUN mkdir -p /var/log/supervisor && \
@@ -51,13 +52,6 @@ WORKDIR /var/www/html
 # Copy Laravel files
 COPY . .
 
-# Create storage directory structure
-RUN mkdir -p storage/framework/cache && \
-    mkdir -p storage/framework/sessions && \
-    mkdir -p storage/framework/views && \
-    mkdir -p storage/logs && \
-    mkdir -p bootstrap/cache
-
 # Install dependencies
 RUN composer install --optimize-autoloader --no-dev
 
@@ -66,16 +60,23 @@ COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 
-# Set permissions
-RUN chmod -R 777 storage bootstrap/cache && \
-    chmod -R 777 /var/log/supervisor
+# Create storage directory symlink
+RUN php artisan storage:link
+
+# Fix permissions for nginx and www-data
+RUN adduser -u 82 -D -S -G www-data nginx \
+    && chown -R www-data:www-data /var/www/html \
+    && chmod -R 775 /var/www/html/storage \
+    && chmod -R 775 /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/public \
+    && find /var/www/html/storage -type d -exec chmod 775 {} \; \
+    && find /var/www/html/storage -type f -exec chmod 664 {} \;
+
+# Add nginx to www-data group to ensure both can access files
+RUN usermod -a -G www-data nginx
 
 # Generate application key
 RUN php artisan key:generate
-# RUN php artisan config:clear
-# RUN php artisan cache:clear
-# RUN php artsian storage:link
-RUN composer install
 
 # Expose port 80
 EXPOSE 80
