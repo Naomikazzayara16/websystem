@@ -165,7 +165,7 @@
                             </div>
                             <div class="xl:col-span-12">
                                 <div>
-                                    <label for="head_department_guid_edit" class="inline-block mb-2 text-base font-medium">Head Department<span class="text-red-400">*</span></label>
+                                    <label for="head_department_guid_edit" class="inline-block mb-2 text-base font-medium">Head Department</label>
                                     <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_department_guid_edit" id="head_department_guid_edit">
                                     </select>
                                 </div>
