@@ -10,7 +10,7 @@ class MainDepartmentImport implements WithMultipleSheets
     public function sheets(): array
     {
         return [
-            'Department Data' => new DepartmentImport(),
+            'Example' => new DepartmentImport(),
         ];
     }
 }

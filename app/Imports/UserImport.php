@@ -30,6 +30,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
     {
         $role = Role::where('name', $row['role'])->first();
         $division_guid = null;
+        $newCode = null;
 
         //START DEPARTMENT
         $department = Department::where('department_name', $row['department'])->first();
@@ -41,6 +42,9 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             if($lastCodeDepartment){
                 $lastNumber = intval(substr($lastCodeDepartment, strlen("DEP-")));
                 $newCode = "DEP-" . $lastNumber + 1;
+            }
+            else{
+                $newCode = "DEP-1";
             }
 
             $department = Department::create([
@@ -60,6 +64,9 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             if($lastCodeDivision){
                 $lastNumber = intval(substr($lastCodeDivision, strlen("DIV-")));
                 $newCode = "DIV-" . $lastNumber + 1;
+            }
+            else{
+                $newCode = "DIV-1";
             }
             
             $division = Division::create([
@@ -184,7 +191,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             $birthDate = Date::excelToDateTimeObject($birthDate)->format('Y-m-d');
         }
 
-        return new User([
+        $data = new User([
             'name' => $row['name'],
             'role_guid' => $role->guid,
             'department_guid' => $department->guid,
@@ -205,6 +212,10 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             'account_number' => $row['account_number_bank'],
             'address' => $row['address'],
         ]);
+
+        $data->assignRole($role->name);
+
+        return $data;
     }
 
     public function rules(): array

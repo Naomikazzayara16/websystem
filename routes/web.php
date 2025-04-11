@@ -6,6 +6,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
@@ -317,6 +318,11 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/export-leads', [ExportController::class, 'exportLeads'])->name('export.leads.data')->middleware('permission:marketing-leads,is_read');
     Route::get('/export-project', [ExportController::class, 'exportProject'])->name('export.project.data')->middleware('permission:project-project-list,is_read');
     Route::get('/export-attendance', [ExportController::class, 'exportAttendance'])->name('export.attendance.data')->middleware('permission:attendance,is_read');
+
+     /*****************************
+     ** MAINTENANCE ROUTES **
+     *****************************/
+    Route::get('/page-maintenance', [ExceptionController::class, 'notFound'])->name('not.found');
 });
 
 require __DIR__ . '/auth.php';

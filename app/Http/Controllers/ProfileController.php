@@ -62,7 +62,7 @@ class ProfileController extends Controller
         $user->save();
 
         // Redirect with success message
-        return redirect()->route('profile.edit.view', ['section' => 'change-password'])->with('success', 'Password updated successfully!');
+        return redirect()->route('profile.change-password.view')->with('success', 'Password updated successfully!');
     }
 
     public function changeProfilePictureData(ChangeProfilePictureRequest $request): RedirectResponse
