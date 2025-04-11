@@ -693,17 +693,17 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['project_status']['value2'] == null && data['project_status']['icon'] != null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                if (data['project_status']['value3'] == null && data['project_status']['icon'] != null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
                                 } 
-                                else if(data['project_status']['value2'] == null && data['project_status']['icon'] == null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['project_status']['value1'] + '</span>';
+                                else if(data['project_status']['value3'] == null && data['project_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['project_status']['value1'] + '</span>';
                                 }
-                                else if(data['project_status']['value2'] != null && data['project_status']['icon'] != null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + data['project_status']['value3'] + '"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
+                                else if(data['project_status']['value3'] != null && data['project_status']['icon'] != null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '"><i data-lucide="' + data['project_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>';
                                 }
-                                else if(data['project_status']['value2'] != null && data['project_status']['icon'] == null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value2'] + '; color:' + data['project_status']['value3'] + '">' + data['project_status']['value1'] + '</span>';
+                                else if(data['project_status']['value3'] != null && data['project_status']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '">' + data['project_status']['value1'] + '</span>';
                                 }
                             }
                         },

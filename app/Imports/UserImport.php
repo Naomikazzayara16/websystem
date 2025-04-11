@@ -184,7 +184,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             $birthDate = Date::excelToDateTimeObject($birthDate)->format('Y-m-d');
         }
 
-        return new User([
+        $data = new User([
             'name' => $row['name'],
             'role_guid' => $role->guid,
             'department_guid' => $department->guid,
@@ -205,6 +205,10 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             'account_number' => $row['account_number_bank'],
             'address' => $row['address'],
         ]);
+
+        $data->assignRole($role->name);
+
+        return $data;
     }
 
     public function rules(): array

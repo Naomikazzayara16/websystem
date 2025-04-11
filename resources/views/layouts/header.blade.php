@@ -208,22 +208,48 @@
                         <button type="button"
                             class="inline-block p-0 transition-all duration-200 ease-linear bg-topbar rounded-full text-topbar-item dropdown-toggle btn hover:bg-topbar-item-bg-hover hover:text-topbar-item-hover group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:hover:bg-topbar-item-bg-hover-dark group-data-[topbar=dark]:hover:text-topbar-item-hover-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:hover:bg-topbar-item-bg-hover-brand group-data-[topbar=brand]:hover:text-topbar-item-hover-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:hover:bg-zink-600 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:hover:text-zink-50 group-data-[topbar=dark]:dark:text-zink-200"
                             id="dropdownMenuButton" data-bs-toggle="dropdown">
-                            <div class="bg-slate-100 rounded-full">
-                                <img src="
-                                @if (!empty(auth()->user()->url_photo)) {{ auth()->user()->url_photo }}
-                                @else {{ asset('./assets/images/avatar-6.png') }} @endif"
-                                    alt="" class="w-[37.5px] h-[37.5px] rounded-full object-cover object-center">
-                            </div>
+                            @if(!empty(auth()->user()->url_photo))
+                                <div class="bg-slate-100 rounded-full">
+                                    <img src="{{ auth()->user()->url_photo }}" alt="" class="w-[37.5px] h-[37.5px] rounded-full object-cover object-center">
+                                </div>
+                            @else
+                                @php
+                                    $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                @endphp
+                                @if(auth()->user()->gender == 'Laki-Laki')
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">
+                                        {{ $inisial }}
+                                    </div>
+                                @else
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">
+                                        {{ $inisial }}
+                                    </div>
+                                @endif
+                            @endif
                         </button>
                         <div class="absolute z-50 hidden p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[14rem] dark:bg-zink-600"
                             aria-labelledby="dropdownMenuButton">
                             <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
-                                    <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
-                                        <img src="@if (!empty(auth()->user()->url_photo)) {{ auth()->user()->url_photo }}
-                                @else {{ asset('./assets/images/avatar-6.png') }} @endif"
-                                            alt="" class="w-12 h-12 object-cover border-0 rounded-full img-thumbnail object-center">
-                                    </div>
+                                    @if(!empty(auth()->user()->url_photo))
+                                        <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
+                                            <img src="{{ auth()->user()->url_photo }}" alt="" class="w-12 h-12 object-cover border-0 rounded-full img-thumbnail object-cente">
+                                        </div>
+                                    @else
+                                        @php
+                                            $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                        @endphp
+                                        @if(auth()->user()->gender == 'Laki-Laki')
+                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">
+                                                {{ $inisial }}
+                                            </div>
+                                        @else
+                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">
+                                                {{ $inisial }}
+                                            </div>
+                                        @endif
+                                    @endif
+                                   
                                 </div>
                                 <div>
                                     <h6 class="mb-1 text-15">{{ auth()->user()->name ?? 'Guest' }}</h6>
