@@ -30,6 +30,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
     {
         $role = Role::where('name', $row['role'])->first();
         $division_guid = null;
+        $newCode = null;
 
         //START DEPARTMENT
         $department = Department::where('department_name', $row['department'])->first();
@@ -41,6 +42,9 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             if($lastCodeDepartment){
                 $lastNumber = intval(substr($lastCodeDepartment, strlen("DEP-")));
                 $newCode = "DEP-" . $lastNumber + 1;
+            }
+            else{
+                $newCode = "DEP-1";
             }
 
             $department = Department::create([
@@ -60,6 +64,9 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             if($lastCodeDivision){
                 $lastNumber = intval(substr($lastCodeDivision, strlen("DIV-")));
                 $newCode = "DIV-" . $lastNumber + 1;
+            }
+            else{
+                $newCode = "DIV-1";
             }
             
             $division = Division::create([
