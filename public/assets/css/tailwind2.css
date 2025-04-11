@@ -28415,6 +28415,11 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     --tw-ring-color: rgb(191 219 254 / var(--tw-ring-opacity))
 }
 
+.ring-pink-200 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(251 207 232 / var(--tw-ring-opacity))
+}
+
 .ring-slate-200 {
     --tw-ring-opacity: 1;
     --tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity))

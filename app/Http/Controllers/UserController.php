@@ -108,7 +108,7 @@ class UserController extends Controller
 
             $path = 'files/employee/images/';
             $source_name = $fileData->hashName();
-            $save_name = $request->input('name') . '.' . $fileData->extension();
+            $save_name = $data->guid . '.' . $fileData->extension();
             $url = asset('storage/' . $path . $save_name);
 
             File::create([
@@ -236,7 +236,7 @@ class UserController extends Controller
 
             $path = 'files/employee/images/';
             $source_name = $fileData->hashName();
-            $save_name = $request->input('name') . '.' . $fileData->extension();
+            $save_name = $data->guid . '.' . $fileData->extension();
             $url = asset('storage/' . $path . $save_name);
 
             $file = File::where('references_guid', $request->input('guid'))->where('type', 'employee-image')->first();
