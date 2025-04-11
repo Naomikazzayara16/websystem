@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Dashboard')
+    @section('title', 'Change Password')
 
     @push('page-css')
     <style>
@@ -64,6 +64,54 @@
     <!-- Content End -->
 
     @push('page-js')
-    <script></script>
+        <script>
+            // Toggle visibility for old password
+            lucide.createIcon();
+            $('#toggleOldPassword').click(function() {
+                var passwordInput = $('#oldpasswordInput');
+                var icon = $(this).find('i');
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                }
+            });
+
+            // Toggle visibility for new password
+            $('#toggleNewPassword').click(function() {
+                var passwordInput = $('#newpasswordInput');
+                var icon = $(this).find('i');
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                }
+            });
+
+            // Toggle visibility for confirm password
+            $('#toggleConfirmPassword').click(function() {
+                var passwordInput = $('#confirmPasswordInput');
+                var icon = $(this).find('i');
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                }
+            });
+
+            // When the file is selected for update profile picture, submit the form
+            $('#profile-img-file-input').change(function() {
+                if (this.files && this.files[0]) {
+                    // If a file is selected, submit the form
+                    $('#formUpdateProfilePicture').submit();
+                }
+            });
+        </script>
     @endpush
 </x-app-layout>
