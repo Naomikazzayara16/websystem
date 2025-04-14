@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Models\Permission;
+use App\Models\Role;
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +22,16 @@ class UserSessionMiddleware
     {
         $user = Auth::user()->refresh();
         $role = $user->roles->first();
+
+        if($role == null){
+            //ASSIGN ROLE
+            $data = User::where('guid', $user->guid)->first();
+            $roleUser = Role::where('guid', $user->role_guid)->first();
+            $data->assignRole($roleUser->name);
+            
+            $user = Auth::user()->refresh();
+            $role = $user->roles->first();
+        }
 
         // Set user data in session
         session()->put([

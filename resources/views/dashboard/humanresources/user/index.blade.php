@@ -46,8 +46,8 @@
                             <th style="width: 50px;">NO</th>
                             <th style="width: 30%;">NAME</th>
                             <th style="width: 20%;">DEPARTMENT</th>
-                            <th style="width: 15%;">EMAIL</th>
-                            <th style="width: 15%;">OFFICE</th>
+                            <th style="width: 15%;">CONTACT</th>
+                            <th style="width: 15%;">ROLE TYPE</th>
                             <th>STATUS</th>
                             <th style="width: 15px;">ACTION</th>
                         </tr>
@@ -160,9 +160,9 @@
                         <div class="xl:col-span-6">
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400">*</span></label>
                             <div class="flex items-center">
-                                <div class="relative inline-block w-10 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
-                                    <input type="checkbox" name="status" id="status" class="absolute block size-5 transition duration-300 ease-linear border-2 border-slate-200 dark:border-zink-500 rounded-full appearance-none cursor-pointer bg-white/80 dark:bg-zink-600 peer/published checked:bg-white dark:checked:bg-white ltr:checked:right-0 rtl:checked:left-0 checked:bg-none checked:border-green-500 dark:checked:border-green-500 arrow-none after:absolute after:text-slate-500 dark:after:text-zink-200 after:content-['\eb99'] after:text-xs after:inset-0 after:flex after:items-center after:justify-center after:font-remix after:leading-none checked:after:text-green-500 dark:checked:after:text-green-500 checked:after:content-['\eb7b']" checked>
-                                    <label for="customIconSwitch" class="block h-5 overflow-hidden duration-300 ease-linear border rounded-full cursor-pointer cursor-pointertransition border-slate-200 dark:border-zink-500 bg-slate-200 dark:bg-zink-600 peer-checked/published:bg-green-500 peer-checked/published:border-green-500"></label>
+                                <div class="relative inline-block w-12 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
+                                    <input type="checkbox" name="status" id="status" class="absolute block w-6 h-6 transition duration-300 ease-linear border-2 rounded-full appearance-none cursor-pointer border-slate-200 dark:border-zink-500 bg-white/80 dark:bg-zink-400 peer/published checked:bg-white dark:checked:bg-white ltr:checked:right-0 rtl:checked:left-0 checked:bg-none checked:border-green-500 dark:checked:border-green-500 arrow-none" checked>
+                                    <label for="customIconSwitch" class="block h-6 overflow-hidden transition duration-300 ease-linear border rounded-full cursor-pointer border-slate-200 dark:border-zink-500 bg-slate-200 dark:bg-zink-600 peer-checked/published:bg-green-500 peer-checked/published:border-green-500"></label>
                                 </div>
                             </div>
                         </div>
@@ -259,41 +259,6 @@
         </div>
     </div>
     <!-- Modal Filter End -->
-    <!-- MODAL IMPORT -->
-    <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-[1050] -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Import Data User</h5>
-                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <div class="mb-4">
-                    <a href="https://drive.google.com/uc?id=1d6HBfARqJ_E-ewpGWtOfQSP2QHcwanGX&export=downloads" class="text-green-500 hover:underline">
-                        Download Template
-                    </a>
-                </div>
-                <form id="formImport" action="{{ route('import.user.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-5">
-                        <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                    </div>
-                    <div class="flex justify-end gap-2 mt-4">
-                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
-                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                            <div id="loadingImport" class="hidden">
-                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </div>
-                            Import
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <!-- MODAL IMPORT -->
     <!-- Content End -->
 
     @push('page-js')
@@ -642,11 +607,23 @@
                                 html += '<div class="flex items-center gap-4">'
 
                                 if (data['url_photo'] != null) {
-                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
-                                     html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     if(data['gender'] == 'Laki-Laki'){
+                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                        html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     }
+                                     else{
+                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                        html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     }
                                 } else {
                                     let inisial = data['name'].substring(0, 2).toUpperCase();
-                                    html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                    
+                                    if(data['gender'] == 'Laki-Laki'){
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                    }
+                                    else{
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">' + inisial + '</div>'
+                                    }
                                 }
 
                                 html += '<div class="grow">'
@@ -675,11 +652,25 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
+
+                                var phone = '-';
+                                if(data['phone_number'] != null){
+                                    if (data['phone_number'].startsWith('0')) {
+                                        phone = '+62 ' + data['phone_number'].substr(1, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9);
+                                    } else if (data['phone_number'].startsWith('8')) {
+                                        phone = '+62 ' + data['phone_number'].substr(0, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9);
+                                    } else if (data['phone_number'].startsWith('62')) {
+                                        phone = '+62 ' + data['phone_number'].substr(2, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9);
+                                    } else {
+                                        phone = data['phone_number'];
+                                    }
+                                }
+
                                 let html = '';
 
                                 html += '<div class="grow">'
                                 html += '<h6>' + data['email'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['role'] != null ? data['role']['name'] : "-") + '</p>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + phone + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -689,24 +680,31 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['office'] != null ? data['office']['office_name'] : "";
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + ( data['role'] != null ? data['role']['name'] : '-') + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['status_type'] != null ? data['status_type']['value1'] : '-') + '</p>'
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['status_user']['value2'] == null && data['status_user']['icon'] != null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                if (data['status_user']['value3'] == null && data['status_user']['icon'] != null) {
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
                                 } 
-                                else if(data['status_user']['value2'] == null && data['status_user']['icon'] == null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>';
+                                else if(data['status_user']['value3'] == null && data['status_user']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>';
                                 }
-                                else if(data['status_user']['value2'] != null && data['status_user']['icon'] != null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
+                                else if(data['status_user']['value3'] != null && data['status_user']['icon'] != null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
                                 }
-                                else if(data['status_user']['value2'] != null && data['status_user']['icon'] == null){
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value2'] + '; color:' + data['status_user']['value3'] + '">' + data['status_user']['value1'] + '</span>';
+                                else if(data['status_user']['value3'] != null && data['status_user']['icon'] == null){
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '">' + data['status_user']['value1'] + '</span>';
                                 }
                             }
                         },

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\UserStatusEnum;
 use App\Traits\Uuid;
+use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -14,7 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, Uuid, HasRoles, HasPermissions, SoftDeletes;
+    use HasFactory, Notifiable, Uuid, HasRoles, HasPermissions, SoftDeletes, CanResetPassword;
 
     /**
      * The primary key associated with the table.

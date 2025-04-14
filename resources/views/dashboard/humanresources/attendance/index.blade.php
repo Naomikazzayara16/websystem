@@ -378,11 +378,23 @@
                                 html += '<div class="flex items-center gap-4">'
 
                                 if (data['user']['url_photo'] != null) {
-                                     html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-slate-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
-                                     html += '<img src="' + data['user']['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     if(data['user']['gender'] == "Laki-Laki"){
+                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                        html += '<img src="' + data['user']['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     }
+                                     else{
+                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                        html += '<img src="' + data['user']['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                     }
                                 } else {
                                     let inisial = data['user']['name'].substring(0, 2).toUpperCase();
-                                    html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                    
+                                    if(data['user']['gender'] == "Laki-Laki"){
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
+                                    }
+                                    else{
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">' + inisial + '</div>'
+                                    }
                                 }
 
                                 html += '<div class="grow">'
