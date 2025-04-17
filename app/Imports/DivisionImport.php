@@ -52,7 +52,7 @@ class DivisionImport implements ToModel, WithHeadingRow, WithValidation
         $newCode = Department::count() + 1;
 
         if($department == null){
-            $lastCodeDepartment = Department::withTrashed()->where('code', 'like', "DEP-%")->orderBy('created_at', 'desc')->value('code');
+            $lastCodeDepartment = Department::withTrashed()->where('code', 'like', 'DEP-%')->orderByRaw("CAST(SUBSTRING(code, 5) AS UNSIGNED) DESC")->value('code');
 
             if($lastCodeDepartment){
                 $lastNumber = intval(substr($lastCodeDepartment, strlen("DEP-")));
