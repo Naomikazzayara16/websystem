@@ -37,7 +37,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
 
         if($department == null){
 
-            $lastCodeDepartment = Department::withTrashed()->where('code', 'like', "DEP-%")->orderBy('created_at', 'desc')->value('code');
+            $lastCodeDepartment = Department::withTrashed()->where('code', 'like', 'DEP-%')->orderByRaw("CAST(SUBSTRING(code, 5) AS UNSIGNED) DESC")->value('code');
 
             if($lastCodeDepartment){
                 $lastNumber = intval(substr($lastCodeDepartment, strlen("DEP-")));
@@ -55,26 +55,29 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
         //END DEPARTMENT
 
         //START DIVISION
-        $division = Division::where('division_name', $row['division'])->first();
+        if($row['division'] != null && $row['division'] != '-'){
 
-        if($row['division'] != null && $division == null){
+            $division = Division::where('division_name', $row['division'])->first();
 
-            $lastCodeDivision = Division::withTrashed()->where('code', 'like', "DIV-%")->orderBy('created_at', 'desc')->value('code');
+            if($row['division'] != null && $division == null){
 
-            if($lastCodeDivision){
-                $lastNumber = intval(substr($lastCodeDivision, strlen("DIV-")));
-                $newCode = "DIV-" . $lastNumber + 1;
+                $lastCodeDivision = Division::withTrashed() ->where('code', 'like', 'DIV-%')->orderByRaw("CAST(SUBSTRING(code, 5) AS UNSIGNED) DESC")->value('code');
+
+                if($lastCodeDivision){
+                    $lastNumber = intval(substr($lastCodeDivision, strlen("DIV-")));
+                    $newCode = "DIV-" . $lastNumber + 1;
+                }
+                else{
+                    $newCode = "DIV-1";
+                }
+                
+                $division = Division::create([
+                                'code' => $newCode,
+                                'division_name' => $row['division'],
+                                'department_guid' => $department->guid
+                            ]);
+                $division_guid = $division->guid;
             }
-            else{
-                $newCode = "DIV-1";
-            }
-            
-            $division = Division::create([
-                            'code' => $newCode,
-                            'division_name' => $row['division'],
-                            'department_guid' => $department->guid
-                           ]);
-            $division_guid = $division->guid;
         }
         //END DIVISION
 

@@ -20,7 +20,7 @@ class DepartmentController extends Controller
     public function getDataTable()
      {
         $department = Department::with('user', 'user.position')
-                    ->orderBy('created_at', 'desc');
+                    ->orderByRaw('CAST(SUBSTRING(code, 5) AS UNSIGNED)');
 
          $data = new DataTables;
  

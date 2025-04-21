@@ -47,24 +47,19 @@
                             <div class="lg:col-span-2 2xl:col-span-1">
                                 <div
                                     class="relative inline-block rounded-full shadow-md size-20 bg-slate-100 profile-user xl:size-28">
-                                    <img src="@if (!empty($user->photo_url)) {{ $user->photo_url }}
-                                @else assets/images/avatar-6.png @endif"
-                                        alt=""
-                                        class="object-cover object-center w-full h-full border-0 rounded-full img-thumbnail user-profile-image">
-                                    <div
-                                        class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                        <form method="post" action="{{ route('profile.profile-picture.data') }}"
-                                            enctype="multipart/form-data" id="formUpdateProfilePicture">
-                                            @csrf
-                                            <input id="profile-img-file-input" type="file"
-                                                class="hidden profile-img-file-input" name="file">
-                                        </form>
-                                        <label for="profile-img-file-input"
-                                            class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
-                                            <i data-lucide="image-plus"
-                                                class="size-4 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-500"></i>
-                                        </label>
-                                    </div>
+                                    @if(!empty(auth()->user()->url_photo))
+                                            <img src="{{ auth()->user()->url_photo }}"  alt=""
+                                            class="object-cover object-center w-full h-full border-0 rounded-full img-thumbnail user-profile-image">
+                                    @else
+                                        @php
+                                            $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                        @endphp
+                                        @if(auth()->user()->gender == 'Laki-Laki')
+                                            <div class="div-inisial flex items-center justify-center text-xl rounded-full size-20 xl:size-28 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">{{ $inisial }}</div>
+                                        @else
+                                            <div class="div-inisial flex items-center justify-center text-xl rounded-full size-20 xl:size-28 bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">{{ $inisial }}</div>
+                                        @endif
+                                    @endif
                                 </div>
                             </div><!--end col-->
                             <div class="lg:col-span-10 2xl:col-span-9">

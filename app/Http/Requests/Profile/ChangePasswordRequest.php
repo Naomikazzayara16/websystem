@@ -60,7 +60,7 @@ class ChangePasswordRequest extends FormRequest
         $exception = new ValidationException($validator);
 
         // Customize the redirect route here
-        $exception->redirectTo = route('profile.edit.view', ['section' => 'change-password']); // Set your custom route here
+        $exception->redirectTo = route('profile.change-password.view'); // Set your custom route here
 
         throw $exception; // Throw the exception after redirect customization
     }

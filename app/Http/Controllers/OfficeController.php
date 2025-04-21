@@ -59,7 +59,7 @@ class OfficeController extends Controller
     
                 $path = 'files/office/';
                 $source_name = $fileData->hashName();
-                $save_name = 'office' . '-' . $request->input('office_name') . '.' . $fileData->extension();
+                $save_name = $data->guid . '.' . $fileData->extension();
                 $url = asset('storage/' . $path . $save_name);
     
                 File::create([
@@ -115,7 +115,7 @@ class OfficeController extends Controller
 
             $path = 'files/office/';
             $source_name = $fileData->hashName();
-            $save_name = 'office' . '-' . $request->input('office_name_edit') . '.' . $fileData->extension();
+            $save_name = $data->guid . '.' . $fileData->extension();
             $url = asset('storage/' . $path . $save_name);
 
             $file = File::where('references_guid', $request->input('guid_edit'))->first();
@@ -139,7 +139,7 @@ class OfficeController extends Controller
     
                 $path = 'files/office/';
                 $source_name = $fileData->hashName();
-                $save_name = 'office' . '-' . $request->input('office_name') . '.' . $fileData->extension();
+                $save_name = $data->guid . '.' . $fileData->extension();
                 $url = asset('storage/' . $path . $save_name);
     
                 File::create([

@@ -16,7 +16,7 @@ class DepartmentSeeder extends Seeder
         Department::create([
             'guid' => '87ef5817-e5a0-46a8-b862-a9d8ed7f185e',
             'code' => 'DEP-1',
-            'department_name' => 'Finance',
+            'department_name' => 'Finance Accounting & Tax',
         ]);
 
         Department::create([
@@ -53,6 +53,36 @@ class DepartmentSeeder extends Seeder
             'guid' => '25709cce-53e5-4f13-b27c-883444f06889',
             'code' => 'DEP-7',
             'department_name' => 'Intenship',
+        ]);
+
+        Department::create([
+            'guid' => '9088f7f7-c477-43b8-9558-765751dfc004',
+            'code' => 'DEP-8',
+            'department_name' => 'Security And Networking',
+        ]);
+
+        Department::create([
+            'guid' => '50dbdcb7-9961-49f5-8e94-f81eac3f3bd2',
+            'code' => 'DEP-9',
+            'department_name' => 'Marketing and Creative',
+        ]);
+
+        Department::create([
+            'guid' => 'b62f38e4-9b8b-4100-b1b8-91f2789f6717',
+            'code' => 'DEP-10',
+            'department_name' => 'Human Resource',
+        ]);
+
+        Department::create([
+            'guid' => '3347a1a6-6c8a-4d9d-bf7f-c1f7ea619d6a',
+            'code' => 'DEP-11',
+            'department_name' => 'Board Of Director',
+        ]);
+
+        Department::create([
+            'guid' => 'd62782e9-f0c5-4e78-b5e2-f50fbda6c36e',
+            'code' => 'DEP-12',
+            'department_name' => 'Corporate & Commercial',
         ]);
     }
 }

@@ -110,5 +110,33 @@ class DivisionSeeder extends Seeder
             'department_guid' => 'a05f24b5-3f82-4f23-b500-bff7b684e4da',
             'division_name' => 'Frontend',
         ]);
+
+        Division::create([
+            'guid' => 'e90918a0-0fb1-46ba-bc75-10db849ae079',
+            'code' => 'DIV-15',
+            'department_guid' => 'b0cc7d8e-e7d8-48ff-aff7-654e268638cd',
+            'division_name' => 'UI/UX',
+        ]);
+
+        Division::create([
+            'guid' => '190a88e9-e17e-4c77-bbaa-17508ac7cb79',
+            'code' => 'DIV-16',
+            'department_guid' => 'b0cc7d8e-e7d8-48ff-aff7-654e268638cd',
+            'division_name' => 'Operation Technology',
+        ]);
+
+        Division::create([
+            'guid' => '281bd130-3950-4b60-a6bb-218e934fb997',
+            'code' => 'DIV-17',
+            'department_guid' => 'b0cc7d8e-e7d8-48ff-aff7-654e268638cd',
+            'division_name' => 'DevOps',
+        ]);
+
+        Division::create([
+            'guid' => '9dc04225-b558-472d-86dc-fb4f6614c317',
+            'code' => 'DIV-18',
+            'department_guid' => 'b0cc7d8e-e7d8-48ff-aff7-654e268638cd',
+            'division_name' => 'IT Support',
+        ]);
     }
 }

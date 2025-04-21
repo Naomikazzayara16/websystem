@@ -296,9 +296,16 @@
                         }
                         else{
                             let inisial = response.data.name.substring(0, 2).toUpperCase();
-                            $('.user-profile-image').addClass('hidden');
-                            $('.div-inisial').removeClass('hidden');
-                            $('#labelInisial').text(inisial);
+                            if(response.data.gender == "Laki-Laki"){
+                                $('.user-profile-image').addClass('hidden');
+                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950');
+                                $('#labelInisial').text(inisial);
+                            }
+                            else{
+                                $('.user-profile-image').addClass('hidden');
+                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950');
+                                $('#labelInisial').text(inisial);
+                            }
                         }
 
                         officeSelected = response.data.office_guid;
