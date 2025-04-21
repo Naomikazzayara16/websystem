@@ -19,7 +19,7 @@ class DivisionController extends Controller
 
     public function getDataTable()
      {
-         $division = Division::with(['department', 'user', 'user.position'])->orderBy('created_at', 'desc');
+         $division = Division::with(['department', 'user', 'user.position'])->orderByRaw('CAST(SUBSTRING(code, 5) AS UNSIGNED)');
  
          $data = new DataTables;
  

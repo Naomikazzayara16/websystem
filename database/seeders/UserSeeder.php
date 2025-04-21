@@ -26,7 +26,8 @@ class UserSeeder extends Seeder
             'email' => 'admindemo@wit.id',
             'password' => Hash::make('admindemo123*#'),
             'status_user_id' => 49,
-            'status_type_id' => 52
+            'status_type_id' => 52,
+            'gender' => 'Laki-Laki'
         ]);
         
         $Admin->assignRole('Admin');

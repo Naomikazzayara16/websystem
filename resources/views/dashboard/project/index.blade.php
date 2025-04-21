@@ -776,11 +776,7 @@
                         $('.table-data').wrap(wrapper);
 
                         function updateOverflow() {
-                            if (window.innerWidth >= 1024) {
-                                $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                            } else if (window.innerWidth >= 640) {
-                                $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                            }
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
                         }
 
                         updateOverflow();
