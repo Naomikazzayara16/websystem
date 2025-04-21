@@ -161,6 +161,7 @@
                     $('#birth').text(response.data.birth_date != null ? formattedDate : "-");
 
                     if (response.data.url_photo != null) {
+                        $('.profile-user').removeClass('hidden');
                         $('.user-profile-image').attr('src', response.data.url_photo);
                     } else {
                         let inisial = response.data.name.substring(0, 2).toUpperCase();
