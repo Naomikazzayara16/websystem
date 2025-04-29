@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Position\EditPositionRequest;
 use App\Http\Requests\Position\InsertPositionRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\ParameterMaster;
 use App\Models\Position;
 use Illuminate\Http\Request;
@@ -17,8 +18,10 @@ class PositionController extends Controller
         return view('dashboard.configuration.masterdata.position.index', compact('data'));
     }
 
-     public function getDataTable()
+     public function getDataTable(SearchRequest $request)
      {
+        $search = $request->input('search');
+        
          $position = Position::select(
             'code',
             'guid',
@@ -26,6 +29,10 @@ class PositionController extends Controller
             'description'
          )->orderBy('created_at', 'desc');
  
+         if ($search) {
+            $position = $position->whereRaw('LOWER(position_name) LIKE ?', ['%' . strtolower($search) . '%']);
+        }
+
          $data = new DataTables;
  
          return $data::of($position)

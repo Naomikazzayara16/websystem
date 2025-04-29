@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Department;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertDepartmentRequest extends FormRequest
 {
@@ -25,5 +27,17 @@ class InsertDepartmentRequest extends FormRequest
             'department_name' => 'required',
             'code' => 'required | unique:departments,code'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('masterdata.department.view');
+
+        throw $exception;
     }
 }

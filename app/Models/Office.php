@@ -31,6 +31,7 @@ class Office extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'code',
         'office_name',
         'country_id',
         'province_id',

@@ -23,6 +23,10 @@
             width: 100%;
         }
 
+        .choices {
+            margin-bottom: 0.25rem !important;
+        }
+
         @media (min-width: 768px) {
             #drawer-edit-division {
                 width: 30%;
@@ -105,11 +109,10 @@
                     <thead>
                         <tr>
                             <th style="width: 50px;">NO</th>
-                            <th style="width: 15px;">CODE</th>
-                            <th style="width: 25px;">NAME</th>
+                            <th style="width: 26%;">NAME</th>
                             <th style="width: 25%;">DEPARTMENT NAME</th>
                             <th style="width: 25%;">HEAD DIVISION</th>
-                            <th style="width: 25%;">DESCRIPTION</th>
+                            <th style="width: 35%;">DESCRIPTION</th>
                             <th style="width: 15px;">ACTION</th>
                         </tr>
                     </thead>
@@ -137,29 +140,38 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mt-1 mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="division_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                 <input id="guid_division" type="hidden" name="guid_division" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <input value="{{ old('division_name_edit') }}" id="division_name_edit" type="text" name="division_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('division_name_edit') }}" id="division_name_edit" type="text" name="division_name_edit" class="form-input mt-1 mb-1 {{ $errors->has('division_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('division_name_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="department_guid_edit" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid_edit" id="department_guid_edit">
                                 </select>
+                                @error('department_guid_edit')
+                                <span class="text-sm text-red-400 mt-1">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
-                                <label for="head_division_guid_edit" class="inline-block mb-2 text-base font-medium">Head Division<span class="text-red-400">*</span></label>
+                                <label for="head_division_guid_edit" class="inline-block mb-2 text-base font-medium">Head Division</label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid_edit" id="head_division_guid_edit">
                                 </select>
                             </div>
@@ -200,26 +212,35 @@
                 <form id="formAdd3" action="{{ route('masterdata.division.add.data') }}" method="POST">
                     @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mt-1 mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="division_name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('division_name') }}" id="division_name" type="text" name="division_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('division_name') }}" id="division_name" type="text" name="division_name" class="form-input mt-1 mb-1 {{ $errors->has('division_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('division_name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department <span class="text-red-400">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
                                 </select>
+                                @error('department_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-6">
                             <div>
                                 <label for="head_division_guid" class="inline-block mb-2 text-base font-medium">Head Division</label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_division_guid" id="head_division_guid">
@@ -253,41 +274,30 @@
     </div>
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Detail</h5>
+                <h5 class="text-16">View Data</h5>
                 <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                    <tbody>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Code</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="code_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Division Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="division_name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Department Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="department_name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Head Division</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="head_division_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Description</th>
-                            <td colspan="2" class="py-2 ps-4 text-right text-slate-500 dark:text-zink-200 align-top">
-                                <label id="description_view"></label>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="text-slate-400 dark:text-slate-200">Code</p>
+                <h6 id="code_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Division</p>
+                <h6 id="division_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Department</p>
+                <h6 id="department_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Head Division</p>
+                <h6 id="head_division_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
+                <h6 id="description_view"></h6>
             </div>
         </div>
     </div>
+    <!-- MODAL VIEW -->
     <!-- CONTENT END -->
     @push('page-js')
     <script src="{{ asset('./assets/libs/jquery/jquery.js') }}"></script>
@@ -297,6 +307,8 @@
     <script>
         $(document).ready(function() {
             var access = <?php echo json_encode(session('permission_access')); ?>;
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
             var elementHeadDivision = document.getElementById('head_division_guid');
             var elementDepartment = document.getElementById('department_guid');
             var elementDepartmentEdit = document.getElementById('department_guid_edit');
@@ -311,6 +323,9 @@
             let isOpen = false;
 
             initialDataTable(false);
+
+            failedInsert();
+            failedEdit();
 
             $("#division_tables").on('click', '.view-btn', function(e) {
                 e.preventDefault();
@@ -546,13 +561,21 @@
                 $('#division_tables').DataTable({
                     destroy: true,
                     processing: true,
-                    serverside: true,
+                    serverSide: true,
                     paging: true,
                     length: false,
                     order: [],
                     ajax: {
                         "url": "{{ route('masterdata.division.get.data') }}",
-                        "type": "GET"
+                        "type": "GET",
+                        "data": function(d) {
+                            return {
+                                search: d.search.value,
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length
+                            };
+                        }
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -561,12 +584,18 @@
                             className: 'text-center'
                         },
                         {
-                            data: 'code',
+                            data: null,
                             orderable: false,
-                        },
-                        {
-                            data: 'division_name',
-                            orderable: false,
+                            render: function(data, type, row) {
+                                let html = '';
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + data['division_name'] + '</h6>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
+                                html += '</div>'
+
+                                return html;
+                            }
                         },
                         {
                             data: null,
@@ -581,17 +610,16 @@
                             orderable: false,
                             render: function(data, type, row) {
 
-                                if(data['user'] != null){
+                                if (data['user'] != null) {
                                     let html = '';
 
                                     html += '<div class="grow">'
-                                    html += '<h6>' + (data['user'] != null ? data['user']['name']  : "-") + '</h6>'
+                                    html += '<p>' + (data['user'] != null ? data['user']['name'] : "-") + '</p>'
                                     html += '<p class="text-slate-500 dark:text-zink-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
                                     html += '</div>'
 
                                     return html;
-                                }
-                                else{
+                                } else {
                                     return '-';
                                 }
 
@@ -655,7 +683,7 @@
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                 <div class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -813,6 +841,13 @@
                                 placeholderValue: "Select Head Division"
                             });
                             headDivision.data('choices', newChoicesInstance);
+
+                            if (failedData['head_division_guid']) {
+                                const choicesInstance = headDivision.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['head_division_guid'].toString());
+                                }
+                            }
                         } else if (tipe == "edit") {
                             // Inisialisasi ulang Choices
 
@@ -873,6 +908,13 @@
                                 removeItemButton: true
                             });
                             department.data('choices', newChoicesInstance);
+
+                            if (failedData['department_guid']) {
+                                const choicesInstance = department.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['department_guid'].toString());
+                                }
+                            }
                         } else if (tipe == "edit") {
                             const $element = $(elementDepartmentEdit);
                             const choicesInstance = $element.data('choices');
@@ -901,6 +943,32 @@
                 });
             }
 
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#code').val(failedData['code']);
+                    $('#division_name').val(failedData['division_name']);
+                    openDrawerAdd();
+                    $('#description').val(failedData['description']);
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#code_edit').val(failedDataEdit['code_edit']);
+                    $('#guid_division').val(failedDataEdit['guid_division']);
+                    $('#division_name_edit').val(failedDataEdit['division_name_edit']);
+                    headDivisionSelected = failedDataEdit['head_division_guid_edit'];
+                    departmentSelected = failedDataEdit['department_guid_edit']
+                    listDepartment("edit");
+                    listUser("edit");
+                    $('#description_edit').val(failedDataEdit['description_edit']);
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawer-edit-division', true, 0);
+                }
+            }
         });
     </script>
     @endpush

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Position;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertPositionRequest extends FormRequest
 {
@@ -24,5 +26,17 @@ class InsertPositionRequest extends FormRequest
         return [
             'position_name' => 'string|required',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('masterdata.position.view');
+
+        throw $exception;
     }
 }
