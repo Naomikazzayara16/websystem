@@ -23,7 +23,13 @@ class ParameterMasterController extends Controller
 
     public function getDataTableV2(SearchRequest $request)
      {
-         $parameter = ParameterDetail::where('parameter_master_id', $request->input('id'))->orderBy('order_number', 'asc');
+        $search = $request->input('search');
+
+        $parameter = ParameterDetail::where('parameter_master_id', $request->input('id'))->orderBy('order_number', 'asc');
+
+        if ($search) {
+            $parameter = $parameter->whereRaw('LOWER(value1) LIKE ?', ['%' . strtolower($search) . '%']);
+        }
 
          $data = new DataTables;
  
@@ -39,11 +45,11 @@ class ParameterMasterController extends Controller
          return response()->json(['data' => $parameter]);
      }
 
-     public function listDataDetail($id)
+     public function listDataDetail($id, SearchRequest $request)
      {
-         $parameter = ParameterDetail::where('parameter_master_id', $id)->orderBy('order_number', 'asc')->get();
- 
-         return response()->json(['data' => $parameter]);
+        $parameter = ParameterDetail::where('parameter_master_id', $id)->orderBy('order_number', 'asc')->get();
+
+        return response()->json(['data' => $parameter]);
      }
  
      public function create(InsertParameterMasterRequest $request)

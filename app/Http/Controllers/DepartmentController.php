@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Department\EditDepartmentRequest;
 use App\Http\Requests\Department\InsertDepartmentRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Department;
 use App\Models\ParameterMaster;
 use Illuminate\Http\Request;
@@ -17,10 +18,16 @@ class DepartmentController extends Controller
         return view('dashboard.configuration.masterdata.department.index', compact('data'));
     }
 
-    public function getDataTable()
+    public function getDataTable(SearchRequest $request)
      {
+        $search = $request->input('search');
+
         $department = Department::with('user', 'user.position')
                     ->orderByRaw('CAST(SUBSTRING(code, 5) AS UNSIGNED)');
+
+        if ($search) {
+            $department = $department->whereRaw('LOWER(department_name) LIKE ?', ['%' . strtolower($search) . '%']);
+        }
 
          $data = new DataTables;
  

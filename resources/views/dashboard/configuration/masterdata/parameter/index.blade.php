@@ -19,6 +19,10 @@
             width: 100%;
         }
 
+        .choices {
+            margin-bottom: 0.25rem !important;
+        }
+
         @media (min-width: 768px) {
             #drawer-new-parameter {
                 width: 30%;
@@ -125,41 +129,59 @@
                     @csrf
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                    <div class="xl:col-span-12">
+                        <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('id') }}" type="hidden" name="id" id="id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name" disabled>
+                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input mt-1 mb-1 {{ $errors->has('parameter_master_name_new') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code" disabled>
+                                @error('parameter_master_name_new')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{   old('value1_edit') }}" id="value1_edit" type="text" name="value1_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ $data_master->value1 }}" id="value1_edit" type="text" name="value1_edit" class="form-input mt-1 mb-1 {{ $errors->has('value1_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('value1_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Icon</label>
                                 <select value="{{ old('icon_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon_edit" id="icon_edit"></select>
+                                @error('icon_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 2</label>
-                                <input value="{{ old('value2_edit') }}" id="value2_edit" type="text" name="value2_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 2">
+                                <input value="{{ old( 'value2' ) }}" id="value2_edit" type="text" name="value2_edit" class="form-input mt-1 mb-1 {{ $errors->has('value2_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 2">
+                                @error('value2_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 3</label>
-                                <input value="{{ old('value3_edit') }}" id="value3_edit" type="text" name="value3_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 3">
+                                <input value="{{ old( 'value3' ) }}" id="value3_edit" type="text" name="value3_edit" class="form-input mt-1 mb-1 {{ $errors->has('value3_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 3">
+                                @error('value3_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('order_number_edit') }}" id="order_number_edit" type="number" name="order_number_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
+                                <input value="{{ old( 'order_number_edit' ) }}" id="order_number_edit" type="number" name="order_number_edit" class="form-input mt-1 mb-1 {{ $errors->has('order_number_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
+                                @error('order_number_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
@@ -181,45 +203,7 @@
             </div>
         </div>
     </div>
-    <!-- MODAL VIEW -->
-    <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Detail</h5>
-                <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                    <tbody>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Parameter Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="parameter_detail_name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Parameter Master</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="parameter_master_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Icon</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="icon_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Value 2</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="value2_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Value 3</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="value3_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Order Number</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="order_number_view"></label></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+    
     <div id="drawer-new-parameter" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
             <h5>Add {{ $data_master->parameter_master_name }}</h5>
@@ -228,43 +212,61 @@
         <div class="h-full p-4 overflow-y-auto">
             <div class="card-body">
                 <form id="formAdd4" action="{{ route('parameter-detail.add.data') }}" method="POST">
-                @csrf
+                    @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                        <div class="xl:col-span-12">
+                    <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ $data_master->id }}" type="hidden" name="parameter_master_id" id="parameter_master_id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
-                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Parameter name" disabled>
+                                <input value="{{ $data_master->id  }}" type="hidden" name="parameter_master_id" id="parameter_master_id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
+                                <input value="{{ $data_master->parameter_master_name }}" id="parameter_master_name_new" type="text" name="parameter_master_name_new" class="form-input mt-1 mb-1 {{ $errors->has('parameter_master_name_new') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code" disabled>
+                                @error('parameter_master_name_new')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{   old('value1') }}" id="value1" type="text" name="value1" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('value1')  }}" id="value1" type="text" name="value1" class="form-input mt-1 mb-1 {{ $errors->has('value1') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('value1')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Icon</label>
                                 <select value="{{ old('icon') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="icon" id="icon"></select>
+                                @error('icon')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 2</label>
-                                <input value="{{ old('value2') }}" id="value2" type="text" name="value2" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 2">
+                                <input value="{{ old( 'value2' ) }}" id="value2" type="text" name="value2" class="form-input mt-1 mb-1 {{ $errors->has('value2') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 2">
+                                @error('value2')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Value 3</label>
-                                <input value="{{ old('value3') }}" id="value3" type="text" name="value3" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 3">
+                                <input value="{{ old( 'value3' ) }}" id="value3" type="text" name="value3" class="form-input mt-1 mb-1 {{ $errors->has('value3') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Value 3">
+                                @error('value3')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Order Number <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('order_number') }}" id="order_number" type="number" name="order_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
+                                <input value="{{ old( 'order_number' ) }}" id="order_number" type="number" name="order_number" class="form-input mt-1 mb-1 {{ $errors->has('order_number') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Order Number">
+                                @error('order_number')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
@@ -287,6 +289,35 @@
         </div>
     </div>
     <!-- MODAL FILTER -->
+     <!-- MODAL VIEW -->
+    <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">View Data</h5>
+                <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <p class="text-slate-400 dark:text-slate-200">Name</p>
+                <h6 id="parameter_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Parameter Master Name</p>
+                <h6 id="parameter_master_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Icon</p>
+                <h6 id="icon_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Value 2</p>
+                <h6 id="value2_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Value 3</p>
+                <h6 id="value3_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Order Number</p>
+                <h6 id="order_number_view"></h6>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL VIEW -->
     <!-- Content End -->
 
     @push('page-js')
@@ -298,8 +329,12 @@
             var access = <?php echo json_encode(session('permission_access')); ?>;
             const urlParams = new URLSearchParams(window.location.search);
             var paramSelected = null;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
 
             initialDataTable(false);
+            failedInsert();
+            failedEdit();
 
             //RENDER CHOICES ICON
             var elementIcon = document.getElementById('icon');
@@ -328,13 +363,13 @@
                         $('#value2_edit').val(response.data.value2);
                         $('#value3_edit').val(response.data.value3);
                         $('#order_number_edit').val(response.data.order_number);
-                        
+
                         const icon = document.getElementById("icon_edit");
                         if (icon.choicesInstance) {
                             icon.choicesInstance.destroy();
                         }
                         icon.choicesInstance = null;
-                        
+
                         renderChoicesDefault(icon, response.data.icon);
                         lucide.createIcons();
                         toggleElementState('drawer-edit-parameter', true, 0);
@@ -422,13 +457,13 @@
                         $('#value2_edit').val(response.data.value2);
                         $('#value3_edit').val(response.data.value3);
                         $('#order_number_edit').val(response.data.order_number);
-                        
+
                         const icon = document.getElementById("icon_edit");
                         if (icon.choicesInstance) {
                             icon.choicesInstance.destroy();
                         }
                         icon.choicesInstance = null;
-                        
+
                         renderChoicesDefault(icon, response.data.icon);
                         lucide.createIcons();
                         toggleElementState('drawer-edit-parameter', true, 0);
@@ -501,7 +536,7 @@
                     e.target.submit();
                 }, 100);
             });
-            
+
 
             $('#formEdit4').on('submit', function(e) {
                 e.preventDefault();
@@ -619,13 +654,12 @@
                     url: '/parameter-list-detail/view/' + id,
                     method: 'GET',
                     success: function(response) {
-                        $('#parameter_detail_name_view').text(response.data.value1);
-                        $('#parameter_master_view').text(response.data.parameter_master.parameter_master_name);
-                        if(response.data.icon != null){
-                            $('#icon_view').html(`<div class="flex justify-end"><i data-lucide="${response.data.icon}" class="text-xs w-4 h-4 stroke-2 text-gray-400"></i></div>`)
+                        $('#parameter_name_view').text(response.data.value1);
+                        $('#parameter_master_name_view').text(response.data.parameter_master.parameter_master_name);
+                        if (response.data.icon != null) {
+                            $('#icon_view').html(`<div class="flex justify-start"><i data-lucide="${response.data.icon}" class="stroke-2"></i></div>`)
                             lucide.createIcons();
-                        }
-                        else{
+                        } else {
                             $('#icon_view').text("-");
                         }
                         $('#order_number_view').text(response.data.order_number);
@@ -644,19 +678,25 @@
             }
 
             function initialDataTable(isFilter) {
-                const id = urlParams.get("id");
+                const idData = urlParams.get("id");
                 $('#paremeter_tables').DataTable({
                     destroy: true,
                     processing: true,
-                    serverside: true,
+                    serverSide: true,
                     paging: true,
                     length: false,
                     order: false,
                     ajax: {
                         "url": "{{ route('parameter.get.data') }}",
                         "type": "GET",
-                        "data": {
-                            'id': id
+                        "data": function(d) {
+                            return {
+                                search: d.search.value,
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length,
+                                id: idData
+                            };
                         }
                     },
                     columns: [{
@@ -742,7 +782,7 @@
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                     <div class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -960,6 +1000,50 @@
                         alert('Failed to fetch data. Please try again.');
                     }
                 });
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#parameter_master_name_edit').val(failedDataEdit['parameter_master_name_edit']);
+                    $('#id').val(failedDataEdit['id']);
+                    $('#value1_edit').val(failedDataEdit['value1_edit']);
+                    $('#value2_edit').val(failedDataEdit['value2_edit']);
+                    $('#value3_edit').val(failedDataEdit['value3_edit']);
+                    $('#order_number_edit').val(failedDataEdit['order_number_edit']);
+
+                    const icon = document.getElementById("icon_edit");
+                    if (icon.choicesInstance) {
+                        icon.choicesInstance.destroy();
+                    }
+                    icon.choicesInstance = null;
+
+                    renderChoicesDefault(icon, failedDataEdit['icon_edit']);
+                    lucide.createIcons();
+                    toggleElementState('drawer-edit-parameter', true, 0);
+                }
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#parameter_master_name_new').val(failedData['parameter_master_name_new']);
+                    $('#parameter_master_id').val(failedData['parameter_master_id']);
+                    $('#value1').val(failedData['value1']);
+                    $('#value2').val(failedData['value2']);
+                    $('#value3').val(failedData['value3']);
+                    $('#order_number').val(failedData['order_number']);
+
+                    const icon = document.getElementById("icon");
+                    if (icon.choicesInstance) {
+                        icon.choicesInstance.destroy();
+                    }
+                    icon.choicesInstance = null;
+
+                    renderChoicesDefault(icon, failedData['icon']);
+                    lucide.createIcons();
+                    toggleElementState('drawer-new-parameter', true, 0);
+                }
             }
         });
     </script>

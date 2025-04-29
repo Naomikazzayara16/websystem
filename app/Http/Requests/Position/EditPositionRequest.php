@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Position;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditPositionRequest extends FormRequest
 {
@@ -22,7 +24,34 @@ class EditPositionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'position_name_edit' => 'string|required',
+            'position_name_edit' => 'required',
         ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'position_name_edit.required' => 'The position name field is required.',
+        ];
+    }
+
+     /**
+     * Handle a failed validation attempt.
+     *
+     * @param  \Illuminate\Contracts\Validation\Validator  $validator
+     * @return void
+     *
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = route('masterdata.position.view');
+
+        throw $exception;
     }
 }
