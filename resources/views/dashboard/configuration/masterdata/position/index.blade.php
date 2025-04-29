@@ -100,7 +100,6 @@
                     <thead>
                         <tr>
                             <th style="width: 50px;">NO</th>
-                            <th style="width: 15px;">CODE</th>
                             <th>NAME</th>
                             <th>DESCRIPTION</th>
                             <th style="width: 20px;">ACTION</th>
@@ -130,17 +129,23 @@
                         @csrf
                         @method('PUT')
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                            <div class="xl:col-span-12">
+                            <div class="xl:col-span-6">
                                 <div>
                                     <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code</label>
-                                    <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                    <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mt-1 mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                    @error('code_edit')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                    @endError
                                 </div>
                             </div>
-                            <div class="xl:col-span-12">
+                            <div class="xl:col-span-6">
                                 <div>
                                     <label for="position_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                     <input id="guid_position" type="hidden" name="guid_position" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                    <input value="{{ old('position_name_edit') }}" id="position_name_edit" type="text" name="position_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                    <input value="{{ old('position_name_edit') }}" id="position_name_edit" type="text" name="position_name_edit" class="form-input mt-1 mb-1 {{ $errors->has('position_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                    @error('position_name_edit')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                    @endError
                                 </div>
                             </div>
                             <div class="xl:col-span-12">
@@ -179,16 +184,22 @@
                     <form id="formAdd4" action="{{ route('masterdata.position.add.data') }}" method="POST">
                         @csrf
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                            <div class="xl:col-span-12">
+                            <div class="xl:col-span-6">
                                 <div>
                                     <label for="code" class="inline-block mb-2 text-base font-medium">Code</label>
-                                    <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                    <input value="{{ old('code') }}" id="codet" type="text" name="code" class="form-input mt-1 mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                    @error('code')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                    @endError
                                 </div>
                             </div>
-                            <div class="xl:col-span-12">
+                            <div class="xl:col-span-6">
                                 <div>
                                     <label for="position_name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                    <input value="{{ old('position_name') }}" id="position_name" type="text" name="position_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                    <input value="{{ old('position_name') }}" id="position_name" type="text" name="position_name" class="form-input mt-1 mb-1 {{ $errors->has('position_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                    @error('position_name')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                    @endError
                                 </div>
                             </div>
                             <div class="xl:col-span-12">
@@ -217,35 +228,25 @@
             </div>
         </div>
         <!-- MODAL VIEW -->
-        <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                    <h5 class="text-16">Detail</h5>
-                    <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-                </div>
-                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                    <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                        <tbody>
-                            <tr>
-                                <th class="py-2 font-semibold ps-0" scope="row">Code</th>
-                                <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="code_view"></label></td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 font-semibold ps-0" scope="row">Position Name</th>
-                                <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="position_name_view"></label></td>
-                            </tr>
-                            <tr>
-                                <th class="py-2 font-semibold ps-0" scope="row">Description</th>
-                                <td colspan="2" class="py-2 ps-4 text-right text-slate-500 dark:text-zink-200 align-top">
-                                    <label id="description_view"></label>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+                <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+                    <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                        <h5 class="text-16">View Data</h5>
+                        <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                    </div>
+                    <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                        <p class="text-slate-400 dark:text-slate-200">Code</p>
+                        <h6 id="code_view"></h6>
+
+                        <p class="mt-4 text-slate-400 dark:text-slate-200">Position</p>
+                        <h6 id="position_name_view"></h6>
+
+                        <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
+                        <h6 id="description_view"></h6>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- MODAL VIEW -->
+            <!-- MODAL VIEW -->
     </div>
     <!-- Content End -->
 
@@ -258,8 +259,12 @@
             var access = <?php echo json_encode(session('permission_access')); ?>;
             const urlParams = new URLSearchParams(window.location.search);
             let isOpen = false;
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
 
             initialDataTable(false);
+            failedInsert();
+            failedEdit();
 
             $("#position_tables").on('click', '.view-btn', function(e) {
                 e.preventDefault();
@@ -493,13 +498,21 @@
                 $('#position_tables').DataTable({
                     destroy: true,
                     processing: true,
-                    serverside: true,
+                    serverSide: true,
                     paging: true,
                     length: false,
                     order: false,
                     ajax: {
                         "url": "{{ route('masterdata.position.get.data') }}",
-                        "type": "GET"
+                        "type": "GET",
+                        "data": function(d) {
+                            return {
+                                search: d.search.value,
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length
+                            };
+                        }
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -510,14 +523,15 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
+                                let html = '';
 
-                                return data['code'] != null ? data['code'] : "-";
+                                html += '<div class="grow">'
+                                html += '<h6>' + data['position_name'] + '</h6>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
+                                html += '</div>'
 
+                                return html;
                             }
-                        },
-                        {
-                            data: 'position_name',
-                            orderable: false,
                         },
                         {
                             data: null,
@@ -578,7 +592,7 @@
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                     <div class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -680,6 +694,29 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#code').val(failedData['code']);
+                    $('#position_name').val(failedData['position_name']);
+                    $('#description').val(failedData['description']);
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#code_edit').val(failedDataEdit['code_edit']);
+                    $('#guid_position').val(failedDataEdit['guid_position']);
+                    $('#position_name_edit').val(failedDataEdit['position_name_edit']);
+                    $('#description_edit').val(failedDataEdit['description_edit']);
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawer-edit-position', true, 0);
+                }
             }
         });
     </script>

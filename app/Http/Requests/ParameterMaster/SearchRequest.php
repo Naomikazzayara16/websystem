@@ -22,7 +22,8 @@ class SearchRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => 'required | exists:parameter_masters,id'
+            'id' => 'required | exists:parameter_masters,id',
+            'search' => 'nullable'
         ];
     }
 }
