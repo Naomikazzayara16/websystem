@@ -27,7 +27,7 @@ class PositionController extends Controller
             'guid',
             'position_name',
             'description'
-         )->orderBy('created_at', 'desc');
+         )->orderByRaw('CAST(SUBSTRING(code, 5) AS UNSIGNED)');;
  
          if ($search) {
             $position = $position->whereRaw('LOWER(position_name) LIKE ?', ['%' . strtolower($search) . '%']);

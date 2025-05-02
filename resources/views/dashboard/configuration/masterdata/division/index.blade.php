@@ -27,6 +27,13 @@
             margin-bottom: 0.25rem !important;
         }
 
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-edit-division {
                 width: 30%;
@@ -110,7 +117,7 @@
                         <tr>
                             <th style="width: 50px;">NO</th>
                             <th style="width: 26%;">NAME</th>
-                            <th style="width: 25%;">DEPARTMENT NAME</th>
+                            <th style="width: 25%;">DEPARTMENT</th>
                             <th style="width: 25%;">HEAD DIVISION</th>
                             <th style="width: 35%;">DESCRIPTION</th>
                             <th style="width: 15px;">ACTION</th>
@@ -185,7 +192,7 @@
                     </div>
 
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-edit-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-edit-division" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate3" class="hidden">
@@ -194,7 +201,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -256,7 +263,7 @@
                     </div>
 
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-division" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-division" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd3" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd3" class="hidden">
@@ -265,7 +272,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -601,8 +608,20 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['department'] != null ? data['department']['department_name'] : "-";
 
+                                if(data['department']){
+                                    let html = '';
+
+                                    html += '<div class="grow">'
+                                    html += '<p>' + data['department']['department_name'] + '</p>'
+                                    html += '<p class="text-slate-400 dark:text-slate-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
+                                    html += '</div>'
+
+                                    return html;
+                                }
+                                else{
+                                    return '-'
+                                }
                             }
                         },
                         {
@@ -615,7 +634,7 @@
 
                                     html += '<div class="grow">'
                                     html += '<p>' + (data['user'] != null ? data['user']['name'] : "-") + '</p>'
-                                    html += '<p class="text-slate-500 dark:text-zink-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
+                                    html += '<p class="text-slate-500 dark:text-slate-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
                                     html += '</div>'
 
                                     return html;
@@ -664,7 +683,7 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['masterdata']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.division.data') }}";
                             }

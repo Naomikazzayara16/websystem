@@ -93,6 +93,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
 
         //START OFFICE
         $office = Office::where('office_name', $row['office'])->first();
+        $code = null;
 
         if($office == null){
             $prefix = explode(' ', $row['office']);
@@ -117,21 +118,25 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
                         $province = 'Jawa Barat';
                         $latitude = -6.9147;
                         $longitude = 107.6098;
+                        $code = 'WITBDG';
                         break;
                     case 'Surabaya':
                         $province = 'Jawa Timur';
                         $latitude = -7.5361;
                         $longitude = 112.2384;
+                        $code = 'WITSBY';
                         break;
                     case 'Jakarta':
                         $province = 'DKI Jakarta';
                         $latitude = -6.2088;
                         $longitude = 106.8456;
+                        $code = 'WITJKT';
                         break;
                     default:
                         $province = 'Bali';
                         $latitude = -8.4095;
                         $longitude = 115.1889;
+                        $code = 'WITBL';
                 }
                 
 
@@ -146,6 +151,7 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
             $country = Region::where('region_name', 'Indonesia')->first();
 
             $office = Office::create([
+                'code' => $code,
                 'office_name' => $row['office'],
                 'city_id' => $cities->id,
                 'province_id' => $provinces->id,

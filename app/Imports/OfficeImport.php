@@ -42,6 +42,7 @@ class OfficeImport implements ToModel, WithHeadingRow, WithValidation
         }
 
         return new office([
+            'code' => $row['code'],
             'office_name' => $row['office_name'],
             'address' => $row['address'],
             'city_id' => $city->id,
@@ -60,6 +61,7 @@ class OfficeImport implements ToModel, WithHeadingRow, WithValidation
     public function rules(): array
     {
         return [
+            'code' => 'required',
             'office_name' => 'required',
             'country' => 'required',
             'province' => 'required',
