@@ -15,6 +15,7 @@ class OfficeSeeder extends Seeder
     {
         Office::create([
             "guid" => "9c9e0522-6e07-4ea3-b832-40b66edc5986",
+            'code' => "WITBDG",
             "office_name" => "WIT Bandung",
             "country_id" => 1,
             "province_id" => 6,

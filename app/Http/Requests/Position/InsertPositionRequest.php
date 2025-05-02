@@ -24,6 +24,7 @@ class InsertPositionRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'code' => 'required | unique:positions,code',
             'position_name' => 'string|required',
         ];
     }

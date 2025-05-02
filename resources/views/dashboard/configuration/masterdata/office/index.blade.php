@@ -28,6 +28,13 @@
             margin-bottom: 0 !important;
         }
 
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawerEnd-office {
                 width: 35%;
@@ -106,7 +113,7 @@
         <div class="col-span-12 lg:col-span-9 2xl:col-span-10 grow card">
             <div class="card-body">
                 <table id="basic_tables" class="display hover group">
-                    <thead>
+                    <thead class="h-auto pt-1 pb-1">
                         <tr>
                             <th style="width: 50px;">NO</th>
                             <th style="width: 32%;">NAME</th>
@@ -150,6 +157,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
                             @error('url_image_edit')
                             <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -256,7 +264,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd-office" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd-office" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit1" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate1" class="hidden">
@@ -265,7 +273,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -293,7 +301,7 @@
                                     </label>
                                 </div>
                             </div>
-                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-red-400">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
+                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
                             @error('url_image')
                             <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -400,7 +408,7 @@
                     </div>
 
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-office" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-office" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd1" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd1" class="hidden">
@@ -409,7 +417,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -425,7 +433,13 @@
                 <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <p class="text-slate-400 dark:text-slate-200">Name</p>
+                <div class="flex justify-center items-center">
+                    <div id="div-image" class="size-24 overflow-hidden hidden">
+                        <img id="image" alt="" class="object-cover w-full h-full rounded-md">
+                    </div>
+                    <div id="div-inisial" class="flex items-center justify-center rounded-md size-24 bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="inisial_view" class="text-lg"></label></div>
+                </div>
+                <p class="text-slate-400 dark:text-slate-200 mt-6">Name</p>
                 <h6 id="office_name_view"></h6>
 
                 <p class="mt-4 text-slate-400 dark:text-slate-200">Address</p>
@@ -852,7 +866,7 @@
 
                                 html += '<div class="grow">'
                                 html += '<h6>' + data['office_name'] + '</h6>'
-                                html += '<p class="text-slate-400 dark:text-zink-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -865,8 +879,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + (data['address'] != null ? data['address'] : '-') + '</h6>'
-                                html += '<p class="text-slate-400 dark:text-zink-200">' + data['city']['region_name'] + ', ' + data['province']['region_name'] + ', ' + data['country']['region_name'] + '</p>'
+                                html += '<p>' + (data['address'] != null ? data['address'] : '-') + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + data['city']['region_name'] + ', ' + data['province']['region_name'] + ', ' + data['country']['region_name'] + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -925,7 +939,7 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['masterdata']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.office.data') }}";
                             }
@@ -991,17 +1005,17 @@
                     method: 'GET',
                     success: function(response) {
 
-                        // if (response.data.url_image) {
-                        //     $('.div-image').removeClass('hidden');
-                        //     $('#inisial-div').addClass('hidden');
-                        //     $('#image_view').attr('src', response.data.url_image);
-                        // } else {
-                        //     $('#div-image').addClass('hidden');
-                        //     $('#inisial-div').removeClass('hidden');
+                        if (response.data.url_image) {
+                            $('#div-image').removeClass('hidden');
+                            $('#div-inisial').addClass('hidden');
+                            $('#image').attr('src', response.data.url_image);
+                        } else {
+                            $('#div-image').addClass('hidden');
+                            $('#div-inisial').removeClass('hidden');
 
-                        //     var name = inisial(response.data.office_name);
-                        //     $('#inisial_view').text(name);
-                        // }
+                            var name = inisial(response.data.office_name);
+                            $('#inisial_view').text(name);
+                        }
 
                         $('#office_name_view').text(response.data.office_name);
                         $('#address_view').text(response.data.address != null ? response.data.address + ', ' + response.data.city.region_name + ', ' + response.data.province.region_name : '-');

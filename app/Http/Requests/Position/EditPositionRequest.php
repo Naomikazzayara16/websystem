@@ -24,6 +24,7 @@ class EditPositionRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'code_edit' => 'required',
             'position_name_edit' => 'required',
         ];
     }
@@ -31,6 +32,7 @@ class EditPositionRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'code_edit.required' => 'The code field is required.',
             'position_name_edit.required' => 'The position name field is required.',
         ];
     }
