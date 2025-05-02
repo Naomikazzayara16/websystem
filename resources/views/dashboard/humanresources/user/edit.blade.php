@@ -1,7 +1,7 @@
 <x-app-layout>
-    @section('title', 'Employee Edit')
+    @section('title', 'Edit Employee')
     @section('title-right')
-        <a href="/employee-list" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
+    <a href="/employee-list" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
 
     @push('page-css')
@@ -12,6 +12,10 @@
 
         .choices__list {
             padding-left: 0px;
+        }
+
+        .choices {
+            margin-bottom: 0 !important;
         }
     </style>
     @endpush
@@ -35,38 +39,60 @@
                                     </label>
                                 </div>
                             </div>
+                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
+                            @error('photo_url')
+                            <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                        <div class="xl:col-span-3">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input mt-1 mb-1 {{ $errors->has('name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
                                 </select>
+                                @error('office_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <label for="nik" class="inline-block mb-2 text-base font-medium">NIP<span class="text-red-400 ">*</span></label>
-                            <input type="text" name="nik" value="{{ old('nik') }}" id="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
-                        </div>
-                        <div class="xl:col-span-3">
-                            <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                            </div>
+                            <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                            @error('nik')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-3">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="email" name="email" value="{{ old('email') }}" id="email" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-3">
                             <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input mt-1 mb-1 {{ $errors->has('phone') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                            @error('phone')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
                                 <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="department_guid" id="department_guid">
                                 </select>
+                                @error('department_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -74,6 +100,9 @@
                                 <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
                                 <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="position_guid" id="position_guid">
                                 </select>
+                                @error('position_guid')
+                                <span class=" text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -81,6 +110,9 @@
                                 <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
                                 <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="division_guid" id="division_guid">
                                 </select>
+                                @error('division_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -88,12 +120,18 @@
                                 <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
                                 <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="role_guid" id="role_guid">
                                 </select>
+                                @error('role_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="birth_date" class="inline-block mb-2 text-base font-medium">Date Of Birth<span class="text-red-400">*</span></label>
-                                <input type="text" name="birth_date" id="birth_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                <input type="text" name="birth_date" id="birth_date" class="form-input mt-1 mb-1 {{ $errors->has('birth_date') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                @error('birth_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -116,12 +154,24 @@
                                     <option value="buddhism">Buddhism</option>
                                     <option value="confucianism">Confucianism</option>
                                 </select>
+                                @error('religion')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="url_signature" class="inline-block mb-2 text-base font-medium">Signature Url</label>
-                                <input type="text" name="url_signature" value="{{ old('url_signature') }}" id="url_signature" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Signature Url">
+                                <!-- <input type="text" name="url_signature" value="{{ old('url_signature') }}" id="url_signature" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Signature Url"> -->
+                                <div class="relative mx-auto shadow-md w-full h-10 bg-slate-100 url-signatur dark:bg-zink-500">
+                                    <img alt="Url Signature" class="object-cover object-center w-full h-full border-0 url-signatur-image">
+                                    <div class="absolute bottom-0 flex items-center justify-center size-8 ltr:right-0 rtl:left-0 url-signatur-edit">
+                                        <input id="url-signatur-file-input" name="url_signature" type="file" class="hidden url-signatur-file-input">
+                                        <label for="url-signatur-file-input" class="flex items-center justify-center bg-white shadow-lg cursor-pointer size-8 dark:bg-zink-600 url-signatur-edit">
+                                            <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -157,6 +207,9 @@
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
                                 <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_type_id" id="status_type_id">
                                 </select>
+                                @error('status_type_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -172,11 +225,15 @@
                             <div>
                                 <label for="url_document" class="inline-block mb-2 text-base font-medium">Document</label>
                                 <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <div class="mt-2" id="document-preview-wrapper" style="display: none;">
+                                    <span class="text-sm text-gray-700 dark:text-zink-300">Dokumen saat ini: </span>
+                                    <a href="#" id="document-preview-link" target="_blank" class="text-blue-600 underline text-sm">Download Dokumen</a>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <a href="/employee-list" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">
+                        <a href="/employee-list" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
                             Cancel
                         </a>
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
@@ -186,7 +243,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -228,6 +285,9 @@
             var roleSelected = null;
             var statusUserSelected = null;
             var statusTypeSelected = null;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+
+            failedEdit();
 
             if (elementAddresType) {
                 renderChoices(elementAddresType, "Select Address Type");
@@ -256,6 +316,9 @@
             $('#formEdit').on('submit', function(e) {
                 e.preventDefault();
 
+                const fileInput = document.querySelector('#url-signatur-file-input');
+                console.log(fileInput.files);
+
                 document.getElementById('loadingUpdate').classList.remove('hidden');
                 $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
@@ -280,161 +343,184 @@
                 }
             });
 
+            document.getElementById('url-signatur-file-input').addEventListener('change', function(event) {
+                $('.url-signatur-image').removeClass('hidden');
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.querySelector('.url-signatur-image').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
             //FUNCTION
             function getData() {
                 let pathArray = window.location.pathname.split('/');
                 let guid = pathArray[pathArray.length - 1];
 
-                $.ajax({
-                    url: '/employee-list/' + guid,
-                    method: 'GET',
-                    success: function(response) {
-                        if(response.data.url_photo != null){
-                            $('.user-profile-image').attr('src', response.data.url_photo);
-                            $('.user-profile-image').removeClass('hidden');
-                            $('.div-inisial').addClass('hidden');
-                        }
-                        else{
-                            let inisial = response.data.name.substring(0, 2).toUpperCase();
-                            if(response.data.gender == "Laki-Laki"){
-                                $('.user-profile-image').addClass('hidden');
-                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950');
-                                $('#labelInisial').text(inisial);
+                if (failedDataEdit == null) {
+                    $.ajax({
+                        url: '/employee-list/' + guid,
+                        method: 'GET',
+                        success: function(response) {
+                            if (response.data.url_photo != null) {
+                                $('.user-profile-image').attr('src', response.data.url_photo);
+                                $('.user-profile-image').removeClass('hidden');
+                                $('.div-inisial').addClass('hidden');
+                            } else {
+                                let inisialName = inisial(response.data.name);
+                                if (response.data.gender == "Laki-Laki") {
+                                    $('.user-profile-image').addClass('hidden');
+                                    $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950');
+                                    $('#labelInisial').text(inisiinisialNameal);
+                                } else {
+                                    $('.user-profile-image').addClass('hidden');
+                                    $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950');
+                                    $('#labelInisial').text(inisialName);
+                                }
                             }
-                            else{
-                                $('.user-profile-image').addClass('hidden');
-                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950');
-                                $('#labelInisial').text(inisial);
+
+                            if (response.data.url_signature != null) {
+                                $('.url-signatur-image').attr('src', response.data.url_signature);
+                                $('.url-signatur-image').removeClass('hidden');
                             }
-                        }
 
-                        officeSelected = response.data.office_guid;
-                        listOffice();
-                        
-                        $('#nik').val(response.data.nik);
-                        $('#name').val(response.data.name);
-                        $('#guid').val(response.data.guid);
-                        $('#email').val(response.data.email);
-                        $('#phone').val(response.data.phone_number);
+                            if (response.data.url_document != null) {
+                                $('#document-preview-wrapper').show();
+                                $('#document-preview-link').attr('href', response.data.url_document);
+                            } else {
+                                $('#document-preview-wrapper').hide();
+                            }
 
-                        departmentSelected = response.data.department_guid;
-                        listDepartment();
+                            officeSelected = response.data.office_guid;
+                            listOffice();
 
-                        positionSelected = response.data.position_guid;
-                        listPosition();
+                            $('#nik').val(response.data.nik);
+                            $('#name').val(response.data.name);
+                            $('#guid').val(response.data.guid);
+                            $('#email').val(response.data.email);
+                            $('#phone').val(response.data.phone_number);
 
-                        divisionSelected = response.data.division_guid;
-                        listDivision(response.data.department_guid);
+                            departmentSelected = response.data.department_guid;
+                            listDepartment();
 
-                        roleSelected = response.data.role_guid;
-                        listRole();
+                            positionSelected = response.data.position_guid;
+                            listPosition();
 
-                        if (response.data.birth_date) {
-                            let dateOfBirth = response.data.birth_date;
+                            divisionSelected = response.data.division_guid;
+                            listDivision(response.data.department_guid);
 
-                            // Tentukan elemen input date
-                            const datePicker = document.getElementById("birth_date");
-                            datePicker.value = dateOfBirth;
+                            roleSelected = response.data.role_guid;
+                            listRole();
 
-                            flatpickr(datePicker, {
-                                dateFormat: "Y-m-d",
-                                defaultDate: dateOfBirth,
+                            if (response.data.birth_date) {
+                                let dateOfBirth = response.data.birth_date;
+
+                                // Tentukan elemen input date
+                                const datePicker = document.getElementById("birth_date");
+                                datePicker.value = dateOfBirth;
+
+                                flatpickr(datePicker, {
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: dateOfBirth,
+                                });
+                            }
+
+                            //GENDER
+                            const $element3 = $('#gender');
+                            const choicesInstance3 = $element3.data('choices');
+
+                            if (choicesInstance3) {
+                                choicesInstance3.destroy();
+                            }
+
+                            // Inisialisasi ulang Choices
+                            const newChoicesInstance3 = new Choices($element3[0], {
+                                searchEnabled: true,
+                                placeholderValue: "Select Gender"
                             });
-                        }
+                            $element3.data('choices', newChoicesInstance3);
 
-                          //GENDER
-                          const $element3 = $('#gender');
-                        const choicesInstance3 = $element3.data('choices');
-
-                        if (choicesInstance3) {
-                            choicesInstance3.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance3 = new Choices($element3[0], {
-                            searchEnabled: true,
-                            placeholderValue: "Select Gender"
-                        });
-                        $element3.data('choices', newChoicesInstance3);
-
-                        if (response.data.gender != null) {
-                            const choicesInstance = $element3.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue(response.data.gender);
+                            if (response.data.gender != null) {
+                                const choicesInstance = $element3.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(response.data.gender);
+                                }
                             }
-                        }
 
-                        //RELIGION
-                        const $element4 = $('#religion');
-                        const choicesInstance4 = $element4.data('choices');
+                            //RELIGION
+                            const $element4 = $('#religion');
+                            const choicesInstance4 = $element4.data('choices');
 
-                        if (choicesInstance4) {
-                            choicesInstance4.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance4 = new Choices($element4[0], {
-                            searchEnabled: true,
-                            placeholderValue: "Select Religion"
-                        });
-                        $element4.data('choices', newChoicesInstance4);
-
-                        if (response.data.religion != null) {
-                            const choicesInstance = $element4.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.setChoiceByValue(response.data.religion);
+                            if (choicesInstance4) {
+                                choicesInstance4.destroy();
                             }
-                        }
 
-                        $('#url_signature').val(response.data.url_signature);
-                        $('#bank').val(response.data.bank_account);
-                        $('#account_number').val(response.data.account_number);
+                            // Inisialisasi ulang Choices
+                            const newChoicesInstance4 = new Choices($element4[0], {
+                                searchEnabled: true,
+                                placeholderValue: "Select Religion"
+                            });
+                            $element4.data('choices', newChoicesInstance4);
 
-                        const $element2 = $('#is_main_address');
-                        const choicesInstance2 = $element2.data('choices');
-
-                        if (choicesInstance2) {
-                            choicesInstance2.destroy();
-                        }
-
-                        // Inisialisasi ulang Choices
-                        const newChoicesInstance2 = new Choices($element2[0], {
-                            searchEnabled: true
-                        });
-                        $element2.data('choices', newChoicesInstance2);
-
-                        if (response.data.is_main_address) {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("true");
+                            if (response.data.religion != null) {
+                                const choicesInstance = $element4.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(response.data.religion);
+                                }
                             }
-                        } else {
-                            const choicesInstance3 = $element2.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.setChoiceByValue("false");
+
+                            $('#url_signature').val(response.data.url_signature);
+                            $('#bank').val(response.data.bank_account);
+                            $('#account_number').val(response.data.account_number);
+
+                            const $element2 = $('#is_main_address');
+                            const choicesInstance2 = $element2.data('choices');
+
+                            if (choicesInstance2) {
+                                choicesInstance2.destroy();
                             }
-                        }
+
+                            // Inisialisasi ulang Choices
+                            const newChoicesInstance2 = new Choices($element2[0], {
+                                searchEnabled: true
+                            });
+                            $element2.data('choices', newChoicesInstance2);
+
+                            if (response.data.is_main_address) {
+                                const choicesInstance3 = $element2.data('choices');
+                                if (choicesInstance3) {
+                                    choicesInstance3.setChoiceByValue("true");
+                                }
+                            } else {
+                                const choicesInstance3 = $element2.data('choices');
+                                if (choicesInstance3) {
+                                    choicesInstance3.setChoiceByValue("false");
+                                }
+                            }
 
 
-                        $('#address').val(response.data.address);
-                        
-                        statusTypeSelected = response.data.status_type_id;
-                        
-                        listStatusType();
+                            $('#address').val(response.data.address);
 
-                        if(response.data.status_user.value1 == 'Active'){
-                            $('#status').prop('checked', true);
+                            statusTypeSelected = response.data.status_type_id;
+
+                            listStatusType();
+
+                            if (response.data.status_user.value1 == 'Active') {
+                                $('#status').prop('checked', true);
+                            } else {
+                                $('#status').prop('checked', false);
+                            }
+
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching data", xhr);
+                            alert('Failed to fetch data. Please try again.');
                         }
-                        else{
-                            $('#status').prop('checked', false);
-                        }
-                      
-                    },
-                    error: function(xhr) {
-                        console.error("Error fetching data", xhr);
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
+                    });
+                }
             }
 
             function listStatusType() {
@@ -501,8 +587,8 @@
                         const newChoicesInstance = new Choices(department[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Department',
-                            shouldSort:false,
-                            shouldSortItem:false
+                            shouldSort: false,
+                            shouldSortItem: false
                         });
 
                         department.data('choices', newChoicesInstance);
@@ -544,8 +630,8 @@
                         const newChoicesInstance = new Choices(status_user[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select User Status',
-                            shouldSort:false,
-                            shouldSortItem:false
+                            shouldSort: false,
+                            shouldSortItem: false
                         });
 
                         status_user.data('choices', newChoicesInstance);
@@ -735,6 +821,168 @@
                     placeholderValue: placeholder
                 });
                 $element.data('choices', newChoicesInstance);
+            }
+
+            function inisial(name) {
+                let namaPanjang = name.trim().split(/\s+/);
+                var inisial = "";
+
+                for (i = 0; i < Math.min(2, namaPanjang.length); i++) {
+                    inisial += namaPanjang[i][0].toUpperCase();
+                }
+
+                return inisial;
+            }
+
+            function failedEdit() {
+                if (failedDataEdit) {
+
+                    if (failedDataEdit['photo_url'] != null) {
+                        $('.user-profile-image').attr('src', failedDataEdit['photo_url']);
+                        $('.user-profile-image').removeClass('hidden');
+                        $('.div-inisial').addClass('hidden');
+                    } else {
+                        let inisialName = inisial(failedDataEdit['name']);
+                        if (failedDataEdit['gender'] == "Laki-Laki") {
+                            $('.user-profile-image').addClass('hidden');
+                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950');
+                            $('#labelInisial').text(inisialName);
+                        } else {
+                            $('.user-profile-image').addClass('hidden');
+                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950');
+                            $('#labelInisial').text(inisialName);
+                        }
+                    }
+
+                    $('#name').val(failedDataEdit['name']);
+                    $('#nik').val(failedDataEdit['nik']);
+                    $('#address').val(failedDataEdit['address']);
+                    $('#phone').val(failedDataEdit['phone']);
+                    $('#email').val(failedDataEdit['email']);
+                    $('#guid').val(failedDataEdit['guid']);
+
+                    officeSelected = failedDataEdit['office_guid'];
+                    listOffice();
+
+                    departmentSelected = failedDataEdit['department_guid'];
+                    listDepartment();
+
+                    positionSelected = failedDataEdit['position_guid'];
+                    listPosition();
+
+                    divisionSelected = failedDataEdit['division_guid'];
+                    listDivision(departmentSelected);
+
+                    roleSelected = failedDataEdit['role_guid'];
+                    listRole();
+
+                    if (failedDataEdit['birth_date']) {
+                        let dateOfBirth = failedDataEdit['birth_date'];
+
+                        // Tentukan elemen input date
+                        const datePicker = document.getElementById("birth_date");
+                        datePicker.value = dateOfBirth;
+
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: dateOfBirth,
+                        });
+                    }
+
+                    //GENDER
+                    const $element3 = $('#gender');
+                    const choicesInstance3 = $element3.data('choices');
+
+                    if (choicesInstance3) {
+                        choicesInstance3.destroy();
+                    }
+
+                    // Inisialisasi ulang Choices
+                    const newChoicesInstance3 = new Choices($element3[0], {
+                        searchEnabled: true,
+                        placeholderValue: "Select Gender"
+                    });
+                    $element3.data('choices', newChoicesInstance3);
+
+                    if (failedDataEdit['gender'] != null) {
+                        const choicesInstance = $element3.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.setChoiceByValue(failedDataEdit['gender']);
+                        }
+                    }
+
+                    //RELIGION
+                    const $element4 = $('#religion');
+                    const choicesInstance4 = $element4.data('choices');
+
+                    if (choicesInstance4) {
+                        choicesInstance4.destroy();
+                    }
+
+                    // Inisialisasi ulang Choices
+                    const newChoicesInstance4 = new Choices($element4[0], {
+                        searchEnabled: true,
+                        placeholderValue: "Select Religion"
+                    });
+                    $element4.data('choices', newChoicesInstance4);
+
+                    if (failedDataEdit['religion'] != null) {
+                        const choicesInstance = $element4.data('choices');
+                        if (choicesInstance) {
+                            choicesInstance.setChoiceByValue(failedDataEdit['religion']);
+                        }
+                    }
+
+                    $('#url_signature').val(failedDataEdit['url_signature']);
+                    $('#bank').val(failedDataEdit['bank_account']);
+                    $('#account_number').val(failedDataEdit['account_number']);
+
+                    const $element2 = $('#is_main_address');
+                    const choicesInstance2 = $element2.data('choices');
+
+                    if (choicesInstance2) {
+                        choicesInstance2.destroy();
+                    }
+
+                    // Inisialisasi ulang Choices
+                    const newChoicesInstance2 = new Choices($element2[0], {
+                        searchEnabled: true
+                    });
+                    $element2.data('choices', newChoicesInstance2);
+
+                    if (failedDataEdit['is_main_address']) {
+                        const choicesInstance3 = $element2.data('choices');
+                        if (choicesInstance3) {
+                            choicesInstance3.setChoiceByValue("true");
+                        }
+                    } else {
+                        const choicesInstance3 = $element2.data('choices');
+                        if (choicesInstance3) {
+                            choicesInstance3.setChoiceByValue("false");
+                        }
+                    }
+
+
+                    $('#address').val(failedDataEdit['address']);
+
+                    statusTypeSelected = failedDataEdit['status_type_id'];
+
+                    listStatusType();
+
+                    if (failedDataEdit['status']) {
+                        $('#status').prop('checked', true);
+                    } else {
+                        $('#status').prop('checked', false);
+                    }
+
+                    if (failedDataEdit['url_document'] != null) {
+                        $('#document-preview-wrapper').show();
+                        $('#document-preview-link').attr('href', failedDataEdit['url_document']);
+                    } else {
+                        $('#document-preview-wrapper').hide();
+                    }
+                }
+
             }
         });
     </script>

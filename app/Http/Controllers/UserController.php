@@ -224,7 +224,6 @@ class UserController extends Controller
         $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
-        $data->url_signature = $request->input('url_signature');
         $data->status_user_id = $status->id;
         $data->status_type_id = $request->input('status_type_id');
 
@@ -273,6 +272,54 @@ class UserController extends Controller
             }
 
             $data->url_photo = $url;
+            $data->save();
+        }
+
+        //SAVE URL SIGNATURE
+        $fileDataSignature = $request->file('url_signature');
+        if ($fileDataSignature) {
+
+            $fileSize = $fileDataSignature->getSize();
+
+            $path = 'files/employee/images/';
+            $source_name = $fileDataSignature->hashName();
+            $save_name = 'signature-'.$data->guid . '.' . $fileDataSignature->extension();
+            $url = asset('storage/' . $path . $save_name);
+
+            $file = File::where('references_guid', $request->input('guid'))->where('type', 'signature-url')->first();
+            if(isset($file)){
+                $file->source_name = $source_name;
+                $file->save_name = $save_name;
+                $file->size = $fileSize;
+                $file->path = $path;
+                $file->url = $url;
+                $file->updated_by = $request->user()->guid;
+
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
+                }
+
+                $fileDataSignature->storeAs($path, $save_name, 'public');
+                $file->save();
+            }
+            else{
+
+                File::create([
+                    'type' => 'signature-url',
+                    'source_name' => $source_name,
+                    'save_name' => $save_name,
+                    'path' => $path,
+                    'size' => $fileSize,
+                    'extension' => $fileDataSignature->extension(),
+                    'references_guid' => $data->guid,
+                    'url' => $url,
+                    'created_by' => $request->user()->guid
+                ]);
+    
+                $fileDataSignature->storeAs($path, $save_name, 'public');
+            }
+
+            $data->url_signature = $url;
             $data->save();
         }
 
@@ -366,6 +413,10 @@ class UserController extends Controller
 
         $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
 
+        if($request->input('search')){
+            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
+
         //COUNT FILTER DATA
         $countFilter = 0;
         $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
@@ -390,10 +441,13 @@ class UserController extends Controller
 
         $data->orderBy('created_at', 'desc');
 
-        return response()->json([
-            'data' => DataTables::of($data)->addIndexColumn()->make(true)->getData(),
-            'isFilter' => $isFilter,
+        $dt = DataTables::of($data)
+        ->addIndexColumn()
+        ->with([
             'countFilter' => $countFilter,
+            'isFilter' => $isFilter,
         ]);
+
+        return $dt->make(true);
     }
 }
