@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\USer;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertUserRequest extends FormRequest
 {
@@ -28,7 +30,20 @@ class InsertUserRequest extends FormRequest
             'office_guid' => 'required|string|max:36|exists:offices,guid',
             'email' => 'required|email|max:255|unique:users,email',
             'nik' => 'required|unique:users,nik',
-            'status_type_id' => 'required|integer'
+            'status_type_id' => 'required|integer',
+            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('hr.user.view.data');
+
+        throw $exception;
     }
 }

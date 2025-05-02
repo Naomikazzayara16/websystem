@@ -26,7 +26,7 @@ class PositionImport implements ToModel, WithHeadingRow, WithValidation
     public function rules(): array
     {
         return [
-            'code' => 'nullable | unique:positions,code',
+            'code' => 'required | unique:positions,code',
             'position_name' => 'required',
             'description' => 'nullable'
         ];

@@ -6,6 +6,7 @@
         .form-input {
             padding-left: 15px;
         }
+
         .choices__list {
             padding-left: 0px;
         }
@@ -16,6 +17,17 @@
 
         #drawer-add {
             width: 100%;
+        }
+
+        .choices {
+            margin-bottom: 0 !important;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
         }
 
         @media (min-width: 768px) {
@@ -93,47 +105,72 @@
                                     </label>
                                 </div>
                             </div>
+                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
+                                @error('photo_url')
+                                <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input mt-1 mb-1 {{ $errors->has('name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400">*</span></label>
                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_guid" id="office_guid">
                                 </select>
+                                @error('office_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">NIP <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                                @error('nik')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-6">
                             <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                            <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input mt-1 mb-1 {{ $errors->has('phone') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                            @error('phone')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Department<span class="text-red-400">*</span></label>
                                 <select value="{{ old('department_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="department_guid" id="department_guid">
                                 </select>
+                                @error('department_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-                        
+
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="position_guid" class="inline-block mb-2 text-base font-medium">Position<span class="text-red-400">*</span></label>
                                 <select value="{{ old('position_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="position_guid" id="position_guid">
                                 </select>
+                                @error('position_guid')
+                                <span class=" text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -141,6 +178,9 @@
                                 <label for="division_guid" class="inline-block mb-2 text-base font-medium">Division</label>
                                 <select value="{{ old('division_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="division_guid" id="division_guid">
                                 </select>
+                                @error('division_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -148,6 +188,9 @@
                                 <label for="role_guid" class="inline-block mb-2 text-base font-medium">Role<span class="text-red-400">*</span></label>
                                 <select value="{{ old('role_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="role_guid" id="role_guid">
                                 </select>
+                                @error('role_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -155,6 +198,9 @@
                                 <label for="type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400">*</span></label>
                                 <select value="{{ old('status_type_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_type_id" id="status_type_id">
                                 </select>
+                                @error('status_type_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -196,7 +242,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -205,7 +251,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -253,7 +299,7 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter"  class="text-slate-500 bg-white btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Reset</button>
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
                 <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
@@ -301,8 +347,10 @@
             var officeSelected = null;
             var departmentSelected = null;
             var statuSelected = null;
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
 
             initialDataTable(false);
+            failedInsert();
 
             $("#filterBtnWrapper").on("click", ".btn-filter", function() {
                 setTimeout(() => {
@@ -326,8 +374,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -387,8 +434,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -497,7 +543,7 @@
             });
 
             //FILTERING
-            $(document).on('click', '#reset-filter', function(e){
+            $(document).on('click', '#reset-filter', function(e) {
                 e.preventDefault();
                 officeSelected = null;
                 nameSelected = null;
@@ -509,8 +555,8 @@
                 listStatusUser();
             });
 
-            $(document).on('click', '#apply-filter', function(e){
-                if(($('#name_filter').val() != '') || ($('#department_filter').val() != '') || ($('#office_filter').val() != '') || ($('#status_filter').val() != '')){
+            $(document).on('click', '#apply-filter', function(e) {
+                if (($('#name_filter').val() != '') || ($('#department_filter').val() != '') || ($('#office_filter').val() != '') || ($('#status_filter').val() != '')) {
 
                     officeSelected = office_filter.val();
                     nameSelected = name_user.val();
@@ -519,8 +565,7 @@
 
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
-                }
-                else{
+                } else {
 
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
@@ -556,18 +601,18 @@
             });
 
             //FUNCTION
-            function initialDataTable(isFilter){
+            function initialDataTable(isFilter) {
                 let listFilter = [];
 
-                if($('#name_filter').val()) listFilter.push($('#name_filter option:selected').text());
-                if($('#department_filter').val()) listFilter.push($('#department_filter option:selected').text());
-                if($('#office_filter').val()) listFilter.push($('#office_filter option:selected').text());
-                if($('#status_filter').val()) listFilter.push($('#status_filter option:selected').text());
+                if ($('#name_filter').val()) listFilter.push($('#name_filter option:selected').text());
+                if ($('#department_filter').val()) listFilter.push($('#department_filter option:selected').text());
+                if ($('#office_filter').val()) listFilter.push($('#office_filter option:selected').text());
+                if ($('#status_filter').val()) listFilter.push($('#status_filter option:selected').text());
 
                 $('#basic_tables').DataTable({
                     destroy: true,
                     processing: true,
-                    serverSide: false,
+                    serverSide: true,
                     paging: true,
                     length: false,
                     order: [],
@@ -575,21 +620,27 @@
                     ajax: {
                         "url": "{{ route('hr.user.get.data') }}",
                         "type": "GET",
-                        "data": {
-                            'user': $('#name_filter').val(),
-                            'department': $('#department_filter').val(),
-                            'office': $('#office_filter').val(),
-                            'status': $('#status_filter').val(),
-                            'isFilter': isFilter
+                        "data":  function(d) {
+                            return $.extend({}, d, {
+                                search: d.search.value,
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length,
+                                user: $('#name_filter').val(),
+                                department: $('#department_filter').val(),
+                                office: $('#office_filter').val(),
+                                status: $('#status_filter').val(),
+                                isFilter: isFilter != true ? d.search.value != null ? true : false : false
+                            });
                         },
-                        "dataSrc": function(json){
+                        "dataSrc": function(json) {
                             countFilter = json.countFilter;
-                            
-                            if(countFilter > 0){
+
+                            if (countFilter > 0) {
                                 $(".btn-filter span").find('span').text('Filter' + (isFilter ? " (" + countFilter + ")" : ""));
                             }
 
-                            return json.data.data;
+                            return json.data;
                         }
                     },
                     columns: [{
@@ -607,22 +658,20 @@
                                 html += '<div class="flex items-center gap-4">'
 
                                 if (data['url_photo'] != null) {
-                                     if(data['gender'] == 'Laki-Laki'){
-                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                    if (data['gender'] == 'Laki-Laki') {
+                                        html += '<div class="w-10 h-10 rounded-full overflow-hidden">'
                                         html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
-                                     }
-                                     else{
-                                        html += '<div class="w-10 h-10 rounded-full ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-zink-500 overflow-hidden">'
+                                    } else {
+                                        html += '<div class="w-10 h-10 rounded-full overflow-hidden">'
                                         html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
-                                     }
-                                } else {
-                                    let inisial = data['name'].substring(0, 2).toUpperCase();
-                                    
-                                    if(data['gender'] == 'Laki-Laki'){
-                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">' + inisial + '</div>'
                                     }
-                                    else{
-                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">' + inisial + '</div>'
+                                } else {
+                                    let inisialNama = inisial(data['name']);
+
+                                    if (data['gender'] == 'Laki-Laki') {
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>'
+                                    } else {
+                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-950">' + inisialNama + '</div>'
                                     }
                                 }
 
@@ -641,8 +690,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + (data['department'] != null ? data['department']['department_name'] : "-") + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
+                                html += '<p>' + (data['department'] != null ? data['department']['department_name'] : "-") + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -654,7 +703,7 @@
                             render: function(data, type, row) {
 
                                 var phone = '-';
-                                if(data['phone_number'] != null){
+                                if (data['phone_number'] != null) {
                                     if (data['phone_number'].startsWith('0')) {
                                         phone = '+62 ' + data['phone_number'].substr(1, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9);
                                     } else if (data['phone_number'].startsWith('8')) {
@@ -669,8 +718,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + data['email'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + phone + '</p>'
+                                html += '<p>' + data['email'] + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + phone + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -683,8 +732,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + ( data['role'] != null ? data['role']['name'] : '-') + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['status_type'] != null ? data['status_type']['value1'] : '-') + '</p>'
+                                html += '<p>' + (data['role'] != null ? data['role']['name'] : '-') + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['status_type'] != null ? data['status_type']['value1'] : '-') + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -696,14 +745,11 @@
                             render: function(data, type, row) {
                                 if (data['status_user']['value3'] == null && data['status_user']['icon'] != null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                                } 
-                                else if(data['status_user']['value3'] == null && data['status_user']['icon'] == null){
+                                } else if (data['status_user']['value3'] == null && data['status_user']['icon'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>';
-                                }
-                                else if(data['status_user']['value3'] != null && data['status_user']['icon'] != null){
+                                } else if (data['status_user']['value3'] != null && data['status_user']['icon'] != null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                                }
-                                else if(data['status_user']['value3'] != null && data['status_user']['icon'] == null){
+                                } else if (data['status_user']['value3'] != null && data['status_user']['icon'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '">' + data['status_user']['value1'] + '</span>';
                                 }
                             }
@@ -738,9 +784,9 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['user']['is_create'] ?  access['user']['is_read'] ?  [{
+                    buttons: access['user']['is_create'] ? access['user']['is_read'] ? [{
                             text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                            className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                            className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
                             action: function(e, dt, node, config) {
                                 openModal();
                             },
@@ -751,7 +797,7 @@
                         },
                         {
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.user.data') }}";
                             }
@@ -766,8 +812,7 @@
                                 $(node).attr('data-drawer-target', 'drawer-add');
                             }
                         }
-                    ] : [
-                        {
+                    ] : [{
                             text: '<span class="align-middle">Action</span><i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>',
                             className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
                             action: function(e, dt, node, config) {
@@ -784,26 +829,24 @@
                                 $(node).attr('data-drawer-target', 'drawer-add');
                             }
                         }
-                    ] : access['user']['is_read'] ? [
-                        {
-                            text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                            className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
-                            action: function(e, dt, node, config) {
-                                openModal();
-                            },
-                            init: function(dt, node, config) {
-                                $(node).attr('data-modal-target', 'filterModal');
-                            }
-
+                    ] : access['user']['is_read'] ? [{
+                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                        className: "btn-filter transition-all duration-200 ease-linear btn bg-slate-200 text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                        action: function(e, dt, node, config) {
+                            openModal();
+                        },
+                        init: function(dt, node, config) {
+                            $(node).attr('data-modal-target', 'filterModal');
                         }
-                    ] : [],
+
+                    }] : [],
                     initComplete: function() {
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                 <div class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -843,16 +886,16 @@
                         updateOverflow();
                         $("#filterBtnWrapper").addClass('ml-2');
                         $(".btn-filter").appendTo("#filterBtnWrapper");
-                        
-                        if(listFilter.length > 0){
+
+                        if (listFilter.length > 0) {
                             $("#listFilterBtnWrapper").html(`
-                                <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 ml-2 p-2 border border-yellow-200 bg-white rounded-md">
+                                <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 ml-2 p-2 border border-purple-200 bg-white rounded-md">
                                 </div>
                             `);
 
                             listFilter.forEach(function(item) {
                                 $("#listFilterContainer").append(`
-                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-yellow-100 border-yellow-200 text-yellow-500 dark:bg-yellow-500/20 dark:border-yellow-500/20">
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
                                         ${item}
                                     </span>
                                 `);
@@ -875,6 +918,17 @@
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
                 });
+            }
+
+            function inisial(name) {
+                let namaPanjang = name.trim().split(/\s+/);
+                var inisial = "";
+
+                for (i = 0; i < Math.min(2, namaPanjang.length); i++) {
+                    inisial += namaPanjang[i][0].toUpperCase();
+                }
+
+                return inisial;
             }
 
             function listExcel() {
@@ -931,8 +985,8 @@
                         const newChoicesInstance = new Choices(status_type[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select User Type',
-                            shouldSort:false,
-                            shouldSortItem:false
+                            shouldSort: false,
+                            shouldSortItem: false
                         });
 
                     },
@@ -970,14 +1024,14 @@
                         const newChoicesInstance = new Choices(status_user[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Status User',
-                            shouldSort:false,
-                            shouldSortItem:false
+                            shouldSort: false,
+                            shouldSortItem: false
                         });
 
                         status_user.data('choices', newChoicesInstance);
 
                         const $element2 = $(elementStatusFilter);
-                        const choicesInstance2= $element2.data('choices');
+                        const choicesInstance2 = $element2.data('choices');
                         if (choicesInstance2) {
                             choicesInstance2.destroy();
 
@@ -987,17 +1041,23 @@
                         const newChoicesInstance2 = new Choices(status_filter[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Status User',
-                            removeItemButton:true,
-                            shouldSort:false,
-                            shouldSortItem:false
+                            removeItemButton: true,
+                            shouldSort: false,
+                            shouldSortItem: false
                         });
 
                         status_filter.data('choices', newChoicesInstance2);
-                        
-                        if(statuSelected){
+
+                        if (statuSelected) {
                             const choicesInstance = status_filter.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(statuSelected.toString());
+                            }
+                        }
+                        else if (failedData['status_type_guid']) {
+                            const choicesInstance = status_user.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['status_type_guid'].toString());
                             }
                         }
                     },
@@ -1046,15 +1106,21 @@
                         const newChoicesInstance2 = new Choices(department_filter[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Department',
-                            removeItemButton:true
+                            removeItemButton: true
                         });
 
                         department_filter.data('choices', newChoicesInstance2);
-                        
-                        if(departmentSelected){
+
+                        if (departmentSelected) {
                             const choicesInstance = department_filter.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(departmentSelected.toString());
+                            }
+                        }
+                        else if (failedData['department_guid']) {
+                            const choicesInstance = department.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['department_guid'].toString());
                             }
                         }
                     },
@@ -1091,6 +1157,13 @@
                         });
 
                         division.data('choices', newChoicesInstance);
+
+                        if (failedData['division_guid']) {
+                            const choicesInstance = division.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['division_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1137,15 +1210,21 @@
                         const newChoicesInstance2 = new Choices(office_filter[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select Office',
-                            removeItemButton:true
+                            removeItemButton: true
                         });
 
                         office_filter.data('choices', newChoicesInstance2);
-                        
-                        if(officeSelected){
+
+                        if (officeSelected) {
                             const choicesInstance = office_filter.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(officeSelected.toString());
+                            }
+                        }
+                        else if (failedData['office_guid']) {
+                            const choicesInstance = office.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['office_guid'].toString());
                             }
                         }
                     },
@@ -1180,6 +1259,13 @@
                         });
 
                         position.data('choices', newChoicesInstance);
+
+                        if (failedData['position_guid']) {
+                            const choicesInstance = position.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['position_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1212,6 +1298,13 @@
                         });
 
                         role.data('choices', newChoicesInstance);
+
+                        if (failedData['role_guid']) {
+                            const choicesInstance = role.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['role_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1257,12 +1350,12 @@
                         const newChoicesInstance = new Choices(name_user[0], {
                             searchEnabled: true,
                             placeholderValue: 'Select User Name',
-                            removeItemButton:true
+                            removeItemButton: true
                         });
 
                         name_user.data('choices', newChoicesInstance);
 
-                        if(nameSelected){
+                        if (nameSelected) {
                             const choicesInstance = name_user.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(nameSelected.toString());
@@ -1319,7 +1412,7 @@
                     }
                 }
 
-                backDropOverlay?.addEventListener('click', function () {
+                backDropOverlay?.addEventListener('click', function() {
                     if (openDrawerId) {
                         toggleElementState(openDrawerId, false, 0);
                     }
@@ -1327,6 +1420,25 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+
+                    if (failedData['photo_url']) {
+                        $('.user-profile-image').attr('src', failedDataEdit['photo_url']);
+                        $('.user-profile-image').removeClass('hidden');
+                    }
+
+                    $('#name').val(failedData['name']);
+                    $('#nik').val(failedData['nik']);
+                    openDrawerAdd();
+                    $('#address').val(failedData['address']);
+                    $('#phone').val(failedData['phone']);
+                    $('#email').val(failedData['email']);
+                    $('#is_active').prop('checked', failedData['is_active'] != null? true : false);
+                }
             }
         });
     </script>

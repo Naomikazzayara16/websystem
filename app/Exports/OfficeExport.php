@@ -22,6 +22,7 @@ class OfficeExport implements FromCollection, WithHeadings, WithStyles, ShouldAu
                        ->map(function ($office, $index){
                             return[
                                 'No' => $index + 1,
+                                'Code' => $office->code != null ? $office->code : '-',
                                 'Office Name' => $office->office_name,
                                 'City' => $office->city->region_name,
                                 'Province' => $office->province->region_name,
@@ -40,7 +41,7 @@ class OfficeExport implements FromCollection, WithHeadings, WithStyles, ShouldAu
 
     public function headings(): array
     {
-        return ['No', 'Office Name', 'City', 'Province', 'Country', 'Address', 'Latitude', 'Longitude', 'Phone', 'Website', 'Socmed 1', 'Socmed 2', 'Socmed 3'];
+        return ['No', 'Code', 'Office Name', 'City', 'Province', 'Country', 'Address', 'Latitude', 'Longitude', 'Phone', 'Website', 'Socmed 1', 'Socmed 2', 'Socmed 3'];
     }
 
     public function styles(Worksheet $sheet)
