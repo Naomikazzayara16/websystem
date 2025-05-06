@@ -6,9 +6,11 @@
         .form-input {
             padding-left: 15px;
         }
+
         .choices__list {
             padding-left: 0px;
         }
+
         .padding-level-1 {
             padding-left: 1rem;
             padding-right: 1rem;
@@ -35,6 +37,13 @@
 
         #drawer-add {
             width: 100%;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
         }
 
         @media (min-width: 768px) {
@@ -96,16 +105,16 @@
     </div>
 
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Navbar</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
+        <form id="formEdit" action="{{ route('navbar.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Navbar</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
 
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('navbar.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-6">
                             <div>
@@ -232,7 +241,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -244,21 +253,21 @@
                             Submit
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Navbar</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('navbar.add.data') }}" method="POST">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('navbar.add.data') }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Navbar</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-5 mb-9">
                         <div class="xl:col-span-6">
                             <div>
@@ -385,7 +394,7 @@
                     </div>
 
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -394,12 +403,12 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL FILTER -->
@@ -896,19 +905,19 @@
                                <tr id="Permission2">
                                     <td class="py-2 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_create" class="flex items-center space-x-2">
-                                            <input  type="checkbox" id="has_create" name="has_create" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_create ? ' checked':'') +  ` disabled>
+                                            <input  type="checkbox" id="has_create" name="has_create" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_create ? ' checked' : '') + ` disabled>
                                             <span>Has Create</span>
                                         </label>
                                     </td>
                                     <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_read" class="flex items-center space-x-2">
-                                            <input  type="checkbox" id="has_custom1" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_custom1 ? ' checked':'') +  ` disabled>
+                                            <input  type="checkbox" id="has_custom1" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_custom1 ? ' checked' : '') + ` disabled>
                                             <span>Has Custom1</span>
                                         </label>
                                     </td>
                                     <td class="py-2 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_read" class="flex items-center space-x-2">
-                                            <input  type="checkbox" id="has-custom5" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom5 ? ' checked':'') +  ` disabled>
+                                            <input  type="checkbox" id="has-custom5" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom5 ? ' checked' : '') + ` disabled>
                                             <span>Has Custom5</span>
                                         </label>
                                     </td>
@@ -916,13 +925,13 @@
                                 <tr id="Permission3">
                                     <td class="py-2 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_update" class="flex items-center space-x-2">
-                                            <input  type="checkbox" id="has_read" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_read ? ' checked':'') +  ` disabled>
+                                            <input  type="checkbox" id="has_read" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_read ? ' checked' : '') + ` disabled>
                                             <span>Has Read</span>
                                         </label>
                                     </td>
                                     <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_delete" class="flex items-center space-x-2">
-                                            <input type="checkbox" id="has_custom2" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom2 ? ' checked':'') +  ` disabled>
+                                            <input type="checkbox" id="has_custom2" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom2 ? ' checked' : '') + ` disabled>
                                             <span>Has Custom2</span>
                                         </label>
                                     </td>
@@ -930,13 +939,13 @@
                                 <tr id="Permission4">
                                     <td class="py-2 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_update" class="flex items-center space-x-2">
-                                            <input type="checkbox" id="has_update" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_update ? ' checked':'') +  ` disabled>
+                                            <input type="checkbox" id="has_update" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_update ? ' checked' : '') + ` disabled>
                                             <span>Has Update</span>
                                         </label>
                                     </td>
                                     <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_custom3" class="flex items-center space-x-2">
-                                            <input  type="checkbox" id="has_custom3" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom3 ? ' checked':'') +  ` disabled>
+                                            <input  type="checkbox" id="has_custom3" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom3 ? ' checked' : '') + ` disabled>
                                             <span>Has Custom3</span>
                                         </label>
                                     </td>
@@ -944,13 +953,13 @@
                                 <tr id="Permission5">
                                     <td class="py-2 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_delete" class="flex items-center space-x-2">
-                                            <input type="checkbox" id="has_delete" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_delete ? ' checked':'') +  ` disabled>
+                                            <input type="checkbox" id="has_delete" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400" ` + (response.data.has_delete ? ' checked' : '') + ` disabled>
                                             <span>Has Delete</span>
                                         </label>
                                     </td>
                                     <td class="py-2 px-4 text-right text-slate-500 dark:text-zink-200">
                                         <label for="has_custom4" class="flex items-center space-x-2">
-                                            <input type="checkbox" id="has_custom4" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom4 ? ' checked':'') +  ` disabled>
+                                            <input type="checkbox" id="has_custom4" class="border rounded-sm cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-custom-500 checked:border-custom-500 dark:checked:bg-custom-500 dark:checked:border-custom-500 checked:disabled:bg-custom-400 checked:disabled:border-custom-400"` + (response.data.has_custom4 ? ' checked' : '') + ` disabled>
                                             <span>Has Custom4</span>
                                         </label>
                                     </td>
@@ -1010,10 +1019,9 @@
                             searchable: false,
                             className: "text-center",
                             render: function(data, type, row) {
-                                if(row.level_sidebar === 1){
+                                if (row.level_sidebar === 1) {
                                     return data;
-                                }
-                                else{
+                                } else {
                                     return '';
                                 }
                             }
@@ -1137,12 +1145,13 @@
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                 <div class="absolute inset-y-0 left-0 flex items-center pl-4">

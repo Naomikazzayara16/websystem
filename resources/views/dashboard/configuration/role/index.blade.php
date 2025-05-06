@@ -6,6 +6,7 @@
         .form-input {
             padding-left: 15px;
         }
+
         .choices__list {
             padding-left: 0px;
         }
@@ -16,6 +17,13 @@
 
         #drawer-add {
             width: 100%;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
         }
 
         @media (min-width: 768px) {
@@ -32,7 +40,7 @@
             #drawerEnd {
                 width: 60%;
             }
-            
+
             #drawer-add {
                 width: 60%;
             }
@@ -60,15 +68,15 @@
     </div>
 
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Role Permission</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('role.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('role.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Role Permission</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="xl:col-span-6 mb-6">
                         <label for="role" class="inline-block mb-2 text-base font-medium">Role</label>
                         <input type="text" id="role" name="role" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="" placeholder="Input Role">
@@ -102,7 +110,7 @@
                         </table>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -111,23 +119,24 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Role Permission</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('role.add.data') }}" method="POST">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('role.add.data') }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Role Permission</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="xl:col-span-3 mb-3">
                         <label for="role" class="inline-block mb-2 text-base font-medium">Role</label>
                         <input type="text" id="role" name="role" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="" placeholder="Input Role">
@@ -161,7 +170,7 @@
                         </table>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -170,12 +179,12 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL FILTER -->
@@ -319,8 +328,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -439,8 +447,7 @@
                     },
                     buttonsStyling: false,
                     showCloseButton: true,
-                    willClose: () => {
-                    }
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
                         Swal.fire({
@@ -524,7 +531,7 @@
             });
 
             //FUNCTION
-            function viewData(guid){
+            function viewData(guid) {
                 $.ajax({
                     url: 'role-list/view/' + guid,
                     method: 'GET',
@@ -580,14 +587,15 @@
 
                 toggleElementState('viewModal', true, 0);
             }
-            function initialDataTable(isFilter){
+
+            function initialDataTable(isFilter) {
                 $('#basic_tables').DataTable({
                     destroy: true,
                     processing: true,
                     serverside: true,
                     paging: true,
                     length: false,
-                    order:[],
+                    order: [],
                     ajax: {
                         "url": "{{ route('role.get.data') }}",
                         "type": "GET",
@@ -618,7 +626,7 @@
                                 }
 
                                 if (access['role']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] +  '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
+                                    html += '<a href="' + window.location.href + '?delete=' + data['guid'] + '" target="_blank" data-guid="' + data['guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
                                 }
                                 html += '</div>'
 
@@ -644,12 +652,13 @@
                         }
                     }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
                         $('.dataTables_filter input')
                             .wrap('<div class="relative xl:w-3/6"></div>')
-                            .attr('placeholder', 'Search for ...')
+                            .attr('placeholder', 'Search')
                             .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
                             .before(`
                                 <div class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -689,7 +698,7 @@
                 });
             }
 
-            function openDrawerAdd(){
+            function openDrawerAdd() {
 
                 $.ajax({
                     url: 'role-list/insert',
@@ -778,7 +787,7 @@
                     }
                 }
 
-                backDropOverlay?.addEventListener('click', function () {
+                backDropOverlay?.addEventListener('click', function() {
                     if (openDrawerId) {
                         toggleElementState(openDrawerId, false, 0);
                     }

@@ -137,15 +137,16 @@
         </ul>
     </div>
     <div id="drawer-edit-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Edit Division</h4>
-            <button data-drawer-close="drawer-edit-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit3" action="{{ route('masterdata.division.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit3" class="flex flex-col h-full" action="{{ route('masterdata.division.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h4>Edit Division</h4>
+                <button type="reset" data-drawer-close="drawer-edit-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
+
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
                         <div class="xl:col-span-6">
                             <div>
@@ -204,20 +205,20 @@
                             Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <div id="drawer-add-division" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h4>Add Division</h4>
-            <button data-drawer-close="drawer-add-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd3" action="{{ route('masterdata.division.add.data') }}" method="POST">
-                    @csrf
+        <form id="formAdd3" class="flex flex-col h-full" action="{{ route('masterdata.division.add.data') }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h4>Add Division</h4>
+                <button type="reset" data-drawer-close="drawer-add-division"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
                         <div class="xl:col-span-6">
                             <div>
@@ -275,9 +276,9 @@
                             Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -609,17 +610,16 @@
                             orderable: false,
                             render: function(data, type, row) {
 
-                                if(data['department']){
+                                if (data['department']) {
                                     let html = '';
 
                                     html += '<div class="grow">'
                                     html += '<p>' + data['department']['department_name'] + '</p>'
-                                    html += '<p class="text-slate-400 dark:text-slate-200">' + (data['code'] != null ? data['code'] : '-') + '</p>'
+                                    html += '<p class="text-slate-400 dark:text-slate-200">' + (data['department']['code'] != null ? data['department']['code'] : '-') + '</p>'
                                     html += '</div>'
 
                                     return html;
-                                }
-                                else{
+                                } else {
                                     return '-'
                                 }
                             }
@@ -697,6 +697,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();

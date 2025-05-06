@@ -146,151 +146,151 @@
         </div>
     </div>
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
+        <form id="formEdit2" class="flex flex-col h-full" action="{{ route('masterdata.department.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
             <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
                 <h5>Edit Department</h5>
-                <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
             </div>
             <div class="h-full p-4 overflow-y-auto">
                 <div class="card-body">
-                    <form id="formEdit2" action="{{ route('masterdata.department.edit.data') }}" method="POST">
-                        @csrf
-                        @method('PUT')
-                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                            <div class="xl:col-span-6">
-                                <div>
-                                    <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                    <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mt-1 mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
-                                    @error('code_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                    @endError
-                                </div>
-                            </div>
-                            <div class="xl:col-span-6">
-                                <div>
-                                    <label for="department_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                    <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                    <input value="{{ old('department_name_edit') }}" id="department_name_edit" type="text" name="department_name_edit" class="form-input mt-1 mb-1 {{ $errors->has('department_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                    @error('department_name_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                    @endError
-                                </div>
-                            </div>
-                            <div class="xl:col-span-12">
-                                <div>
-                                    <label for="head_department_guid_edit" class="inline-block mb-2 text-base font-medium">Head Department</label>
-                                    <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_department_guid_edit" id="head_department_guid_edit">
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-12">
-                                <div>
-                                    <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                                    <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
-                                </div>
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mt-1 mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-
-                        <div class="flex items-right justify-end gap-2 mt-4">
-                            <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-
-                            <button id="buttonEdit2" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                <div id="loadingUpdate2" class="hidden">
-                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                </div>
-                                Save
-                            </button>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="department_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                <input value="{{ old('department_name_edit') }}" id="department_name_edit" type="text" name="department_name_edit" class="form-input mt-1 mb-1 {{ $errors->has('department_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('department_name_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
                         </div>
-                    </form>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="head_department_guid_edit" class="inline-block mb-2 text-base font-medium">Head Department</label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_department_guid_edit" id="head_department_guid_edit">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+
+                        <button id="buttonEdit2" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingUpdate2" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Save
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </form>
+    </div>
 
-        <div id="drawer-add-department" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
+    <div id="drawer-add-department" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
+        <form id="formAdd2" class="flex flex-col h-full" action="{{ route('masterdata.department.add.data') }}" method="POST">
+            @csrf
             <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
                 <h5>Add Department</h5>
-                <button data-drawer-close="drawer-add-department"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                <button type="reset" data-drawer-close="drawer-add-department"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
             </div>
             <div class="h-full p-4 overflow-y-auto">
                 <div class="card-body">
-                    <form id="formAdd2" action="{{ route('masterdata.department.add.data') }}" method="POST">
-                        @csrf
-                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                            <div class="xl:col-span-6">
-                                <div>
-                                    <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                    <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mt-1 mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
-                                    @error('code')
-                                    <span class="text-sm text-red-400">{{ $message }}</span>
-                                    @endError
-                                </div>
-                            </div>
-                            <div class="xl:col-span-6">
-                                <div>
-                                    <label for="department_name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                    <input value="{{ old('department_name') }}" id="department_name" type="text" name="department_name" class="form-input mt-1 mb-1 {{ $errors->has('department_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                    @error('department_name')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                    @endError
-                                </div>
-                            </div>
-                            <div class="xl:col-span-12">
-                                <div>
-                                    <label for="head_department_guid" class="inline-block mb-2 text-base font-medium">Head Department</label>
-                                    <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_department_guid" id="head_department_guid">
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-12">
-                                <div>
-                                    <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
-                                    <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
-                                </div>
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mt-1 mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
-
-                        <div class="flex items-right justify-end gap-2 mt-4">
-                            <button type="reset" id="close-drawer" data-drawer-close="drawer-add-department" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-
-                            <button id="buttonAdd2" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                <div id="loadingAdd2" class="hidden">
-                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                </div>
-                                Save
-                            </button>
+                        <div class="xl:col-span-6">
+                            <div>
+                                <label for="department_name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                <input value="{{ old('department_name') }}" id="department_name" type="text" name="department_name" class="form-input mt-1 mb-1 {{ $errors->has('department_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('department_name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
                         </div>
-                    </form>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="head_department_guid" class="inline-block mb-2 text-base font-medium">Head Department</label>
+                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="head_department_guid" id="head_department_guid">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
+                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add-department" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+
+                        <button id="buttonAdd2" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingAdd2" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Save
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- MODAL VIEW -->
-        <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-            <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                    <h5 class="text-16">View Data</h5>
-                    <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-                </div>
-                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                    <p class="text-slate-400 dark:text-slate-200">Code</p>
-                    <h6 id="code_view"></h6>
+        </form>
+    </div>
+    <!-- MODAL VIEW -->
+    <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">View Data</h5>
+                <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                <p class="text-slate-400 dark:text-slate-200">Code</p>
+                <h6 id="code_view"></h6>
 
-                    <p class="mt-4 text-slate-400 dark:text-slate-200">Name</p>
-                    <h6 id="department_name_view"></h6>
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Name</p>
+                <h6 id="department_name_view"></h6>
 
-                    <p class="mt-4 text-slate-400 dark:text-slate-200">Head Department</p>
-                    <h6 id="head_department_view"></h6>
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Head Department</p>
+                <h6 id="head_department_view"></h6>
 
-                    <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
-                    <h6 id="description_view"></h6>
-                </div>
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
+                <h6 id="description_view"></h6>
             </div>
         </div>
-        <!-- MODAL VIEW -->
+    </div>
+    <!-- MODAL VIEW -->
     <!-- CONTENT END -->
 
     @push('page-js')
@@ -578,7 +578,7 @@
                         {
                             data: null,
                             orderable: false,
-                            render: function(data, type, row){
+                            render: function(data, type, row) {
                                 let html = '';
 
                                 html += '<div class="grow">'
@@ -593,18 +593,17 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                
-                                if(data['user'] != null){
+
+                                if (data['user'] != null) {
                                     let html = '';
 
                                     html += '<div class="grow">'
-                                    html += '<p>' + (data['user'] != null ? data['user']['name']  : "-") + '</p>'
+                                    html += '<p>' + (data['user'] != null ? data['user']['name'] : "-") + '</p>'
                                     html += '<p class="text-slate-500 dark:text-slate-200">' + (data['user']['position'] != null ? data['user']['position']['position_name'] : '-') + '</p>';
                                     html += '</div>'
 
                                     return html;
-                                }
-                                else{
+                                } else {
                                     return '-';
                                 }
                             }
@@ -662,6 +661,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#department_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -812,7 +812,7 @@
                                 removeItemButton: true
                             });
                             headDepartment.data('choices', newChoicesInstance);
-                            if(failedData['head_department_guid']){
+                            if (failedData['head_department_guid']) {
                                 const choicesInstance = headDepartment.data('choices');
                                 if (choicesInstance) {
                                     choicesInstance.setChoiceByValue(failedData['head_department_guid'].toString());
