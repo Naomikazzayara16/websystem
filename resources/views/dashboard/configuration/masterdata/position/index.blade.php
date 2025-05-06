@@ -126,15 +126,15 @@
         </div>
 
         <div id="drawer-edit-position" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-                <h5>Edit Position</h5>
-                <button data-drawer-close="drawer-edit-position"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-            </div>
-            <div class="h-full p-4 overflow-y-auto">
-                <div class="card-body">
-                    <form id="formEdit4" action="{{ route('masterdata.position.edit.data') }}" method="POST">
-                        @csrf
-                        @method('PUT')
+            <form id="formEdit4" class="flex flex-col h-full" action="{{ route('masterdata.position.edit.data') }}" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                    <h5>Edit Position</h5>
+                    <button type="reset" data-drawer-close="drawer-edit-position"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                </div>
+                <div class="h-full p-4 overflow-y-auto">
+                    <div class="card-body">
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
                             <div class="xl:col-span-6">
                                 <div>
@@ -176,20 +176,20 @@
                                 Save
                             </button>
                         </div>
-                    </form>
+                    </div>
                 </div>
-            </div>
+            </form>
         </div>
 
         <div id="drawer-add-position" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-                <h5>Add Position</h5>
-                <button data-drawer-close="drawer-add-position"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-            </div>
-            <div class="h-full p-4 overflow-y-auto">
-                <div class="card-body">
-                    <form id="formAdd4" action="{{ route('masterdata.position.add.data') }}" method="POST">
-                        @csrf
+            <form id="formAdd4" class="flex flex-col h-full" action="{{ route('masterdata.position.add.data') }}" method="POST">
+                @csrf
+                <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                    <h5>Add Position</h5>
+                    <button type="reset" data-drawer-close="drawer-add-position"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+                </div>
+                <div class="h-full p-4 overflow-y-auto">
+                    <div class="card-body">
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
                             <div class="xl:col-span-6">
                                 <div>
@@ -230,30 +230,30 @@
                                 Save
                             </button>
                         </div>
-                    </form>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- MODAL VIEW -->
+        <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+            <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                    <h5 class="text-16">View Data</h5>
+                    <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                </div>
+                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                    <p class="text-slate-400 dark:text-slate-200">Code</p>
+                    <h6 id="code_view"></h6>
+
+                    <p class="mt-4 text-slate-400 dark:text-slate-200">Position</p>
+                    <h6 id="position_name_view"></h6>
+
+                    <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
+                    <h6 id="description_view"></h6>
                 </div>
             </div>
         </div>
         <!-- MODAL VIEW -->
-            <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-                <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                    <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                        <h5 class="text-16">View Data</h5>
-                        <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-                    </div>
-                    <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                        <p class="text-slate-400 dark:text-slate-200">Code</p>
-                        <h6 id="code_view"></h6>
-
-                        <p class="mt-4 text-slate-400 dark:text-slate-200">Position</p>
-                        <h6 id="position_name_view"></h6>
-
-                        <p class="mt-4 text-slate-400 dark:text-slate-200">Description</p>
-                        <h6 id="description_view"></h6>
-                    </div>
-                </div>
-            </div>
-            <!-- MODAL VIEW -->
     </div>
     <!-- Content End -->
 
@@ -577,8 +577,7 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['masterdata']['is_create'] ? [
-                        {
+                    buttons: access['masterdata']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
                             className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
@@ -594,6 +593,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#position_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();

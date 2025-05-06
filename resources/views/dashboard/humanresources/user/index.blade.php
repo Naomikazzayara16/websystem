@@ -61,7 +61,7 @@
                             <th style="width: 15%;">CONTACT</th>
                             <th style="width: 15%;">ROLE TYPE</th>
                             <th>STATUS</th>
-                            <th style="width: 15px;">ACTION</th>
+                            <th style="width: 10px;">ACTION</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
@@ -86,14 +86,14 @@
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Employee</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('hr.user.add.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('hr.user.add.data') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Employee</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
@@ -106,9 +106,9 @@
                                 </div>
                             </div>
                             <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
-                                @error('photo_url')
-                                <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
-                                @endError
+                            @error('photo_url')
+                            <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-12">
                             <div>
@@ -142,14 +142,14 @@
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
                             <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
                             @error('email')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div class="xl:col-span-6">
                             <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
                             <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input mt-1 mb-1 {{ $errors->has('phone') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
                             @error('phone')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div class="xl:col-span-6">
@@ -254,9 +254,9 @@
                             Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL FILTER -->
@@ -620,7 +620,7 @@
                     ajax: {
                         "url": "{{ route('hr.user.get.data') }}",
                         "type": "GET",
-                        "data":  function(d) {
+                        "data": function(d) {
                             return $.extend({}, d, {
                                 search: d.search.value,
                                 draw: d.draw,
@@ -841,6 +841,7 @@
 
                     }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -1053,8 +1054,7 @@
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(statuSelected.toString());
                             }
-                        }
-                        else if (failedData['status_type_guid']) {
+                        } else if (failedData['status_type_guid']) {
                             const choicesInstance = status_user.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(failedData['status_type_guid'].toString());
@@ -1116,8 +1116,7 @@
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(departmentSelected.toString());
                             }
-                        }
-                        else if (failedData['department_guid']) {
+                        } else if (failedData['department_guid']) {
                             const choicesInstance = department.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(failedData['department_guid'].toString());
@@ -1220,8 +1219,7 @@
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(officeSelected.toString());
                             }
-                        }
-                        else if (failedData['office_guid']) {
+                        } else if (failedData['office_guid']) {
                             const choicesInstance = office.data('choices');
                             if (choicesInstance) {
                                 choicesInstance.setChoiceByValue(failedData['office_guid'].toString());
@@ -1437,7 +1435,7 @@
                     $('#address').val(failedData['address']);
                     $('#phone').val(failedData['phone']);
                     $('#email').val(failedData['email']);
-                    $('#is_active').prop('checked', failedData['is_active'] != null? true : false);
+                    $('#is_active').prop('checked', failedData['is_active'] != null ? true : false);
                 }
             }
         });

@@ -126,15 +126,15 @@
     </div>
 
     <div id="drawer-edit-parameter" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit {{ $data_master->parameter_master_name }}</h5>
-            <button data-drawer-close="drawer-edit-parameter"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit4" action="{{ route('parameter-detail.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit4" action="{{ route('parameter-detail.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit {{ $data_master->parameter_master_name }}</h5>
+                <button type="reset" data-drawer-close="drawer-edit-parameter"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
                         <div class="xl:col-span-12">
                             <div>
@@ -206,22 +206,22 @@
                             Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
-    
+
     <div id="drawer-new-parameter" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add {{ $data_master->parameter_master_name }}</h5>
-            <button data-drawer-close="drawer-new-parameter"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd4" action="{{ route('parameter-detail.add.data') }}" method="POST">
-                    @csrf
+        <form id="formAdd4" class="flex flex-col h-full" action="{{ route('parameter-detail.add.data') }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add {{ $data_master->parameter_master_name }}</h5>
+                <button type="reset" data-drawer-close="drawer-new-parameter"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-2 mb-9">
-                    <div class="xl:col-span-12">
+                        <div class="xl:col-span-12">
                             <div>
                                 <label for="parameter_master_name_new" class="inline-block mb-2 text-base font-medium">Parameter Master Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ $data_master->id  }}" type="hidden" name="parameter_master_id" id="parameter_master_id" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Name">
@@ -291,12 +291,12 @@
                             Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <!-- MODAL FILTER -->
-     <!-- MODAL VIEW -->
+    <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -729,7 +729,14 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                return data['value2'] != null ? data['value2'] : "-";
+                                const value = data['value2'];
+                                if (value && value.startsWith('#') && value.length === 7) {
+                                    return `
+                                        <span class="items-center inline-block w-6 h-6 align-middle mr-2" style="background-color: ${value};"></span>
+                                    `;
+                                } else {
+                                    return value != null ? value : "-";
+                                }
                             }
                         },
                         {
@@ -787,6 +794,7 @@
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end"B>>t<"flex justify-between items-center"ip>>',
                     initComplete: function() {
+                        $('#paremeter_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();

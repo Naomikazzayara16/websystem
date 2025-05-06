@@ -31,7 +31,8 @@ class InsertUserRequest extends FormRequest
             'email' => 'required|email|max:255|unique:users,email',
             'nik' => 'required|unique:users,nik',
             'status_type_id' => 'required|integer',
-            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
+            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
+            'url_document' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
     }
 

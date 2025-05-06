@@ -49,7 +49,7 @@ class UserController extends Controller
 
     public function viewEditData($guid)
     {
-        return view('dashboard.humanresources.user.edit');
+        return view('dashboard.humanresources.user.edit', compact('guid'));
     }
 
     public function getData($guid)
@@ -224,6 +224,7 @@ class UserController extends Controller
         $data->phone_number = $request->input('phone');
         $data->bank_account = $request->input('bank');
         $data->account_number = $request->input('account_number');
+        $data->npwp = $request->input('npwp');
         $data->status_user_id = $status->id;
         $data->status_type_id = $request->input('status_type_id');
 
