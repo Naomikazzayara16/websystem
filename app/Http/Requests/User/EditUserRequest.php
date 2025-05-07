@@ -38,7 +38,8 @@ class EditUserRequest extends FormRequest
             'account_number' => 'nullable|string|max:15',
             'signature_url' => 'nullable|string|max:255',
             'status_type_id' => 'required|integer',
-            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
+            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
+            'url_document' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
     }
 
