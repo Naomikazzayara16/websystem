@@ -51,7 +51,6 @@ class CompanyController extends Controller
             'phone_number' => $request->input('phone_number'),
             'email' => $request->input('email'),
             'url_website' => $request->input('url_website'),
-            'url_legal' => $request->input('url_legal'),
             'npwp' => $request->input('npwp'),
             'created_by' => $request->user()->guid,
         ]);
@@ -90,7 +89,7 @@ class CompanyController extends Controller
 
              $path = 'files/company/document legal/';
              $source_name = $document->hashName();
-             $save_name = $document->hashName();
+             $save_name = 'Document-' . $data->company_name . '.' . $document->extension();
              $url = asset('storage/' . $path . $save_name);
 
              File::create([
@@ -136,7 +135,6 @@ class CompanyController extends Controller
         $data->country_id = $request->input('country_edit');
         $data->province_id = $request->input('province_edit');
         $data->url_website = $request->input('url_website_edit');
-        $data->url_legal = $request->input('url_legal_edit');
 
         $fileData = $request->file('url_image_edit');
 
@@ -145,7 +143,7 @@ class CompanyController extends Controller
 
             $path = 'files/company/images/';
             $source_name = $fileData->hashName();
-            $save_name = $data->guid . '.' . $fileData->extension();
+            $save_name = 'Document-' . $data->company_name . '.' . $fileData->extension();
             $url = asset('storage/' . $path . $save_name);
 
             $file = File::where('references_guid', $request->input('guid'))->first();
@@ -196,8 +194,8 @@ class CompanyController extends Controller
 
             $path = 'files/company/document legal/';
             $source_name = $document->hashName();
-            $save_name = $document->hashName();
-            $url = asset('storage/' . $path . $save_name);
+            $save_name = 'Document-' . $data->company_name . '.' . $document->extension();
+            $url_doc = asset('storage/' . $path . $save_name);
 
             $file = File::where('references_guid', $request->input('guid'))->where('type', 'company-legal')->first();
 
@@ -206,7 +204,7 @@ class CompanyController extends Controller
                 $file->save_name = $save_name;
                 $file->size = $fileSize;
                 $file->path = $path;
-                $file->url = $url;
+                $file->url = $url_doc;
                 $file->updated_by = $request->user()->guid;
 
                 if (Storage::disk('public')->exists($path . $save_name)) {
@@ -215,6 +213,7 @@ class CompanyController extends Controller
 
                 $document->storeAs($path, $save_name, 'public');
                 $file->save();
+                $data->url_legal = $url_doc;
             }
             else{
                 File::create([
@@ -225,13 +224,13 @@ class CompanyController extends Controller
                     'size' => $fileSize,
                     'extension' => $document->extension(),
                     'references_guid' => $data->guid,
-                    'url' => $url,
+                    'url' => $url_doc,
                     'created_by' => $request->user()->guid
                 ]);
 
                 $document->storeAs($path, $save_name, 'public');
 
-                $data->url_legal = $url;
+                $data->url_legal = $url_doc;
             }
        }
 

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Company;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertCompanyRequest extends FormRequest
 {
@@ -28,10 +30,23 @@ class InsertCompanyRequest extends FormRequest
             'address' => 'required' ,
             'email' => 'nullable | unique:companies,email',
             'phone_number' => 'nullable',
-            'url_image' => 'nullable',
+            'url_image' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'city' => 'required | exists:regions,id',
             'province' => 'required | exists:regions,id',
-            'country' => 'required | exists:regions,id'
+            'country' => 'required | exists:regions,id',
+            'url_legal' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('company-list.view.data');
+
+        throw $exception;
     }
 }

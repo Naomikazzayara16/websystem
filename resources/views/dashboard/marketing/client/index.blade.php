@@ -19,6 +19,17 @@
             width: 100%;
         }
 
+        .choices {
+            margin-bottom: 0 !important;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-add {
                 width: 30%;
@@ -45,7 +56,7 @@
                     <thead>
                         <tr class="text-center">
                             <th style="width: 50px;">NO</th>
-                            <th>CLIENT NAME</th>
+                            <th>NAME</th>
                             <th>NPWP</th>
                             <th>ID CARD</th>
                             <th style="width:15%">EMAIL</th>
@@ -75,32 +86,41 @@
     </div>
 
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Client</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('client-list.edit.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('client-list.edit.data') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Client</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-6">
                             <div>
                                 <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <label for="company_edit" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_edit" id="company_edit">
                             </select>
+                            @error('company_edit')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                 <input value="{{ old('client_name_edit') }}" id="client_name_edit" type="text" name="client_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('client_name_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -113,7 +133,10 @@
                         </div>
                         <div class="xl:col-span-6">
                             <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="email" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input mb-1 {{ $errors->has('email_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email_edit')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-6">
                             <label for="phone_number_edit" class="inline-block mb-2 text-base font-medium">Phone</label>
@@ -123,11 +146,21 @@
                             <div>
                                 <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
                                 <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <input id="url_legal_edit_prev" name="url_legal_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
+                                    <a href="#" id="document-preview-link" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                        <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                        <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                                    </a>
+                                </div>
+                                @error('url_legal_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -136,39 +169,48 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Client</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('client-list.add.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('client-list.add.data') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Client</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                @error('code')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <label for="company" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                             <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company" id="company">
                             </select>
+                            @error('company')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('client_name') }}" id="client_name" type="text" name="client_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('client_name') }}" id="client_name" type="text" name="client_name" class="form-input mb-1 {{ $errors->has('client_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('client_name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -181,7 +223,10 @@
                         </div>
                         <div class="xl:col-span-6">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="email" name="email" value="{{ old('email') }}" id="email" class="form-input mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-6">
                             <label for="phone_number" class="inline-block mb-2 text-base font-medium">Phone</label>
@@ -191,11 +236,14 @@
                             <div>
                                 <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
                                 <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                @error('url_legal')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -204,61 +252,46 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Detail</h5>
                 <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                    <tbody>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Code</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="code_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="client_name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Company</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="company_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">NPWP</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="npwp_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">ID Card</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="id_card_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Phone</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="phone_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Email</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="email_view"></label></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="text-slate-400 dark:text-slate-200">Code</p>
+                <h6 id="code_view"></h6>
+
+                <p class="text-slate-400 dark:text-slate-200 mt-6">Name</p>
+                <h6 id="client_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Company</p>
+                <h6 id="company_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">ID Card</p>
+                <h6 id="id_card_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Phone</p>
+                <h6 id="phone_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Email</p>
+                <h6 id="email_view"></h6>
             </div>
         </div>
     </div>
     <!-- MODAL VIEW -->
-    
-     <!-- MODAL IMPORT -->
-     <div id="importModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+
+    <!-- MODAL IMPORT -->
+    <div id="importModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Import Data Client</h5>
@@ -305,12 +338,16 @@
 
         $(document).ready(function() {
 
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
             var elementCompanyEdit = document.getElementById('company_edit');
             const companyEdit = $('#company_edit');
             var elementCompany = document.getElementById('company');
             const company = $('#company');
             var companySelected = null;
 
+            failedInsert();
+            failedEdit();
             initialDataTable(false);
 
             $("#basic_tables").on('click', '.view-btn', function(e) {
@@ -341,6 +378,26 @@
 
                         listCompany('edit');
 
+                        if (response.data.url_legal != null) {
+                            const url = response.data.url_legal;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#file-name').text(fileName);
+                            $('#document-preview-wrapper').show();
+                            $('#url_legal_edit_prev').val(response.data.url_legal);
+                            $('#document-preview-link').attr('href', response.data.url_legal);
+                        } else {
+                            $('#document-preview-wrapper').hide();
+                        }
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
                     },
@@ -486,7 +543,27 @@
                         $('#guid').val(response.data.guid);
                         $('#phone_number_edit').val(response.data.phone_number);
                         $('#npwp_edit').val(response.data.npwp);
-                        $('#url_legal_edit').val(response.data.url_legal);
+
+                        if (response.data.url_legal != null) {
+                            const url = response.data.url_legal;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#file-name').text(fileName);
+                            $('#document-preview-wrapper').show();
+                            $('#url_legal_edit_prev').val(response.data.url_legal);
+                            $('#document-preview-link').attr('href', response.data.url_legal);
+                        } else {
+                            $('#document-preview-wrapper').hide();
+                        }
 
                         companySelected = response.data.company_guid;
 
@@ -569,7 +646,7 @@
 
                                 html += '<div class="grow">'
                                 html += '<h6>' + data['client_name'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['company'] != null ?  data['company']['company_name'] : '-' ) + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['company'] != null ? data['company']['company_name'] : '-') + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -650,7 +727,7 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['marketing-client']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.client.data') }}";
                             }
@@ -667,6 +744,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -748,8 +826,6 @@
                         $('#phone_view').text(response.data.phone_number != null ? response.data.phone_number : '-');
                         $('#address_view').text(response.data.address);
                         $('#npwp_view').text(response.data.npwp != null ? response.data.npwp : '-');
-                        
-                        $('#url_legal_view').text(response.data.url_legal != null ? response.data.url_legal : '-');
                         $('#id_card_view').text(response.data.id_card != null ? response.data.id_card : '-');
 
                         document.body.classList.add("overflow-hidden");
@@ -792,6 +868,14 @@
                                 searchEnabled: true,
                             });
                             company.data('choices', newChoicesInstance);
+
+                            if (failedData['company']) {
+                                const choicesInstance = company.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['company'].toString());
+                                }
+                            }
+
                         } else if (tipe == "edit") {
                             const $element = $(elementCompanyEdit);
                             const choicesInstance = $element.data('choices');
@@ -862,6 +946,56 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#code').val(failedData['code']);
+                    $('#client_name').val(failedData['client_name']);
+                    openDrawerAdd();
+                    $('#phone_number').val(failedData['phone_number']);
+                    $('#npwp').val(failedData['npwp']);
+                    $('#email').val(failedData['email']);
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#code_edit').val(failedDataEdit['code_edit']);
+                    $('#client_name_edit').val(failedDataEdit['client_name_edit']);
+                    $('#phone_number_edit').val(failedDataEdit['phone_number_edit']);
+                    $('#npwp_edit').val(failedDataEdit['npwp_edit']);
+                    $('#email_edit').val(failedDataEdit['email_edit']);
+
+                    if (failedDataEdit['url_legal_edit_prev'] != null) {
+                        const url = failedDataEdit['url_legal_edit_prev'];
+                        const extension = url.split('.').pop().toLowerCase();
+                        const fileName = url.split('/').pop();
+
+                        if (extension == 'pdf') {
+                            $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                        } else if (extension == 'xlsx') {
+                            $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                        } else if (extension == 'doc' || extension == 'docx') {
+                            $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                        }
+
+                        $('#file-name').text(fileName);
+                        $('#url_legal_edit_prev').val(failedDataEdit['url_legal_edit_prev']);
+                        $('#document-preview-wrapper').show();
+                        $('#document-preview-link').attr('href', failedDataEdit['url_legal_edit_prev']);
+                    } else {
+                        $('#document-preview-wrapper').hide();
+                    }
+
+                    companySelected = failedDataEdit['company_edit'];
+                    listCompany('edit');
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

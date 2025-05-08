@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Client;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditClientRequest extends FormRequest
 {
@@ -26,7 +28,32 @@ class EditClientRequest extends FormRequest
             'company_edit' => 'required | exists:companies,guid',
             'client_name_edit' => 'required | string',
             'phone_number_edit' => 'nullable',
-            'email_edit' => 'nullable | email'
+            'email_edit' => 'nullable | email',
+            'url_legal_edit' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
+    }
+
+    public function attributes():array
+    {
+        return [
+            'code_edit' => 'code',
+            'company_edit' => 'company',
+            'client_name_edit' => 'name',
+            'email_edit' => 'email',
+            'phone_number_edit' => 'phone number',
+            'url_legal_edit' => 'url legal',
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = route('client-list.view.data');
+
+        throw $exception;
     }
 }

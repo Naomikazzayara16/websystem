@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectProgress;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertProgressRequest extends FormRequest
 {
@@ -24,5 +26,17 @@ class InsertProgressRequest extends FormRequest
         return [
             'progress' => 'required'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

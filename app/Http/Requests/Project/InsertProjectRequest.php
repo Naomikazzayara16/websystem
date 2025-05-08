@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Project;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertProjectRequest extends FormRequest
 {
@@ -36,6 +38,19 @@ class InsertProjectRequest extends FormRequest
             'project_type' => 'required | exists:parameter_details,id',
             'project_status' => 'required | exists:parameter_details,id',
             'project_top' => 'required | exists:parameter_details,id',
+            'url_image' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('project-list.view.data');
+
+        throw $exception;
     }
 }

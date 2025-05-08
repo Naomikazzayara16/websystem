@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectProgress;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditProgressRequest extends FormRequest
 {
@@ -24,5 +26,24 @@ class EditProgressRequest extends FormRequest
         return [
            'progress_edit' => 'required'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'progress_edit' => 'progress'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

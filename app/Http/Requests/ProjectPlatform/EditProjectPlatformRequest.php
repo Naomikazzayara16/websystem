@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectPlatform;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditProjectPlatformRequest extends FormRequest
 {
@@ -24,5 +26,24 @@ class EditProjectPlatformRequest extends FormRequest
         return [
             'project_platform_id_edit' => 'required | exists:parameter_details,id'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'project_platform_id_edit' => 'platform'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }
