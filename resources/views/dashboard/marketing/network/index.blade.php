@@ -19,6 +19,13 @@
             width: 100%;
         }
 
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-add {
                 width: 30%;
@@ -73,26 +80,32 @@
     </div>
 
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Network</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('network-list.edit.data') }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('network-list.edit.data') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Network</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <div>
                                 <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                                 <label for="network_name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('network_name_edit') }}" id="network_name_edit" type="text" name="network_name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Inout Name">
+                                <input value="{{ old('network_name_edit') }}" id="network_name_edit" type="text" name="network_name_edit" class="form-input mb-1 {{ $errors->has('network_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Inout Name">
+                                @error('network_name_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="email" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input mb-1 {{ $errors->has('email_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email_edit')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-12">
                             <label for="phone_number_edit" class="inline-block mb-2 text-base font-medium">Phone</label>
@@ -100,7 +113,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -109,33 +122,39 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Network</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('network-list.add.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('network-list.add.data') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Network</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('network_name') }}" id="network_name" type="text" name="network_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                <input value="{{ old('network_name') }}" id="network_name" type="text" name="network_name" class="form-input mb-1 {{ $errors->has('network_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                @error('network_name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email</label>
-                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            @error('email')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-12">
                             <label for="phone_number" class="inline-block mb-2 text-base font-medium">Phone</label>
@@ -143,7 +162,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -152,78 +171,35 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Detail</h5>
                 <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                    <tbody>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="client_name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Phone</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="phone_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Email</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="email_view"></label></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="text-slate-400 dark:text-slate-200">Name</p>
+                <h6 id="network_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Phone</p>
+                <h6 id="phone_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">email</p>
+                <h6 id="email_view"></h6>
             </div>
         </div>
     </div>
     <!-- MODAL VIEW -->
-    
-     <!-- MODAL IMPORT -->
-     <div id="importModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Import Data Network</h5>
-                <button data-modal-close="importModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <div class="mb-4">
-                    <a href="https://drive.google.com/uc?id=1AMduuNeMuKldAx2CXPKwjeUyhtP5V0pV&export=downloads" class="text-green-500 hover:underline">
-                        Download Template
-                    </a>
-                </div>
-                <form id="formImport" action="{{ route('import.network.data') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-5">
-                        <input type="file" name="file" id="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                    </div>
-                    <div class="flex justify-end gap-2 mt-4">
-                        <button type="reset" id="close-modal" data-modal-close="importModal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
-                        <button id="btn-import" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                            <div id="loadingImport" class="hidden">
-                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </div>
-                            Import
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <!-- MODAL IMPORT -->
+
     <!-- Content End -->
 
     @push('page-js')
@@ -236,7 +212,11 @@
         let isOpen = false;
 
         $(document).ready(function() {
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
 
+            failedInsert();
+            failedEdit();
             initialDataTable(false);
 
             $("#basic_tables").on('click', '.view-btn', function(e) {
@@ -400,7 +380,7 @@
                         $('#email_edit').val(response.data.email);
                         $('#guid').val(response.data.guid);
                         $('#phone_number_edit').val(response.data.phone_number);
-                        
+
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
                     },
@@ -534,7 +514,7 @@
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
                     buttons: access['marketing-network']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.network.data') }}";
                             }
@@ -551,6 +531,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -624,7 +605,7 @@
                     url: '/network-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
-                        $('#client_name_view').text(response.data.network_name);
+                        $('#network_name_view').text(response.data.network_name);
                         $('#email_view').text(response.data.email != null ? response.data.email : '-');
                         $('#phone_view').text(response.data.phone_number != null ? response.data.phone_number : '-');
 
@@ -682,6 +663,28 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#network_name').val(failedData['network_name']);
+                    $('#email').val(failedData['email']);
+                    $('#phone_number').val(failedData['phone_number']);
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#network_name_edit').val(failedDataEdit['network_name_edit']);
+                    $('#email_edit').val(failedDataEdit['email_edit']);
+                    $('#phone_number_edit').val(failedDataEdit['phone_number_edit']);
+
+                    document.body.classList.add("overflow-hidden");
+                        toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

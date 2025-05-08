@@ -62,6 +62,7 @@
                                 <div class="div-inisial hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="labelInisial"></label></div>
                                 <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
                                     <input id="profile-img-file-input" name="photo_url" type="file" class="hidden profile-img-file-input">
+                                    <input id="image-prev" name="image-prev" type="hidden" class="hidden profile-img-file-input">
                                     <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
                                         <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
                                     </label>
@@ -78,7 +79,7 @@
                                     <div>
                                         <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
                                         <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                        <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input mt-1 mb-1 {{ $errors->has('name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                        <input value="{{ old('name') }}" id="name" type="text" name="name" class="form-input mb-1 {{ $errors->has('name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                                         @error('name')
                                         <span class="text-sm text-red-400">{{ $message }}</span>
                                         @endError
@@ -86,7 +87,7 @@
                                 </div>
                                 <div class="xl:col-span-3">
                                     <label for="phone" class="inline-block mb-2 text-base font-medium">Phone</label>
-                                    <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input mt-1 mb-1 {{ $errors->has('phone') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                                    <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-input mb-1 {{ $errors->has('phone') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
                                     @error('phone')
                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                     @endError
@@ -94,7 +95,7 @@
                                 <div class="xl:col-span-4">
                                     <div>
                                         <label for="birth_date" class="inline-block mb-2 text-base font-medium">Date Of Birth<span class="text-red-400">*</span></label>
-                                        <input type="text" name="birth_date" id="birth_date" class="form-input mt-1 mb-1 {{ $errors->has('birth_date') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                        <input type="text" name="birth_date" id="birth_date" class="form-input mb-1 {{ $errors->has('birth_date') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                                         @error('birth_date')
                                         <span class="text-sm text-red-400">{{ $message }}</span>
                                         @endError
@@ -145,7 +146,7 @@
                         </div>
                         <div class="xl:col-span-3">
                             <label for="nik" class="inline-block mb-2 text-base font-medium">NIP<span class="text-red-400 ">*</span></label>
-                            <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                            <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mb-1 {{ $errors->has('nik') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
                             @error('nik')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -182,7 +183,7 @@
                         </div>
                         <div class="xl:col-span-3">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Email <span class="text-red-400 ">*</span></label>
-                            <input type="email" name="email" value="{{ old('email') }}" id="email" class="form-input mt-1 mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                            <input type="email" name="email" value="{{ old('email') }}" id="email" class="form-input mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
                             @error('email')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -247,20 +248,28 @@
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="url_signature" class="inline-block mb-2 text-base font-medium">Signature Url</label>
-                                <input id="url_signature" name="url_signature" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <input id="url_signature" name="url_signature" type="file" class="cursor-pointer form-file {{ $errors->has('url_signature') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
+                                <input id="image-signature-prev" name="image-signature-prev" type="hidden" class="cursor-pointer form-file {{ $errors->has('url_signature') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
                                 <img id="image-preview" class="mt-2 h-24">
+                                @error('url_signature')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="url_document" class="inline-block mb-2 text-base font-medium">Document</label>
-                                <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file {{ $errors->has('url_document') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
+                                <input id="url_document_edit_prev" name="url_document_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                 <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
                                     <a href="#" id="document-preview-link" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
                                         <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
                                         <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
                                     </a>
                                 </div>
+                                @error('url_document')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
@@ -400,6 +409,7 @@
                         success: function(response) {
                             if (response.data.url_photo != null) {
                                 $('.user-profile-image').attr('src', response.data.url_photo);
+                                $('#image-prev').val(response.data.url_photo);
                                 $('.user-profile-image').removeClass('hidden');
                                 $('.div-inisial').addClass('hidden');
                             } else {
@@ -417,6 +427,7 @@
 
                             if (response.data.url_signature != null) {
                                 document.getElementById('image-preview').src = response.data.url_signature;
+                                $('#image-signature-prev').val(response.data.url_signature);
                             }
 
                             if (response.data.url_document != null) {
@@ -432,6 +443,7 @@
                                     $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
                                 }
 
+                                $('#url_document_edit_prev').val(response.data.url_document);
                                 $('#file-name').text(fileName);
                                 $('#document-preview-wrapper').show();
                                 $('#document-preview-link').attr('href', response.data.url_document);
@@ -883,19 +895,19 @@
             function failedEdit() {
                 if (failedDataEdit) {
 
-                    if (failedDataEdit['photo_url'] != null) {
-                        $('.user-profile-image').attr('src', failedDataEdit['photo_url']);
+                    if (failedDataEdit['image-prev'] != null) {
+                        $('.user-profile-image').attr('src', failedDataEdit['image-prev']);
                         $('.user-profile-image').removeClass('hidden');
                         $('.div-inisial').addClass('hidden');
                     } else {
                         let inisialName = inisial(failedDataEdit['name']);
                         if (failedDataEdit['gender'] == "Laki-Laki") {
                             $('.user-profile-image').addClass('hidden');
-                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950');
+                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
                             $('#labelInisial').text(inisialName);
                         } else {
                             $('.user-profile-image').addClass('hidden');
-                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950');
+                            $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950');
                             $('#labelInisial').text(inisialName);
                         }
                     }
@@ -1021,9 +1033,27 @@
                         $('#status').prop('checked', false);
                     }
 
-                    if (failedDataEdit['url_document'] != null) {
+                    if(failedDataEdit['image-signature-prev']){
+                        $('#image-preview').attr('src', failedDataEdit['image-signature-prev']);
+                    }
+
+                    if (failedDataEdit['url_document_edit_prev'] != null) {
+                        const url = failedDataEdit['url_document_edit_prev'];
+                        const extension = url.split('.').pop().toLowerCase();
+                        const fileName = url.split('/').pop();
+
+                        if (extension == 'pdf') {
+                            $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                        } else if (extension == 'xlsx') {
+                            $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                        } else if (extension == 'doc' || extension == 'docx') {
+                            $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                        }
+
+                        $('#file-name').text(fileName);
+                        $('#url_document_edit_prev').val(failedDataEdit['url_document_edit_prev']);
                         $('#document-preview-wrapper').show();
-                        $('#document-preview-link').attr('href', failedDataEdit['url_document']);
+                        $('#document-preview-link').attr('href', failedDataEdit['url_document_edit_prev']);
                     } else {
                         $('#document-preview-wrapper').hide();
                     }

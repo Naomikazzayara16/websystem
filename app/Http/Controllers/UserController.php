@@ -136,12 +136,13 @@ class UserController extends Controller
 
             $path = 'files/employee/document/';
             $source_name = $document->hashName();
-            $url = asset('storage/' . $path . $source_name);
+            $save_name = 'Document-' . $data->name . '.' . $document->extension();
+            $url = asset('storage/' . $path . $save_name);
 
             File::create([
                 'type' => 'employee-document',
                 'source_name' => $source_name,
-                'save_name' => $source_name,
+                'save_name' => $save_name,
                 'path' => $path,
                 'size' => $fileSize,
                 'extension' => $document->extension(),
@@ -150,7 +151,7 @@ class UserController extends Controller
                 'created_by' => $request->user()->guid
             ]);
 
-            $document->storeAs($path, $source_name, 'public');
+            $document->storeAs($path, $save_name, 'public');
 
             $data->url_document = $url;
             $data->save();
@@ -284,7 +285,7 @@ class UserController extends Controller
 
             $path = 'files/employee/images/';
             $source_name = $fileDataSignature->hashName();
-            $save_name = 'signature-'.$data->guid . '.' . $fileDataSignature->extension();
+            $save_name = 'signature-'.$data->name . '.' . $fileDataSignature->extension();
             $url = asset('storage/' . $path . $save_name);
 
             $file = File::where('references_guid', $request->input('guid'))->where('type', 'signature-url')->first();
@@ -331,31 +332,32 @@ class UserController extends Controller
 
             $path = 'files/employee/document/';
             $source_name = $document->hashName();
-            $url = asset('storage/' . $path . $source_name);
+            $save_name = 'Document-' . $data->name . '.' . $document->extension();
+            $url = asset('storage/' . $path . $save_name);
 
             $fileDocument = File::where('references_guid', $request->input('guid'))->where('type', 'employee-document')->first();
 
             if(isset($fileDocument)){
 
                 $fileDocument->source_name = $source_name;
-                $fileDocument->save_name = $source_name;
+                $fileDocument->save_name = $save_name;
                 $fileDocument->size = $fileSize;
                 $fileDocument->path = $path;
                 $fileDocument->url = $url;
                 $fileDocument->updated_by = $request->user()->guid;
 
-                if (Storage::disk('public')->exists($path . $source_name)) {
-                    Storage::disk('public')->delete($path . $source_name);
+                if (Storage::disk('public')->exists($path . $save_name)) {
+                    Storage::disk('public')->delete($path . $save_name);
                 }
 
-                $fileDocument->storeAs($path, $source_name, 'public');
+                $fileDocument->storeAs($path, $save_name, 'public');
                 $fileDocument->save();
             }
             else{
                 File::create([
                     'type' => 'employee-document',
                     'source_name' => $source_name,
-                    'save_name' => $source_name,
+                    'save_name' => $save_name,
                     'path' => $path,
                     'size' => $fileSize,
                     'extension' => $document->extension(),
@@ -364,7 +366,7 @@ class UserController extends Controller
                     'created_by' => $request->user()->guid
                 ]);
     
-                $document->storeAs($path, $source_name, 'public');
+                $document->storeAs($path, $save_name, 'public');
             }
 
             $data->url_document = $url;

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\LeadsDetail;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertLeadsDetailRequest extends FormRequest
 {
@@ -24,7 +26,28 @@ class InsertLeadsDetailRequest extends FormRequest
         return [
             'leads_guid' => 'required | exists:leads,guid',
             'type_leads_detail_id' => 'required | exists:parameter_details,id',
-            'notes' => 'required'
+            'notes' => 'required',
+            'url_document' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'leads_guid' => 'leads',
+            'type_leads_detail_id' => 'type'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

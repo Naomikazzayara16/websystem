@@ -22,6 +22,17 @@
             width: 100%;
         }
 
+        .choices {
+            margin-bottom: 0 !important;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-add {
                 width: 25%;
@@ -69,7 +80,7 @@
                         <tr class="text-center">
                             <th style="width: 50px;">NO</th>
                             <th>PROJECT</th>
-                            <th>INTEGRATION</th>
+                            <th>PLATFORM</th>
                             <th style="width:10%">ACTION</th>
                         </tr>
                     </thead>
@@ -86,15 +97,15 @@
         </div>
     </div>
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Platform</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('project-list.platform.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('project-list.platform.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Platform</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -104,13 +115,16 @@
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="project_platform_id_edit" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
-                                <select value="{{ old('project_platform_id_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform_id_edit" id="project_platform_id_edit">
+                                <select value="{{ old('project_platform_id_edit') }}" class="mt-1 mb-1 form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform_id_edit" id="project_platform_id_edit">
                                 </select>
+                                @error('project_platform_id_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -119,22 +133,22 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Platform</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('project-list.platform.add.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('project-list.platform.add.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Platform</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -145,11 +159,14 @@
                                 <label for="project_platform_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_platform_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform_id" id="project_platform_id">
                                 </select>
+                                @error('project_platform_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -158,12 +175,12 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -206,7 +223,11 @@
             const platformEdit = $('#project_platform_id_edit');
             var platformSelected = null;
             const project_guid = "{{ $project_guid }}";
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
 
+            failedInsert();
+            failedEdit();
             initialDataTable(false);
 
             //EDIT DATA
@@ -499,6 +520,7 @@
                         }
                     }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -556,6 +578,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/9',
                     method: 'GET',
+                    data: {
+                        'id':9
+                    },
                     success: function(response) {
                         platform.append(new Option('', undefined, false, false));
                         platformEdit.append(new Option('', undefined, false, false));
@@ -584,6 +609,12 @@
                             });
 
                             platform.data('choices', newChoicesInstance);
+                            if (failedData['project_platform_id']) {
+                                const choicesInstance = platform.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['project_platform_id'].toString());
+                                }
+                            }
                         } else {
                             // Inisialisasi ulang Choices
                             const $element2 = $(elementPlatformEdit);
@@ -672,6 +703,23 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert(){
+                if(failedData){
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit(){
+                if(failedDataEdit){
+                    $('#project_platform_id_past').val(project_platform_id_past);
+                    platformSelected = failedDataEdit['project_platform_id_edit'];
+                    listPlatform("edit");
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

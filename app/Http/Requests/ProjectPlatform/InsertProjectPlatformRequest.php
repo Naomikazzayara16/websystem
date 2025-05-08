@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectPlatform;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertProjectPlatformRequest extends FormRequest
 {
@@ -24,5 +26,24 @@ class InsertProjectPlatformRequest extends FormRequest
         return [
             'project_platform_id' => 'required | exists:parameter_details,id'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'project_platform_id' => 'platform'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

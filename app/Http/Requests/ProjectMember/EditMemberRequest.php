@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectMember;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditMemberRequest extends FormRequest
 {
@@ -25,5 +27,25 @@ class EditMemberRequest extends FormRequest
             'project_job_id_edit' => 'required | exists:parameter_details,id',
             'pic_guid_edit' => 'required | exists:users,guid'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'project_job_id_edit' => 'job',
+            'pic_guid_edit' => 'pic'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

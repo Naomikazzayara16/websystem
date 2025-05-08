@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\ProjectIntegration;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertIntegrationrequest extends FormRequest
 {
@@ -24,5 +26,24 @@ class InsertIntegrationrequest extends FormRequest
         return [
             'project_development_id' => 'required | exists:parameter_details,id'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'project_development_id' => 'integration'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }

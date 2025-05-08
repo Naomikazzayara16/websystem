@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Network;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditNetworkRequest extends FormRequest
 {
@@ -22,7 +24,28 @@ class EditNetworkRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'network_name_edit' => 'required'
+            'network_name_edit' => 'required',
+            'email_edit' => 'nullable|email'
         ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'network_name_edit' => 'name',
+            'email_edit' => 'email'
+        ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = route('network-list.view.data');
+
+        throw $exception;
     }
 }
