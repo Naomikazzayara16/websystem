@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Leads Detail')
     @section('title-right')
-        <a href="/leads-list/edit/{{ $leads_guid }}" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
+    <a href="/leads-list/edit/{{ $leads_guid }}" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></a>
     @endsection
 
     @push('page-css')
@@ -44,6 +44,17 @@
             width: 10% !important;
             white-space: nowrap !important;
             text-align: center;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
+        .choices {
+            margin-bottom: 0 !important;
         }
 
         @media (min-width: 768px) {
@@ -118,6 +129,9 @@
                                 <label for="leads_name_edit" class="inline-block mb-2 text-base font-medium">Leads Name <span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid_edit" id="leads_guid_edit">
                                 </select>
+                                @error('leads_guid_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -125,23 +139,39 @@
                                 <label for="type_leads_detail_id_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('type_leads_detail_id_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="type_leads_detail_id_edit" id="type_leads_detail_id_edit">
                                 </select>
+                                @error('type_leads_detail_id_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="notes" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
+                                <textarea class="form-input {{ $errors->has('notes_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="notes_edit" name="notes_edit" rows="3"></textarea>
+                                @error('notes_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="url_document_edit" class="inline-block mb-2 text-base font-medium">Document</label>
                                 <input id="url_document_edit" name="url_document_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="notes" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes_edit" name="notes_edit" rows="3"></textarea>
+                                <input id="url_document_edit_prev" name="url_document_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
+                                    <a href="#" id="document-preview-link" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                        <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                        <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                                    </a>
+                                </div>
+                                @error('url_document_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawerEnd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -150,7 +180,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -174,6 +204,9 @@
                                 <label for="leads_name" class="inline-block mb-2 text-base font-medium">Leads Name <span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid" id="leads_guid">
                                 </select>
+                                @error('leads_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -181,23 +214,32 @@
                                 <label for="type_leads_detail_id_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('type_leads_detail_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="type_leads_detail_id" id="type_leads_detail_id">
                                 </select>
+                                @error('type_leads_detail_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="notes" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
+                                <textarea class="form-input {{ $errors->has('notes') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="notes" name="notes" rows="3"></textarea>
+                                @error('notes')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="url_document_edit" class="inline-block mb-2 text-base font-medium">Document</label>
                                 <input id="url_document" name="url_document" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="notes" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="3"></textarea>
+                                @error('url_document')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -206,7 +248,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -262,6 +304,11 @@
             const leads_edit = $('#leads_guid_edit');
             var leadsSelected = null;
             var typeSelected = null;
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+
+            failedInsert();
+            failedEdit();
 
             initialDataTable(false);
 
@@ -288,6 +335,27 @@
 
                         listLeads('edit');
                         listType('edit');
+
+                        if (response.data.url_document != null) {
+                            const url = response.data.url_document;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#url_document_edit_prev').val(response.data.url_document);
+                            $('#file-name').text(fileName);
+                            $('#document-preview-wrapper').show();
+                            $('#document-preview-link').attr('href', response.data.url_document);
+                        } else {
+                            $('#document-preview-wrapper').hide();
+                        }
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
@@ -434,6 +502,27 @@
                         listLeads('edit');
                         listType('edit');
 
+                        if (response.data.url_document != null) {
+                            const url = response.data.url_document;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#url_document_edit_prev').val(response.data.url_document);
+                            $('#file-name').text(fileName);
+                            $('#document-preview-wrapper').show();
+                            $('#document-preview-link').attr('href', response.data.url_document);
+                        } else {
+                            $('#document-preview-wrapper').hide();
+                        }
+
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
                     },
@@ -457,16 +546,15 @@
                         response.data.forEach(function(item) {
                             const option = new Option(item.leads_name, item.guid, false, false);
                             const option2 = new Option(item.leads_name, item.guid, false, false);
-                            
-                            if(tipe == "add"){
+
+                            if (tipe == "add") {
                                 leads.append(option);
-                            }
-                            else{
+                            } else {
                                 leads_edit.append(option2);
                             }
                         });
 
-                        if(tipe == "add"){
+                        if (tipe == "add") {
                             // Inisialisasi ulang Choices
                             const $element = $(elementLeads);
                             const choicesInstance = $element.data('choices');
@@ -483,8 +571,14 @@
                                 shouldSortItems: false
                             });
                             leads.data('choices', newChoicesInstance);
-                        }
-                        else{
+
+                            if (failedData['leads_guid']) {
+                                const choicesInstance = leads.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['leads_guid'].toString());
+                                }
+                            }
+                        } else {
                             // Inisialisasi ulang Choices
                             const $element = $(elementLeadsEdit);
                             const choicesInstance = $element.data('choices');
@@ -524,22 +618,24 @@
                 $.ajax({
                     url: '/parameter-list/detail/16',
                     method: 'GET',
+                    data: {
+                        'id': 16
+                    },
                     success: function(response) {
                         type.append(new Option('', undefined, false, false));
                         type_edit.append(new Option('', undefined, false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
                             const option2 = new Option(item.value1, item.id, false, false);
-                            
-                            if(tipe == "add"){
+
+                            if (tipe == "add") {
                                 type.append(option);
-                            }
-                            else{
+                            } else {
                                 type_edit.append(option2);
                             }
                         });
 
-                        if(tipe == "add"){
+                        if (tipe == "add") {
                             // Inisialisasi ulang Choices
                             const $element = $(elementType);
                             const choicesInstance = $element.data('choices');
@@ -556,8 +652,7 @@
                                 shouldSortItems: false
                             });
                             type.data('choices', newChoicesInstance);
-                        }
-                        else{
+                        } else {
                             // Inisialisasi ulang Choices
                             const $element = $(elementTypeEdit);
                             const choicesInstance = $element.data('choices');
@@ -663,7 +758,7 @@
                                 if (data['type_detail']['value2'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" class="size-3 mr-1.5"></i>' + data['type_detail']['value1'] + '</span>';
                                 } else {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['type_detail']['value2'] + '; color:' + (data['type_detail']['value3'] == null ? '#FFFFFF' :  data['type_detail']['value3']) + '"><i data-lucide="' + (data['type_detail']['icon'] == null ? 'check-circle' : data['type_detail']['icon']) + '"class="size-3 mr-1.5"></i>' + data['type_detail']['value1'] + '</span>';
+                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['type_detail']['value2'] + '; color:' + (data['type_detail']['value3'] == null ? '#FFFFFF' : data['type_detail']['value3']) + '"><i data-lucide="' + (data['type_detail']['icon'] == null ? 'check-circle' : data['type_detail']['icon']) + '"class="size-3 mr-1.5"></i>' + data['type_detail']['value1'] + '</span>';
                                 }
                             }
                         },
@@ -704,19 +799,18 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['marketing-network']['is_create'] ? [
-                        {
-                            text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
-                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                            action: function(e, dt, node, config) {
-                                openDrawerAdd();
-                            },
-                            init: function(dt, node, config) {
-                                $(node).attr('data-drawer-target', 'drawer-add');
-                            }
+                    buttons: access['marketing-network']['is_create'] ? [{
+                        text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        },
+                        init: function(dt, node, config) {
+                            $(node).attr('data-drawer-target', 'drawer-add');
                         }
-                    ] : [],
+                    }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -875,6 +969,50 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#notes').val(failedData['notes']);
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#notes_edit').val(failedDataEdit['notes_edit']);
+                    leadsSelected = failedDataEdit['leads_guid_edit'];
+                    listLeads('edit');
+
+                    typeSelected = failedDataEdit['type_leads_detail_id_edit'];
+                    listType('edit');
+
+                    if (failedDataEdit['url_document_edit_prev'] != null) {
+                        const url = failedDataEdit['url_document_edit_prev'];
+                        const extension = url.split('.').pop().toLowerCase();
+                        const fileName = url.split('/').pop();
+
+                        if (extension == 'pdf') {
+                            $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                        } else if (extension == 'xlsx') {
+                            $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                        } else if (extension == 'doc' || extension == 'docx') {
+                            $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                        }
+
+                        $('#url_document_edit_prev').val(failedDataEdit['url_document_edit_prev']);
+                        $('#file-name').text(fileName);
+                        $('#document-preview-wrapper').show();
+                        $('#document-preview-link').attr('href', failedDataEdit['url_document_edit_prev']);
+                    } else {
+                        $('#document-preview-wrapper').hide();
+                    }
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Network;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertNetworkRequest extends FormRequest
 {
@@ -22,7 +24,20 @@ class InsertNetworkRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'network_name' => 'required'
+            'network_name' => 'required',
+            'email' => 'nullable|email'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('network-list.view.data');
+
+        throw $exception;
     }
 }

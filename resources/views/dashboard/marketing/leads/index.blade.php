@@ -6,6 +6,7 @@
         .form-input {
             padding-left: 15px;
         }
+
         .choices__list {
             padding-left: 0px;
         }
@@ -16,6 +17,17 @@
 
         #drawer-add {
             width: 100%;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
+        .choices {
+            margin-bottom: 0 !important;
         }
 
         @media (min-width: 768px) {
@@ -75,30 +87,39 @@
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Leads</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('leads-list.add.data') }}" method="POST">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('leads-list.add.data') }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Leads</h5>
+                <button type="submit" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Number<span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('leads_number') }}" id="leads_number" type="text" name="leads_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                <input value="{{ old('leads_number') }}" id="leads_number" type="text" name="leads_number" class="form-input mb-1 {{ $errors->has('leads_number') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                @error('leads_number')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Name</label>
                             <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            @error('leads_name')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="leads_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_type" id="leads_type">
                                 </select>
+                                @error('leads_type')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -106,6 +127,9 @@
                                 <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
                                 </select>
+                                @error('leads_category')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -113,6 +137,9 @@
                                 <label for="leads_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_top" id="leads_top">
                                 </select>
+                                @error('leads_top')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -120,6 +147,9 @@
                                 <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
                                 </select>
+                                @error('leads_status')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -127,6 +157,9 @@
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
                                 </select>
+                                @error('office_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -134,6 +167,9 @@
                                 <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
                                 </select>
+                                @error('company_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -141,6 +177,9 @@
                                 <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
                                 </select>
+                                @error('client_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -148,6 +187,9 @@
                                 <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
                                 </select>
+                                @error('pic_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -155,6 +197,9 @@
                                 <label for="network_guid" class="inline-block mb-2 text-base font-medium">Network<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('network_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="network_guid" id="network_guid">
                                 </select>
+                                @error('network_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -165,7 +210,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -174,75 +219,59 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+        <div class="w-screen lg:w-[55rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Detail</h5>
                 <button data-modal-close="viewModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
-                <table id="tabledetail" class="w-full ltr:text-left rtl:ext-right">
-                    <tbody>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Code</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="code_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Name</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="name_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Type</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="type_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Category</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="category_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">TOP</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="top_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Status</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="status_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Office</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="office_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Company</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="company_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Client</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="client_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">PIC</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="pic_view"></label></td>
-                        </tr>
-                        <tr>
-                            <th class="py-2 font-semibold ps-0" scope="row">Network</th>
-                            <td colspan="2" class="py-2 text-right text-slate-500 dark:text-zink-200"><label id="network_view"></label></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="text-slate-400 dark:text-slate-200">Code</p>
+                <h6 id="code_view"></h6>
+
+                <p class="text-slate-400 dark:text-slate-200 mt-6">Name</p>
+                <h6 id="leads_name_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Category</p>
+                <h6 id="category_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Type</p>
+                <div id="type_view" class="mt-1"></div>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">TOP</p>
+                <div id="top_view" class="mt-1"></div>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Status</p>
+                <div id="status_view" class="mt-1"></div>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Office</p>
+                <h6 id="office_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Company</p>
+                <h6 id="company_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Client</p>
+                <h6 id="client_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">PIC</p>
+                <h6 id="pic_view"></h6>
+
+                <p class="mt-4 text-slate-400 dark:text-slate-200">Network</p>
+                <h6 id="network_view"></h6>
             </div>
         </div>
     </div>
     <!-- MODAL VIEW -->
-      <!-- MODAL IMPORT -->
+    <!-- MODAL IMPORT -->
     <div id="importModal" modal-center class="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-[1050] -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -307,6 +336,9 @@
             const client = $('#client_guid');
             const office = $('#office_guid');
             const urlParams = new URLSearchParams(window.location.search);
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+
+            failedInsert();
 
             initialDataTable(false);
 
@@ -471,7 +503,7 @@
             company.on('change', function() {
                 listClient(company.val());
             });
-            
+
             $('#formImport').on('submit', function(e) {
                 e.preventDefault();
 
@@ -489,7 +521,7 @@
             });
 
             //FUNCTION
-            function initialDataTable(isFilter){
+            function initialDataTable(isFilter) {
 
                 $('#basic_tables').DataTable({
                     destroy: true,
@@ -518,7 +550,7 @@
 
                                 html += '<div class="grow">';
                                 html += '<h6>' + data['leads_name'] + '</h6>';
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['office'] != null ? data['office']['office_name'] : '-' + '</p>';
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + data['office'] != null ? data['office']['office_name'] : '-' + '</p>';
                                 html += '</div>';
 
                                 return html;
@@ -531,8 +563,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + data['leads_type']['value1'] + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['leads_category']['value1'] + '</p>';
+                                html += '<p>' + data['leads_type']['value1'] + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + data['leads_category']['value1'] + '</p>';
                                 html += '</div>'
 
                                 return html;
@@ -544,8 +576,8 @@
                             render: function(data, type, row) {
                                 let html = '';
                                 html += '<div class="grow">'
-                                html += '<h6>' + (data['client'] != null ? data['client']['client_name'] : "-") + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['company'] != null ? data['company']['company_name'] : "-") + '</p>'
+                                html += '<p>' + (data['client'] != null ? data['client']['client_name'] : "-") + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['company'] != null ? data['company']['company_name'] : "-") + '</p>'
                                 html += '</div>'
 
                                 return html;
@@ -555,7 +587,7 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                 return data['network'] != null ? data['network']['network_name'] : "-";
+                                return data['network'] != null ? data['network']['network_name'] : "-";
                             }
                         },
                         {
@@ -566,8 +598,8 @@
                                 let html = '';
 
                                 html += '<div class="grow">'
-                                html += '<h6>' + (data['leads_pic'] != null ? data['leads_pic']['name']  : "-") + '</h6>'
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + (data['leads_pic']['position'] != null ? data['leads_pic']['position']['position_name'] : '-') + '</p>';
+                                html += '<p>' + (data['leads_pic'] != null ? data['leads_pic']['name'] : "-") + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['leads_pic']['position'] != null ? data['leads_pic']['position']['position_name'] : '-') + '</p>';
                                 html += '</div>'
 
                                 return html;
@@ -579,14 +611,11 @@
                             render: function(data, type, row) {
                                 if (data['leads_status']['value3'] == null && data['leads_status']['icon'] != null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['leads_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
-                                } 
-                                else if(data['leads_status']['value3'] == null && data['leads_status']['icon'] == null){
+                                } else if (data['leads_status']['value3'] == null && data['leads_status']['icon'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['leads_status']['value1'] + '</span>';
-                                }
-                                else if(data['leads_status']['value3'] != null && data['leads_status']['icon'] != null){
+                                } else if (data['leads_status']['value3'] != null && data['leads_status']['icon'] != null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['leads_status']['value3'] + '; color:' + data['leads_status']['value2'] + '"><i data-lucide="' + data['leads_status']['icon'] + '"class="size-3 mr-1.5"></i>' + data['leads_status']['value1'] + '</span>';
-                                }
-                                else if(data['leads_status']['value3'] != null && data['leads_status']['icon'] == null){
+                                } else if (data['leads_status']['value3'] != null && data['leads_status']['icon'] == null) {
                                     return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['leads_status']['value3'] + '; color:' + data['leads_status']['value2'] + '">' + data['leads_status']['value1'] + '</span>';
                                 }
                             }
@@ -621,10 +650,9 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
-                    buttons: access['marketing-leads']['is_create'] ? [
-                        {
+                    buttons: access['marketing-leads']['is_create'] ? [{
                             text: '<i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>',
-                            className: "mr-2 btn-excel text-slate-500 dropdown-toggle btn bg-slate-200 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-200 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-custom-100 dark:ring-custom-400/20",
+                            className: "mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10",
                             action: function(e, dt, node, config) {
                                 window.location.href = "{{ route('export.leads.data') }}";
                             }
@@ -641,6 +669,7 @@
                         }
                     ] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -669,7 +698,7 @@
                         }
 
                         updateOverflow();
-                       
+
                         $('#excelWrapper').addClass('relative dropdown')
                         $(".btn-excel").appendTo("#excelWrapper");
                     },
@@ -693,7 +722,7 @@
                     url: '/leads-list/view/' + guid,
                     method: 'GET',
                     success: function(response) {
-                        $('#name_view').text(response.data.leads_name);
+                        $('#leads_name_view').text(response.data.leads_name);
                         $('#code_view').text(response.data.leads_number);
 
                         if (response.data.leads_type) {
@@ -706,23 +735,20 @@
                                        ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 == null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
                                       <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
                                         <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
@@ -746,23 +772,20 @@
                                        ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 == null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
                                       <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
                                         <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
@@ -776,45 +799,8 @@
                             $('#status_view').html('-');
                         }
 
-                        if (response.data.leads_category) {
-                            let typeDetail = response.data.leads_category;
-                            let typeViewHTML = '';
-
-                            if (typeDetail.value2 == null && typeDetail.icon == null) {
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                       ${typeDetail.value1}
-                                    </span>
-                                `;
-                            }
-                            else if(typeDetail.value2 == null && typeDetail.icon != null){
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
-                                    </span>
-                                `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon != null){
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
-                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
-                                    </span>
-                                `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon == null){
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
-                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        ${typeDetail.value1}
-                                    </span>
-                                `;
-                            }
-
-                            $('#category_view').html(typeViewHTML);
-                        } else {
-                            $('#category_view').html('-');
-                        }
+                        
+                        $('#category_view').text(response.data.leads_category != null ? response.data.leads_category.value1 : '-');
 
                         if (response.data.leads_top) {
                             let typeDetail = response.data.leads_top;
@@ -826,23 +812,20 @@
                                        ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 == null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
                                       <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
                                         <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
@@ -866,23 +849,20 @@
                                        ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 == null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 == null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
                                       <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon != null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon != null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
                                         <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
                                     </span>
                                 `;
-                            }
-                            else if(typeDetail.value2 != null && typeDetail.icon == null){
+                            } else if (typeDetail.value2 != null && typeDetail.icon == null) {
                                 typeViewHTML = `
                                     <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
                                         style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
@@ -972,6 +952,13 @@
                                 searchEnabled: true
                             });
                             pic.data('choices', newChoicesInstance);
+
+                            if (failedData['pic_guid']) {
+                            const choicesInstance = pic.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['pic_guid'].toString());
+                            }
+                        }
                         }
                     },
                     error: function(xhr) {
@@ -987,8 +974,8 @@
                     url: '/network-list/list',
                     method: 'GET',
                     success: function(response) {
-                        
-                        if(response.data != null){
+
+                        if (response.data != null) {
                             response.data.forEach(function(item) {
                                 const option = new Option(item.network_name, item.guid, false, false);
                                 network.append(option);
@@ -1006,6 +993,13 @@
                                 searchEnabled: true
                             });
                             network.data('choices', newChoicesInstance);
+
+                            if (failedData['network_guid']) {
+                            const choicesInstance = network.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['network_guid'].toString());
+                            }
+                        }
                         }
                     },
                     error: function(xhr) {
@@ -1020,6 +1014,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/5',
                     method: 'GET',
+                    data: {
+                        'id' :5 
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -1039,8 +1036,17 @@
                             searchEnabled: true,
                             placeholderValue: 'Select Leads Type',
                             shouldSort: false,
-                            shouldSortItems: false 
+                            shouldSortItems: false
                         });
+
+                        leads_type.data('choices', newChoicesInstance);
+
+                        if (failedData['leads_type']) {
+                            const choicesInstance = leads_type.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['leads_type'].toString());
+                            }
+                        }
 
                     },
                     error: function(xhr) {
@@ -1055,6 +1061,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/8',
                     method: 'GET',
+                    data: {
+                        'id' :8
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -1074,8 +1083,17 @@
                             searchEnabled: true,
                             placeholderValue: 'Select Leads category',
                             shouldSort: false,
-                            shouldSortItems: false 
+                            shouldSortItems: false
                         });
+
+                        leads_category.data('choices', newChoicesInstance);
+
+                        if (failedData['leads_category']) {
+                            const choicesInstance = leads_category.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['leads_category'].toString());
+                            }
+                        }
 
                     },
                     error: function(xhr) {
@@ -1090,6 +1108,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/6',
                     method: 'GET',
+                    data: {
+                        'id' :6
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -1109,9 +1130,17 @@
                             searchEnabled: true,
                             placeholderValue: 'Select Leads TOP',
                             shouldSort: false,
-                            shouldSortItems: false 
+                            shouldSortItems: false
                         });
 
+                        leads_top.data('choices', newChoicesInstance);
+
+                        if (failedData['leads_top']) {
+                            const choicesInstance = leads_top.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['leads_top'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1125,6 +1154,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/15',
                     method: 'GET',
+                    data: {
+                        'id' :15 
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -1144,9 +1176,17 @@
                             searchEnabled: true,
                             placeholderValue: 'Select Leads Status',
                             shouldSort: false,
-                            shouldSortItems: false 
+                            shouldSortItems: false
                         });
 
+                        leads_status.data('choices', newChoicesInstance);
+
+                        if (failedData['leads_status']) {
+                            const choicesInstance = leads_status.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['leads_status'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1161,8 +1201,8 @@
                     url: '/company-list/list',
                     method: 'GET',
                     success: function(response) {
-                        if(response.data){
-                                response.data.forEach(function(item) {
+                        if (response.data) {
+                            response.data.forEach(function(item) {
                                 const option = new Option(item.company_name, item.guid, false, false);
                                 company.append(option);
                             });
@@ -1183,6 +1223,13 @@
                         });
 
                         company.data('choices', newChoicesInstance);
+
+                        if (failedData['company_guid']) {
+                            const choicesInstance = company.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['company_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1214,6 +1261,13 @@
                         });
 
                         client.data('choices', newChoicesInstance);
+
+                        if (failedData['client_guid']) {
+                            const choicesInstance = client.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['client_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1246,6 +1300,13 @@
                         });
 
                         office.data('choices', newChoicesInstance);
+
+                        if (failedData['office_guid']) {
+                            const choicesInstance = office.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue(failedData['office_guid'].toString());
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1346,7 +1407,7 @@
                     }
                 }
 
-                backDropOverlay?.addEventListener('click', function () {
+                backDropOverlay?.addEventListener('click', function() {
                     if (openDrawerId) {
                         toggleElementState(openDrawerId, false, 0);
                     }
@@ -1354,6 +1415,16 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#leads_number').val(failedData['leads_number']);
+                    $('#leads_name').val(failedData['leads_name']);
+                    $('#description').val(failedData['description']);
+                    openDrawerAdd();
+                }
             }
         });
     </script>

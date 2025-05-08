@@ -38,19 +38,28 @@
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="name" class="inline-block mb-2 text-base font-medium">Number<span class="text-red-400 ">*</span></label>
-                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Number">
                                 <input value="{{ old('leads_number') }}" id="leads_number" type="text" name="leads_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                <input value="{{ old('guid') }}" id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                @error('leads_number')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Name</label>
                             <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                            @error('leads_name')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div class="xl:col-span-3">
                             <div>
                                 <label for="leads_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_type" id="leads_type">
                                 </select>
+                                @error('leads_type')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -58,6 +67,9 @@
                                 <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
                                 </select>
+                                @error('leads_category')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -65,6 +77,9 @@
                                 <label for="leads_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_top" id="leads_top">
                                 </select>
+                                @error('leads_top')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -72,6 +87,9 @@
                                 <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
                                 </select>
+                                @error('leads_status')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -79,6 +97,9 @@
                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
                                 </select>
+                                @error('office_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -86,6 +107,9 @@
                                 <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
                                 </select>
+                                @error('company_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -93,6 +117,9 @@
                                 <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
                                 </select>
+                                @error('client_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -100,6 +127,9 @@
                                 <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
                                 </select>
+                                @error('pic_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-3">
@@ -107,6 +137,9 @@
                                 <label for="network_guid" class="inline-block mb-2 text-base font-medium">Network<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('network_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="network_guid" id="network_guid">
                                 </select>
+                                @error('network_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-6">
@@ -115,7 +148,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                    <a href="/leads-list" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">
+                        <a href="/leads-list" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
                             Cancel
                         </a>
 
@@ -126,7 +159,7 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
                 </form>
@@ -169,6 +202,9 @@
             var clientSelected = null;
             var picSelected = null;
             var networkSelected = null;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+
+            failedEdit();
 
             // RENDER CHOICES DIVISION
             const initialChoicesInstance = new Choices(client[0], {
@@ -204,30 +240,31 @@
                     method: 'GET',
                     success: function(response) {
 
-                        console.log(response.data);
-                        $('#leads_name').val(response.data.leads_name);
-                        $('#leads_number').val(response.data.leads_number);
-                        $('#guid').val(response.data.guid);
+                        if (failedDataEdit == null) {
+                            $('#leads_name').val(response.data.leads_name);
+                            $('#leads_number').val(response.data.leads_number);
+                            $('#guid').val(response.data.guid);
 
-                        officeSelected = response.data.office_guid;
-                        companySelected = response.data.company_guid;
-                        clientSelected = response.data.client_guid;
-                        picSelected = response.data.pic_guid;
-                        networkSelected = response.data.network_guid;
-                        leadsType = response.data.type_leads_id;
-                        leadsTop = response.data.top_leads_id;
-                        leadsCategory = response.data.category_leads_id;
-                        leadsStatus = response.data.status_leads_id;
-                        listLeadsType();
-                        listLeadsCategory();
-                        listLeadsTop();
-                        listLeadsStatus();
-                        listOffice();
-                        listCompany();
-                        listClient();
-                        listPIC("add");
-                        listNetwork();
-                        $('#description').val(response.data.description);
+                            officeSelected = response.data.office_guid;
+                            companySelected = response.data.company_guid;
+                            clientSelected = response.data.client_guid;
+                            picSelected = response.data.pic_guid;
+                            networkSelected = response.data.network_guid;
+                            leadsType = response.data.type_leads_id;
+                            leadsTop = response.data.top_leads_id;
+                            leadsCategory = response.data.category_leads_id;
+                            leadsStatus = response.data.status_leads_id;
+                            listLeadsType();
+                            listLeadsCategory();
+                            listLeadsTop();
+                            listLeadsStatus();
+                            listOffice();
+                            listCompany();
+                            listClient();
+                            listPIC("add");
+                            listNetwork();
+                            $('#description').val(response.data.description);
+                        }
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -325,6 +362,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/5',
                     method: 'GET',
+                    data: {
+                        'id': 5
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -367,6 +407,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/8',
                     method: 'GET',
+                    data: {
+                        'id': 8
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -410,6 +453,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/6',
                     method: 'GET',
+                    data: {
+                        'id': 6
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -453,6 +499,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/15',
                     method: 'GET',
+                    data: {
+                        'id': 15
+                    },
                     success: function(response) {
                         response.data.forEach(function(item) {
                             const option = new Option(item.value1, item.id, false, false);
@@ -639,6 +688,34 @@
                     placeholderValue: placeholder
                 });
                 $element.data('choices', newChoicesInstance);
+            }
+
+            function failedEdit() {
+                if (failedDataEdit) {
+                    $('#leads_name').val(failedDataEdit['leads_name']);
+                    $('#leads_number').val(failedDataEdit['leads_number']);
+                    $('#guid').val(failedDataEdit['guid']);
+
+                    officeSelected = failedDataEdit['office_guid'];
+                    companySelected = failedDataEdit['company_guid'];
+                    clientSelected =  failedDataEdit['client_guid'];
+                    picSelected = failedDataEdit['pic_guid'];
+                    networkSelected = failedDataEdit['network_guid'];
+                    leadsType = failedDataEdit['leads_type'];
+                    leadsTop = failedDataEdit['leads_top'];
+                    leadsCategory = failedDataEdit['leads_category'];
+                    leadsStatus = failedDataEdit['leads_status'];
+                    listLeadsType();
+                    listLeadsCategory();
+                    listLeadsTop();
+                    listLeadsStatus();
+                    listOffice();
+                    listCompany();
+                    listClient();
+                    listPIC("add");
+                    listNetwork();
+                    $('#description').val(failedDataEdit['description']);
+                }
             }
         });
     </script>

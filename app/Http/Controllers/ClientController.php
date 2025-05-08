@@ -62,7 +62,7 @@ class ClientController extends Controller
 
             $path = 'files/client/document legal/';
             $source_name = $document->hashName();
-            $save_name = 'Document Legal ' . '- ' . $request->input('client_name') . '.' . $document->extension();
+            $save_name = 'Document ' . '-' . $request->input('client_name') . '.' . $document->extension();
             $url = asset('storage/' . $path . $save_name);
 
             File::create([
@@ -135,6 +135,7 @@ class ClientController extends Controller
 
                 $document->storeAs($path, $save_name, 'public');
                 $file->save();
+                $data->url_legal = $url;
             }
             else{
                 File::create([

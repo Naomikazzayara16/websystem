@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Leads;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertLeadsRequest extends FormRequest
 {
@@ -34,5 +36,17 @@ class InsertLeadsRequest extends FormRequest
             'leads_status' => 'required | exists:parameter_details,id',
             'leads_top' => 'required | exists:parameter_details,id',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('leads-list.view.data');
+
+        throw $exception;
     }
 }

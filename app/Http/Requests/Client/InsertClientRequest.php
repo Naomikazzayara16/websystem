@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Client;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class InsertClientRequest extends FormRequest
 {
@@ -26,7 +28,20 @@ class InsertClientRequest extends FormRequest
             'company' => 'required | exists:companies,guid',
             'client_name' => 'required | string',
             'phone_number' => 'nullable',
-            'email' => 'nullable | email'
+            'email' => 'nullable | email',
+            'url_legal' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed', request()->input());
+
+        $exception->redirectTo = route('client-list.view.data');
+
+        throw $exception;
     }
 }

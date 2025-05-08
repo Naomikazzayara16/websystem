@@ -46,6 +46,13 @@
             text-align: center;
         }
 
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-add {
                 width: 35%;
@@ -112,15 +119,15 @@
         </div>
     </div>
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Progress</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('project-list.progress.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('project-list.progress.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Progress</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -130,19 +137,28 @@
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="progress_edit" class="inline-block mb-2 text-base font-medium">Progress<span class="text-red-400 ">*</span></label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="progress_edit" name="progress_edit" rows="4"></textarea>
+                                <textarea class="form-input {{ $errors->has('progress_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="progress_edit" name="progress_edit" rows="4"></textarea>
+                                @error('progress_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">Issue</label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="issue_edit" name="issue_edit" rows="4"></textarea>
+                                <textarea class="form-input {{ $errors->has('issue_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="issue_edit" name="issue_edit" rows="4"></textarea>
+                                @error('issue_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="is_main_member_edit" class="inline-block mb-2 text-base font-medium">Change Request</label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="change_request_edit" name="change_request_edit" rows="4"></textarea>
+                                <textarea class="form-input {{ $errors->has('change_request_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="change_request_edit" name="change_request_edit" rows="4"></textarea>
+                                @error('change_request_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -153,7 +169,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -162,22 +178,22 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
-            </div>
-        </div>
+        </form>
+    </div>
+    </div>
     </div>
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Progress</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('project-list.progress.add.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
+        <form id="formAdd" action="{{ route('project-list.progress.add.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Progress</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -186,19 +202,28 @@
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="progress" class="inline-block mb-2"><span class="text-base font-medium">Progress<span class="text-red-400 ">*</span></span></label>
-                                <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="progress" name="progress" rows="4"></textarea>
+                                <textarea class="form-input {{ $errors->has('progress') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="progress" name="progress" rows="4"></textarea>
+                                @error('progress')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="progress" class="inline-block mb-2"><span class="text-base font-medium">Issue</span></label>
                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="issue" name="issue" rows="4"></textarea>
+                                @error('issue')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
                             <div>
                                 <label for="progress" class="inline-block mb-2">Change Request</span></label>
                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="change_request" name="change_request" rows="4"></textarea>
+                                @error('change_request')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -209,7 +234,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -218,12 +243,12 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -235,38 +260,38 @@
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12">
                     <!-- <div class="xl:col-span-12 divide-y divide-slate-200 dark:divide-zink-500"> -->
-                        <div class="xl:col-span-12">
-                            <div class="flex items-center pb-3">
-                                <div>
-                                    <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Progress</label></span>
-                                    <p id="progress_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
-                                </div>
+                    <div class="xl:col-span-12">
+                        <div class="flex items-center pb-3">
+                            <div>
+                                <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Progress</label></span>
+                                <p id="progress_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
                             </div>
                         </div>
-                        <div class="xl:col-span-12 pt-2">
-                            <div class="flex items-center pb-3">
-                                <div>
+                    </div>
+                    <div class="xl:col-span-12 pt-2">
+                        <div class="flex items-center pb-3">
+                            <div>
                                 <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Issue</label></span>
                                 <p id="issue_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
-                                </div>
                             </div>
                         </div>
-                        <div class="xl:col-span-12 pt-2">
-                            <div class="flex items-center pb-3">
-                                <div>
-                                    <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Change Request</label></span>
-                                    <p id="change_request_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
-                                </div>
+                    </div>
+                    <div class="xl:col-span-12 pt-2">
+                        <div class="flex items-center pb-3">
+                            <div>
+                                <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Change Request</label></span>
+                                <p id="change_request_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
                             </div>
                         </div>
-                        <div class="xl:col-span-12 pt-2">
-                            <div class="flex items-center pb-3">
-                                <div>
-                                    <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Notes</label></span>
-                                    <p id="notes_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
-                                </div>
+                    </div>
+                    <div class="xl:col-span-12 pt-2">
+                        <div class="flex items-center pb-3">
+                            <div>
+                                <i data-lucide="dot" class="inline-block mr-1 size-4"></i><span><label for="progress_edit" class="inline-block mb-2 text-base font-medium">Notes</label></span>
+                                <p id="notes_view" class="text-slate-500 dark:text-zink-200" style="margin-left:1.2rem;"></p>
                             </div>
                         </div>
+                    </div>
                     <!-- </div> -->
                 </div>
             </div>
@@ -285,6 +310,11 @@
             var access = <?php echo json_encode(session('permission_access')); ?>;
             const urlParams = new URLSearchParams(window.location.search);
             const project_guid = "{{ $project_guid }}";
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+
+            failedInsert();
+            failedEdit();
 
             initialDataTable(false);
 
@@ -598,6 +628,7 @@
                         }
                     }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -712,6 +743,31 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert() {
+
+                if (failedData) {
+                    $('#progress').val(failedData['progress']);
+                    $('#issue').val(failedData['issue']);
+                    $('#change_request').val(failedData['change_request']);
+                    $('#notes').val(failedData['notes']);
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit() {
+
+                if (failedDataEdit) {
+                    $('#guid').val(failedDataEdit['guid']);
+                    $('#progress_edit').val(failedDataEdit['progress_edit']);
+                    $('#issue_edit').val(failedDataEdit['issue_edit']);
+                    $('#change_request_edit').val(failedDataEdit['change_request_edit']);
+                    $('#notes_edit').val(failedDataEdit['notes_edit']);
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

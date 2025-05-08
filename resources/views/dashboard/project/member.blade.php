@@ -22,6 +22,17 @@
             width: 100%;
         }
 
+        .choices {
+            margin-bottom: 0 !important;
+        }
+
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
+        }
+
         @media (min-width: 768px) {
             #drawer-add {
                 width: 25%;
@@ -88,15 +99,15 @@
         </div>
     </div>
     <div id="drawerEnd" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Edit Member</h5>
-            <button data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formEdit" action="{{ route('project-list.member.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+        <form id="formEdit" class="flex flex-col h-full" action="{{ route('project-list.member.edit.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Edit Member</h5>
+                <button type="reset" data-drawer-close="drawerEnd"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -109,6 +120,9 @@
                                 <label for="project_job_id_edit" class="inline-block mb-2 text-base font-medium">Job<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_job_id_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_job_id_edit" id="project_job_id_edit">
                                 </select>
+                                @error('project_job_id_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -116,6 +130,9 @@
                                 <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">Pic<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('pic_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid_edit" id="pic_guid_edit">
                                 </select>
+                                @error('pic_guid_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -129,7 +146,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingUpdate" class="hidden">
@@ -138,22 +155,22 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
-            <h5>Add Member</h5>
-            <button data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
-        </div>
-        <div class="h-full p-4 overflow-y-auto">
-            <div class="card-body">
-                <form id="formAdd" action="{{ route('project-list.member.add.data', ['project_guid' => $project_guid]) }}" method="POST">
-                    @csrf
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('project-list.member.add.data', ['project_guid' => $project_guid]) }}" method="POST">
+            @csrf
+            <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
+                <h5>Add Member</h5>
+                <button type="reset" data-drawer-close="drawer-add"><i data-lucide="x" class="transition-all duration-200 ease-linear size-4 text-slate-500 hover:text-slate-700 dark:text-zink-200 dark:hover:text-zink-50"></i></button>
+            </div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-12">
                             <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
@@ -164,6 +181,9 @@
                                 <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Job<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('project_job_id') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_job_id" id="project_job_id">
                                 </select>
+                                @error('project_job_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -171,6 +191,9 @@
                                 <label for="pic_guid" class="inline-block mb-2 text-base font-medium">Pic<span class="text-red-400 ">*</span></label>
                                 <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
                                 </select>
+                                @error('pic_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                @endError
                             </div>
                         </div>
                         <div class="xl:col-span-12">
@@ -184,7 +207,7 @@
                         </div>
                     </div>
                     <div class="flex items-right justify-end gap-2 mt-4">
-                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                         <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <div id="loadingAdd" class="hidden">
@@ -193,12 +216,12 @@
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </div>
-                            Submit
+                            Save
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <!-- MODAL VIEW -->
     <div id="viewModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -259,6 +282,11 @@
             var picSelected = null;
             var mainSelected = null;
             const project_guid = "{{ $project_guid }}";
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+
+            failedInsert();
+            failedEdit();
 
             //RENDER CHOICES
             if (elementMainMember) {
@@ -291,30 +319,29 @@
                         listUser("edit");
 
                         const $element = $('#is_main_member_edit');
+                        const choicesInstance = $element.data('choices');
+
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+                        }
+
+                        // Inisialisasi ulang Choices
+                        const newChoicesInstance = new Choices($element[0], {
+                            searchEnabled: true
+                        });
+                        $element.data('choices', newChoicesInstance);
+
+                        if (response.data.is_main_member) {
                             const choicesInstance = $element.data('choices');
-
                             if (choicesInstance) {
-                                choicesInstance.destroy();
+                                choicesInstance.setChoiceByValue("true");
                             }
-
-                            // Inisialisasi ulang Choices
-                            const newChoicesInstance = new Choices($element[0], {
-                                searchEnabled: true
-                            });
-                            $element.data('choices', newChoicesInstance);
-
-                            if (response.data.is_main_member) {
-                                const choicesInstance = $element.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue("true");
-                                }
-                            } 
-                            else{
-                                const choicesInstance = $element.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue("false");
-                                }
-                            } 
+                        } else {
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue("false");
+                            }
+                        }
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
@@ -419,31 +446,30 @@
                         listJob("edit");
                         listUser("edit");
 
-                            const $element = $('#is_main_member_edit');
+                        const $element = $('#is_main_member_edit');
+                        const choicesInstance = $element.data('choices');
+
+                        if (choicesInstance) {
+                            choicesInstance.destroy();
+                        }
+
+                        // Inisialisasi ulang Choices
+                        const newChoicesInstance = new Choices($element[0], {
+                            searchEnabled: true
+                        });
+                        $element.data('choices', newChoicesInstance);
+
+                        if (response.data.is_main_member) {
                             const choicesInstance = $element.data('choices');
-
                             if (choicesInstance) {
-                                choicesInstance.destroy();
+                                choicesInstance.setChoiceByValue("true");
                             }
-
-                            // Inisialisasi ulang Choices
-                            const newChoicesInstance = new Choices($element[0], {
-                                searchEnabled: true
-                            });
-                            $element.data('choices', newChoicesInstance);
-
-                            if (response.data.is_main_member) {
-                                const choicesInstance = $element.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue("true");
-                                }
-                            } 
-                            else{
-                                const choicesInstance = $element.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue("false");
-                                }
-                            } 
+                        } else {
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.setChoiceByValue("false");
+                            }
+                        }
 
                         document.body.classList.add("overflow-hidden");
                         toggleElementState('drawerEnd', true, 0);
@@ -609,7 +635,7 @@
 
                                 html += '<div class="flex gap-2">'
                                 if (access['project-project-list']['is_read'] == true) {
-                                    html += '<a href="' + window.location.href + '?view=' + data['project_job_id'] + '&guid=' + data['pic_guid'] + '" target="_blank" data-id="' + data['project_job_id'] +  '"data-guid="' + data['pic_guid'] + '"class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-100 text-purple-500 hover:text-purple-500 hover:bg-purple-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
+                                    html += '<a href="' + window.location.href + '?view=' + data['project_job_id'] + '&guid=' + data['pic_guid'] + '" target="_blank" data-id="' + data['project_job_id'] + '"data-guid="' + data['pic_guid'] + '"class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-100 text-purple-500 hover:text-purple-500 hover:bg-purple-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
                                 }
 
                                 if (access['project-project-list']['is_update'] == true) {
@@ -643,6 +669,7 @@
                         }
                     }] : [],
                     initComplete: function() {
+                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
                         }).remove();
@@ -701,6 +728,9 @@
                 $.ajax({
                     url: '/parameter-list/detail/7',
                     method: 'GET',
+                    data: {
+                        'id' : 7
+                    },
                     success: function(response) {
                         job.append(new Option('', undefined, false, false));
                         jobEdit.append(new Option('', undefined, false, false));
@@ -729,6 +759,13 @@
                             });
 
                             job.data('choices', newChoicesInstance);
+
+                            if (failedData['project_job_id']) {
+                                const choicesInstance = job.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['project_job_id'].toString());
+                                }
+                            }
                         } else {
                             // Inisialisasi ulang Choices
                             const $element2 = $(elementJobEdit);
@@ -791,6 +828,13 @@
                                 removeItemButton: true
                             });
                             pic.data('choices', newChoicesInstance);
+
+                            if (failedData['pic_guid']) {
+                                const choicesInstance = pic.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(failedData['pic_guid'].toString());
+                                }
+                            }
                         } else if (tipe == "edit") {
                             // Inisialisasi ulang Choices
 
@@ -886,6 +930,26 @@
                         toggleElementState(openModalId, false, 200);
                     }
                 });
+            }
+
+            function failedInsert(){
+                if(failedData){
+                    openDrawerAdd();
+                }
+            }
+
+            function failedEdit(){
+                if(failedDataEdit){
+                    $('#project_job_id_past').val(failedDataEdit['project_job_id_past']);
+                    $('#pic_guid_past').val(failedDataEdit['pic_guid_past']);
+                    platformSelected = failedDataEdit['project_development_id_edit'];
+                    picSelected = failedDataEdit['pic_guid_edit'];
+                    listJob("edit");
+                    listUser("edit");
+
+                    document.body.classList.add("overflow-hidden");
+                    toggleElementState('drawerEnd', true, 0);
+                }
             }
         });
     </script>

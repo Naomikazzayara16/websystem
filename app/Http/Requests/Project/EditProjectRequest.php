@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Project;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class EditProjectRequest extends FormRequest
 {
@@ -37,5 +39,17 @@ class EditProjectRequest extends FormRequest
             'project_status' => 'required | exists:parameter_details,id',
             'project_top' => 'required | exists:parameter_details,id',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Simpan input lama secara manual
+        session()->flash('data_failed_edit', request()->input());
+
+        $exception->redirectTo = url()->previous();
+
+        throw $exception;
     }
 }
