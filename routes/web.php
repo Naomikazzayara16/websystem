@@ -8,7 +8,6 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ExportController;
-use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadDetailController;
@@ -21,6 +20,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\PositionController;
+use App\Http\Controllers\ProductTagController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectIntegrationController;
 use App\Http\Controllers\ProjectMemberController;
@@ -138,6 +138,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
 
         //REGION
         Route::get('/region/list/{type}', [RegionController::class, 'listDataRegion'])->name('region.get.all.data');
+
+        //PRODUCT TAG
+        Route::get('/masterdata/product-tag-list', [ProductTagController::class, 'index'])->name('masterdata.product-tag.view')->middleware('permission:masterdata,is_read');
+        Route::get('/masterdata/product-tag-list/datatable', [ProductTagController::class, 'getDataTable'])->name('masterdata.product-tag.get.data')->middleware('permission:masterdata,is_read');
+        Route::post('/masterdata/product-tag-list/insert', [ProductTagController::class, 'create'])->name('masterdata.product-tag.add.data')->middleware('permission:masterdata,is_create');
+        Route::put('/masterdata/product-tag-list/edit', [ProductTagController::class, 'update'])->name('masterdata.product-tag.edit.data')->middleware('permission:masterdata,is_update');
+        Route::get('/masterdata/product-tag-list/view/{guid}', [ProductTagController::class, 'viewEdit'])->name('masterdata.product-tag.view.data')->middleware('permission:masterdata,is_read');
+        Route::delete('/masterdata/product-tag-list/{guid}', [ProductTagController::class, 'destroy'])->name('masterdata.product-tag.delete.edit.data')->middleware('permission:masterdata,is_delete');
+        Route::get('/masterdata/product-tag-list/list', [ProductTagController::class, 'listData'])->name('masterdata.product-tag.get.list.data')->middleware('permission:masterdata,is_read');
 
      /************************
      ** HUMAN RESOURCES ROUTES **
@@ -318,6 +327,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/export-leads', [ExportController::class, 'exportLeads'])->name('export.leads.data')->middleware('permission:marketing-leads,is_read');
     Route::get('/export-project', [ExportController::class, 'exportProject'])->name('export.project.data')->middleware('permission:project-project-list,is_read');
     Route::get('/export-attendance', [ExportController::class, 'exportAttendance'])->name('export.attendance.data')->middleware('permission:attendance,is_read');
+    Route::get('/export-product-tag', [ExportController::class, 'exportProductTag'])->name('export.product-tag.data')->middleware('permission:masterdata,is_read');
 
      /*****************************
      ** MAINTENANCE ROUTES **
