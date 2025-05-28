@@ -25,21 +25,42 @@ class EditUserRequest extends FormRequest
     {
         return [
             'guid' => 'required|string|max:36',
-            'nik' => 'required|string|max:255',
-            'name' => 'required|string|max:255',
-            'birth_date' => 'required',
-            'religion' => 'required|string|max:255',
-            'gender' => 'required|string|max:255',
-            'address' => 'nullable|string|max:255',
-            'is_main_address' => 'required',
-            'email' => 'required|email',
-            'phone' => 'nullable|string|max:255',
-            'bank_account' => 'nullable|string|max:255',
-            'account_number' => 'nullable|string|max:15',
-            'signature_url' => 'nullable|string|max:255',
-            'status_type_id' => 'required|integer',
-            'photo_url' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
-            'url_document' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
+            'nik_edit' => 'required|string|max:255',
+            'name_edit' => 'required|string|max:255',
+            'birth_date_edit' => 'required',
+            'religion_edit' => 'required|string|max:255',
+            'gender_edit' => 'required|string|max:255',
+            'address_edit' => 'nullable|string|max:255',
+            'is_main_address_edit' => 'required',
+            'email_edit' => 'required|email',
+            'phone_edit' => 'nullable|string|max:255',
+            'bank_account_edit' => 'nullable|string|max:255',
+            'account_number_edit' => 'nullable|string|max:15',
+            'signature_url_edit' => 'nullable|string|max:255',
+            'status_type_id_edit' => 'required|integer',
+            'photo_url_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
+            'url_document_edit' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'nik_edit' => 'nik',
+            'name_edit' => 'name',
+            'birth_date_edit' => 'birth date',
+            'religion_edit' => 'religion',
+            'gender_edit' => 'gender',
+            'address_edit' => 'address',
+            'is_main_address_edit' => 'is main addres',
+            'email_edit' => 'email',
+            'phone_edit' => 'phone',
+            'bank_account_edit' => 'bank account',
+            'account_number_edit' => 'account number',
+            'signature_url_edit' => 'signature url',
+            'status_type_id_edit' => 'status type',
+            'photo_url_edit' => 'photo url',
+            'url_document_edit' => 'url document'
         ];
     }
 

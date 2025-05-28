@@ -24481,6 +24481,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-width: 42rem
 }
 
+.max-w-4xl {
+    max-width: 47rem
+}
+
 .max-w-7xl {
     max-width: 80rem
 }
@@ -26670,6 +26674,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 .bg-yellow-200 {
     --tw-bg-opacity: 1;
     background-color: rgb(254 240 138 / var(--tw-bg-opacity))
+}
+
+.bg-yellow-100\/30 {
+    background-color: rgba(254, 249, 195, 0.3);
 }
 
 .bg-yellow-300 {

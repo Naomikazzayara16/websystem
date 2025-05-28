@@ -55,8 +55,11 @@
                 <div class="container-fluid group-data-[content=boxed]:max-w-boxed mx-auto">
 
                     <!-- BREADCRUMB -->
-                    <div class="flex flex-col gap-2 py-4 md:flex-row md:items-center print:hidden">
-                        <div class="grow">
+                    <div class="flex justify-between gap-2 py-4 md:flex-row md:items-center print:hidden">
+                        <div class="flex justify-start">
+                            <h5>@yield('title')</h5>
+                        </div>
+                        <div class="flex justify-end">
                             <ul class="flex items-center gap-2 text-sm font-normal shrink-0">
                                 @php
                                     $sidebar = session('sidebar_menu', []);
@@ -112,9 +115,7 @@
                                     @endif
                                     @endforeach
                             </ul>
-                            <h5>@yield('title')</h5>
                         </div>
-                        @yield('title-right')
                     </div>
                     <!-- END -->
                     <div class="hidden z-[1049] fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 backdrop-overlay" id="backDropDrawerMain"></div>

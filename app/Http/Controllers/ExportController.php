@@ -11,6 +11,7 @@ use App\Exports\LeadsExport;
 use App\Exports\NetworkExport;
 use App\Exports\OfficeExport;
 use App\Exports\PositionExport;
+use App\Exports\ProductTagExport;
 use App\Exports\ProjectExport;
 use App\Exports\UserExport;
 use Illuminate\Http\Request;
@@ -71,5 +72,10 @@ class ExportController extends Controller
     public function exportAttendance(){
         
         return Excel::download(new AttendanceExport, 'Attendance.xlsx');
+    }
+
+    public function exportProductTag(){
+        
+        return Excel::download(new ProductTagExport, 'Product Tag.xlsx');
     }
 }

@@ -196,7 +196,7 @@ class UserController extends Controller
 
     public function update(EditUserRequest $request)
     {
-        $status = filter_var($request->input('status'));
+        $status = filter_var($request->input('status_edit'));
 
         if($status){
             $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
@@ -209,28 +209,28 @@ class UserController extends Controller
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
 
-        $data->nik = $request->input('nik');
-        $data->role_guid = $request->input('role_guid');
-        $data->position_guid = $request->input('position_guid');
-        $data->office_guid = $request->input('office_guid');
-        $data->department_guid = $request->input('department_guid');
-        $data->division_guid = $request->input('division_guid');
-        $data->name = $request->input('name');
-        $data->birth_date = $request->input('birth_date');
-        $data->religion = $request->input('religion');
-        $data->gender = $request->input('gender');
-        $data->address = $request->input('address');
-        $data->is_main_address = filter_var($request->input('is_main_address'), FILTER_VALIDATE_BOOLEAN);
-        $data->email = $request->input('email');
-        $data->phone_number = $request->input('phone');
-        $data->bank_account = $request->input('bank');
-        $data->account_number = $request->input('account_number');
-        $data->npwp = $request->input('npwp');
+        $data->nik = $request->input('nik_edit');
+        $data->role_guid = $request->input('role_guid_edit');
+        $data->position_guid = $request->input('position_guid_edit');
+        $data->office_guid = $request->input('office_guid_edit');
+        $data->department_guid = $request->input('department_guid_edit');
+        $data->division_guid = $request->input('division_guid_edit');
+        $data->name = $request->input('name_edit');
+        $data->birth_date = $request->input('birth_date_edit');
+        $data->religion = $request->input('religion_edit');
+        $data->gender = $request->input('gender_edit');
+        $data->address = $request->input('address_edit');
+        $data->is_main_address = filter_var($request->input('is_main_address_edit'), FILTER_VALIDATE_BOOLEAN);
+        $data->email = $request->input('email_edit');
+        $data->phone_number = $request->input('phone_edit');
+        $data->bank_account = $request->input('bank_edit');
+        $data->account_number = $request->input('account_number_edit');
+        $data->npwp = $request->input('npwp_edit');
         $data->status_user_id = $status->id;
-        $data->status_type_id = $request->input('status_type_id');
+        $data->status_type_id = $request->input('status_type_id_edit');
 
         //SAVE IMAGE
-        $fileData = $request->file('photo_url');
+        $fileData = $request->file('photo_url_edit');
         if ($fileData) {
 
             $fileSize = $fileData->getSize();
@@ -278,7 +278,7 @@ class UserController extends Controller
         }
 
         //SAVE URL SIGNATURE
-        $fileDataSignature = $request->file('url_signature');
+        $fileDataSignature = $request->file('url_signature_edit');
         if ($fileDataSignature) {
 
             $fileSize = $fileDataSignature->getSize();
@@ -326,7 +326,7 @@ class UserController extends Controller
         }
 
         //SAVE DOCUMENT
-        $document = $request->file('url_document');
+        $document = $request->file('url_document_edit');
         if ($document) {
             $fileSize = $document->getSize();
 
