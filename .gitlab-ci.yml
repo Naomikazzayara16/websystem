@@ -1,5 +1,6 @@
 stages:
     - dev-build
+    - prod-build
 
 variables:
     IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
@@ -26,3 +27,21 @@ Dev Build:
         - docker push $IMAGE_TAG
     only:
         - staging
+
+Prod Build:
+    stage: prod-build
+    # Specify a Docker image to run the job in.
+    image: docker:latest
+    # Specify an additional image 'docker:dind' ("Docker-in-Docker") that
+    # will start up the Docker daemon when it is brought up by a runner.
+    services:
+        - docker:dind
+    script:
+        - touch .env
+        - echo "$PROD_ENV" > .env
+        - cat .env
+        - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+        - docker build -t $IMAGE_TAG .
+        - docker push $IMAGE_TAG
+    only:
+        - production
