@@ -82,7 +82,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/masterdata/office-list/datatable', [OfficeController::class, 'getDataTable'])->name('masterdata.office.get.data')->middleware('permission:masterdata,is_read');
         Route::get('/masterdata/office-list/list', [OfficeController::class, 'listData'])->name('masterdata.office.list.data')->middleware('permission:masterdata,is_read');
         Route::post('/masterdata/office-list/insert', [OfficeController::class, 'create'])->name('masterdata.office.add.data')->middleware('permission:masterdata,is_create');
-        Route::post('/masterdata/office-list/upload', [OfficeController::class, 'uploadImage'])->name('masterdata.office.upload.image')->middleware('permission:masterdata,is_create');
+        // Route::post('/masterdata/office-list/upload', [OfficeController::class, 'uploadImage'])->name('masterdata.office.upload.image')->middleware('permission:masterdata,is_create');
         Route::put('/masterdata/office-list/edit', [OfficeController::class, 'update'])->name('masterdata.office.edit.data')->middleware('permission:masterdata,is_update');
         Route::get('/masterdata/office-list/view/{guid}', [OfficeController::class, 'viewEdit'])->name('masterdata.office.view.edit.data')->middleware('permission:masterdata,is_read');
         Route::delete('/masterdata/office-list/{guid}', [OfficeController::class, 'destroy'])->name('masterdata.office.delete.edit.data')->middleware('permission:masterdata,is_delete');
@@ -158,11 +158,9 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/employee-list/datatable', [UserController::class, 'filterData'])->name('hr.user.get.data')->middleware('permission:user,is_read');
         Route::post('/employee-list/insert', [UserController::class, 'create'])->name('hr.user.add.data')->middleware('permission:user,is_create');
         Route::put('/employee-list/edit', [UserController::class, 'update'])->name('hr.user.edit.data')->middleware('permission:user,is_update');
-        Route::get('/employee-list/edit/{guid}', [UserController::class, 'viewEditData'])->name('hr.user.view.edit.data')->middleware('permission:user,is_update');
         Route::get('/employee-list/{guid}', [UserController::class, 'getData'])->name('hr.user.get.edit.data')->middleware('permission:user,is_update');
         Route::get('/employee-list/detail/{guid}', [UserController::class, 'viewDetailData'])->name('hr.user.view.detail.data')->middleware('permission:user,is_read');
         Route::delete('/employee-list/{guid}', [UserController::class, 'destroy'])->name('hr.user.delete.data')->middleware('permission:user,is_delete');
-        Route::post('/employee-list/upload-profile-image/{guid}', [UserController::class, 'uploadImage'])->name('hr.user.upload.image.data')->middleware('permission:user,is_create');
 
         //ROLE MANAGEMENT
         Route::get('/role-management-list', [RoleManagementController::class, 'index'])->name('hr.role-management.view.data')->middleware('permission:role-management,is_read');

@@ -16,6 +16,7 @@ use App\Imports\MainProjectImport;
 use App\Imports\MainUserImport;
 use Illuminate\Support\Facades\Response;
 use Maatwebsite\Excel\Facades\Excel;
+use Maatwebsite\Excel\Validators\ValidationException as ExcelValidationException;
 
 class ImportController extends Controller
 {
@@ -124,9 +125,26 @@ class ImportController extends Controller
 
     public function importUser(ImportRequest $request)
     {
-        Excel::import(new MainUserImport, $request->file('file'));
+        try {
+            Excel::import(new MainUserImport, $request->file('file'));
 
-        return redirect()->route('hr.user.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('hr.user.view.data')->with('success', 'Import data successfully');
+
+        } catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************

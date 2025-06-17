@@ -23711,6 +23711,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     margin-right: .5rem
 }
 
+.mr-4 {
+    margin-right: 3rem
+}
+
 .ms-3 {
     -webkit-margin-start: .75rem;
     margin-inline-start: .75rem
@@ -24491,6 +24495,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .max-w-\[300px\] {
     max-width: 300px
+}
+
+.max-w-\[550px\] {
+    max-width: 550px
 }
 
 .max-w-xs {
@@ -27383,6 +27391,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .pl-9 {
     padding-left: 4rem
+}
+
+.pl-12 {
+    padding-left;: 3rem
 }
 
 .pr-12 {
