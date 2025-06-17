@@ -13,6 +13,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
@@ -25,7 +26,51 @@ class UserController extends Controller
 {
     public function index()
     {
-        return view('dashboard.humanresources.user.index');
+        $total = User::count();
+
+        $user = User::with('office')
+                        ->select('office_guid', DB::raw('count(*) as total'))
+                        ->groupBy('office_guid')
+                        ->get();
+
+       $departments = User::with('department')
+                        ->select('department_guid', DB::raw('count(*) as total'))
+                        ->groupBy('department_guid')
+                        ->get()
+                        ->map(function ($item) {
+                            return [
+                                'label' => $item->department->department_name ?? '-',
+                                'total' => $item->total,
+                            ];
+                        });
+
+        $departmentLabels = $departments->pluck('label');
+        $departmentData = $departments->pluck('total');
+
+        $departmentGender = User::with('department')
+                        ->select('department_guid', 'gender', DB::raw('count(*) as total'))
+                        ->groupBy('department_guid', 'gender')
+                        ->get()
+                        ->groupBy('department_guid')
+                        ->flatMap(function ($group) {
+                             $departmentName = $group->first()->department->department_name ?? '-';
+
+                            return $group->map(function ($item) use ($departmentName) {
+                                return [
+                                    'label' => $departmentName . ' - ' . $item->gender,
+                                    'department' => $departmentName,
+                                    'gender' => $item->gender,
+                                    'total' => $item->total
+                                ];
+                            });
+                        })->values();
+
+        $departmentGenderLabels = $departmentGender->pluck('label');
+        $departmentList = $departmentGender->pluck('department');
+        $gender = $departmentGender->pluck('gender');
+        $departmentGenderData = $departmentGender->pluck('total');
+
+        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'gender', 'departmentGenderData', 'departmentList'));
     }
 
     public function listData()
@@ -47,24 +92,12 @@ class UserController extends Controller
             ->make(true);
     }
 
-    public function viewEditData($guid)
-    {
-        return view('dashboard.humanresources.user.edit', compact('guid'));
-    }
-
     public function getData($guid)
     {
-        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
+        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])->first();
 
 
         return response()->json(['data' => $data]);
-    }
-
-    public function viewDetailData($guid)
-    {
-        $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type'])->first();
-
-        return view('dashboard.humanresources.user.detail', compact('guid', 'data'));
     }
 
     public function create(InsertUserRequest $request)
@@ -416,8 +449,8 @@ class UserController extends Controller
 
         $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
 
-        if($request->input('search')){
-            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        if($request->input('search_custome')){
+            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search_custome')) . '%']);
         }
 
         //COUNT FILTER DATA

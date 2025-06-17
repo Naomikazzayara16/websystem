@@ -217,11 +217,11 @@
                                     $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
                                 @endphp
                                 @if(auth()->user()->gender == 'Laki-Laki')
-                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
                                         {{ $inisial }}
                                     </div>
                                 @else
-                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
                                         {{ $inisial }}
                                     </div>
                                 @endif
@@ -240,11 +240,11 @@
                                             $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
                                         @endphp
                                         @if(auth()->user()->gender == 'Laki-Laki')
-                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-custom-100 text-custom-500 ring-1 ring-offset-2 ring-custom-200 dark:ring-offset-zink-700 dark:ring-custom-900 dark:bg-custom-950">
+                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
                                                 {{ $inisial }}
                                             </div>
                                         @else
-                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 ring-1 ring-offset-2 ring-pink-200 dark:ring-offset-zink-700 dark:ring-pink-900 dark:bg-pink-950">
+                                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
                                                 {{ $inisial }}
                                             </div>
                                         @endif

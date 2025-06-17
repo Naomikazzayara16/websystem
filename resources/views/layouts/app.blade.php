@@ -429,7 +429,7 @@
     <script>
         const sessionMessages = {
             success: "{{ session('success') }}",
-            error: "{{ session('errors', '') }}"
+            error: @json(session('errors_import'))
         };
 
         if (sessionMessages.success) {
@@ -437,20 +437,14 @@
             document.getElementById('spinner').classList.add('hidden');
             showToast('success', `<p>${sessionMessages.success}</p>`);
         }
-        // else if(sessionMessages.error){
-        //     var error = @json($errorData);
-        //     let messageParagraphs = '';
+        else if(sessionMessages.error){
+            
+            const messageParagraphs = sessionMessages.error.map(msg => `${msg}<br>`).join('');
 
-        //     Object.values(error).forEach(errorArray => {
-        //         if (Array.isArray(errorArray)) {
-        //             messageParagraphs += errorArray.map(msg => `<p>${msg}</p>`).join('');
-        //         }
-        //     });
-
-        //     document.getElementById('backDropDiv').classList.add('hidden');
-        //     document.getElementById('spinner').classList.add('hidden');
-        //     showToast('error', messageParagraphs);
-        // }
+            document.getElementById('backDropDiv').classList.add('hidden');
+            document.getElementById('spinner').classList.add('hidden');
+            showToast('error', messageParagraphs);
+        }
 
         function showToast(type, message) {
 
