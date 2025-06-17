@@ -28,7 +28,7 @@ class EditCompanyRequest extends FormRequest
             'company_name_edit' => 'required|string',
             'institute_edit' => 'required|string',
             'address_edit' => 'required',
-            'email_edit' => 'nullable|email',
+            'email_edit' => 'nullable |email',
             'phone_number_edit' => 'nullable',
             'url_image_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'city_edit' => 'required | exists:regions,id',
@@ -62,7 +62,7 @@ class EditCompanyRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('company-list.view.data');
+        $exception->redirectTo = route('company-view-data');
 
         throw $exception;
     }

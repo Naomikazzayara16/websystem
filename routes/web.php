@@ -137,7 +137,9 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::delete('/parameter-list-detail/{id}', [ParameterDetailController::class, 'destroy'])->name('parameter-detail.delete.data')->middleware('permission:masterdata,is_delete');
 
         //REGION
-        Route::get('/region/list/{type}', [RegionController::class, 'listDataRegion'])->name('region.get.all.data');
+        Route::prefix('region')->group(function () {
+            Route::get('/list/{type}', [RegionController::class, 'dropDownData'])->name('region-dropdown-data');
+        });
 
         //PRODUCT TAG
         Route::get('/masterdata/product-tag-list', [ProductTagController::class, 'index'])->name('masterdata.product-tag.view')->middleware('permission:masterdata,is_read');
@@ -182,13 +184,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      *************************/
 
         //COMPANY
-        Route::get('/company-list', [CompanyController::class, 'index'])->name('company-list.view.data')->middleware('permission:marketing-company,is_read');
-        Route::get('/company-list/list', [CompanyController::class, 'listData'])->name('company-list.get.all.data')->middleware('permission:marketing-company,is_read');
-        Route::get('/company-list/datatable', [CompanyController::class, 'getDataTable'])->name('company-list.get.data')->middleware('permission:marketing-company,is_read');
-        Route::post('/company-list/insert', [CompanyController::class, 'create'])->name('company-list.add.data')->middleware('permission:marketing-company,is_create');
-        Route::put('/company-list/edit', [CompanyController::class, 'update'])->name('company-list.edit.data')->middleware('permission:marketing-company,is_update');
-        Route::get('/company-list/view/{id}', [CompanyController::class, 'viewData'])->name('company-list.view')->middleware('permission:marketing-company,is_read');
-        Route::delete('/company-list/{id}', [CompanyController::class, 'destroy'])->name('company-list.delete.data')->middleware('permission:marketing-company,is_delete');
+        Route::prefix('company-list')->middleware('permission:marketing-company')->group(function () {
+            Route::get('/', [CompanyController::class, 'index'])->name('company-view-data')->middleware('permission:marketing-company,is_read');
+            Route::get('/list', [CompanyController::class, 'DropDownData'])->name('company-dropdown-data')->middleware('permission:marketing-company,is_read');
+            Route::get('/datatable', [CompanyController::class, 'getDataTable'])->name('company-datatable-data')->middleware('permission:marketing-company,is_read');
+            Route::post('/insert', [CompanyController::class, 'create'])->name('company-add-data')->middleware('permission:marketing-company,is_create');
+            Route::put('/edit', [CompanyController::class, 'update'])->name('company-edit-data')->middleware('permission:marketing-company,is_update');
+            Route::get('/view/{guid}', [CompanyController::class, 'viewData'])->name('company-detail-data')->middleware('permission:marketing-company,is_read');
+            Route::delete('/{guid}', [CompanyController::class, 'destroy'])->name('company-delete-data')->middleware('permission:marketing-company,is_delete');
+        });
     
         //CLIENT
         Route::get('/client/list/{guid}', [ClientController::class, 'listClient'])->name('client.get.data');

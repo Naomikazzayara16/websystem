@@ -28,7 +28,7 @@ class InsertCompanyRequest extends FormRequest
             'company_name' => 'required | string',
             'institute'=> 'required | string',
             'address' => 'required' ,
-            'email' => 'nullable | unique:companies,email',
+            'email' => 'nullable | email | unique:companies,email',
             'phone_number' => 'nullable',
             'url_image' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'city' => 'required | exists:regions,id',
@@ -45,7 +45,7 @@ class InsertCompanyRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('company-list.view.data');
+        $exception->redirectTo = route('company-view-data');
 
         throw $exception;
     }

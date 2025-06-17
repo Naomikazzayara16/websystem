@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Company\EditCompanyRequest;
 use App\Http\Requests\Company\InsertCompanyRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -17,12 +19,26 @@ class CompanyController extends Controller
 {
     public function index()
     {
-        return view('dashboard.marketing.company.index');
+        $total = Company::count();
+
+        $newThisMonth = Company::whereMonth('created_at', Carbon::now()->month)
+                            ->whereYear('created_at', Carbon::now()->year)
+                            ->count();
+
+        $lastMonth = Company::whereMonth('created_at', Carbon::now()->subMonth()->month)
+                            ->whereYear('created_at', Carbon::now()->subMonth()->year)
+                            ->count();
+
+        return view('dashboard.marketing.company.index', compact('total', 'newThisMonth', 'lastMonth'));
     }
 
-    public function getDataTable()
+    public function getDataTable(SearchRequest $request)
     {
         $company = Company::with('city', 'country', 'province')->orderBy('created_at', 'desc');
+
+        if($request->input('search')){
+            $company = $company->whereRaw('LOWER(company_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
 
         $data = new DataTables;
 
@@ -31,7 +47,7 @@ class CompanyController extends Controller
             ->make(true);
     }
 
-    public function listData()
+    public function DropDownData()
     {
         $company = Company::all();
 
@@ -110,7 +126,7 @@ class CompanyController extends Controller
         }
         $data->save();
 
-        return redirect()->route('company-list.view.data')->with('success', 'Created data successfully');
+        return redirect()->route('company-view-data')->with('success', 'Created data successfully');
     }
 
     public function viewData($guid)
@@ -237,7 +253,7 @@ class CompanyController extends Controller
 
         $data->save();
 
-        return redirect()->route('company-list.view.data')->with('success', 'Updated data successfully');
+        return redirect()->route('company-view-data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -245,11 +261,11 @@ class CompanyController extends Controller
         $data = Company::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('company-list.view.data')->with('errors', 'data not found');
+            return redirect()->route('company-view-data')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('company-list.view.data')->with('success', 'deleted data successfully');
+        return redirect()->route('company-view-data')->with('success', 'deleted data successfully');
     }
 }

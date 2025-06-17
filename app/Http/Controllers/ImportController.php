@@ -28,17 +28,6 @@ class ImportController extends Controller
     /*************
      ** OFFICE **
      **************/
-    public function downloadOffice()
-    {
-        $file = public_path('storage/templates/Office.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('masterdata.office.view')->with('errors', 'Template not found');
-        }
-    }
-
     public function importOffice(ImportRequest $request)
     {
         Excel::import(new MainOfficeImport, $request->file('file'));
@@ -49,17 +38,6 @@ class ImportController extends Controller
     /********************
      ** DEPARTMENT **
      ********************/
-    public function downloadDepartment()
-    {
-        $file = public_path('storage/templates/Department.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('masterdata.department.view')->with('errors', 'Template not found');
-        }
-    }
-
     public function importDepartment(ImportRequest $request)
     {
         Excel::import(new MainDepartmentImport, $request->file('file'));
@@ -70,16 +48,6 @@ class ImportController extends Controller
     /*************
      ** DIVISION **
      **************/
-    public function downloadDivision()
-    {
-        $file = public_path('storage/templates/Division.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('masterdata.division.view')->with('errors', 'Template not found');
-        }
-    }
 
     public function importDivision(ImportRequest $request)
     {
@@ -91,17 +59,6 @@ class ImportController extends Controller
     /********************
      ** POSITION **
      ********************/
-    public function downloadPosition()
-    {
-        $file = public_path('storage/templates/Position.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('masterdata.position.view')->with('errors', 'Template not found');
-        }
-    }
-
     public function importPosition(ImportRequest $request)
     {
         Excel::import(new MainPositionImport, $request->file('file'));
@@ -112,17 +69,6 @@ class ImportController extends Controller
     /************
      ** USER **
      ************/
-    public function downloadUser()
-    {
-        $file = public_path('storage/templates/User.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('hr.user.view.data')->with('errors', 'Template not found');
-        }
-    }
-
     public function importUser(ImportRequest $request)
     {
         try {
@@ -150,38 +96,33 @@ class ImportController extends Controller
     /************
      ** COMPANY **
      ************/
-    public function downloadCompany()
-    {
-        $file = public_path('storage/templates/Company.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('company-list.view.data')->with('errors', 'Template not found');
-        }
-    }
-
     public function importCompany(ImportRequest $request)
     {
-        Excel::import(new MainCompanyImport, $request->file('file'));
+        try {
+            Excel::import(new MainCompanyImport, $request->file('file'));
 
-        return redirect()->route('company-list.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('company.view.data')->with('success', 'Import data successfully');
+
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************
      ** CLIENT **
      ************/
-    public function downloadClient()
-    {
-        $file = public_path('storage/templates/Client.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('client-list.view.data')->with('errors', 'Template not found');
-        }
-    }
-
     public function importClient(ImportRequest $request)
     {
         Excel::import(new MainClientImport, $request->file('file'));
@@ -192,17 +133,6 @@ class ImportController extends Controller
     /************
      ** NETWORK **
      ************/
-    public function downloadNetwork()
-    {
-        $file = public_path('storage/templates/Network.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('network-list.view.data')->with('errors', 'Template not found');
-        }
-    }
-
     public function importNetwork(ImportRequest $request)
     {
         Excel::import(new MainNetworkImport, $request->file('file'));
@@ -213,17 +143,6 @@ class ImportController extends Controller
     /************
      ** LEADS **
      ************/
-    public function downloadLeads()
-    {
-        $file = public_path('storage/templates/Leads.xlsx');
-
-        if (file_exists($file)) {
-            return Response::download($file);
-        } else {
-            return redirect()->route('leads-list.view.data')->with('errors', 'Template not found');
-        }
-    }
-
     public function importLeads(ImportRequest $request)
     {
         Excel::import(new MainLeadsImport, $request->file('file'));
