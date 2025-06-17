@@ -101,7 +101,7 @@ class ImportController extends Controller
         try {
             Excel::import(new MainCompanyImport, $request->file('file'));
 
-            return redirect()->route('company.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('company-view-data')->with('success', 'Import data successfully');
 
         }catch (ExcelValidationException $e) {
             $failures = $e->failures();
@@ -128,7 +128,7 @@ class ImportController extends Controller
         try {
             Excel::import(new MainClientImport, $request->file('file'));
 
-            return redirect()->route('client-view.data')->with('success', 'Import data successfully');
+            return redirect()->route('client-view-data')->with('success', 'Import data successfully');
 
         }catch (ExcelValidationException $e) {
             $failures = $e->failures();
@@ -152,9 +152,26 @@ class ImportController extends Controller
      ************/
     public function importNetwork(ImportRequest $request)
     {
-        Excel::import(new MainNetworkImport, $request->file('file'));
+        try {
+            Excel::import(new MainNetworkImport, $request->file('file'));
 
-        return redirect()->route('network-list.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('network-view-data')->with('success', 'Import data successfully');
+
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************

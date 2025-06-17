@@ -36,7 +36,7 @@ class InsertNetworkRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('network-list.view.data');
+        $exception->redirectTo = route('network-view-data');
 
         throw $exception;
     }
