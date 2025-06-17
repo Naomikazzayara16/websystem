@@ -443,43 +443,24 @@
                                     <div class="text-slate-400 text-xs">Address</div>
                                     <label id="address_view">-</label>
                                 </div>
+                                <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    Document Information
+                                </div>
+                                 <div class="xl:col-span-6 flex flex-col">
+                                    <div class="text-slate-400 text-xs">URL Legal</div>
+                                    <label id="document_view">-</label>
+                                    <div class="flex items-center gap-3" id="document-preview-wrapper-view" style="display: none;">
+                                        <a href="#" id="document-preview-link-view" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                            <i id="file-icon-view" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                            <p id="file-name-view" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="hidden card rounded-lg" id="customerList">
-            <div class="card-body rounded-lg">
-                <table id="basic_tables" class="table-data display hover group">
-                    <thead>
-                        <tr class="text-center">
-                            <th style="width: 50px;">NO</th>
-                            <th>NAME</th>
-                            <th style="width:15%">EMAIL</th>
-                            <th style="width:15%">PHONE NUMBER</th>
-                            <th>ADDRESS</th>
-                            <th style="width: 8%;">ACTION</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
-                    </tbody>
-                </table>
-                <div class="noresult" style="display: none">
-                    <div class="text-center p-7">
-                        <h5 class="mb-2">Sorry! No Result Found</h5>
-                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                    </div>
-                </div>
-            </div>
-            <ul id="element-excel" class="absolute z-50 w-full hidden py-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="excelData">
-                <li>
-                    <a id="import-data" class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item-import hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200"><i data-lucide="upload" class="inline-block size-3 mr-1"></i><span>Import</span></a>
-                </li>
-                <li>
-                    <a class="block cursor-pointer px-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="{{ route('export.company.data') }}"><i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span></a>
-                </li>
-            </ul>
         </div>
     </div>
     <!-- Content End -->
@@ -574,7 +555,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/company-list';
+                                window.location.href = "{{ route('company-view-data') }}";
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -648,7 +629,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/company-list';
+                                window.location.href = "{{ route('company-view-data') }}";
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -1012,6 +993,29 @@
                             );
                         } else {
                             $('#website_view').text('-');
+                        }
+
+                        if (response.data.url_legal != null) {
+                            $('#document_view').addClass('hidden');
+                            const url = response.data.url_legal;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon-view').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon-view').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon-view').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#url_document_edit_prev_view').val(response.data.url_legal);
+                            $('#file-name-view').text(fileName);
+                            $('#document-preview-wrapper-view').show();
+                            $('#document-preview-link-view').attr('href', response.data.url_legal);
+                        } else {
+                            $('#document-preview-wrapper-view').hide();
+                            $('#document_view').removeClass('hidden');
                         }
 
                         //PENGATURAN CONTENT CARD
