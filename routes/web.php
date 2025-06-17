@@ -206,13 +206,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
          });
 
         //NETWORK
-        Route::get('/network-list', [NetworkController::class, 'index'])->name('network-list.view.data')->middleware('permission:marketing-network,is_read');
-        Route::get('/network-list/list', [NetworkController::class, 'listData'])->name('network-list.get.all.data')->middleware('permission:marketing-network,is_read');
-        Route::get('/network-list/datatable', [NetworkController::class, 'getDataTable'])->name('network-list.get.data')->middleware('permission:marketing-network,is_read');
-        Route::post('/network-list/insert', [NetworkController::class, 'create'])->name('network-list.add.data')->middleware('permission:marketing-network,is_create');
-        Route::put('/network-list/edit', [NetworkController::class, 'update'])->name('network-list.edit.data')->middleware('permission:marketing-network,is_update');
-        Route::get('/network-list/view/{guid}', [NetworkController::class, 'viewData'])->name('network-list.view')->middleware('permission:marketing-network,is_read');
-        Route::delete('/network-list/{guid}', [NetworkController::class, 'destroy'])->name('network-list.delete.data')->middleware('permission:marketing-network,is_delete');
+        Route::prefix('network-list')->middleware('permission:marketing-network')->group(function () {
+            Route::get('/', [NetworkController::class, 'index'])->name('network-view-data')->middleware('permission:marketing-network,is_read');
+            Route::get('/list', [NetworkController::class, 'dropDownData'])->name('network-dropdown-data')->middleware('permission:marketing-network,is_read');
+            Route::get('/datatable', [NetworkController::class, 'getDataTable'])->name('network-datatable-data')->middleware('permission:marketing-network,is_read');
+            Route::post('/insert', [NetworkController::class, 'create'])->name('network-add-data')->middleware('permission:marketing-network,is_create');
+            Route::put('/edit', [NetworkController::class, 'update'])->name('network-edit-data')->middleware('permission:marketing-network,is_update');
+            Route::get('/view/{guid}', [NetworkController::class, 'viewData'])->name('network-detail-data')->middleware('permission:marketing-network,is_read');
+            Route::delete('/{guid}', [NetworkController::class, 'destroy'])->name('network-delete-data')->middleware('permission:marketing-network,is_delete');
+        });
 
         //LEADS
         Route::get('/leads-list', [LeadController::class, 'index'])->name('leads-list.view.data')->middleware('permission:marketing-leads,is_read');
