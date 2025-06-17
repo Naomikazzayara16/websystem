@@ -4,21 +4,37 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Client\EditClientRequest;
 use App\Http\Requests\Client\InsertClientRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Client;
 use App\Models\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
 class ClientController extends Controller
 {
     public function index(){
-        return view('dashboard.marketing.client.index');
+        $total = Client::count();
+
+        $newThisMonth = Client::whereMonth('created_at', Carbon::now()->month)
+                            ->whereYear('created_at', Carbon::now()->year)
+                            ->count();
+
+        $lastMonth = Client::whereMonth('created_at', Carbon::now()->subMonth()->month)
+                            ->whereYear('created_at', Carbon::now()->subMonth()->year)
+                            ->count();
+
+        return view('dashboard.marketing.client.index', compact('total', 'newThisMonth', 'lastMonth'));
     }
 
-    public function getDataTable()
+    public function getDataTable(SearchRequest $request)
      {
          $client = Client::with('company')->orderBy('created_at', 'desc');
+
+         if($request->input('search')){
+            $client = $client->whereRaw('LOWER(client_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
  
          $data = new DataTables;
  
@@ -27,7 +43,7 @@ class ClientController extends Controller
              ->make(true);
      }
 
-     public function listData()
+     public function dropDownData()
      {
          $client = Client::with('company')->get();
  
@@ -83,7 +99,7 @@ class ClientController extends Controller
        }
        $data->save();
                 
-        return redirect()->route('client-list.view.data')->with('success', 'created data successfully');
+        return redirect()->route('client-view-data')->with('success', 'created data successfully');
      }
  
      public function viewData($guid)
@@ -98,7 +114,7 @@ class ClientController extends Controller
          $data = Client::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('client-list.view.data')->with('errors', 'data not found');
+             return redirect()->route('client-view-data')->with('errors', 'data not found');
          }
  
          $data->code = $request->input('code_edit');
@@ -158,18 +174,18 @@ class ClientController extends Controller
 
          $data->save();
  
-         return redirect()->route('client-list.view.data')->with('success', 'updated data successfully');
+         return redirect()->route('client-view-data')->with('success', 'updated data successfully');
      }
  
      public function destroy($guid){
          $data = Client::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('client-list.view.data')->with('errors', 'data not found');
+             return redirect()->route('client-view-data')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('client-list.view.data')->with('success', 'deleted data successfully');
+         return redirect()->route('client-view-data')->with('success', 'deleted data successfully');
      }
 }

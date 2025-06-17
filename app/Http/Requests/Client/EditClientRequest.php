@@ -52,7 +52,7 @@ class EditClientRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('client-list.view.data');
+        $exception->redirectTo = route('client-view-data');
 
         throw $exception;
     }
