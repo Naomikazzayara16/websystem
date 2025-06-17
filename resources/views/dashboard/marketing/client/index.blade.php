@@ -324,7 +324,7 @@
                                     <div class="text-slate-400 text-xs">Address</div>
                                     <label id="id_card_view">-</label>
                                 </div>
-                                 <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                 <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
                                     Document Information
                                 </div>
                                  <div class="xl:col-span-6 flex flex-col">
