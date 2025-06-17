@@ -195,14 +195,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         });
     
         //CLIENT
-        Route::get('/client/list/{guid}', [ClientController::class, 'listClient'])->name('client.get.data');
-        Route::get('/client-list', [ClientController::class, 'index'])->name('client-list.view.data')->middleware('permission:marketing-client,is_read');
-        Route::get('/client-list/list', [ClientController::class, 'listData'])->name('client-list.get.all.data')->middleware('permission:marketing-client,is_read');
-        Route::get('/client-list/datatable', [ClientController::class, 'getDataTable'])->name('client-list.get.data')->middleware('permission:marketing-client,is_read');
-        Route::post('/client-list/insert', [ClientController::class, 'create'])->name('client-list.add.data')->middleware('permission:marketing-client,is_create');
-        Route::put('/client-list/edit', [ClientController::class, 'update'])->name('client-list.edit.data')->middleware('permission:marketing-client,is_update');
-        Route::get('/client-list/view/{guid}', [ClientController::class, 'viewData'])->name('client-list.view')->middleware('permission:marketing-client,is_read');
-        Route::delete('/client-list/{guid}', [ClientController::class, 'destroy'])->name('client-list.delete.data')->middleware('permission:marketing-client,is_delete');
+        Route::prefix('client-list')->middleware('permission:marketing-client')->group(function () {
+            Route::get('/', [ClientController::class, 'index'])->name('client-view-data')->middleware('permission:marketing-client,is_read');
+            Route::get('/list', [ClientController::class, 'dropDownData'])->name('client-dropdown-data')->middleware('permission:marketing-client,is_read');
+            Route::get('/datatable', [ClientController::class, 'getDataTable'])->name('client-datatable-data')->middleware('permission:marketing-client,is_read');
+            Route::post('/insert', [ClientController::class, 'create'])->name('client-add-data')->middleware('permission:marketing-client,is_create');
+            Route::put('/edit', [ClientController::class, 'update'])->name('client-edit-data')->middleware('permission:marketing-client,is_update');
+            Route::get('/view/{guid}', [ClientController::class, 'viewData'])->name('client-detail-data')->middleware('permission:marketing-client,is_read');
+            Route::delete('/{guid}', [ClientController::class, 'destroy'])->name('client-delete-data')->middleware('permission:marketing-client,is_delete');
+         });
 
         //NETWORK
         Route::get('/network-list', [NetworkController::class, 'index'])->name('network-list.view.data')->middleware('permission:marketing-network,is_read');

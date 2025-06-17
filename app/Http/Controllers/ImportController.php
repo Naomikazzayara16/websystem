@@ -125,9 +125,26 @@ class ImportController extends Controller
      ************/
     public function importClient(ImportRequest $request)
     {
-        Excel::import(new MainClientImport, $request->file('file'));
+        try {
+            Excel::import(new MainClientImport, $request->file('file'));
 
-        return redirect()->route('client-list.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('client-view.data')->with('success', 'Import data successfully');
+
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************
