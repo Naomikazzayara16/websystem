@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class RegionController extends Controller
 {
-    public function listDataRegion($type){
+    public function dropDownData($type){
         $data = Region::where('type', $type)->get();
 
         return response()->json(['data' => $data]);
