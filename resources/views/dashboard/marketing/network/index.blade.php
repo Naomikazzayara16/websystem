@@ -209,7 +209,7 @@
                         </div>
                         <div id="div-view" class="hidden flex flex-col h-full">
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
                                     General Information
                                 </div>
                                 <div class="xl:col-span-4 flex flex-col">
