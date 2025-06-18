@@ -38,7 +38,7 @@
                 <div class="card rounded-lg h-20 bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
                     <div class="card-body rounded-lg">
                         <div class="flex justify-between text-center items-center w-full">
-                            <div class="w-full max-w-[300px] xl:max-w-2xl">
+                            <div class="w-full max-w-[300px] xl:max-w-[30rem]">
                                 <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                     <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                         placeholder="Search" autocomplete="off">
@@ -46,6 +46,7 @@
                                         class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                 </div>
                             </div>
+                            <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
                             <a href="{{ route('export.company.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
@@ -74,10 +75,13 @@
                 </div>
             </div>
         </div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-4">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
             <div class="xl:col-span-6">
                 <div class="card rounded-lg max-w-4xl overflow-auto">
                     <div class="card-body rounded-lg max-w-4xl">
+                        <div class="flex space-x-2">
+                            <div id="listFilterBtnWrapper"></div>
+                        </div>
                         <table id="basic_tables" class="table-data w-full display hover group">
                             <thead>
                                 <tr class="text-center">
@@ -133,6 +137,30 @@
                                         <p class="text-slate-400 text-xs">Last Month</p>
                                         <h5>{{ $lastMonth }}</h5>
                                     </div>
+                                </div>
+
+                                 <div class="xl:col-span-6 flex flex-col font-medium">
+                                    Country
+                                </div>
+
+                                <div class="xl:col-span-6 flex flex-col font-medium">
+                                    Province
+                                </div>
+
+                                <div class="xl:col-span-6 flex flex-col">
+                                    <div id="countryChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                </div>
+
+                                <div class="xl:col-span-6 flex flex-col mr-2">
+                                    <div id="provinceChart" class="apex-charts w-full h-full"></div>
+                                </div>
+
+                                <div class="xl:col-span-12 flex flex-col font-medium">
+                                    City
+                                </div>
+
+                                <div class="xl:col-span-6 flex flex-col">
+                                    <div id="cityChart" class="apex-charts w-full h-full" dir="ltr"></div>
                                 </div>
                             </div>
                         </div>
@@ -428,11 +456,11 @@
                                     General Information
                                 </div>
                                 <div class="xl:col-span-4 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Phone Number:</div>
+                                    <div class="text-slate-400 text-xs">Phone Number</div>
                                     <label id="phone_view">-</label>
                                 </div>
                                 <div class="xl:col-span-4 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Email:</div>
+                                    <div class="text-slate-400 text-xs">Email</div>
                                     <label id="email_view">-</label>
                                 </div>
                                 <div class="xl:col-span-4 flex flex-col">
@@ -462,13 +490,54 @@
                 </div>
             </div>
         </div>
+
+        <!-- MODAL FILTER -->
+        <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                    <h5 class="text-16">Filtering Data</h5>
+                    <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                </div>
+                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="office_filter" class="inline-block mb-2 text-base font-medium">Country</label>
+                                <select value="{{ old('country_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="country_filter" id="country_filter">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Province</label>
+                                <select value="{{ old('province_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="province_filter" id="province_filter">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">City</label>
+                                <select value="{{ old('city_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="city_filter" id="city_filter">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                    <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Filter End -->
     </div>
     <!-- Content End -->
 
     @push('page-js')
-    <script src="{{ asset('./assets/libs/dropzone/dropzone-min.js') }}"></script>
     <!-- Sweet Alerts js -->
     <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
+    <!-- apexcharts js -->
+    <script src="{{ asset( './assets/libs/apexcharts/apexcharts.min.js') }}"></script>
     <script>
         $(document).ready(function() {
 
@@ -489,9 +558,24 @@
             const province = $('#province');
             var elementCity = document.getElementById('city');
             const city = $('#city');
+            var elementCountryFilter = document.getElementById('country_filter');
+            const countryFilter = $('#country_filter');
+            var elementProvinceFilter = document.getElementById('province_filter');
+            const provinceFilter= $('#province_filter');
+            var elementCityFilter = document.getElementById('city_filter');
+            const cityFilter = $('#city_filter');
             var provinceSelected = null;
             var countrySelected = null;
             var citySelected = null;
+            var provinceSelectedFilter = null;
+            var countrySelectedFilter = null;
+            var citySelectedFilter = null;
+            var countryLabels = @json($countryLabels);
+            var countryData = @json($countryData);
+            var provinceLabels = @json($provinceLabels);
+            var provinceData = @json($provinceData);
+            var cityLabels = @json($cityLabels);
+            var cityData = @json($cityData);
 
             failedInsert();
             failedEdit();
@@ -646,6 +730,209 @@
             }
             //END
 
+             //CHART DASHBOARD
+            var options = {
+                series: countryData,
+                labels: countryLabels,
+                chart: {
+                    height: 350,
+                    type: 'pie',
+                    offsetY: -10,
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function(val, opts) {
+                        const value = opts.w.config.series[opts.seriesIndex];
+                        return `${value}`;
+                    },
+                    style: {
+                        fontSize: '10px',
+                        fontWeight: 'bold',
+                    }
+                },
+                colors: getColor(countryLabels.length),
+                fill: {
+                    opacity: 1
+                },
+                states: {
+                    hover: {
+                        filter: {
+                            type: 'none'
+                        }
+                    }
+                },
+                tooltip: {
+                    theme: "custom",
+                    fillSeriesColor: false,
+                    custom: function({
+                        seriesIndex,
+                        w
+                    }) {
+                        return `
+                            <div style="
+                                background: #f1f5f9; 
+                                color: #64748b; 
+                                padding: 5px 10px; 
+                                border-radius: 5px; 
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                            ">
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]}
+                            </div>
+                        `;
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                    fontSize: '12px',
+                    markers: {
+                        width: 10,
+                        height: 10
+                    },
+                    itemMargin: {
+                        horizontal: 10,
+                        vertical: 2
+                    }
+                },
+            };
+
+            var chart = new ApexCharts(document.querySelector("#countryChart"), options);
+            chart.render();
+
+            var options2 = {
+                series: provinceData,
+                labels: provinceLabels,
+                chart: {
+                    height: 350,
+                    type: 'pie',
+                    offsetY: -10
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function(val, opts) {
+                        const value = opts.w.config.series[opts.seriesIndex];
+                        return `${value}`;
+                    },
+                    style: {
+                        fontSize: '10px',
+                        fontWeight: 'bold',
+                    }
+                },
+                colors: getColor(provinceLabels.length),
+                fill: {
+                    opacity: 1
+                },
+                states: {
+                    hover: {
+                        filter: {
+                            type: 'none'
+                        }
+                    }
+                },
+                tooltip: {
+                    theme: "custom",
+                    fillSeriesColor: false,
+                    custom: function({
+                        seriesIndex,
+                        w
+                    }) {
+                        return `
+                            <div style="
+                                background: #f1f5f9; 
+                                color: #64748b; 
+                                padding: 5px 10px; 
+                                border-radius: 5px; 
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                            ">
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]}
+                            </div>
+                        `;
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                    fontSize: '12px',
+                    markers: {
+                        width: 10,
+                        height: 10
+                    },
+                    itemMargin: {
+                        horizontal: 10,
+                        vertical: 2
+                    }
+                },
+            };
+
+            var chart2 = new ApexCharts(document.querySelector("#provinceChart"), options2);
+            chart2.render();
+
+            var options3 = {
+                series: cityData,
+                labels: cityLabels,
+                chart: {
+                    height: 350,
+                    type: 'pie',
+                    offsetY: -10
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function(val, opts) {
+                        const value = opts.w.config.series[opts.seriesIndex];
+                        return `${value}`;
+                    },
+                    style: {
+                        fontSize: '10px',
+                        fontWeight: 'bold',
+                    }
+                },
+                colors: getColor(cityLabels.length),
+                fill: {
+                    opacity: 1
+                },
+                states: {
+                    hover: {
+                        filter: {
+                            type: 'none'
+                        }
+                    }
+                },
+                tooltip: {
+                    theme: "custom",
+                    fillSeriesColor: false,
+                    custom: function({
+                        seriesIndex,
+                        w
+                    }) {
+                        return `
+                            <div style="
+                                background: #f1f5f9; 
+                                color: #64748b; 
+                                padding: 5px 10px; 
+                                border-radius: 5px; 
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                            ">
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]}
+                            </div>
+                        `;
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                    fontSize: '12px',
+                    markers: {
+                        width: 10,
+                        height: 10
+                    },
+                    itemMargin: {
+                        horizontal: 10,
+                        vertical: 2
+                    }
+                },
+            };
+
+            var chart3 = new ApexCharts(document.querySelector("#cityChart"), options3);
+            chart3.render();
+            //END
+
             //START ACTION BUTTON
             $('#btnAddData').on('click', function(e) {
                 e.preventDefault();
@@ -764,6 +1051,38 @@
             });
             //END
 
+            //FILTERING
+            $(document).on('click', '#reset-filter', function(e) {
+                e.preventDefault();
+                countrySelectedFilter = null;
+                provinceSelectedFilter = null;
+                citySelectedFilter = null;
+                listCountry("filter");
+                listProvince("filter");
+                listCity("filter");
+            });
+
+            $(document).on('click', '#apply-filter', function(e) {
+                if (($('#country_filter').val() != '') || ($('#province_filter').val() != '') || ($('#city_filter').val() != '')) {
+
+                    countrySelectedFilter = countryFilter.val();
+                    provinceSelectedFilter = provinceFilter.val();
+                    citySelectedFilter = cityFilter.val();
+
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                } else {
+
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+            });
+
+            $("#filterBtnWrapper").on("click", function() {
+                openModal();
+            });
+            //END
+
             //FOR ACTION INPUT SEARCH
             $('#customSearch').on('change', function() {
                 initialDataTable(true);
@@ -799,6 +1118,31 @@
             //FUNCTION
             function initialDataTable(isFilter) {
 
+                let listFilter = [];
+
+                if ($('#country_filter').val()) listFilter.push($('#country_filter option:selected').text());
+                if ($('#province_filter').val()) listFilter.push($('#province_filter option:selected').text());
+                if ($('#city_filter').val()) listFilter.push($('#city_filter option:selected').text());
+
+                if (listFilter.length > 0) {
+                    $("#listFilterBtnWrapper").html(`
+                        <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
+                        </div>
+                    `);
+
+                    listFilter.forEach(function(item) {
+                        $("#listFilterContainer").append(`
+                            <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                ${item}
+                            </span>
+                        `);
+                    });
+                    $('#listFilterBtnWrapper').addClass('mb-2');
+                } else {
+                    $("#listFilterBtnWrapper").html('');
+                    $('#listFilterBtnWrapper').removeClass('mb-2');
+                }
+
                 $('#basic_tables').DataTable({
                     destroy: true,
                     processing: true,
@@ -814,7 +1158,10 @@
                                 search: $('#customSearch').val(),
                                 draw: d.draw,
                                 start: d.start,
-                                length: d.length
+                                length: d.length,
+                                country: $('#country_filter').val(),
+                                province: $('#province_filter').val(),
+                                city: $('#city_filter').val(),
                             });
                         },
                         "dataSrc": function(json) {
@@ -1151,6 +1498,7 @@
             function listCountry(tipe) {
                 country.empty();
                 countryEdit.empty();
+                countryFilter.empty();
 
                 var route = "{{ route('region-dropdown-data', ['type' => '__TYPE__']) }}";
                 route = route.replace('__TYPE__', 'country');
@@ -1159,12 +1507,16 @@
                     url: route,
                     method: 'GET',
                     success: function(response) {
+                        countryFilter.append(new Option('- No Selected -', '', false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.region_name, item.id, false, false);
                             if (tipe === "add") {
                                 country.append(option);
                             } else if (tipe === "edit") {
                                 countryEdit.append(option);
+                            }
+                            else{
+                                countryFilter.append(option);
                             }
                         });
 
@@ -1208,6 +1560,27 @@
                                 }
                             }
                         }
+                        else {
+                            const $element = $(elementCountryFilter);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(countryFilter[0], {
+                                placeholderValue: 'Select Country',
+                                searchEnabled: true,
+                                removeItemButton: true
+                            });
+                            countryFilter.data('choices', newChoicesInstance);
+
+                            if (countrySelectedFilter) {
+                                const choicesInstance = countryFilter.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(countrySelectedFilter.toString());
+                                }
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1218,6 +1591,7 @@
             function listProvince(tipe) {
                 province.empty();
                 provinceEdit.empty();
+                provinceFilter.empty();
 
                 var route = "{{ route('region-dropdown-data', ['type' => '__TYPE__']) }}";
                 route = route.replace('__TYPE__', 'province');
@@ -1226,12 +1600,16 @@
                     url: route,
                     method: 'GET',
                     success: function(response) {
+                        provinceFilter.append(new Option('- No Selected -', '', false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.region_name, item.id, false, false);
                             if (tipe === "add") {
                                 province.append(option);
                             } else if (tipe === "edit") {
                                 provinceEdit.append(option);
+                            }
+                            else {
+                                provinceFilter.append(option);
                             }
                         });
 
@@ -1275,6 +1653,27 @@
                                 }
                             }
                         }
+                        else {
+                            const $element = $(elementProvinceFilter);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(provinceFilter[0], {
+                                placeholderValue: 'Select Province',
+                                searchEnabled: true,
+                                removeItemButton: true
+                            });
+                            provinceFilter.data('choices', newChoicesInstance);
+
+                            if (provinceSelectedFilter) {
+                                const choicesInstance = provinceFilter.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(provinceSelectedFilter.toString());
+                                }
+                            }
+                        }
                     },
                     error: function(xhr) {
                         alert('Failed to fetch data. Please try again.');
@@ -1285,6 +1684,7 @@
             function listCity(tipe) {
                 city.empty();
                 cityEdit.empty();
+                cityFilter.empty();
                 
                 var route = "{{ route('region-dropdown-data', ['type' => '__TYPE__']) }}";
                 route = route.replace('__TYPE__', 'city');
@@ -1293,12 +1693,16 @@
                     url: route,
                     method: 'GET',
                     success: function(response) {
+                        cityFilter.append(new Option('- No Selected -', '', false, false));
                         response.data.forEach(function(item) {
                             const option = new Option(item.region_name, item.id, false, false);
                             if (tipe === "add") {
                                 city.append(option);
                             } else if (tipe === "edit") {
                                 cityEdit.append(option);
+                            }
+                            else {
+                                cityFilter.append(option);
                             }
                         });
 
@@ -1338,6 +1742,27 @@
                                 const choicesInstance = cityEdit.data('choices');
                                 if (choicesInstance) {
                                     choicesInstance.setChoiceByValue(citySelected.toString());
+                                }
+                            }
+                        }
+                         else {
+                            const $element = $(elementCityFilter);
+                            const choicesInstance = $element.data('choices');
+                            if (choicesInstance) {
+                                choicesInstance.destroy();
+                            }
+
+                            const newChoicesInstance = new Choices(cityFilter[0], {
+                                placeholderValue: 'Select Province',
+                                searchEnabled: true,
+                                removeItemButton: true
+                            });
+                            cityFilter.data('choices', newChoicesInstance);
+
+                            if (citySelectedFilter) {
+                                const choicesInstance = cityFilter.data('choices');
+                                if (choicesInstance) {
+                                    choicesInstance.setChoiceByValue(citySelectedFilter.toString());
                                 }
                             }
                         }
@@ -1468,6 +1893,71 @@
 
                     $('#div-edit').removeClass('hidden');
                 }
+            }
+
+            //FOR DRAWER AND MODAL
+            function toggleElementState(elementId, show, delay) {
+                const bodyElement = document.body;
+
+                if (document.getElementById("backDropDiv")) {
+                    var backDropOverlay = document.getElementById("backDropDiv");
+                } else {
+                    var backDropOverlay = document.createElement('div');
+                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
+                    backDropOverlay.id = 'backDropDiv';
+                }
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (!show) {
+                        element.classList.add('show');
+                        backDropOverlay.classList.add('hidden');
+                        setTimeout(() => {
+                            element.classList.add("hidden");
+                        }, 350);
+                    } else {
+                        element.classList.remove("hidden");
+                        setTimeout(() => {
+                            element.classList.remove('show');
+                            backDropOverlay.classList.remove('hidden');
+                        }, delay);
+                    }
+                    bodyElement.classList.toggle('overflow-hidden', show);
+                    if (show) {
+                        openDrawerId = elementId;
+                        openModalId = elementId;
+                    } else {
+                        openDrawerId = null;
+                        openModalId = null;
+                    }
+                }
+
+                backDropOverlay?.addEventListener('click', function() {
+                    if (openDrawerId) {
+                        toggleElementState(openDrawerId, false, 0);
+                    }
+                    if (openModalId) {
+                        toggleElementState(openModalId, false, 200);
+                    }
+                });
+            }
+
+            function openModal() {
+                listCountry("filter");
+                listProvince("filter");
+                listCity("filter");
+                toggleElementState('filterModal', true, 0);
+            }
+
+            function getColor(count) {
+                const colors = [];
+                const hueStep = 360 / count;
+
+                for (let i = 0; i < count; i++) {
+                    const hue = Math.round(i * hueStep);
+                    colors.push(`hsl(${hue}, 65%, 60%)`);
+                }
+
+                return colors;
             }
         });
     </script>
