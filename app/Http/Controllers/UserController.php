@@ -114,7 +114,7 @@ class UserController extends Controller
         return $dt->make(true);
     }
 
-    public function getData($guid)
+    public function viewData($guid)
     {
         $data = User::where('guid', $guid)->with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])->first();
 

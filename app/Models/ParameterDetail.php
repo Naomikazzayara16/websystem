@@ -72,4 +72,19 @@ class ParameterDetail extends Model
     {
         return $this->belongsTo(ParameterMaster::class, 'parameter_master_id', 'id');
     }
+    
+    public function leads_type()
+    {
+        return $this->hasMany(Lead::class, 'type_leads_id', 'id');
+    }
+
+    public function leads_category()
+    {
+        return $this->hasMany(Lead::class, 'category_leads_id', 'id');
+    }
+
+    public function leads_status()
+    {
+        return $this->hasMany(Lead::class, 'status_leads_id', 'id');
+    }
 }

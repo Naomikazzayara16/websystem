@@ -119,10 +119,9 @@
                                 'WIT Bandung' => ['bg' => 'bg-custom-100', 'icon' => 'bg-custom-500'],
                                 'WIT Jakarta' => ['bg' => 'bg-orange-100', 'icon' => 'bg-orange-500'],
                                 'WIT Surabaya' => ['bg' => 'bg-green-100', 'icon' => 'bg-green-500'],
-                                // Tambah lagi jika ada cabang lain
                                 'default' => ['bg' => 'bg-gray-100', 'icon' => 'bg-gray-500'],
                                 ];
-                                $color = $colors[$officeName] ?? $colors['default'];
+                                $color = $colors[$officeName] ?? $colors['default'];0
                                 @endphp
 
                                 <div class="xl:col-span-3 flex flex-col {{ $color['bg'] }} rounded-md p-6">
@@ -1516,7 +1515,7 @@
                 status_type_edit.empty();
 
                 $.ajax({
-                    url: "{{ route('type-employee-dropdown-data') }}",
+                    url: "{{ route('parameter-dropdown-data', ['id' => '14']) }}",
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(item) {
@@ -1585,7 +1584,7 @@
                 status_user_edit.empty();
 
                 $.ajax({
-                    url: "{{ route('status-employee-dropdown-data') }}",
+                    url: "{{ route('parameter-dropdown-data', ['id' => '13']) }}",
                     method: 'GET',
                     success: function(response) {
                         status_filter.append(new Option(' - No Selected -', '', false, false));

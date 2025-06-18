@@ -45,7 +45,7 @@ class InsertLeadsRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('leads-list.view.data');
+        $exception->redirectTo = route('leads-view-data');
 
         throw $exception;
     }
