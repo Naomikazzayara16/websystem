@@ -157,7 +157,7 @@
                                 </div>
 
                                 <div class="xl:col-span-12 flex flex-col">
-                                    <div id="statusChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                    <div id="statusChart" class="apex-charts w-full h-full" data-chart-colors='["bg-orange-500"]' dir="ltr"></div>
                                 </div>
                             </div>
                         </div>
@@ -847,73 +847,31 @@
 
             var options3 = {
                 series: [{
-                    name: 'Leads',
                     data: statusData
                 }],
                 chart: {
-                    height: 350,
                     type: 'bar',
+                    height: 350
                 },
                 plotOptions: {
                     bar: {
-                        borderRadius: 10,
-                        dataLabels: {
-                            position: 'top',
-                        },
+                        borderRadius: 4,
+                        horizontal: true,
                     }
                 },
+                colors: '#eab308',
                 dataLabels: {
-                    enabled: true,
-                    formatter: function(val) {
-                        return val;
-                    },
-                    offsetY: -20,
-                    style: {
-                        fontSize: '12px',
-                        colors: ["#304758"]
-                    }
+                    enabled: false
                 },
                 xaxis: {
-                    categories: statusLabels,
-                    position: 'top',
-                    axisBorder: {
-                        show: false
-                    },
-                    axisTicks: {
-                        show: false
-                    },
-                    crosshairs: {
-                        fill: {
-                            type: 'gradient',
-                            gradient: {
-                                colorFrom: '#D8E3F0',
-                                colorTo: '#BED1E6',
-                                stops: [0, 100],
-                                opacityFrom: 0.4,
-                                opacityTo: 0.5,
-                            }
-                        }
-                    },
-                    tooltip: {
-                        enabled: true,
-                    }
-                },
-                yaxis: {
-                    max: 70,
-                    axisBorder: {
-                        show: false
-                    },
-                    axisTicks: {
-                        show: false,
-                    },
+                    categories:statusLabels,
+                    tickAmount: Math.max(...statusData.map(v => Math.round(v))),
                     labels: {
-                        show: false,
-                        formatter: function(val) {
-                            return val;
+                        formatter: function (val) {
+                            return parseInt(val);
                         }
                     }
-                },
-                colors: ['#FF7F50'],
+                }
             };
 
             var chart3 = new ApexCharts(document.querySelector("#statusChart"), options3);
