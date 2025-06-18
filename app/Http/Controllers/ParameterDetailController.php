@@ -37,30 +37,28 @@ class ParameterDetailController extends Controller
          return response()->json(['data' => $parameter]);
      }
 
-     public function listDataStatusUser()
+     public function dropDownStatusUser()
      {
-         $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
+         $data = ParameterDetail::where('parameter_master_id', config('constant.employee_status_master'))->orderBy('order_number', 'asc')->get();
          
-         if(isset($param_parent)){
-            $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->orderBy('order_number', 'asc')->get();
-            return response()->json(['data' => $param_detail]);
+         if(isset($data)){
+            return response()->json(['data' => $data]);
          }
          else{
             return [];
          }
      }
 
-     public function listDataStatusTypeUser()
+     public function dropDownStatusTypeUser()
      {
-        $param_parent = ParameterMaster::where('parameter_master_name', 'Employee Type')->first();
+       $data = ParameterDetail::where('parameter_master_id', config('constant.employee_type_master'))->orderBy('order_number', 'asc')->get();
          
-        if(isset($param_parent)){
-           $param_detail = ParameterDetail::where('parameter_master_id', $param_parent->id)->orderBy('order_number', 'asc')->get();
-           return response()->json(['data' => $param_detail]);
-        }
-        else{
-           return [];
-        }
+         if(isset($data)){
+            return response()->json(['data' => $data]);
+         }
+         else{
+            return [];
+         }
      }
  
      public function create(InsertParameterDetailRequest $request)

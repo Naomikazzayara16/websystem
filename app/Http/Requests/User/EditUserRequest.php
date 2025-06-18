@@ -46,7 +46,7 @@ class EditUserRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'nik_edit' => 'nik',
+            'nik_edit' => 'nip',
             'name_edit' => 'name',
             'birth_date_edit' => 'birth date',
             'religion_edit' => 'religion',
@@ -71,7 +71,7 @@ class EditUserRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = url()->previous();
+        $exception->redirectTo = route('employee-view-data');
 
         throw $exception;
     }
