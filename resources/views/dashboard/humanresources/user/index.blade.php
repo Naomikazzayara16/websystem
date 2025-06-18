@@ -959,7 +959,7 @@
                         fontWeight: 'bold',
                     }
                 },
-                colors: getColor(departmentGenderLabels.length),
+                colors: ['#3b82f6', '#ec4899'],
                 fill: {
                     opacity: 1
                 },
