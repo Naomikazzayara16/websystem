@@ -29,7 +29,52 @@ class CompanyController extends Controller
                             ->whereYear('created_at', Carbon::now()->subMonth()->year)
                             ->count();
 
-        return view('dashboard.marketing.company.index', compact('total', 'newThisMonth', 'lastMonth'));
+        //DATA CHART PROVINCE
+        $province = Company::with('province')
+                        ->select('province_id', DB::raw('count(*) as total'))
+                        ->groupBy('province_id')
+                        ->get()
+                        ->map(function ($item) {
+                            return [
+                                'label' => $item->province->region_name ?? '-',
+                                'total' => $item->total,
+                            ];
+                        });
+        $provinceLabels = $province->pluck('label');
+        $provinceData = $province->pluck('total');
+        //END
+
+        //DATA COUNTRY PROVINCE
+        $country = Company::with('country')
+                        ->select('country_id', DB::raw('count(*) as total'))
+                        ->groupBy('country_id')
+                        ->get()
+                        ->map(function ($item) {
+                            return [
+                                'label' => $item->country->region_name ?? '-',
+                                'total' => $item->total,
+                            ];
+                        });
+        $countryLabels = $country->pluck('label');
+        $countryData = $country->pluck('total');
+        //END
+
+        //DATA CHART PROVINCE
+        $city = Company::with('city')
+                        ->select('city_id', DB::raw('count(*) as total'))
+                        ->groupBy('city_id')
+                        ->get()
+                        ->map(function ($item) {
+                            return [
+                                'label' => $item->city->region_name ?? '-',
+                                'total' => $item->total,
+                            ];
+                        });
+        $cityLabels = $city->pluck('label');
+        $cityData = $city->pluck('total');
+        //END
+
+        return view('dashboard.marketing.company.index', compact('total', 'newThisMonth', 'lastMonth', 'provinceLabels', 'provinceData', 'cityLabels', 'cityData', 'countryLabels', 'countryData'));
     }
 
     public function getDataTable(SearchRequest $request)
@@ -38,6 +83,18 @@ class CompanyController extends Controller
 
         if($request->input('search')){
             $company = $company->whereRaw('LOWER(company_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
+
+         if ($request->input('country')) {
+            $company = $company->where('country_id', $request->input('country'));
+        }
+
+        if ($request->input('province')) {
+            $company = $company->where('province_id', $request->input('province'));
+        }
+
+        if ($request->input('city')) {
+            $company = $company->where('city_id', $request->input('city'));
         }
 
         $data = new DataTables;

@@ -1132,7 +1132,7 @@
             });
 
             $(document).on('click', '#apply-filter', function(e) {
-                if (($('#office_filter').val() != '') || ($('#clienr_filter').val() != '') || ($('#pic_filter').val() != '') || ($('#status_filter').val() != '') || ($('#type_filter').val() != '') || ($('#category_filter').val() != '')) {
+                if (($('#office_filter').val() != '') || ($('#client_filter').val() != '') || ($('#pic_filter').val() != '') || ($('#status_filter').val() != '') || ($('#type_filter').val() != '') || ($('#category_filter').val() != '')) {
 
                     officeSelectedFilter = office_filter.val();
                     clientSelectedFilter = client_filter.val();
@@ -1235,7 +1235,7 @@
 
                                 html += '<div class="grow">';
                                 html += '<h6>' + data['leads_name'] + '</h6>';
-                                html += '<p class="text-slate-400 dark:text-slate-200">' + data['office'] != null ? data['office']['office_name'] : '-' + '</p>';
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['office'] != null ? data['office']['office_name'] : '-') + '</p>';
                                 html += '</div>';
 
                                 return html;
