@@ -1078,12 +1078,12 @@
                 officeSelectedFilter = null;
                 clientSelectedFilter = null;
                 picSelectedFilter = null;
-                statuSelectedFilter = null;
                 typeSelectedFilter = null;
                 categorySelectedFilter = null;
+                statuSelectedFilter = null;
                 listOffice("filter");
                 listClient("filter");
-                listPic("filter");
+                listPIC("filter");
                 listLeadsType("filter");
                 listLeadsCategory("filter");
                 listLeadsStatus("filter");
