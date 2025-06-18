@@ -25,7 +25,13 @@ class ClientController extends Controller
                             ->whereYear('created_at', Carbon::now()->subMonth()->year)
                             ->count();
 
-        return view('dashboard.marketing.client.index', compact('total', 'newThisMonth', 'lastMonth'));
+        $thisYear = Client::whereYear('created_at', Carbon::now()->year)
+                            ->count();
+
+        $lastYear = Client::whereYear('created_at', Carbon::now()->subYear()->year)
+                            ->count();
+
+        return view('dashboard.marketing.client.index', compact('total', 'newThisMonth', 'lastMonth', 'thisYear', 'lastYear'));
     }
 
     public function getDataTable(SearchRequest $request)
