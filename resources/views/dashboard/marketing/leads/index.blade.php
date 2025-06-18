@@ -1155,14 +1155,6 @@
             });
             //END
 
-            // RENDER CHOICES DIVISION
-            const initialChoicesInstance = new Choices(client[0], {
-                searchEnabled: true,
-                removeItemButton: true,
-                placeholderValue: "Select Cllent"
-            });
-            client.data('choices', initialChoicesInstance);
-
             //UPDATE LIST DIVISION SESUAI DEPARTMENT
             company.on('change', function() {
                 listClient(company.val());
