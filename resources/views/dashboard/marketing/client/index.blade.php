@@ -125,6 +125,26 @@
                                         <h5>{{ $lastMonth }}</h5>
                                     </div>
                                 </div>
+
+                                <div class="xl:col-span-6 flex flex-col bg-yellow-100 rounded-md p-6">
+                                    <div class="flex justify-center items-center bg-yellow-500 text-white rounded-md size-10">
+                                        <i data-lucide="user"></i>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="text-slate-400 text-xs">This Year</p>
+                                        <h5>{{ $thisYear }}</h5>
+                                    </div>
+                                </div>
+
+                                <div class="xl:col-span-6 flex flex-col bg-red-100 rounded-md p-6">
+                                    <div class="flex justify-center items-center bg-red-500 text-white rounded-md size-10">
+                                        <i data-lucide="user"></i>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="text-slate-400 text-xs">Last Year</p>
+                                        <h5>{{ $lastYear }}</h5>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div id="div-add" class="hidden">
