@@ -44,14 +44,7 @@ class ParameterMasterController extends Controller
  
          return response()->json(['data' => $parameter]);
      }
-
-     public function listDataDetail($id, SearchRequest $request)
-     {
-        $parameter = ParameterDetail::where('parameter_master_id', $id)->orderBy('order_number', 'asc')->get();
-
-        return response()->json(['data' => $parameter]);
-     }
- 
+     
      public function create(InsertParameterMasterRequest $request)
      {
         $data_master = ParameterMaster::where('id', $request->input('parameter_master_id'))->first();

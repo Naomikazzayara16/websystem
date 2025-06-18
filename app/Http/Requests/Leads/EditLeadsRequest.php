@@ -24,17 +24,34 @@ class EditLeadsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_number' => 'required',
-            'leads_name' => 'required',
-            'company_guid' => 'required | exists:companies,guid',
-            'office_guid' => 'required | exists:offices,guid',
-            'client_guid' => 'required | exists:clients,guid',
-            'network_guid' => 'required | exists:networks,guid',
-            'pic_guid' => 'required | exists:users,guid',
-            'leads_category' => 'required | exists:parameter_details,id',
-            'leads_type' => 'required | exists:parameter_details,id',
-            'leads_status' => 'required | exists:parameter_details,id',
-            'leads_top' => 'required | exists:parameter_details,id',
+            'leads_number_edit' => 'required',
+            'leads_name_edit' => 'required',
+            'company_guid_edit' => 'required | exists:companies,guid',
+            'office_guid_edit' => 'required | exists:offices,guid',
+            'client_guid_edit' => 'required | exists:clients,guid',
+            'network_guid_edit' => 'required | exists:networks,guid',
+            'pic_guid_edit' => 'required | exists:users,guid',
+            'leads_category_edit' => 'required | exists:parameter_details,id',
+            'leads_type_edit' => 'required | exists:parameter_details,id',
+            'leads_status_edit' => 'required | exists:parameter_details,id',
+            'leads_top_edit' => 'required | exists:parameter_details,id',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'leads_number_edit' => 'leads number',
+            'leads_name_edit' => 'leads name',
+            'company_guid_edit' => 'company',
+            'office_guid_edit' => 'office',
+            'client_guid_edit' => 'client',
+            'network_guid_edit' => 'network',
+            'pic_guid_edit' => 'pic',
+            'leads_category_edit' => 'category',
+            'leads_type_edit' => 'type',
+            'leads_status_edit' => 'status',
+            'leads_top_edit' => 'top',
         ];
     }
 
@@ -45,7 +62,7 @@ class EditLeadsRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = url()->previous();
+        $exception->redirectTo = route('leads-view-data');
 
         throw $exception;
     }

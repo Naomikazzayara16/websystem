@@ -30,11 +30,11 @@ class ParameterDetailController extends Controller
              ->make(true);
      }
 
-     public function listData()
+     public function dropDownData($id)
      {
-         $parameter = ParameterDetail ::all();
- 
-         return response()->json(['data' => $parameter]);
+        $parameter = ParameterDetail::where('parameter_master_id', $id)->orderBy('order_number', 'asc')->get();
+
+        return response()->json(['data' => $parameter]);
      }
 
      public function dropDownStatusUser()
