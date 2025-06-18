@@ -23,7 +23,13 @@ class NetworkController extends Controller
                             ->whereYear('created_at', Carbon::now()->subMonth()->year)
                             ->count();
 
-        return view('dashboard.marketing.network.index', compact('total', 'newThisMonth', 'lastMonth'));
+        $thisYear = Network::whereYear('created_at', Carbon::now()->year)
+                            ->count();
+
+        $lastYear = Network::whereYear('created_at', Carbon::now()->subYear()->year)
+                            ->count();
+
+        return view('dashboard.marketing.network.index', compact('total', 'newThisMonth', 'lastMonth', 'thisYear', 'lastYear'));
     }
 
     public function getDataTable(SearchRequest $request){

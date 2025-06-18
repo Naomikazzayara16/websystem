@@ -66,7 +66,7 @@
                 </div>
             </div>
         </div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-4">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
             <div class="xl:col-span-6">
                 <div class="card rounded-lg max-w-4xl overflow-auto">
                     <div class="card-body rounded-lg max-w-4xl">
