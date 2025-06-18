@@ -72,7 +72,7 @@
             <div class="xl:col-span-6">
                 <div class="card rounded-lg max-w-4xl overflow-auto">
                     <div class="card-body rounded-lg max-w-4xl">
-                        <div class="mb-4 flex space-x-2">
+                        <div class="flex space-x-2">
                             <div id="listFilterBtnWrapper"></div>
                         </div>
                         <table id="basic_tables" class="table-data w-full display hover group">
@@ -1254,10 +1254,10 @@
                 nameSelected = null;
                 departmentSelected = null;
                 statuSelected = null;
-                listOffice();
-                listDepartment();
-                listUser();
-                listStatusUser();
+                listOffice("filter");
+                listDepartment("filter");
+                listUser("filter");
+                listStatusUser("filter");
             });
 
             $(document).on('click', '#apply-filter', function(e) {
@@ -1331,9 +1331,11 @@
                             </span>
                         `);
                     });
+                    $("#listFilterBtnWrapper").addClass('mb-2');
                 }
                 else{
                     $("#listFilterBtnWrapper").html('');
+                    $("#listFilterBtnWrapper").removeClass('mb-2');
                 }
 
                 $('#basic_tables').DataTable({
