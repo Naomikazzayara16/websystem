@@ -36,6 +36,13 @@ class InsertUserRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'nik' => 'nip',
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
@@ -43,7 +50,7 @@ class InsertUserRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('hr.user.view.data');
+        $exception->redirectTo = route('employee-view-data');
 
         throw $exception;
     }

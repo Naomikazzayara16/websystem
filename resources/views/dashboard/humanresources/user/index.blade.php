@@ -26,31 +26,35 @@
 
     <!-- Content Start -->
     <div>
-        <div class="flex justify-between gap-4 h-header">
-            <div class="flex-1 min-w-0 h-full">
-                <div class="card rounded-lg max-w-full h-full">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+            <div class="xl:col-span-6">
+                <div class="card rounded-lg h-20 bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
                     <div class="card-body rounded-lg">
-                        <div class="flex justify-between items-center w-full gap-2">
-                            <div class="w-full max-w-[550px]">
-                                <div class="hidden xl:block">
+                        <div class="flex gap-2 items-center w-full">
+                            <div class="w-full max-w-[300px] xl:max-w-[30rem]">
                                     <div class="relative ltr:ml-2 group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                         <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                             placeholder="Search" autocomplete="off">
                                         <i data-lucide="search"
                                             class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                     </div>
-                                </div>
                             </div>
+                            <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
                             <a href="{{ route('export.user.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
-                            <a id="btnAddData" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                            @php
+                                $access = session('permission_access');
+                            @endphp
+                            @if ($access['user']['is_create'])
+                                <a id="btnAddData" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                            @endif
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="flex-1 min-w-0 h-full">
-                <div class="card rounded-lg max-w-full h-full">
+            <div class="xl:col-span-6">
+                <div class="card rounded-lg h-20">
                     <div class="card-body rounded-lg">
                         <div class="flex justify-between">
                             <div class="flex justify-start">
@@ -64,12 +68,11 @@
                 </div>
             </div>
         </div>
-        <div class="mt-4 flex justify-between gap-4">
-            <div class="flex-1 min-w-0 max-w-4xl">
+       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+            <div class="xl:col-span-6">
                 <div class="card rounded-lg max-w-4xl overflow-auto">
                     <div class="card-body rounded-lg max-w-4xl">
                         <div class="mb-4 flex space-x-2">
-                            <button id="filterBtnWrapper" class="btn-filter mr-2 transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
                             <div id="listFilterBtnWrapper"></div>
                         </div>
                         <table id="basic_tables" class="table-data w-full display hover group">
@@ -94,7 +97,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex-1 min-w-0">
+            <div class="xl:col-span-6">
                 <div class="card rounded-lg max-w-full">
                     <div class="card-body rounded-lg">
                         <div id="div-dashboard" class="flex flex-col h-full">
@@ -152,7 +155,7 @@
                         </div>
 
                         <div id="div-add" class="hidden">
-                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('hr.user.add.data') }}" method="POST" enctype="multipart/form-data">
+                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('employee-add-data') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-12">
@@ -302,7 +305,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                                    <button type="reset" id="cancelAdd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                                     <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                                         <div id="loadingAdd" class="hidden">
@@ -317,7 +320,7 @@
                             </form>
                         </div>
                         <div id="div-edit" class="hidden">
-                            <form id="formEdit" class="flex flex-col h-full" action="{{ route('hr.user.edit.data') }}" method="POST" enctype="multipart/form-data">
+                            <form id="formEdit" class="flex flex-col h-full" action="{{ route('employee-edit-data') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
@@ -535,9 +538,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
-                                    <a href="/employee-list" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
-                                        Cancel
-                                    </a>
+                                    <button type="reset" id="cancelEdit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
                                     <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                                         <div id="loadingUpdate" class="hidden">
                                             <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -552,11 +553,11 @@
                         </div>
                         <div id="div-view" class="hidden flex flex-col h-full">
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                <div class="xl:col-span-7 flex items-center">
-                                    <div class="hidden relative inline-block rounded-full shadow-md size-24 bg-slate-100 profile-user">
+                                <div class="xl:col-span-7 flex items-center  min-w-0">
+                                    <div class="hidden relative inline-block rounded-full shadow-md size-24 bg-slate-100 profile-user shrink-0">
                                         <img src="data:image/jpeg;base64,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" alt="" class="w-full h-full object-cover border-0 rounded-full img-thumbnail user-profile-image">
                                     </div>
-                                    <div class="div-inisial hidden flex items-center justify-center rounded-full size-24 bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="labelInisial"></label></div>
+                                    <div class="div-inisial hidden flex items-center justify-center rounded-full size-24 bg-custom-100 text-custom-500 dark:bg-custom-950 shrink-0"><label id="labelInisial"></label></div>
 
                                     <div class="ml-2 flex flex-col justify-center items-start">
                                         <h5 id="name_view" class="mb-1"></h5>
@@ -676,8 +677,8 @@
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                     <div class="xl:col-span-12">
                         <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
-                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
+                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
+                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_filter" id="office_filter">
                             </select>
                         </div>
                     </div>
@@ -690,8 +691,8 @@
                     </div>
                     <div class="xl:col-span-12">
                         <div>
-                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
-                            <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_filter" id="office_filter">
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
+                            <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
                             </select>
                         </div>
                     </div>
@@ -789,13 +790,13 @@
             var departmentLabels = @json($departmentLabels);
             var departmentData = @json($departmentData);
             const departmentGenderLabels = @json($departmentGenderLabels);
-            const genderData = @json($gender);
             const departmentGenderData = @json($departmentGenderData);
-            const departmentList = @json($departmentList);
 
             initialDataTable(false);
             failedInsert();
+            failedEdit();
 
+            //ACTION BY BUTTON DATATABLE
             $("#basic_tables").on("click", ".view-data", function(e) {
                 e.preventDefault();
                 const guid = $(this).data('guid');
@@ -813,6 +814,10 @@
             $("#basic_tables").on("click", ".delete-data", function(e) {
                 e.preventDefault();
                 const guid = $(this).data('guid');
+
+                var route = "{{ route('employee-delete-data', ['guid' => '__GUID__']) }}";
+                route = route.replace('__GUID__', guid);
+
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "You won't be able to revert this!",
@@ -838,7 +843,7 @@
                             },
                         });
 
-                        fetch("/employee-list/" + guid, {
+                        fetch(route, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -849,7 +854,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee-list';
+                                window.location.href = "{{ route('employee-view-data') }}";
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -864,6 +869,7 @@
                     }
                 });
             });
+            //END
 
             //CHART DASHBOARD
             var options = {
@@ -938,7 +944,7 @@
                 series: departmentGenderData,
                 labels: departmentGenderLabels,
                 chart: {
-                    height: 520,
+                    height: 275,
                     type: 'pie',
                     offsetY: -10
                 },
@@ -953,7 +959,7 @@
                         fontWeight: 'bold',
                     }
                 },
-                colors: getColor(departmentList.length),
+                colors: getColor(departmentGenderLabels.length),
                 fill: {
                     opacity: 1
                 },
@@ -1020,6 +1026,9 @@
             if (urlParams.has("delete")) {
                 const guid = urlParams.get("delete");
 
+                 var route = "{{ route('employee-delete-data', ['guid' => '__GUID__']) }}";
+                route = route.replace('__GUID__', guid);
+
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "You won't be able to revert this!",
@@ -1044,7 +1053,7 @@
                                 Swal.showLoading();
                             },
                         });
-                        fetch("/employee-list/" + guid, {
+                        fetch(route, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -1055,7 +1064,7 @@
                                 console.log(response.json());
                             })
                             .then(data => {
-                                window.location.href = '/employee-list';
+                                window.location.href = "{{ route('employee-view-data') }}";
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -1102,7 +1111,54 @@
 
             });
 
-            //LISTENER SUBMIT FORM ADD AND EDIT
+             $('#cancelAdd').on('click', function(e) {
+                e.preventDefault();
+
+                $('#header').text('Analytics');
+
+                $('#div-back').addClass('hidden');
+
+                if (!$('#div-add').hasClass('hidden')) {
+                    $('#div-add').addClass('hidden');
+                }
+
+                if (!$('#div-edit').hasClass('hidden')) {
+                    $('#div-edit').addClass('hidden');
+                }
+
+                if (!$('#div-view').hasClass('hidden')) {
+                    $('#div-view').addClass('hidden');
+                }
+
+                $('#div-dashboard').removeClass('hidden');
+
+            });
+
+            $('#cancelEdit').on('click', function(e) {
+                e.preventDefault();
+
+                $('#header').text('Analytics');
+
+                $('#div-back').addClass('hidden');
+
+                if (!$('#div-add').hasClass('hidden')) {
+                    $('#div-add').addClass('hidden');
+                }
+
+                if (!$('#div-edit').hasClass('hidden')) {
+                    $('#div-edit').addClass('hidden');
+                }
+
+                if (!$('#div-view').hasClass('hidden')) {
+                    $('#div-view').addClass('hidden');
+                }
+
+                $('#div-dashboard').removeClass('hidden');
+
+            });
+            //END
+
+            //ACTION FOR DISABLED BUTTON
             $('#formAdd').on('submit', function(e) {
                 e.preventDefault();
 
@@ -1124,23 +1180,9 @@
                     e.target.submit();
                 }, 500);
             });
+            //END
 
-            $('#formImport').on('submit', function(e) {
-                e.preventDefault();
-
-                document.getElementById('loadingImport').classList.remove('hidden');
-                $('#btn-import').prop('disabled', true);
-
-                setTimeout(function() {
-                    e.target.submit();
-                }, 500);
-            });
-
-            $(document).on('click', '.dropdown-item-import', function(e) {
-                e.preventDefault();
-                toggleElementState('importModal', true, 0);
-            });
-
+            //FOR DROPDOWN ACTION BUTTON DATATABLE
             $(document).on('click', '.dropdown-toggle-action', function(e) {
                 e.preventDefault();
                 const menu = $(this).siblings('.dropdown-menu-action');
@@ -1155,7 +1197,9 @@
                     $('.dropdown-menu-action').addClass('hidden');
                 }
             });
+            //END
 
+            //FOR ACTION INPUT SEARCH
             $('#customSearch').on('change', function() {
                 initialDataTable(true);
             });
@@ -1204,14 +1248,6 @@
                 listDivision(department_edit.val(), "edit");
             });
 
-            address.on('change', function() {
-                if ($('#is_main_address').val() == "true") {
-                    $('#address_type').val("Main Address");
-                } else {
-                    $('#address_type').val("Other Address");
-                }
-            })
-
             //FILTERING
             $(document).on('click', '#reset-filter', function(e) {
                 e.preventDefault();
@@ -1219,9 +1255,9 @@
                 nameSelected = null;
                 departmentSelected = null;
                 statuSelected = null;
-                listUser();
-                listDepartment();
                 listOffice();
+                listDepartment();
+                listUser();
                 listStatusUser();
             });
 
@@ -1247,7 +1283,7 @@
             });
             //END
 
-            //UPLOADING IMAGE
+            //RENDER IMAGE
             document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
                 const file = event.target.files[0];
                 if (file) {
@@ -1259,7 +1295,6 @@
                 }
             });
 
-            //UPLOADING IMAGE EDIT
             document.getElementById('profile-img-file-input-edit').addEventListener('change', function(event) {
                 $('.user-profile-image-edit').removeClass('hidden');
                 $('.div-inisial-edit').addClass('hidden');
@@ -1272,6 +1307,7 @@
                     reader.readAsDataURL(file);
                 }
             });
+            //END
 
             //FUNCTION
             function initialDataTable(isFilter) {
@@ -1297,6 +1333,9 @@
                         `);
                     });
                 }
+                else{
+                    $("#listFilterBtnWrapper").html('');
+                }
 
                 $('#basic_tables').DataTable({
                     destroy: true,
@@ -1307,7 +1346,7 @@
                     order: [],
                     autoWidth: false,
                     ajax: {
-                        "url": "{{ route('hr.user.get.data') }}",
+                        "url": "{{ route('employee-datatable-data') }}",
                         "type": "GET",
                         "data": function(d) {
                             return $.extend({}, d, {
@@ -1323,12 +1362,6 @@
                             });
                         },
                         "dataSrc": function(json) {
-                            countFilter = json.countFilter;
-
-                            if (countFilter > 0) {
-                                $(".btn-filter span").text('Filter' + (isFilter ? " (" + countFilter + ")" : ""));
-                            }
-
                             return json.data;
                         }
                     },
@@ -1347,21 +1380,11 @@
                                 html += '<div class="flex items-center gap-4">'
 
                                 if (data['url_photo'] != null) {
-                                    if (data['gender'] == 'Laki-Laki') {
-                                        html += '<div class="w-10 h-10 rounded-full overflow-hidden">'
-                                        html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
-                                    } else {
-                                        html += '<div class="w-10 h-10 rounded-full overflow-hidden">'
-                                        html += '<img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
-                                    }
+                                    html += data['gender'] == 'Laki-Laki' ? '<div class="w-10 h-10 rounded-full overflow-hidden"> <img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>' : '<div class="w-10 h-10 rounded-full overflow-hidden"> <img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
                                 } else {
                                     let inisialNama = inisial(data['name']);
 
-                                    if (data['gender'] == 'Laki-Laki') {
-                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>'
-                                    } else {
-                                        html += '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-950">' + inisialNama + '</div>'
-                                    }
+                                    html += data['gender'] == 'Laki-Laki' ? '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>' : '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-950">' + inisialNama + '</div>';
                                 }
 
                                 html += '<div class="grow">'
@@ -1390,15 +1413,8 @@
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
-                                if (data['status_user']['value3'] == null && data['status_user']['icon'] != null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                                } else if (data['status_user']['value3'] == null && data['status_user']['icon'] == null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>';
-                                } else if (data['status_user']['value3'] != null && data['status_user']['icon'] != null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '"><i data-lucide="' + data['status_user']['icon'] + '"class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>';
-                                } else if (data['status_user']['value3'] != null && data['status_user']['icon'] == null) {
-                                    return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '">' + data['status_user']['value1'] + '</span>';
-                                }
+
+                               return (!data['status_user']['value3'] && data['status_user']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['status_user']['icon'] + '" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>' : (!data['status_user']['value3'] && !data['status_user']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['status_user']['value1'] + '</span>' : (data['status_user']['value3'] && data['status_user']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '"><i data-lucide="' + data['status_user']['icon'] + '" class="size-3 mr-1.5"></i>' + data['status_user']['value1'] + '</span>' : (data['status_user']['value3'] && !data['status_user']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['status_user']['value3'] + '; color:' + data['status_user']['value2'] + '">' + data['status_user']['value1'] + '</span>' : '-';
                             }
                         },
                         {
@@ -1410,24 +1426,36 @@
                                             <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <i data-lucide="more-horizontal" class="size-3"></i>
                                             </button>
-                                            <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">
-                                                <li>
-                                                    <a href="${window.location.href}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                        <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="${window.location.href}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                        <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="${window.location.href}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                        <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>`;
+                                            <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                                if(access['user']['is_read']){
+                                    html += `<li>
+                                               <a href="{{ route('employee-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                    <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                </a>
+                                         </li>`;
+                                }
+
+
+                                if(access['user']['is_update']){
+                                    html += `<li>
+                                            <a href="{{ route('employee-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                            </a>
+                                         </li>`;
+                                }
+
+                                if(access['user']['is_delete']){
+                                    html += `<li>
+                                            <a href="{{ route('employee-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                            </a>
+                                        </li>`;
+                                }
+                                            
+                                html += `</ul>
+                                        </div>
+                                    </div>`;
 
                                 return html;
                             },
@@ -1439,7 +1467,6 @@
                         lucide.createIcons();
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"<"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end">>t<"flex justify-between items-center"ip>>',
-
                     initComplete: function() {
                         $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                     },
@@ -1489,7 +1516,7 @@
                 status_type_edit.empty();
 
                 $.ajax({
-                    url: '/masterdata/status-type/list',
+                    url: "{{ route('type-employee-dropdown-data') }}",
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(item) {
@@ -1558,7 +1585,7 @@
                 status_user_edit.empty();
 
                 $.ajax({
-                    url: '/masterdata/status-user/list',
+                    url: "{{ route('status-employee-dropdown-data') }}",
                     method: 'GET',
                     success: function(response) {
                         status_filter.append(new Option(' - No Selected -', '', false, false));
@@ -1666,7 +1693,7 @@
                 department_filter.empty();
 
                 $.ajax({
-                    url: '/masterdata/department-list/list',
+                    url: "{{ route('masterdata.department.get.list.data') }}",
                     method: 'GET',
                     success: function(response) {
                         department_filter.append(new Option('- No Selected -', '', false, false));
@@ -1759,8 +1786,11 @@
                 division.empty();
                 division_edit.empty();
 
+                var route = "{{ route('masterdata.division.get.list.data', ['guid' => '__GUID__']) }}";
+                route = route.replace('__GUID__', department_guid);
+
                 $.ajax({
-                    url: '/masterdata/division-list/list/' + department_guid,
+                    url: route,
                     method: 'GET',
                     success: function(response) {
                         division.append(new Option('- No Selected -', '', false, false));
@@ -1833,7 +1863,7 @@
                 office_filter.empty();
 
                 $.ajax({
-                    url: '/masterdata/office-list/list',
+                    url:  "{{ route('masterdata.office.list.data') }}",
                     method: 'GET',
                     success: function(response) {
                         office_filter.append(new Option('- No Selected - ', '', false, false));
@@ -1926,7 +1956,7 @@
                 position_edit.empty();
 
                 $.ajax({
-                    url: '/masterdata/position-list/list',
+                     url: "{{ route('masterdata.position.get.list.data') }}",
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(positions) {
@@ -1996,7 +2026,7 @@
                 role_edit.empty();
 
                 $.ajax({
-                    url: '/role-list/list',
+                     url: "{{ route('role.get.list.data') }}",
                     method: 'GET',
                     success: function(response) {
                         response.data.forEach(function(roles) {
@@ -2081,7 +2111,7 @@
                 name_user.empty();
 
                 $.ajax({
-                    url: '/employee-list/list',
+                    url: "{{ route('employee-dropdown-data') }}",
                     method: 'GET',
                     success: function(response) {
                         name_user.append(new Option('- No Selected -', '', false, false));
@@ -2119,9 +2149,9 @@
             }
 
             function openModal() {
-                listUser();
-                listDepartment("filter");
                 listOffice("filter");
+                listDepartment("filter");
+                listUser();
                 listStatusUser("filter");
                 toggleElementState('filterModal', true, 0);
             }
@@ -2211,27 +2241,27 @@
                         }
                     }
 
-                    $('#name_edit').val(failedDataEdit['name']);
-                    $('#nik_edit').val(failedDataEdit['nik']);
-                    $('#address_edit').val(failedDataEdit['address']);
-                    $('#phone_edit').val(failedDataEdit['phone']);
-                    $('#email_edit').val(failedDataEdit['email']);
+                    $('#name_edit').val(failedDataEdit['name_edit']);
+                    $('#nik_edit').val(failedDataEdit['nik_edit']);
+                    $('#address_edit').val(failedDataEdit['address_edit']);
+                    $('#phone_edit').val(failedDataEdit['phone_edit']);
+                    $('#email_edit').val(failedDataEdit['email_edit']);
                     $('#guid').val(failedDataEdit['guid']);
 
                     officeSelected = failedDataEdit['office_guid_edit'];
-                    listOffice();
+                    listOffice("edit");
 
                     departmentSelected = failedDataEdit['department_guid_edit'];
-                    listDepartment();
+                    listDepartment("edit");
 
                     positionSelected = failedDataEdit['position_guid_edit'];
-                    listPosition();
+                    listPosition("edit");
 
                     divisionSelected = failedDataEdit['division_guid_edit'];
                     listDivision(departmentSelected);
 
                     roleSelected = failedDataEdit['role_guid_edit'];
-                    listRole();
+                    listRole("edit");
 
                     if (failedDataEdit['birth_date_edit']) {
                         let dateOfBirth = failedDataEdit['birth_date_edit'];
@@ -2322,9 +2352,9 @@
 
                     $('#address_edit').val(failedDataEdit['address_edit']);
 
-                    statusTypeSelected = failedDataEdit['status_type_id'];
+                    statusTypeSelected = failedDataEdit['status_type_id_edit'];
 
-                    listStatusType();
+                    listStatusType("edit");
 
                     if (failedDataEdit['status_edit']) {
                         $('#status_edit').prop('checked', true);
@@ -2356,21 +2386,25 @@
                     } else {
                         $('#document-preview-wrapper-edit').hide();
                     }
+
+                    //PENGATURAN CONTENT CARD
+                    $('#header').text('Edit Data');
+                    $('#div-back').removeClass('hidden');
+
+                    if (!$('#div-add').hasClass('hidden')) {
+                        $('#div-add').addClass('hidden');
+                    }
+
+                    if (!$('#div-dashboard').hasClass('hidden')) {
+                        $('#div-dashboard').addClass('hidden');
+                    }
+
+                    if (!$('#div-view').hasClass('hidden')) {
+                        $('#div-view').addClass('hidden');
+                    }
+
+                    $('#div-edit').removeClass('hidden');
                 }
-
-                //PENGATURAN CONTENT CARD
-                $('#header').text('Edit Data');
-                $('#div-back').removeClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#image-cover').hasClass('hidden')) {
-                    $('#image-cover').addClass('hidden');
-                }
-
-                $('#div-edit').removeClass('hidden');
             }
 
             function inisial(name) {
@@ -2407,8 +2441,13 @@
 
                 $('#div-view').removeClass('hidden');
 
+                $('.dropdown-menu-action').addClass('hidden');
+
+                var route = "{{ route('employee-detail-data', ['guid' => '__GUID__']) }}";
+                route = route.replace('__GUID__', guid);
+
                 $.ajax({
-                    url: '/employee-list/' + guid,
+                    url: route,
                     method: 'GET',
                     success: function(response) {
                         if (response.data.url_photo != null) {
@@ -2421,11 +2460,11 @@
                             $('.profile-user').addClass('hidden');
                             if (response.data.gender == "Laki-Laki") {
                                 $('.user-profile-image').addClass('hidden');
-                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
+                                $('.div-inisial').removeClass('hidden flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
                                 $('#labelInisial').text(inisialName);
                             } else {
                                 $('.user-profile-image').addClass('hidden');
-                                $('.div-inisial').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950');
+                                $('.div-inisial').removeClass('hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950');
                                 $('#labelInisial').text(inisialName);
                             }
                         }
@@ -2562,9 +2601,14 @@
 
                 $('#div-edit').removeClass('hidden');
 
+                $('.dropdown-menu-action').addClass('hidden');
+
                 if (failedDataEdit == null) {
+                     var route = "{{ route('employee-detail-data', ['guid' => '__GUID__']) }}";
+                    route = route.replace('__GUID__', guid);
+
                     $.ajax({
-                        url: '/employee-list/' + guid,
+                        url: route,
                         method: 'GET',
                         success: function(response) {
                             if (response.data.url_photo != null) {

@@ -47,49 +47,71 @@ class UserController extends Controller
         $departmentLabels = $departments->pluck('label');
         $departmentData = $departments->pluck('total');
 
-        $departmentGender = User::with('department')
-                        ->select('department_guid', 'gender', DB::raw('count(*) as total'))
-                        ->groupBy('department_guid', 'gender')
+        $departmentGender = User::select('gender', DB::raw('count(*) as total'))
+                        ->groupBy('gender')
                         ->get()
-                        ->groupBy('department_guid')
-                        ->flatMap(function ($group) {
-                             $departmentName = $group->first()->department->department_name ?? '-';
-
-                            return $group->map(function ($item) use ($departmentName) {
-                                return [
-                                    'label' => $departmentName . ' - ' . $item->gender,
-                                    'department' => $departmentName,
-                                    'gender' => $item->gender,
-                                    'total' => $item->total
-                                ];
-                            });
-                        })->values();
+                         ->map(function ($item) {
+                            return [
+                                'label' => $item->gender ?? '-',
+                                'total' => $item->total,
+                            ];
+                        });
 
         $departmentGenderLabels = $departmentGender->pluck('label');
-        $departmentList = $departmentGender->pluck('department');
-        $gender = $departmentGender->pluck('gender');
         $departmentGenderData = $departmentGender->pluck('total');
 
-        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'gender', 'departmentGenderData', 'departmentList'));
+        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData'));
     }
 
-    public function listData()
+    public function dropDownData()
     {
-        $data = User::where('status_user_id', 49)->get();
+        $data = User::where('status_user_id', config('constant.employee_status_active'))->get();
 
         return response()->json(['data' => $data]);
     }
 
-    public function getDataTable()
+    public function getDataTable(FilterUserRequest $request)
     {
-        $user = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role'])
-            ->orderBy('created_at', 'desc');
+        $isFilter = $request->input('isFilter');
 
-        $data = new DataTables;
+        $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
 
-        return $data::of($user)
-            ->addIndexColumn()
-            ->make(true);
+        if($request->input('search_custome')){
+            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search_custome')) . '%']);
+        }
+
+        //COUNT FILTER DATA
+        $countFilter = 0;
+        $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
+            $query->where('guid', $request->input('user'));
+            $countFilter += 1;
+        });
+
+        $data->when($request->filled('department'), function ($query) use ($request, &$countFilter) {
+            $query->where('department_guid', $request->input('department'));
+            $countFilter += 1;
+        });
+
+        $data->when($request->filled('office'), function ($query) use ($request, &$countFilter) {
+            $query->where('office_guid', $request->input('office'));
+            $countFilter += 1;
+        });
+
+        $data->when($request->filled('status'), function ($query) use ($request, &$countFilter) {
+            $query->where('status_user_id', $request->input('status'));
+            $countFilter += 1;
+        });
+
+        $data->orderBy('created_at', 'desc');
+
+        $dt = DataTables::of($data)
+        ->addIndexColumn()
+        ->with([
+            'countFilter' => $countFilter,
+            'isFilter' => $isFilter,
+        ]);
+
+        return $dt->make(true);
     }
 
     public function getData($guid)
@@ -105,12 +127,10 @@ class UserController extends Controller
         $status = filter_var($request->input('status'));
 
         if($status){
-            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
-            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Active')->first();
+            $status = ParameterDetail::where('id', config('constant.employee_status_active'))->first();
         }
         else{
-            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
-            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Not Active')->first();
+            $status = ParameterDetail::where('id', config('constant.employee_status_notactive'))->first();
         }
 
         $role = Role::where('guid', $request->input('role_guid'))->first();
@@ -202,8 +222,8 @@ class UserController extends Controller
             'Messages' => [
                 [
                     'From' => [
-                        'Email' => 'albyariahari@wit.id',
-                        'Name' => 'WIT.ID'
+                        'Email' => config('constant.mailjet_email'),
+                        'Name' => config('constant.mailjet_name')
                     ],
                     'To' => [
                         [
@@ -211,8 +231,8 @@ class UserController extends Controller
                             'Name' => $request->input('name')
                         ]
                     ],
-                    'TemplateID' => 4451740,
-                    'TemplateLanguage' => true,
+                    'TemplateID' => config('constant.mailjet_template_id'),
+                    'TemplateLanguage' => config('constant.mailjet_template_language'),
                     'Subject' => "W. System Account Registration",
                     'Variables' => json_decode('{
                                 "title": "W. System Account Registration",
@@ -224,7 +244,7 @@ class UserController extends Controller
         ];
         $response = $mj->post(Resources::$Email, ['body' => $body]);
 
-        return redirect()->route('hr.user.view.data')->with('success', 'created data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'created data successfully');
     }
 
     public function update(EditUserRequest $request)
@@ -232,13 +252,13 @@ class UserController extends Controller
         $status = filter_var($request->input('status_edit'));
 
         if($status){
-            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
-            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Active')->first();
+            $status = ParameterDetail::where('id', config('constant.employee_status_active'))->first();
         }
         else{
-            $master = ParameterMaster::where('parameter_master_name', 'Employee Status')->first();
-            $status = ParameterDetail::where('parameter_master_id', $master->id)->where('value1', 'Not Active')->first();
+            $status = ParameterDetail::where('id', config('constant.employee_status_notactive'))->first();
         }
+
+        $role = Role::where('guid', $request->input('role_guid_edit'))->first();
 
         $data = User::where('guid', '=', $request->input('guid'))->first();
 
@@ -261,6 +281,9 @@ class UserController extends Controller
         $data->npwp = $request->input('npwp_edit');
         $data->status_user_id = $status->id;
         $data->status_type_id = $request->input('status_type_id_edit');
+
+        //ASSINGN NEW ROLE
+        $data->syncRoles($role->role_name);
 
         //SAVE IMAGE
         $fileData = $request->file('photo_url_edit');
@@ -407,28 +430,7 @@ class UserController extends Controller
         $data->updated_by = Auth::user()->guid;
         $data->save();
 
-        return redirect()->route('hr.user.view.data')->with('success', 'updated data successfully');
-    }
-
-    public function uploadImage($guid, UploadImageRequest $request)
-    {
-
-        $user = User::where('guid', $guid)->first();
-
-        $file = $request->file('file');
-        if (!$file) {
-            return redirect()->route('hr.user.view.detail.data')->with('errors', 'File not found');
-        }
-        $path = 'files/personal';
-        $name = $file->hashName();
-        $file->storeAs($path, $name, 'public');
-
-        $url = asset('storage/' .  $path . '/' . $name);
-
-        $user->url_photo = $url;
-        $user->save();
-
-        return response()->json(['data' => $user]);
+        return redirect()->route('employee-view-data')->with('success', 'updated data successfully');
     }
 
     public function destroy($guid)
@@ -440,50 +442,6 @@ class UserController extends Controller
         }
 
         $user->delete();
-        return redirect()->route('hr.user.view.data')->with('success', 'deleted data successfully');
-    }
-
-    public function filterData(FilterUserRequest $request)
-    {
-        $isFilter = $request->input('isFilter');
-
-        $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
-
-        if($request->input('search_custome')){
-            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search_custome')) . '%']);
-        }
-
-        //COUNT FILTER DATA
-        $countFilter = 0;
-        $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
-            $query->where('guid', $request->input('user'));
-            $countFilter += 1;
-        });
-
-        $data->when($request->filled('department'), function ($query) use ($request, &$countFilter) {
-            $query->where('department_guid', $request->input('department'));
-            $countFilter += 1;
-        });
-
-        $data->when($request->filled('office'), function ($query) use ($request, &$countFilter) {
-            $query->where('office_guid', $request->input('office'));
-            $countFilter += 1;
-        });
-
-        $data->when($request->filled('status'), function ($query) use ($request, &$countFilter) {
-            $query->where('status_user_id', $request->input('status'));
-            $countFilter += 1;
-        });
-
-        $data->orderBy('created_at', 'desc');
-
-        $dt = DataTables::of($data)
-        ->addIndexColumn()
-        ->with([
-            'countFilter' => $countFilter,
-            'isFilter' => $isFilter,
-        ]);
-
-        return $dt->make(true);
+        return redirect()->route('employee-view-data')->with('success', 'deleted data successfully');
     }
 }

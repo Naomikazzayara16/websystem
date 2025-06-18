@@ -36700,6 +36700,10 @@ td.gridjs-td:last-child {
         width: 55rem
     }
 
+    .xl\:max-w-\[30rem\] {
+        max-width: 30rem
+    }
+
     .xl\:max-w-2xl {
         max-width: 35rem
     }
