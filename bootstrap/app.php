@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'permission' => \App\Http\Middleware\CheckPermissions::class,
             'user.session' => \App\Http\Middleware\UserSessionMiddleware::class,
-            'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
+            'jwt.verify' => \App\Http\Middleware\JWTMiddleware::class,
         ]);
 
         $middleware->web(append: [
