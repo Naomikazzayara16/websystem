@@ -49,7 +49,7 @@ class InsertProjectRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('project-list.view.data');
+        $exception->redirectTo = route('project-view-data');
 
         throw $exception;
     }

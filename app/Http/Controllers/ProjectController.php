@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Project\EditProjectRequest;
 use App\Http\Requests\Project\InsertProjectRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\Project;
 use Illuminate\Http\Request;
@@ -16,8 +17,37 @@ class ProjectController extends Controller
         return view('dashboard.project.index');
     }
 
-    public function getDataTable(){
+    public function getDataTable(SearchRequest $request){
         $project = Project::with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_pic.position', 'project_commercial', 'project_commercial.position', 'company', 'client', 'office', 'project_pm', 'project_pm.position')->orderBy('created_at', 'desc');
+
+
+        if ($request->input('search')) {
+            $project = $project->whereRaw('LOWER(project_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
+
+        if ($request->input('pm')) {
+            $project = $project->where('pm_guid', $request->input('pm'));
+        }
+
+        if ($request->input('client')) {
+            $project = $project->where('client_guid', $request->input('client'));
+        }
+
+        if ($request->input('office')) {
+            $project = $project->where('office_guid', $request->input('office'));
+        }
+
+        if ($request->input('status')) {
+            $project = $project->where('status_project_id', $request->input('status'));
+        }
+
+        if ($request->input('type')) {
+            $project = $project->where('type_project_id', $request->input('type'));
+        }
+
+        if ($request->input('category')) {
+            $project = $project->where('category_project_id', $request->input('category'));
+        }
 
         $data = new DataTables;
 
@@ -76,53 +106,45 @@ class ProjectController extends Controller
                 $data->save();
             }
 
-        return redirect()->route('project-list.view.data')->with('success', 'created data successfully');
+        return redirect()->route('project-view-data')->with('success', 'created data successfully');
     }
 
     public function viewData($guid){
 
         $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_platform', 'project_member', 'project_integration')->first();
-       
         return response()->json(['data' => $data]);
     }
 
     public function viewDataV2($guid){
 
         $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_progress')->first();
-       
-        return view('dashboard.project.detail', compact('data'));
-    }
-
-    public function edit($guid){
-
-        $progress = Project::where('guid', $guid)->first();
-        return view('dashboard.project.edit', compact('progress', 'guid'));
+        return view('dashboard.project.detail', compact('data', 'progress'));
     }
 
     public function update(EditProjectRequest $request){
 
         $data = Project::where('guid', $request->input('guid'))->first();
 
-        $data->project_number = $request->input('project_number');
-        $data->leads_guid = $request->input('leads_guid');
-        $data->project_name = $request->input('project_name');
-        $data->office_guid = $request->input('office_guid');
-        $data->company_guid = $request->input('company_guid');
-        $data->client_guid = $request->input('client_guid');
-        $data->commercial_guid = $request->input('commercial_guid');
-        $data->pic_guid = $request->input('pic_guid');
-        $data->pm_guid = $request->input('pm_guid');
-        $data->type_project_id = $request->input('project_type');
-        $data->category_project_id = $request->input('project_category');
-        $data->status_project_id = $request->input('project_status');
-        $data->top_project_id = $request->input('project_top');
-        $data->start_date = $request->input('start_date');
-        $data->due_date = $request->input('due_date');
-        $data->end_date = $request->input('end_date');
-        $data->progress = $request->input('progress');
-        $data->description = $request->input('description');
+        $data->project_number = $request->input('project_number_edit');
+        $data->leads_guid = $request->input('leads_guid_edit');
+        $data->project_name = $request->input('project_name_edit');
+        $data->office_guid = $request->input('office_guid_edit');
+        $data->company_guid = $request->input('company_guid_edit');
+        $data->client_guid = $request->input('client_guid_edit');
+        $data->commercial_guid = $request->input('commercial_guid_edit');
+        $data->pic_guid = $request->input('pic_guid_edit');
+        $data->pm_guid = $request->input('pm_guid_edit');
+        $data->type_project_id = $request->input('project_type_edit');
+        $data->category_project_id = $request->input('project_category_edit');
+        $data->status_project_id = $request->input('project_status_edit');
+        $data->top_project_id = $request->input('project_top_edit');
+        $data->start_date = $request->input('start_date_edit');
+        $data->due_date = $request->input('due_date_edit');
+        $data->end_date = $request->input('end_date_edit');
+        $data->progress = $request->input('progress') / 100;
+        $data->description = $request->input('description_edit');
 
-        $fileData = $request->file('url_image');
+        $fileData = $request->file('url_image_edit');
         if($fileData){
             $fileSize = $fileData->getSize();
 
@@ -169,18 +191,18 @@ class ProjectController extends Controller
 
         $data->save();
 
-        return redirect()->route('project-list.view.data')->with('success', 'Updated data successfully');
+        return redirect()->route('project-view-data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid){
         $data = Project::where('guid', $guid)->first();
 
         if(!$data){
-            return redirect()->route('project-list.view.data')->with('errors', 'data not found');
+            return redirect()->route('project-view-data')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('project-list.view.data')->with('success', 'deleted data successfully');
+        return redirect()->route('project-view-data')->with('success', 'deleted data successfully');
     }
 }
