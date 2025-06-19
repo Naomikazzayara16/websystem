@@ -24,20 +24,20 @@ class EditProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_number' => 'required',
-            'project_name' => 'required',
-            'start_date' => 'required',
-            'due_date' => 'required',
-            'company_guid' => 'required | exists:companies,guid',
-            'office_guid' => 'required | exists:offices,guid',
-            'client_guid' => 'required | exists:clients,guid',
-            'commercial_guid' => 'required | exists:users,guid',
-            'pm_guid' => 'required | exists:users,guid',
-            'pic_guid' => 'required | exists:users,guid',
-            'project_category' => 'required | exists:parameter_details,id',
-            'project_type' => 'required | exists:parameter_details,id',
-            'project_status' => 'required | exists:parameter_details,id',
-            'project_top' => 'required | exists:parameter_details,id',
+            'project_number_edit' => 'required',
+            'project_name_edit' => 'required',
+            'start_date_edit' => 'required',
+            'due_date_edit' => 'required',
+            'company_guid_edit' => 'required | exists:companies,guid',
+            'office_guid_edit' => 'required | exists:offices,guid',
+            'client_guid_edit' => 'required | exists:clients,guid',
+            'commercial_guid_edit' => 'required | exists:users,guid',
+            'pm_guid_edit' => 'required | exists:users,guid',
+            'pic_guid_edit' => 'required | exists:users,guid',
+            'project_category_edit' => 'required | exists:parameter_details,id',
+            'project_type_edit' => 'required | exists:parameter_details,id',
+            'project_status_edit' => 'required | exists:parameter_details,id',
+            'project_top_edit' => 'required | exists:parameter_details,id',
         ];
     }
 
@@ -48,7 +48,7 @@ class EditProjectRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = url()->previous();
+        $exception->redirectTo = route('project-view-data');
 
         throw $exception;
     }

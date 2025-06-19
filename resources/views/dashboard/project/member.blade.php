@@ -726,7 +726,7 @@
                 jobEdit.empty();
 
                 $.ajax({
-                    url: '/parameter-list/detail/7',
+                    url: "{{ route('parameter-dropdown-data', ['id' => '7']) }}",
                     method: 'GET',
                     data: {
                         'id' : 7
