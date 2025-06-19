@@ -111,7 +111,7 @@
                                         <a href="javascript:void(0);" data-tab-toggle data-target="integration" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Integration</a>
                                     </li>
                                     <li class="group">
-                                        <a href="javascript:void(0);" data-tab-toggle data-target="progress" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">>Progress</a>
+                                        <a href="javascript:void(0);" data-tab-toggle data-target="progress" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Progress</a>
                                     </li>
                                 </ul>
                             </div>
@@ -1110,71 +1110,71 @@
             });
             //END
             
-            leads.on('change', function() {
-                const guid = leads.val();
+            // leads.on('change', function() {
+            //     const guid = leads.val();
 
-                var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
+            //     var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}";
+            //     route = route.replace('__GUID__', guid);
 
-                if (guid) {
-                    $.ajax({
-                        url: route,
-                        method: 'GET',
-                        success: function(response) {
+            //     if (guid) {
+            //         $.ajax({
+            //             url: route,
+            //             method: 'GET',
+            //             success: function(response) {
 
-                            $('#project_name').val(response.data.leads_name);
-                            $('#leads_number').val(response.data.leads_number);
-                            $('#guid').val(response.data.guid);
+            //                 $('#project_name').val(response.data.leads_name);
+            //                 $('#leads_number').val(response.data.leads_number);
+            //                 $('#guid').val(response.data.guid);
 
-                            officeSelected = response.data.office_guid;
-                            companySelected = response.data.company_guid;
-                            clientSelected = response.data.client_guid;
-                            picSelected = response.data.pic_guid;
-                            leadsType = response.data.type_leads_id;
-                            leadsTop = response.data.top_leads_id;
-                            leadsCategory = response.data.category_leads_id;
+            //                 officeSelected = response.data.office_guid;
+            //                 companySelected = response.data.company_guid;
+            //                 clientSelected = response.data.client_guid;
+            //                 picSelected = response.data.pic_guid;
+            //                 leadsType = response.data.type_leads_id;
+            //                 leadsTop = response.data.top_leads_id;
+            //                 leadsCategory = response.data.category_leads_id;
 
-                            listProjectType();
-                            listProjectCategory();
-                            listProjectTop();
-                            listProjectStatus();
-                            listOffice();
-                            listCompany();
-                            listClient(companySelected);
-                            listPICPM("add");
+            //                 listProjectType();
+            //                 listProjectCategory();
+            //                 listProjectTop();
+            //                 listProjectStatus();
+            //                 listOffice();
+            //                 listCompany();
+            //                 listClient(companySelected);
+            //                 listPICPM("add");
 
-                            $('#description').val(response.data.description);
-                        },
-                        error: function(xhr) {
-                            console.error("Error fetching data", xhr);
-                            alert('Failed to fetch data. Please try again.');
-                        }
-                    });
-                } else {
-                    $('#project_name').val('');
-                    $('#leads_number').val('');
-                    $('#guid').val('');
+            //                 $('#description').val(response.data.description);
+            //             },
+            //             error: function(xhr) {
+            //                 console.error("Error fetching data", xhr);
+            //                 alert('Failed to fetch data. Please try again.');
+            //             }
+            //         });
+            //     } else {
+            //         $('#project_name').val('');
+            //         $('#leads_number').val('');
+            //         $('#guid').val('');
 
-                    officeSelected = null;
-                    companySelected = null;
-                    clientSelected = null;
-                    picSelected = null;
-                    leadsType = null;
-                    leadsTop = null;
-                    leadsCategory = null;
+            //         officeSelected = null;
+            //         companySelected = null;
+            //         clientSelected = null;
+            //         picSelected = null;
+            //         leadsType = null;
+            //         leadsTop = null;
+            //         leadsCategory = null;
 
-                    $('#description').val('');
+            //         $('#description').val('');
 
-                    listProjectType();
-                    listProjectCategory();
-                    listProjectTop();
-                    listProjectStatus();
-                    listOffice();
-                    listCompany();
-                    listClient(null);
-                    listPICPM("add");
-                }
-            });
+            //         listProjectType();
+            //         listProjectCategory();
+            //         listProjectTop();
+            //         listProjectStatus();
+            //         listOffice();
+            //         listCompany();
+            //         listClient(null);
+            //         listPICPM("add");
+            //     }
+            // });
 
             //FUNCTION
             function initialDataTable(isFilter) {
