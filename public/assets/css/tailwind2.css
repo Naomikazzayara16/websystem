@@ -31897,6 +31897,12 @@ td.gridjs-td:last-child {
     background-color: rgb(59 130 246 / var(--tw-bg-opacity))
 }
 
+.group\/item.active .group-\[\.active\]\/item\:bg-custom-100,
+.group.active .group-\[\.active\]\:bg-custom-100 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(219 234 254 / var(--tw-bg-opacity))
+}
+
 .group.gridView .group-\[\.gridView\]\:bg-slate-100 {
     --tw-bg-opacity: 1;
     background-color: rgb(241 245 249 / var(--tw-bg-opacity))
@@ -31958,6 +31964,11 @@ td.gridjs-td:last-child {
 .group\/item.active .group-\[\.active\]\/item\:text-yellow-500 {
     --tw-text-opacity: 1;
     color: rgb(234 179 8 / var(--tw-text-opacity))
+}
+
+.group.active .group-\[\.active\]\:text-custom-400 {
+    --tw-bg-opacity: 1;
+    color: #60a5fa80
 }
 
 .group.active .group-\[\.active\]\:text-custom-500 {
