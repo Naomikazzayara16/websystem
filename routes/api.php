@@ -1,9 +1,9 @@
 <?php
 
     use App\Http\Controllers\Api\AuthenticatedController;
-use App\Http\Controllers\api\ProjectController;
-use App\Http\Controllers\api\ProjectMemberController;
-use Illuminate\Support\Facades\Route;
+    use App\Http\Controllers\Api\ProjectController;
+    use App\Http\Controllers\Api\ProjectMemberController;
+    use Illuminate\Support\Facades\Route;
 
 
     //Auth
