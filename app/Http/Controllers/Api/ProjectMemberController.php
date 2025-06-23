@@ -14,11 +14,12 @@ class ProjectMemberController extends Controller
         ->get()
         ->map(function ($item) {
             return [
-                'project_guid' => $item->project_guid,
+                'nik' => $item->project_member->nik ?? null,
+                'name' => $item->project_member->name ?? null,
                 'project_number' => $item->project->project_number ?? null,
+                'project_guid' => $item->project_guid,
                 'project_job_id' => $item->project_job_id,
                 'pic_guid' => $item->pic_guid,
-                'nik' => $item->project_member->nik ?? null,
                 'is_main_member' => $item->is_main_member,
                 'created_by' => $item->created_by,
                 'updated_by' => $item->updated_by,
