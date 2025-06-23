@@ -18,7 +18,7 @@ class ProjectController extends Controller
             return [
                 'guid' => $item->guid,
                 'project_number' => $item->project_number,
-                'project_name' => $item->project_number,
+                'project_name' => $item->project_name,
                 'leads_guid' => $item->leads_guid,
                 'office_guid' => $item->office_guid,
                 'company_guid' => $item->company_guid,
@@ -33,6 +33,7 @@ class ProjectController extends Controller
                 'status_project_id' => $item->status_project_id,
                 'start_date' => $item->start_date,
                 'due_date' => $item->due_date,
+                'end_date' => $item->end_date,
                 'progress' => $item->progress,
                 'office' => $item->office,
                 'company' => $item->company,
