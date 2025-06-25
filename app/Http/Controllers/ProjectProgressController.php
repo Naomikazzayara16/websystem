@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProjectProgress\EditProgressRequest;
 use App\Http\Requests\ProjectProgress\InsertProgressRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Project;
 use App\Models\ProjectRelationProgress;
 use Illuminate\Http\Request;
@@ -17,9 +18,9 @@ class ProjectProgressController extends Controller
         return view('dashboard.project.progress', compact('project_guid', 'data'));
     }
 
-     public function getDataTable($project_guid)
+     public function getDataTable(SearchRequest $request)
      {
-         $progress = ProjectRelationProgress::where('project_guid', $project_guid)->with('project')->orderBy('created_at', 'desc');
+         $progress = ProjectRelationProgress::where('project_guid', $request->input('guid'))->with('project')->orderBy('created_at', 'desc');
  
          $data = new DataTables;
  
@@ -28,17 +29,17 @@ class ProjectProgressController extends Controller
              ->make(true);
      }
 
-    public function viewData($project_guid, $guid)
+    public function viewData($guid)
     {
         $data = ProjectRelationProgress::with('project')->where('guid', $guid)->first();
 
         return response()->json(["data" => $data]);
     }
  
-     public function create($project_guid, InsertProgressRequest $request)
+     public function create(InsertProgressRequest $request)
      {
         ProjectRelationProgress::create([
-             'project_guid' => $project_guid,
+             'project_guid' => $request->input('project_guid'),
              'progress' => $request->input('progress'),
              'issue' => $request->input('issue'),
              'change_request' => $request->input('change_request'),
@@ -46,32 +47,36 @@ class ProjectProgressController extends Controller
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('project-list.progress.view.data', ['project_guid' => $project_guid])->with('success', 'created data successfully');
+        return response()->json([
+            'success' => true,
+            'message' => 'Created data successfully'
+        ]);
      }
  
-     public function update($project_guid, EditProgressRequest $request)
+     public function update(EditProgressRequest $request)
      {
-         $data = ProjectRelationProgress::where('guid', $request->input('guid'))->first();
+         $data = ProjectRelationProgress::where('guid', $request->input('progress_guid'))->first();
  
-         if (!$data) {
-             return redirect()->route('project-list.progress.view.data', ['project_guid' => $project_guid])->with('errors', 'data not found');
-         }
- 
-         $data->project_guid = $project_guid;
-         $data->progress = $request->input('progress_edit');
-         $data->issue = $request->input('issue_edit');
-         $data->change_request = $request->input('change_request_edit');
-         $data->notes = $request->input('notes_edit');
+         $data->progress = $request->input('progress');
+         $data->issue = $request->input('issue');
+         $data->change_request = $request->input('change_request');
+         $data->notes = $request->input('notes');
          $data->save();
  
-         return redirect()->route('project-list.progress.view.data', ['project_guid' => $project_guid])->with('success', 'updated data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Updated data successfully'
+        ]);
      }
  
-     public function destroy($project_guid, $guid){
+     public function destroy($guid){
          $data = ProjectRelationProgress::where('guid', $guid)->first();
 
          $data->delete();
  
-         return redirect()->route('project-list.progress.view.data', ['project_guid' => $project_guid])->with('success', 'deleted data successfully');
+        return response()->json([
+            'success' => true,
+            'message' => 'Deleted data successfully'
+        ]);
      }
 }

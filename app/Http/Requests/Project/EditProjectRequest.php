@@ -41,6 +41,27 @@ class EditProjectRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'project_number_edit' => 'project number',
+            'project_name_edit' => 'name',
+            'start_date_edit' => 'start date',
+            'due_date_edit' => 'due date',
+            'company_guid_edit' => 'company',
+            'office_guid_edit' => 'office',
+            'client_guid_edit' => 'client',
+            'commercial_guid_edit' => 'commercial',
+            'pm_guid_edit' => 'project manager',
+            'pic_guid_edit' => 'pic',
+            'project_category_edit' => 'category',
+            'project_type_edit' => 'type',
+            'project_status_edit' => 'status',
+            'project_top_edit' => 'top',
+            'url_image_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);

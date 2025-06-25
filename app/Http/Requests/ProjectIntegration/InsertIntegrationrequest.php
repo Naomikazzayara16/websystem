@@ -24,14 +24,14 @@ class InsertIntegrationrequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_development_id' => 'required | exists:parameter_details,id'
+            'project_development' => 'required | exists:parameter_details,id'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_development_id' => 'integration'
+            'project_development' => 'integration'
         ];
     }
 

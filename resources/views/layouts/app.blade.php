@@ -403,8 +403,9 @@
     <script src="{{ asset('./assets/libs/simplebar/simplebar.min.js') }}"></script>
     <script src="{{ asset('./assets/libs/prismjs/prism.js') }}"></script>
     <script src="{{ asset('./assets/libs/lucide/umd/lucide.js') }}"></script>
-    <script src="{{ asset('assets/libs/flatpickr/flatpickr.min.js') }}"></script>
+    <script src="{{ asset('./assets/libs/flatpickr/flatpickr.min.js') }}"></script>
     <script src="{{ asset('./assets/js/tailwick.bundle.js') }}"></script>
+    <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 
     <!-- Core JS End -->
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProjectPlatform\EditProjectPlatformRequest;
 use App\Http\Requests\ProjectPlatform\InsertProjectPlatformRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Project;
 use App\Models\ProjectRelationPlatform;
 use Illuminate\Http\Request;
@@ -17,9 +18,9 @@ class ProjectPlatformController extends Controller
         return view('dashboard.project.platform', compact('project_guid', 'data'));
     }
 
-     public function getDataTable($project_guid)
+     public function getDataTable(SearchRequest $request)
      {
-         $platform = ProjectRelationPlatform::where('project_guid', $project_guid)->with('project', 'project_platform')->orderBy('created_at', 'desc');
+         $platform = ProjectRelationPlatform::where('project_guid', $request->input('guid'))->with('project', 'project_platform')->orderBy('created_at', 'desc');
  
          $data = new DataTables;
  
@@ -35,35 +36,39 @@ class ProjectPlatformController extends Controller
         return response()->json(["data" => $data]);
     }
  
-     public function create($project_guid, InsertProjectPlatformRequest $request)
+     public function create(InsertProjectPlatformRequest $request)
      {
         ProjectRelationPlatform::create([
-             'project_guid' => $project_guid,
-             'project_platform_id' => $request->input('project_platform_id'),
+             'project_guid' => $request->input('project_guid'),
+             'project_platform_id' => $request->input('project_platform'),
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('project-list.platform.view.data', ['project_guid' => $project_guid])->with('success', 'created data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Created data successfully'
+        ]); 
      }
  
-     public function update($project_guid, EditProjectPlatformRequest $request)
+     public function update(EditProjectPlatformRequest $request)
      {
-         $data = ProjectRelationPlatform::where('project_guid', $project_guid)->where('project_platform_id', $request->input('project_platform_id_past'))->first();
+         $data = ProjectRelationPlatform::where('project_guid', $request->input('project_guid'))->where('project_platform_id', $request->input('project_platform_past'))
+                ->update([
+                        'project_platform_id' => $request->input('project_platform'),
+                    ]);
  
-         if (!$data) {
-             return redirect()->route('project-list.platform.view.data', ['project_guid' => $project_guid])->with('errors', 'data not found');
-         }
- 
-         $data->project_guid = $project_guid;
-         $data->project_platform_id = $request->input('project_platform_id_edit');
-         $data->save();
- 
-         return redirect()->route('project-list.platform.view.data', ['project_guid' => $project_guid])->with('success', 'updated data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Updated data successfully'
+        ]); 
      }
  
      public function destroy($project_guid, $project_platform_id){
          $data = ProjectRelationPlatform::where('project_guid', $project_guid)->where('project_platform_id', $project_platform_id)->delete();
  
-         return redirect()->route('project-list.platform.view.data', ['project_guid' => $project_guid])->with('success', 'deleted data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Deleted data successfully'
+        ]); 
      }
 }

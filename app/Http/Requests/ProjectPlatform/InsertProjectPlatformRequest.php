@@ -24,14 +24,14 @@ class InsertProjectPlatformRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_platform_id' => 'required | exists:parameter_details,id'
+            'project_platform' => 'required | exists:parameter_details,id'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_platform_id' => 'platform'
+            'project_platform' => 'platform'
         ];
     }
 

@@ -22,6 +22,13 @@
             white-space: normal;
         }
 
+        .wrap-div {
+            white-space: normal !important;
+            word-wrap: break-word;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
         #projectProgress {
             padding-left: 0px;
             appearance: none;
@@ -85,7 +92,7 @@
                             $access = session('permission_access');
                             @endphp
                             @if ($access['project-project-list']['is_create'])
-                            <a id="btnAddData" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                            <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                             @endif
                         </div>
                     </div>
@@ -98,25 +105,25 @@
                             <div class="flex justify-start">
                                 <h5 id="header">Analytics</h5>
                                 <ul id="tab-menu" class="hidden flex flex-wrap w-full text-sm font-medium text-center dark:border-zink-500 nav-tabs">
-                                    <li class="group active">
+                                    <li id="tab-project" class="group active">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="project" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Project</span></a>
                                     </li>
-                                    <li class="group">
+                                    <li id="tab-member" class="group">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="member" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Member</a>
                                     </li>
-                                    <li class="group">
+                                    <li id="tab-platform" class="group">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="platform" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Platform</a>
                                     </li>
-                                    <li class="group">
+                                    <li id="tab-integration" class="group">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="integration" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Integration</a>
                                     </li>
-                                    <li class="group">
-                                        <a href="javascript:void(0);" data-tab-toggle data-target="progress" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Progress</a>
+                                    <li id="tab-progress" class="group">
+                                        <a href="javascript:void(0);" data-tab-toggle data-target="progress_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Progress</a>
                                     </li>
                                 </ul>
                             </div>
                             <div id="div-back" class="hidden flex justify-end">
-                                <button id="btnBack" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -159,19 +166,22 @@
                         <div id="div-dashboard" class="flex flex-col h-full">
                             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
                                 <div class="xl:col-span-12">
-                                   <h4>Mini Dashboard</h4>
+                                    <div cursor-pointerid='calendar-container'>
+                                        <button type="hidden" id="calendarBtn" data-modal-target="event-modal"></button>
+                                        <div id='calendar'></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div id="div-add" class="hidden">
-                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('project-add-data') }}" method="POST" enctype="multipart/form-data">
+                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('project-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">
                                 @csrf
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-12">
                                         <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
                                             <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wgARCAH0AfQDAREAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAgED/9oADAMBAAIQAxAAAAD7MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaNR9ajwzNuJWMwAAAAAAAAAAAAAAAAAAAAAAAAAAQtU9o2gAB6WEriG0AAAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAABsOi5pGAAAAAAAAAAAAAAAAAAAAAAAAIeud6AAAAABvx0vNkAAAAAAAAAAAAAAAAAAAAAAADnOiJoAAAAAC8hZSAAAAAAAAAAAAAAAAAAAAAAA1HLdQAAAAAAmY6LmAAAAAAAAAAAAAAAAAAAAAAAgUoLAAAAAADI6zkAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAAAAAOp5NoAAAAAAAAAAAAAAAAAAAAAAKW1XQAAAAAADpeaTgAAAAAAAAAAAAAAAAAAAAAAUdq2gAAAAAAHSc0rAAAAAAAAAAAAAAAAAAAAAAAo7VtAAAAAAAOj5peAAAAAAAAAAAAAAAAAAAAAABTWqqAAAAAAAdPzb8AAAAAAAAAAAAAAAAAAAAAACtpR2AAAAAAHp1fJkAAAAAAAAAAAAAAAAAAAAAADScv1AAAAAACZjouYAAAAAAAAAAAAAAAAAAAAAAAc50RNAAAAAAXkLKQAAAAAAAAAAAAAAAAAAAAAAAha57oAAAAAG3HT82QAAAAAAAAAAAAAAAAAAAAAAABQWgUAAAAA6DmnYAAAAAAAAAAAAAAAAAAAAAAAAGBz3RF0AAABcwtZAAAAAAAAAAAAAAAAAAAAAAAAADApbV1AABmXULGQAAAAAAAAAAAAAAAAAAAAAAAAAAEXVfSLrA3EyVjLYAAAAAAAAAAAAAAAAAAAAAAAAAAYEbUrGQAABH14SMegAAAAAAAAAAAAAAAAAAAAAA8IuoFIeo+hIxdQl49AMCtpUWxMiVibKfLcAAAAAAAAAAAAAAAAAAAAeEClRTRoAADYSMZGsja8AAAJ0riUjAAAAAAAAAAAAAAAAAAAxKG0GgAAAAAAAAAA9LyFjIAAAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAAAAIFKCwAAAAAAAAAAAA2nT8mQAAAAAAAAAAAAAAAAOc6ImgAAAAAAAAAAAAL2FjIAAAAAAAAAAAAAAADA5Xq8AAAAAAAAAAAAAJ8r+AAAAAAAAAAAAAAAAEPXO9AAAAAAAAAAAAAA246nmAAAAAAAAAAAAAAAArKUlgAAAAAAAAAAAAAOs5MgAAAAAAAAAAAAAAAU9qmgAAAAAAAAAAAAAHUc27AAAAAAAAAAAAAAAApLVlAAAAAAAAAAAAAAOk5pWAAAAAAAAAAAAAAABRWrqAAAAAAAAAAAAAAdFzTMAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAAAB0PNNwAAAAAAAAAAAAAAAOftBoAAAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAABQ2r6AAAAAAAAAAAAAAdDzTcAAAAAAAAAAAAAAADSc90aNAAAAAAAAAAAAAWcrqHoAAAAAAAAAAAAAAABgU9q2ngAAAAAAAAAABtxcysJAAAAAAAAAAAAAAAAAAaSttX606AAAAAAAAHpLxYynyyAAAAAAAAAAAAAAAAAAAANGouo2tGtJq1iAAD0zNuN2JBJlLxmAAAAAAAAAAAAAAAAAAAAAAAADwxPDw9MjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//xAA8EAACAQICBQgGCQUBAAAAAAABAgMEBQAREjFBUFETISIwQFJhcRQjMjM0ciBCQ2KBkZKhsRA1U4KQwf/aAAgBAQABPwD/AJoy1kEPtyoMNeaVdRdvIYN8j2RPgX1NsLfnhb3BtSQYS7Uj/aFfMYjljlGcbq3kd71dzipc0HTk4DZiouE9RmGche6vMPpo7I2aMVPEYprxLEQJvWL++IKmOpj04mz4jaN6XO5FCYID0vrN1cE8lPIHjbI4o6tKyHSXmYe0OG8rlV+i03RPTfmXGvrKOpalnDjVqYcRhWDqGU5gjMHeNzn5esbup0R11mn06cxHWn8bwqZeRppJO6vX2mXkq5Rsfo7wvDlKEjvMB18TmKVHGtSDvC+t0YV8z2CmbTpYm4oN33w+uiH3T2C3/AQ/Lu++fEx/J2C2nO3w+W7758TH8nYLZ/b4vI/zu++r04W8COwUS6FFCPuDd96j0qRX7jdeil3CjWTlhVCIFGoDIbvqouXpZI+I6+1Q8rXJwTpHeNyp/R6xshkrdJeussGhTmU631eW8bpS+kU2ajN05x1tLTtUzrGu3WeAwihECqMgBkN5XSi5CXlU92/7HrLZReiw6b+8fX4DeckayxsjjNWGRGK6hejk4xnU3VWy2lMp5x0vqrvWSNZUKSKGU6xistLw5vBm6cNo+nFC8z6MaljihtawZSTZNJsGwb4qLfBU5l0ybvLzHEtjkHupA3nzYa2Vaa4SfIg4FBVH7B8R2iqfWgT5jiCyIuRmkLeC4ihjgXRiQKPDezzRx+26r5nLD3WlT7TS8hhHWRA6EFTqPUVNZDS5cq3OdgxHX00nszL+PNgEMMwQRvCe5U0HMX0jwXnxNe3PNDGF8WxJX1MvtTN5DmwSTzk/0pK6WkbonNdqnFNc4J9baDcG+i8iRDORwo8TiqvKqCtOMz3jiSR5XLuxZj/RJXjOaOynwOIrrVR63DjgwxDe0PNNGV8VxDUw1AzikDeG3ddXdooM1i9Y/wCwxPWz1JOm5y7o1dRHUzQ+7ldfI4F2qx9oD5qMG8VXeX9OHudU+uUjyGWGdnObsWPifpgkHMHI4pbtNDzSesTx14pqyKrXOM8+1Tr3O7rGhdzko1nFdc3qSUjJWL+ezo7RsGQkMNoxb7mJ8opiBJsPHc1zrjUSmND6pT+faQcsWyu9KjKP7xP3G5LtU8hS6Cnpyc34drpp2p51kXYcI4kRXXUwzG47pPy1a/dTojtllm06UxnWh/bcUr8lE7n6oJwSWJPHtlmk0K3R2OpG4rq+hb5PHIdtpH5Krifgw3Fe3ypkXi3bQcjhG041biAdw31vcr5nt1G2lRwn7g3DfD6+Ifd7dbjnQQ+W4b2c6xPBP/T261nO3Rfj/O4b18cPkHbrR/b08z/O4bx8eflHbrP8APmO4bzGy1mmR0WAyPbrTG0dCNMZZkkbhqKdKqIxyDyPDFVRyUkmTjm2NsPbLdbDIRLOMk1heO45IklQpIoZTsOKuzOmb050h3duCpUkMCCO0QU0tS+UaE+OwYo7THB05cpH/YbmnpYagZSoD47cT2Q64H/1bE1HPB7yJgOOsdjVSxyUEnwxDaqmX6mgOL4gs0MfPKTIfyGFVUXJQFHAbqko6eX24kOJLLA3sM6YexyfUlU+Yyw1pq1+oD5NhqGpTXA+DFINaMPwwQR9IIx1KThaaZzksTn/AFOEt1U+qFh582Es1S3taC+Zwli7835DEdppY9al/mOI4o4vdoq+Q3mQDrGOSj7i/lgwRHXEn6Rj0aH/AAx/pGBBENUSfpGBGg1Kv/NP/8QAHxEAAQQDAQEBAQAAAAAAAAAAAQACEVASMEAxIJAQ/9oACAECAQE/APzRhYlYrFYrE3AEoDQW2rRsIiyAnaRNkNzrAb3eWDfb9t+3gPte3gPte3gPte3gNe2/G8+WIO51i07SbNp2E2gM6ibYO0E3AKyUhSFkFlcQdIEqDYgFYqB/SJRH0G/GIWKirDUBohYhYhQNJaiIqAOgimA6iIpGjrNI3zsdfuom+9pom37e40Le4+0Le4+0LfO53tC3zud7Qt7j7QgoGewmkDuoupgUHIHkyCyq5WSyWQUjVIWQWSyP6Gf/xAAUEQEAAAAAAAAAAAAAAAAAAACw/9oACAEDAQE/AHgf/9k=" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
                                             <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                                <input id="profile-img-file-input" name="url_image" type="file" class="hidden profile-img-file-input">
+                                                <input id="profile-img-file-input" name="url_image" type="file" class="hidden profile-img-file-input" data-change-image="add">
                                                 <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
                                                     <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
                                                 </label>
@@ -195,6 +205,10 @@
                                         <div>
                                             <label for="leads_guid" class="inline-block mb-2 text-base font-medium">Leads</label>
                                             <select value="{{ old('leads_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid" id="leads_guid">
+                                                <option value="">- No selected -</option>
+                                                @foreach($leads as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->leads_name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('leads_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -212,6 +226,9 @@
                                         <div>
                                             <label for="project_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('project_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type" id="project_type">
+                                                @foreach($types as $item)
+                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                @endforeach
                                             </select>
                                             @error('project_type')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -222,6 +239,9 @@
                                         <div>
                                             <label for="project_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('project_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category" id="project_category">
+                                                @foreach($categories as $item)
+                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                @endforeach
                                             </select>
                                             @error('project_category')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -232,6 +252,9 @@
                                         <div>
                                             <label for="project_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('project_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top" id="project_top">
+                                                @foreach($tops as $item)
+                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                @endforeach
                                             </select>
                                             @error('project_top')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -242,6 +265,9 @@
                                         <div>
                                             <label for="project_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('project_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status" id="project_status">
+                                                @foreach($status as $item)
+                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                @endforeach
                                             </select>
                                             @error('project_status')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -252,6 +278,9 @@
                                         <div>
                                             <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                                @foreach($offices as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->office_name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('office_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -262,6 +291,9 @@
                                         <div>
                                             <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
+                                                @foreach($companies as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('company_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -272,6 +304,9 @@
                                         <div>
                                             <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                                @foreach($clients as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->client_name }} ({{ $item->company->company_name }})</option>
+                                                @endforeach
                                             </select>
                                             @error('client_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -282,6 +317,9 @@
                                         <div>
                                             <label for="commercial_guid" class="inline-block mb-2 text-base font-medium">Commercial<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('commercial_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="commercial_guid" id="commercial_guid">
+                                                @foreach($users as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('commercial_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -292,6 +330,9 @@
                                         <div>
                                             <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('pic_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
+                                                @foreach($users as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('pic_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -302,6 +343,9 @@
                                         <div>
                                             <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Project Manager<span class="text-red-400 ">*</span></label>
                                             <select value="{{ old('pm_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pm_guid" id="pm_guid">
+                                                @foreach($users as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                @endforeach
                                             </select>
                                             @error('pm_guid')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -340,7 +384,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="cancelAdd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                                    <button type="reset" id="cancelAdd" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                                     <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                                         <div id="loadingAdd" class="hidden">
@@ -357,7 +401,7 @@
                         <div id="div-edit" class="hidden">
                             <div class="tab-content">
                                 <div class="block tab-pane" id="project">
-                                    <form id="formEdit" class="flex flex-col h-full" action="{{ route('project-edit-data') }}" method="POST" enctype="multipart/form-data">
+                                    <form id="formEdit" class="flex flex-col h-full" action="{{ route('project-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="edit">
                                         @csrf
                                         @method('PUT')
                                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
@@ -366,7 +410,7 @@
                                                     <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wgARCAH0AfQDAREAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAgED/9oADAMBAAIQAxAAAAD7MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaNR9ajwzNuJWMwAAAAAAAAAAAAAAAAAAAAAAAAAAQtU9o2gAB6WEriG0AAAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAABsOi5pGAAAAAAAAAAAAAAAAAAAAAAAAIeud6AAAAABvx0vNkAAAAAAAAAAAAAAAAAAAAAAADnOiJoAAAAAC8hZSAAAAAAAAAAAAAAAAAAAAAAA1HLdQAAAAAAmY6LmAAAAAAAAAAAAAAAAAAAAAAAgUoLAAAAAADI6zkAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAAAAAOp5NoAAAAAAAAAAAAAAAAAAAAAAKW1XQAAAAAADpeaTgAAAAAAAAAAAAAAAAAAAAAAUdq2gAAAAAAHSc0rAAAAAAAAAAAAAAAAAAAAAAAo7VtAAAAAAAOj5peAAAAAAAAAAAAAAAAAAAAAABTWqqAAAAAAAdPzb8AAAAAAAAAAAAAAAAAAAAAACtpR2AAAAAAHp1fJkAAAAAAAAAAAAAAAAAAAAAADScv1AAAAAACZjouYAAAAAAAAAAAAAAAAAAAAAAAc50RNAAAAAAXkLKQAAAAAAAAAAAAAAAAAAAAAAAha57oAAAAAG3HT82QAAAAAAAAAAAAAAAAAAAAAAABQWgUAAAAA6DmnYAAAAAAAAAAAAAAAAAAAAAAAAGBz3RF0AAABcwtZAAAAAAAAAAAAAAAAAAAAAAAAADApbV1AABmXULGQAAAAAAAAAAAAAAAAAAAAAAAAAAEXVfSLrA3EyVjLYAAAAAAAAAAAAAAAAAAAAAAAAAAYEbUrGQAABH14SMegAAAAAAAAAAAAAAAAAAAAAA8IuoFIeo+hIxdQl49AMCtpUWxMiVibKfLcAAAAAAAAAAAAAAAAAAAAeEClRTRoAADYSMZGsja8AAAJ0riUjAAAAAAAAAAAAAAAAAAAxKG0GgAAAAAAAAAA9LyFjIAAAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAAAAIFKCwAAAAAAAAAAAA2nT8mQAAAAAAAAAAAAAAAAOc6ImgAAAAAAAAAAAAL2FjIAAAAAAAAAAAAAAADA5Xq8AAAAAAAAAAAAAJ8r+AAAAAAAAAAAAAAAAEPXO9AAAAAAAAAAAAAA246nmAAAAAAAAAAAAAAAArKUlgAAAAAAAAAAAAAOs5MgAAAAAAAAAAAAAAAU9qmgAAAAAAAAAAAAAHUc27AAAAAAAAAAAAAAAApLVlAAAAAAAAAAAAAAOk5pWAAAAAAAAAAAAAAABRWrqAAAAAAAAAAAAAAdFzTMAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAAAB0PNNwAAAAAAAAAAAAAAAOftBoAAAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAABQ2r6AAAAAAAAAAAAAAdDzTcAAAAAAAAAAAAAAADSc90aNAAAAAAAAAAAAAWcrqHoAAAAAAAAAAAAAAABgU9q2ngAAAAAAAAAABtxcysJAAAAAAAAAAAAAAAAAAaSttX606AAAAAAAAHpLxYynyyAAAAAAAAAAAAAAAAAAAANGouo2tGtJq1iAAD0zNuN2JBJlLxmAAAAAAAAAAAAAAAAAAAAAAAADwxPDw9MjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//xAA8EAACAQICBQgGCQUBAAAAAAABAgMEBQAREjFBUFETISIwQFJhcRQjMjM0ciBCQ2KBkZKhsRA1U4KQwf/aAAgBAQABPwD/AJoy1kEPtyoMNeaVdRdvIYN8j2RPgX1NsLfnhb3BtSQYS7Uj/aFfMYjljlGcbq3kd71dzipc0HTk4DZiouE9RmGche6vMPpo7I2aMVPEYprxLEQJvWL++IKmOpj04mz4jaN6XO5FCYID0vrN1cE8lPIHjbI4o6tKyHSXmYe0OG8rlV+i03RPTfmXGvrKOpalnDjVqYcRhWDqGU5gjMHeNzn5esbup0R11mn06cxHWn8bwqZeRppJO6vX2mXkq5Rsfo7wvDlKEjvMB18TmKVHGtSDvC+t0YV8z2CmbTpYm4oN33w+uiH3T2C3/AQ/Lu++fEx/J2C2nO3w+W7758TH8nYLZ/b4vI/zu++r04W8COwUS6FFCPuDd96j0qRX7jdeil3CjWTlhVCIFGoDIbvqouXpZI+I6+1Q8rXJwTpHeNyp/R6xshkrdJeussGhTmU631eW8bpS+kU2ajN05x1tLTtUzrGu3WeAwihECqMgBkN5XSi5CXlU92/7HrLZReiw6b+8fX4DeckayxsjjNWGRGK6hejk4xnU3VWy2lMp5x0vqrvWSNZUKSKGU6xistLw5vBm6cNo+nFC8z6MaljihtawZSTZNJsGwb4qLfBU5l0ybvLzHEtjkHupA3nzYa2Vaa4SfIg4FBVH7B8R2iqfWgT5jiCyIuRmkLeC4ihjgXRiQKPDezzRx+26r5nLD3WlT7TS8hhHWRA6EFTqPUVNZDS5cq3OdgxHX00nszL+PNgEMMwQRvCe5U0HMX0jwXnxNe3PNDGF8WxJX1MvtTN5DmwSTzk/0pK6WkbonNdqnFNc4J9baDcG+i8iRDORwo8TiqvKqCtOMz3jiSR5XLuxZj/RJXjOaOynwOIrrVR63DjgwxDe0PNNGV8VxDUw1AzikDeG3ddXdooM1i9Y/wCwxPWz1JOm5y7o1dRHUzQ+7ldfI4F2qx9oD5qMG8VXeX9OHudU+uUjyGWGdnObsWPifpgkHMHI4pbtNDzSesTx14pqyKrXOM8+1Tr3O7rGhdzko1nFdc3qSUjJWL+ezo7RsGQkMNoxb7mJ8opiBJsPHc1zrjUSmND6pT+faQcsWyu9KjKP7xP3G5LtU8hS6Cnpyc34drpp2p51kXYcI4kRXXUwzG47pPy1a/dTojtllm06UxnWh/bcUr8lE7n6oJwSWJPHtlmk0K3R2OpG4rq+hb5PHIdtpH5Krifgw3Fe3ypkXi3bQcjhG041biAdw31vcr5nt1G2lRwn7g3DfD6+Ifd7dbjnQQ+W4b2c6xPBP/T261nO3Rfj/O4b18cPkHbrR/b08z/O4bx8eflHbrP8APmO4bzGy1mmR0WAyPbrTG0dCNMZZkkbhqKdKqIxyDyPDFVRyUkmTjm2NsPbLdbDIRLOMk1heO45IklQpIoZTsOKuzOmb050h3duCpUkMCCO0QU0tS+UaE+OwYo7THB05cpH/YbmnpYagZSoD47cT2Q64H/1bE1HPB7yJgOOsdjVSxyUEnwxDaqmX6mgOL4gs0MfPKTIfyGFVUXJQFHAbqko6eX24kOJLLA3sM6YexyfUlU+Yyw1pq1+oD5NhqGpTXA+DFINaMPwwQR9IIx1KThaaZzksTn/AFOEt1U+qFh582Es1S3taC+Zwli7835DEdppY9al/mOI4o4vdoq+Q3mQDrGOSj7i/lgwRHXEn6Rj0aH/AAx/pGBBENUSfpGBGg1Kv/NP/8QAHxEAAQQDAQEBAQAAAAAAAAAAAQACEVASMEAxIJAQ/9oACAECAQE/APzRhYlYrFYrE3AEoDQW2rRsIiyAnaRNkNzrAb3eWDfb9t+3gPte3gPte3gPte3gNe2/G8+WIO51i07SbNp2E2gM6ibYO0E3AKyUhSFkFlcQdIEqDYgFYqB/SJRH0G/GIWKirDUBohYhYhQNJaiIqAOgimA6iIpGjrNI3zsdfuom+9pom37e40Le4+0Le4+0LfO53tC3zud7Qt7j7QgoGewmkDuoupgUHIHkyCyq5WSyWQUjVIWQWSyP6Gf/xAAUEQEAAAAAAAAAAAAAAAAAAACw/9oACAEDAQE/AHgf/9k=" alt="" class="object-cover w-full h-full rounded-full user-profile-image-edit">
                                                     <div class="div-inisial-edit hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="labelInisialEdit"></label></div>
                                                     <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                                        <input id="profile-img-file-input-edit" name="url_image_edit" type="file" class="hidden profile-img-file-input">
+                                                        <input id="profile-img-file-input-edit" name="url_image_edit" type="file" class="hidden profile-img-file-input-edit" data-change-image="edit">
                                                         <label for="profile-img-file-input-edit" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
                                                             <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
                                                         </label>
@@ -391,6 +435,9 @@
                                                 <div>
                                                     <label for="leads_guid_edit" class="inline-block mb-2 text-base font-medium">Leads</label>
                                                     <select value="{{ old('leads_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid_edit" id="leads_guid_edit">
+                                                        @foreach($leads as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->leads_name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('leads_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -408,6 +455,9 @@
                                                 <div>
                                                     <label for="project_type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_type_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_type_edit" id="project_type_edit">
+                                                        @foreach($types as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('project_type_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -418,6 +468,9 @@
                                                 <div>
                                                     <label for="project_category_edit" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_category_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_category_edit" id="project_category_edit">
+                                                        @foreach($categories as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('project_category_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -428,6 +481,9 @@
                                                 <div>
                                                     <label for="project_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_top_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_top_edit" id="project_top_edit">
+                                                        @foreach($tops as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('project_top_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -438,6 +494,9 @@
                                                 <div>
                                                     <label for="project_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_status_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_status_edit" id="project_status_edit">
+                                                        @foreach($status as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('project_status_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -448,6 +507,9 @@
                                                 <div>
                                                     <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('office_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid_edit" id="office_guid_edit">
+                                                        @foreach($offices as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->office_name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('office_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -458,6 +520,9 @@
                                                 <div>
                                                     <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('company_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid_edit" id="company_guid_edit">
+                                                        @foreach($companies as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('company_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -468,6 +533,9 @@
                                                 <div>
                                                     <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('client_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid_edit" id="client_guid_edit">
+                                                        @foreach($clients as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->client_name }} ({{ $item->company->company_name }})</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('client_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -478,6 +546,9 @@
                                                 <div>
                                                     <label for="commercial_guid" class="inline-block mb-2 text-base font-medium">Commercial<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('commercial_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="commercial_guid_edit" id="commercial_guid_edit">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('commercial_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -488,6 +559,9 @@
                                                 <div>
                                                     <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('pic_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid_edit" id="pic_guid_edit">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('pic_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -498,6 +572,9 @@
                                                 <div>
                                                     <label for="pm_guid" class="inline-block mb-2 text-base font-medium">Project Manager<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('pm_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pm_guid_edit" id="pm_guid_edit">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                        @endforeach
                                                     </select>
                                                     @error('pm_guid_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -540,7 +617,7 @@
                                             </div>
                                         </div>
                                         <div class="flex items-right justify-end gap-2 mt-4">
-                                            <button type="reset" id="cancelEdit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
+                                            <button type="reset" id="cancelEdit" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
                                                 Cancel
                                             </button>
                                             <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
@@ -555,9 +632,12 @@
                                         </div>
                                     </form>
                                 </div>
+
+                                <!-- TAB MEMBER -->
                                 <div class="hidden tab-pane" id="member">
                                     <div class="flex justify-end mb-2">
-                                        <button id="btnAddDataMember" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" ><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                        <button id="btn-add-member" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                        <button id="btnBackMember" class="hidden flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                                     </div>
                                     <div id="tabel-member">
                                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
@@ -585,18 +665,625 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="add-member">
-                                       
+                                    <div id="add-member" class="hidden">
+                                        <form id="form-add-member" class="flex flex-col h-full" action="{{ route('member-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_member" id="project_name_member" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Job<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_job') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_job" id="project_job">
+                                                            @foreach($jobs as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('project_job')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('pic_guid_member') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid_member" id="pic_guid_member">
+                                                            @foreach($users as $item)
+                                                            <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('pic_guid_member')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="is_main_member" class="inline-block mb-2 text-base font-medium">Main Member</label>
+                                                        <select value="{{ old('is_main_member') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_main_member" id="is_main_member">
+                                                            <option value="true">True</option>
+                                                            <option value="false">False</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-member" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+
+                                                <button id="button-add-member" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-add-member" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="edit-member" class="hidden">
+                                        <form id="form-edit-member" class="flex flex-col h-full" action="{{ route('member-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_member_edit" id="project_name_member_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Job<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_job_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_job_edit" id="project_job_edit">
+                                                            @foreach($jobs as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('project_job_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="pic_guid" class="inline-block mb-2 text-base font-medium">PIC<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('pic_guid_member_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid_member_edit" id="pic_guid_member_edit">
+                                                            @foreach($users as $item)
+                                                            <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input type="hidden" name="pic_guid_member_past" id="pic_guid_member_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                                                        @error('pic_guid_member_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="is_main_member" class="inline-block mb-2 text-base font-medium">Main Member</label>
+                                                        <select value="{{ old('is_main_member_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="is_main_member_edit" id="is_main_member_edit">
+                                                            <option value="true">True</option>
+                                                            <option value="false">False</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-member-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+
+                                                <button id="button-edit-member" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-edit-member" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="view-member" class="hidden">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                                General Information
+                                            </div>
+                                            <div class="xl:col-span-4 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Project Name</div>
+                                                <label id="project_name_member_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-4 flex flex-col">
+                                                <div class="text-slate-400 text-xs">PIC</div>
+                                                <label id="pic_member_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-4 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Job</div>
+                                                <label id="job_member_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-4 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Main Member</div>
+                                                <label id="is_main_member_view">-</label>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+                                        </div>
                                     </div>
                                 </div>
+                                <!-- END -->
+
+                                <!-- TAB PLATFORM -->
+                                <div class="hidden tab-pane" id="platform">
+                                    <div class="flex justify-end mb-2">
+                                        <button id="btn-add-platform" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                    </div>
+                                    <div id="tabel-platform">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                            <div class="xl:col-span-12">
+                                                <table id="platform_tables" class="table-data w-full display hover group">
+                                                    <thead>
+                                                        <tr class="text-center">
+                                                            <th style="width: 50px;">NO</th>
+                                                            <th>PROJECT</th>
+                                                            <th>PLATFORM</th>
+                                                            <th style="width: 5%;">ACTION</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                                                    </tbody>
+                                                </table>
+                                                <div class="noresult" style="display: none">
+                                                    <div class="text-center p-7">
+                                                        <h5 class="mb-2">Sorry! No Result Found</h5>
+                                                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="add-platform" class="hidden">
+                                        <form id="form-add-platform" class="flex flex-col h-full" action="{{ route('platform-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_platform" id="project_name_platform" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_platform_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_platform') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform" id="project_platform">
+                                                            @foreach($platforms as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('project_platform')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-platform" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
+
+                                                <button id="button-add-platform" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-add-platform" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="edit-platform" class="hidden">
+                                        <form id="form-edit-platform" class="flex flex-col h-full" action="{{ route('platform-edit-data') }}" method="POST" enctype="multipart/form-data">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_platform_edit" id="project_name_platform_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_platform_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform_edit" id="project_platform_edit">
+                                                            @foreach($platforms as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input type="hidden" name="project_platform_past" id="project_platform_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                                                        @error('project_platform_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-platform-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
+
+                                                <button id="button-edit-platform" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-edit-platform" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="view-platform" class="hidden">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                                General Information
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Project Name</div>
+                                                <label id="project_name_platform_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Platform</div>
+                                                <label id="platform_view">-</label>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- END -->
+
+                                <!-- TAB INTEGRATION -->
+                                <div class="hidden tab-pane" id="integration">
+                                    <div class="flex justify-end mb-2">
+                                        <button id="btn-add-integration" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                    </div>
+                                    <div id="tabel-integration">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                            <div class="xl:col-span-12">
+                                                <table id="integration_tables" class="table-data w-full display hover group">
+                                                    <thead>
+                                                        <tr class="text-center">
+                                                            <th style="width: 50px;">NO</th>
+                                                            <th>PROJECT</th>
+                                                            <th>INTEGRATION</th>
+                                                            <th style="width: 5%;">ACTION</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                                                    </tbody>
+                                                </table>
+                                                <div class="noresult" style="display: none">
+                                                    <div class="text-center p-7">
+                                                        <h5 class="mb-2">Sorry! No Result Found</h5>
+                                                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="add-integration" class="hidden">
+                                        <form id="form-add-integration" class="flex flex-col h-full" action="{{ route('integration-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_integration" id="project_name_integration" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_platform_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_integration') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration" id="project_integration">
+                                                            @foreach($integrations as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('project_integration')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-integration" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
+
+                                                <button id="button-add-integration" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-add-integration" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="edit-integration" class="hidden">
+                                        <form id="form-edit-integration" class="flex flex-col h-full" action="{{ route('integration-edit-data') }}" method="POST" enctype="multipart/form-data">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-6">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_integration_edit" id="project_name_integration_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-6">
+                                                    <div>
+                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
+                                                        <select value="{{ old('project_integration_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration_edit" id="project_integration_edit">
+                                                            @foreach($integrations as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input type="hidden" name="project_integration_past" id="project_integration_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                                                        @error('project_integration_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-integration-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
+
+                                                <button id="button-edit-integration" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-edit-integration" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="view-integration" class="hidden">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
+                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                                General Information
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Project Name</div>
+                                                <label id="project_name_integration_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Integration</div>
+                                                <label id="integration_view">-</label>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- END -->
+
+                                <!-- TAB PROGRESS -->
+                                <div class="hidden tab-pane" id="progress_tab">
+                                    <div class="flex justify-end mb-2">
+                                        <button id="btn-add-progress" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                    </div>
+                                    <div id="tabel-progress">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                            <div class="xl:col-span-12">
+                                                <table id="progress_tables" class="table-data w-full display hover group">
+                                                    <thead>
+                                                        <tr class="text-center">
+                                                            <th style="width: 50px;">NO</th>
+                                                            <th style="width: 30%;">PROGRESS</th>
+                                                            <th style="width: 20%;">ISSUE</th>
+                                                            <th style="width: 20%;">CHANGE REQUEST</th>
+                                                            <th style="width: 20%;">NOTES</th>
+                                                            <th style="width: 5%;">ACTION</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                                                    </tbody>
+                                                </table>
+                                                <div class="noresult" style="display: none">
+                                                    <div class="text-center p-7">
+                                                        <h5 class="mb-2">Sorry! No Result Found</h5>
+                                                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="add-progress" class="hidden">
+                                        <form id="form-add-progress" class="flex flex-col h-full" action="{{ route('progress-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-12">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_progress" id="project_name_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="progress" class="inline-block mb-2"><span class="text-base font-medium">Progress<span class="text-red-400 ">*</span></span></label>
+                                                        <textarea class="form-input {{ $errors->has('progress_data') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="progress_data" name="progress_data" rows="4"></textarea>
+                                                        @error('progress_data')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="progress" class="inline-block mb-2"><span class="text-base font-medium">Issue</span></label>
+                                                        <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="issue" name="issue" rows="4"></textarea>
+                                                        @error('issue')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="progress" class="inline-block mb-2">Change Request</span></label>
+                                                        <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="change_request" name="change_request" rows="4"></textarea>
+                                                        @error('change_request')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="progress" class="inline-block mb-2"><span class="text-base font-medium">Notes</span></label>
+                                                        <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="4"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-progress" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="progress">Cancel</button>
+
+                                                <button id="button-add-progress" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-add-progress" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="edit-progress" class="hidden">
+                                        <form id="form-edit-progress" class="flex flex-col h-full" action="{{ route('progress-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                                <div class="xl:col-span-12">
+                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
+                                                    <input type="text" name="project_name_member_edit" id="project_name_member_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                    <input type="hidden" name="progress_guid" id="progress_guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="progress_data_edit" class="inline-block mb-2 text-base font-medium">Progress<span class="text-red-400 ">*</span></label>
+                                                        <textarea class="form-input {{ $errors->has('progress_data_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="progress_data_edit" name="progress_data_edit" rows="4"></textarea>
+                                                        @error('progress_data_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">Issue</label>
+                                                        <textarea class="form-input {{ $errors->has('issue_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="issue_edit" name="issue_edit" rows="4"></textarea>
+                                                        @error('issue_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="is_main_member_edit" class="inline-block mb-2 text-base font-medium">Change Request</label>
+                                                        <textarea class="form-input {{ $errors->has('change_request_edit') ? 'border-red-400 dark:border-red-500 focus:outline-none focus:border-red-500 disabled:bg-red-100 dark:disabled:bg-red-600 disabled:border-red-300 dark:disabled:border-red-500 dark:disabled:text-red-200 disabled:text-red-500 dark:text-red-100 dark:bg-red-700 dark:focus:border-red-800 placeholder:text-red-400 dark:placeholder:text-red-200' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200'  }}" id="change_request_edit" name="change_request_edit" rows="4"></textarea>
+                                                        @error('change_request_edit')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @endError
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-12">
+                                                    <div>
+                                                        <label for="is_main_member_edit" class="inline-block mb-2 text-base font-medium">Notes</label>
+                                                        <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes_edit" name="notes_edit" rows="4"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-right justify-end gap-2 mt-4">
+                                                <button type="reset" id="btn-cancel-progress-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="progress">Cancel</button>
+
+                                                <button id="button-edit-progress" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                    <div id="loading-edit-progress" class="hidden">
+                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div id="view-progress" class="hidden">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
+                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                                General Information
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Progress</div>
+                                                <label class="wrap-div" id="progress_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Issue</div>
+                                                <label class="wrap-div" id="issue_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Change Request</div>
+                                                <label class="wrap-div" id="change_request_view">-</label>
+                                            </div>
+                                            <div class="xl:col-span-6 flex flex-col">
+                                                <div class="text-slate-400 text-xs">Notes</div>
+                                                <label class="wrap-div" id="notes_view">-</label>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="progress">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- END -->
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        
-         <!-- MODAL FILTER -->
+
+        <div id="event-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 ">
+            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600">
+                <div class="flex items-center justify-between p-4 border-b dark:border-zink-500">
+                    <h5 class="text-16" id="modal-title">Add Event</h5>
+                    <button data-modal-close="event-modal" id="eventModal-close" class="transition-all duration-200 ease-linear text-slate-400 hover:text-red-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4 overflow-y-auto">
+                    <form class="needs-validation" name="event-form" id="form-event" autocomplete="off">
+                        <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
+                            <div class="xl:col-span-12">
+                                <label for="event-title" class="inline-block mb-2 text-base font-medium">Event Name</label>
+                                <input type="text" id="event-title" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Event name" required>
+                            </div>
+                            <div class="xl:col-span-12">
+                                <label for="event-category" class="inline-block mb-2 text-base font-medium">Category</label>
+                                <select required class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" name="event-category" id="event-category">
+                                    <option>Select Category</option>
+                                    <option selected value="fc-event fc-h-event fc-daygrid-event fc-daygrid-block-event transition-all w-[100%] text-custom-500 !bg-custom-100 dark:!bg-custom-500/20 border-none rounded-md py-1.5 px-3">Primary</option>
+                                    <option value="fc-event fc-h-event fc-daygrid-event fc-daygrid-block-event text-green-500 w-[100%] !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3">Success</option>
+                                    <option value="fc-event fc-h-event fc-daygrid-event fc-daygrid-block-event text-sky-500 w-[100%] !bg-sky-100 dark:!bg-sky-500/20 border-none rounded-md py-1.5 px-3">Info</option>
+                                    <option value="fc-event fc-h-event fc-daygrid-event fc-daygrid-block-event text-yellow-500 w-[100%] !bg-yellow-100 dark:!bg-yellow-500/20 border-none rounded-md py-1.5 px-3">Warning</option>
+                                    <option value="fc-event fc-h-event fc-daygrid-event fc-daygrid-block-event w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3">Purple</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 mt-4">
+                            <button type="reset" data-modal-close="event-modal" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-600 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Cancel</button>
+                            <button type="reset" id="btn-delete-event" data-modal-close="event-modal" class="hidden text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">Delete</button>
+                            <button type="submit" id="btn-save-event" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Add Order</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL FILTER -->
         <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
             <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
                 <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -609,6 +1296,10 @@
                             <div>
                                 <label for="office_filter" class="inline-block mb-2 text-base font-medium">Office</label>
                                 <select value="{{ old('office_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="office_filter" id="office_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($offices as $item)
+                                    <option value="{{ $item->guid }}">{{ $item->office_name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -616,6 +1307,10 @@
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">Client</label>
                                 <select value="{{ old('client_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="client_filter" id="client_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($clients as $item)
+                                    <option value="{{ $item->guid }}">{{ $item->client_name }} ({{ $item->company->company_name }})</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -623,6 +1318,10 @@
                             <div>
                                 <label for="department_guid" class="inline-block mb-2 text-base font-medium">PM</label>
                                 <select value="{{ old('pm_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="pm_filter" id="pm_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($users as $item)
+                                    <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -630,6 +1329,10 @@
                             <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Type</label>
                                 <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($types as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -637,6 +1340,10 @@
                             <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Category</label>
                                 <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($categories as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -644,6 +1351,10 @@
                             <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
                                 <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($status as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -655,588 +1366,178 @@
                 </div>
             </div>
         </div>
-    <!-- Content End -->
+        <!-- Content End -->
 
-    @push('page-js')
-    <!-- Sweet Alerts js -->
-    <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script>
-        var access = <?php echo json_encode(session('permission_access')); ?>;
-        let isOpen = false;
+        @push('page-js')
+        <!-- Sweet Alerts js -->
+        <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
+        <script src="{{ asset('./assets/libs/fullcalendar/index.global.min.js') }}"></script>
+        <script src="{{ asset('./assets/js/pages/apps-calendar.init.js') }}"></script>
 
-        $(document).ready(function() {
-            var elementProjectType = document.getElementById('project_type');
-            var elementProjectCategory = document.getElementById('project_category');
-            var elementProjectTop = document.getElementById('project_top');
-            var elementProjectStatus = document.getElementById('project_status');
-            var elementPic = document.getElementById('pic_guid');
-            var elementPm = document.getElementById('pm_guid');
-            var elementCompany = document.getElementById('company_guid');
-            var elementClient = document.getElementById('client_guid');
-            var elementOffice = document.getElementById('office_guid');
-            var elementCommercial = document.getElementById('commercial_guid');
-            var elementLeads = document.getElementById('leads_guid');
-            var elementProjectTypeEdit = document.getElementById('project_type_edit');
-            var elementProjectCategoryEdit = document.getElementById('project_category_edit');
-            var elementProjectTopEdit = document.getElementById('project_top_edit');
-            var elementProjectStatusEdit = document.getElementById('project_status_edit');
-            var elementPicEdit = document.getElementById('pic_guid_edit');
-            var elementPmEdit = document.getElementById('pm_guid_edit');
-            var elementCompanyEdit = document.getElementById('company_guid_edit');
-            var elementClientEdit = document.getElementById('client_guid_edit');
-            var elementOfficeEdit = document.getElementById('office_guid_edit');
-            var elementCommercialEdit = document.getElementById('commercial_guid_edit');
-            var elementLeadsEdit = document.getElementById('leads_guid_edit');
-            var elementProjectTypeFilter = document.getElementById('project_type_filter');
-            var elementProjectCategoryFilter = document.getElementById('project_category_filter');
-            var elementProjectStatusFilter = document.getElementById('project_status_filter');
-            var elementPmFilter = document.getElementById('pm_guid_filter');
-            var elementClientFilter = document.getElementById('client_guid_filter');
-            var elementOfficeFilter = document.getElementById('office_guid_filter');
-            
-            const leads = $('#leads_guid');
-            const project_type = $('#project_type');
-            const project_category = $('#project_category');
-            const project_status = $('#project_status');
-            const project_top = $('#project_top');
-            const pic = $('#pic_guid');
-            const pm = $('#pm_guid');
-            const commercial = $('#commercial_guid');
-            const company = $('#company_guid');
-            const client = $('#client_guid');
-            const office = $('#office_guid');
-            const leads_edit = $('#leads_guid_edit');
-            const project_type_edit = $('#project_type_edit');
-            const project_category_edit = $('#project_category_edit');
-            const project_status_edit = $('#project_status_edit');
-            const project_top_edit = $('#project_top_edit');
-            const pic_edit = $('#pic_guid_edit');
-            const pm_edit = $('#pm_guid_edit');
-            const commercial_edit = $('#commercial_guid_edit');
-            const company_edit = $('#company_guid_edit');
-            const client_edit = $('#client_guid_edit');
-            const office_edit = $('#office_guid_edit');
-            const project_type_filter = $('#type_filter');
-            const project_category_filter = $('#category_filter');
-            const project_status_filter= $('#status_filter');
-            const pm_filter = $('#pm_filter');
-            const client_filter = $('#client_filter');
-            const office_filter = $('#office_filter');
-            
-            var leadsType = null;
-            var leadsCategory = null;
-            var leadsTop = null;
-            var officeSelected = null;
-            var companySelected = null;
-            var clientSelected = null;
-            var picSelected = null;
-            var commercialSelected = null;
-            var pmSelected = null;
-            var projectTypeEdit = null;
-            var projectCategoryEdit = null;
-            var projectTopEdit = null;
-            var officeSelectedEdit = null;
-            var companySelectedEdit = null;
-            var clientSelectedEdit = null;
-            var picSelectedEdit = null;
-            var commercialSelectedEdit = null;
-            var pmSelectedEdit = null;
-            var projectTypeFilter = null;
-            var projectStatusFilter = null;
-            var projectCategoryFilter = null;
-            var officeSelectedFilter = null;
-            var clientSelectedFilter = null;
-            var pmSelectedFilter = null;
-            var failedData = <?php echo json_encode(session('data_failed')); ?>;
-            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
-            const urlParams = new URLSearchParams(window.location.search);
+        <script>
+            $(document).ready(function() {
+                var access = <?php echo json_encode(session('permission_access')); ?>;
+                var failedData = <?php echo json_encode(session('data_failed')); ?>;
+                var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+                const urlParams = new URLSearchParams(window.location.search);
+                var leadsSelected = null;
+                var categorySelected = null;
+                var topSelected = null;
+                var typeSelected = null;
+                var statusSelected = null;
+                var picSelected = null;
+                var clientSelected = null;
+                var companySelected = null;
+                var officeSelected = null;
+                var pmSelected = null;
+                var commercialSelected = null;
 
-            failedInsert();
-            initialDataTable(false);
+                failedInsert();
+                failedEdit();
+                initialDataTable(false);
 
-            //PROGRESS
-            const slider = document.getElementById('projectProgress');
-
-            function updateSliderBackground(valueData = null) {
-                const value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
-                slider.style.setProperty('--value', `${value}%`);
-            }
-
-            slider.addEventListener('input', updateSliderBackground);
-
-            updateSliderBackground();
-
-            function updateProgressValue(progressValue = null) {
-                progressValue = parseFloat($('#projectProgress').val()).toFixed(2);
-                $('#progress').val(progressValue);
-                $('#progressValue').text(progressValue).css('color', 'rgb(59, 130, 246)');
-            }
+                //ACTION BUTTON IN DATATABLE
+                actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
+                actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('project-view-data') }}");
+                //END
 
 
-            $('#projectProgress').on('input', function() {
-                updateProgressValue();
-            });
-            //END
+                //PENGATURAN HREF OTHER TAB
+                if (urlParams.has("add")) {
+                    openDrawerAdd();
+                }
 
-            //ACTION BY BUTTON DATATABLE
-            $("#basic_tables").on("click", ".edit-data", function(e) {
-                e.preventDefault();
-                const guid = $(this).data('guid');
+                if (urlParams.has("delete")) {
+                    const guid = urlParams.get("delete");
 
-                editData(guid);
-            });
+                    swal("{{ route('project-view-data') }}", guid);
+                }
+                //END
 
-            $("#basic_tables").on("click", ".delete-data", function(e) {
-                e.preventDefault();
-                const guid = $(this).data('guid');
+                //FILTERING
+                $(document).on('click', '#reset-filter', function(e) {
+                    e.preventDefault();
+                    renderChoices("office_filter", 'Select office', true, null);
+                    renderChoices("client_filter", 'Select client', true, null);
+                    renderChoices("pm_filter", 'Select project manager', true, null);
+                    renderChoices("type_filter", 'Select project type', true, null);
+                    renderChoices("category_filter", 'Select project category', true, null);
+                    renderChoices("status_filter", 'Select project status', true, null);
+                });
 
-                var route = "{{ route('project-delete-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
+                $(document).on('click', '#apply-filter', function(e) {
+                    if (($('#office_filter').val() != '') || ($('#client_filter').val() != '') || ($('#pm_filter').val() != '') || ($('#status_filter').val() != '') || ($('#type_filter').val() != '') || ($('#category_filter').val() != '')) {
+                        initialDataTable(true);
+                        toggleElementState('filterModal', false, 0);
+                    } else {
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                window.location.href = "{{ route('project-view-data') }}";
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
+                        initialDataTable(true);
+                        toggleElementState('filterModal', false, 0);
                     }
                 });
-            });
+                //END
 
-            //PENGATURAN HREF OTHER TAB
-            if (urlParams.has("add")) {
-                openDrawerAdd();
-            }
+                //CHANGE LEADS
+                $('#leads_guid').on('change', function() {
+                    const guid = $('#leads_guid').val();
 
-            if (urlParams.has("delete")) {
-                const guid = urlParams.get("delete");
+                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
 
-                var route = "{{ route('project-delete-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
+                    if (guid) {
+                        $.ajax({
+                            url: route,
+                            method: 'GET',
+                            success: function(response) {
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
+                                $('#project_name').val(response.data.leads_name);
+                                $('#leads_number').val(response.data.leads_number);
+
+                                initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
+                                initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
+                                initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
+
+                                $('#description').val(response.data.description);
                             },
+                            error: function(xhr) {
+                                console.error("Error fetching data", xhr);
+                                alert('Failed to fetch data. Please try again.');
+                            }
                         });
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                window.location.href = "{{ route('project-view-data') }}";
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
+                    } else {
+                        $('#project_name').val('');
+                        $('#leads_number').val('');
+                        $('#guid').val('');
+
+                        initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
+                        initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
+                        initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
+                        initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
+                        initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
+
+                        $('#description').val('');
                     }
                 });
-            }
 
-            //START ACTION BUTTON
-            $('#btnAddData').on('click', function(e) {
-                e.preventDefault();
+                $('#leads_guid_edit').on('change', function() {
+                    const guid = $('#leads_guid_edit').val();
 
-                openDrawerAdd();
-            });
+                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
 
-            $('#btnBack').on('click', function(e) {
-                e.preventDefault();
+                    if (guid) {
+                        $.ajax({
+                            url: route,
+                            method: 'GET',
+                            success: function(response) {
 
-                $('#tab-menu').addClass('hidden');
-                $('#header').removeClass('hidden');
-                $('#header').text('Analytics');
+                                $('#project_name_edit').val(response.data.leads_name);
+                                $('#leads_number_edit').val(response.data.leads_number);
 
-                $('#div-back').addClass('hidden');
+                                initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
+                                initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
+                                initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
 
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
+                                $('#description_edit').val(response.data.description);
+                            },
+                            error: function(xhr) {
+                                console.error("Error fetching data", xhr);
+                                alert('Failed to fetch data. Please try again.');
+                            }
+                        });
+                    } else {
+                        $('#project_name_edit').val('');
+                        $('#leads_number_edit').val('');
 
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
+                        initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
+                        initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
+                        initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
+                        initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
+                        initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
 
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
+                        $('#description_edit').val('');
+                    }
+                });
+                //END
 
-                $('#div-dashboard').removeClass('hidden');
 
-            });
+                //FUNCTION
+                function initialDataTable(isFilter) {
 
-            $('#cancelAdd').on('click', function(e) {
-                e.preventDefault();
-
-                $('#header').text('Analytics');
-
-                $('#div-back').addClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-dashboard').removeClass('hidden');
-
-            });
-
-            $('#cancelEdit').on('click', function(e) {
-                e.preventDefault();
-
-                $('#header').text('Analytics');
-
-                $('#div-back').addClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-dashboard').removeClass('hidden');
-
-            });
-            //END
-
-            //ACTION FOR DISABLED BUTTON
-            $('#formAdd').on('submit', function(e) {
-                e.preventDefault();
-
-                document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-                setTimeout(function() {
-                    e.target.submit();
-                }, 500);
-            });
-
-            $('#formEdit').on('submit', function(e) {
-                e.preventDefault();
-
-                document.getElementById('loadingUpdate').classList.remove('hidden');
-                $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-                setTimeout(function() {
-                    e.target.submit();
-                }, 500);
-            });
-            //END
-
-            //FOR DROPDOWN ACTION BUTTON DATATABLE
-            $(document).on('click', '.dropdown-toggle-action', function(e) {
-                e.preventDefault();
-                const menu = $(this).siblings('.dropdown-menu-action');
-
-                $('.dropdown-menu-action').not(menu).addClass('hidden');
-
-                menu.toggleClass('hidden');
-            });
-
-            $(document).on('click', function(e) {
-                if (!$(e.target).closest('.dropdown').length) {
-                    $('.dropdown-menu-action').addClass('hidden');
-                }
-            });
-            //END
-
-            //FILTERING
-            $(document).on('click', '#reset-filter', function(e) {
-                e.preventDefault();
-                officeSelectedFilter = null;
-                clientSelectedFilter = null;
-                pmSelectedFilter = null;
-                projectTypeFilter = null;
-                categorySelectedFilter = null;
-                statuSelectedFilter = null;
-                listOffice("filter");
-                listClient("filter");
-                listPICPM("filter");
-                listProjectType("filter");
-                listProjectCategory("filter");
-                listProjectStatus("filter");
-            });
-
-            $(document).on('click', '#apply-filter', function(e) {
-               if (($('#office_filter').val() != '') || ($('#client_filter').val() != '') || ($('#pm_filter').val() != '') || ($('#status_filter').val() != '') || ($('#type_filter').val() != '') || ($('#category_filter').val() != '')) {
-
-                    officeSelectedFilter = office_filter.val();
-                    clientSelectedFilter = client_filter.val();
-                    pmSelectedFilter = pm_filter.val();
-                    projectStatusFilter = project_status_filter.val();
-                    projectTypeFilter = project_type_filter.val();
-                    projectCategoryFilter = project_category_filter.val();
-
-                    initialDataTable(true);
-                    toggleElementState('filterModal', false, 0);
-                } else {
-
-                    initialDataTable(true);
-                    toggleElementState('filterModal', false, 0);
-                }
-            });
-
-            $("#filterBtnWrapper").on("click", function() {
-                openModal();
-            });
-            //END
-
-            //FOR ACTION INPUT SEARCH
-            $('#customSearch').on('change', function() {
-                initialDataTable(true);
-            });
-            //END
-
-            //CREATE MEMBER
-            // $('#btnAddDataMember').on('click', function(e) {
-            //     e.preventDefault();
-
-            //     $('#add-member').removeClass('hidden');
-            //     $('#tabel-member').addClass('hidden');
-            // });
-            //END
-
-            //RENDER IMAGE
-            document.getElementById('profile-img-file-input').addEventListener('change', function(event) {
-                const file = event.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        document.querySelector('.user-profile-image').src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-
-            document.getElementById('profile-img-file-input-edit').addEventListener('change', function(event) {
-                $('.user-profile-image-edit').removeClass('hidden');
-                $('.div-inisial-edit').addClass('hidden');
-                const file = event.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        document.querySelector('.user-profile-image-edit').src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-            //END
-            
-            // leads.on('change', function() {
-            //     const guid = leads.val();
-
-            //     var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}";
-            //     route = route.replace('__GUID__', guid);
-
-            //     if (guid) {
-            //         $.ajax({
-            //             url: route,
-            //             method: 'GET',
-            //             success: function(response) {
-
-            //                 $('#project_name').val(response.data.leads_name);
-            //                 $('#leads_number').val(response.data.leads_number);
-            //                 $('#guid').val(response.data.guid);
-
-            //                 officeSelected = response.data.office_guid;
-            //                 companySelected = response.data.company_guid;
-            //                 clientSelected = response.data.client_guid;
-            //                 picSelected = response.data.pic_guid;
-            //                 leadsType = response.data.type_leads_id;
-            //                 leadsTop = response.data.top_leads_id;
-            //                 leadsCategory = response.data.category_leads_id;
-
-            //                 listProjectType();
-            //                 listProjectCategory();
-            //                 listProjectTop();
-            //                 listProjectStatus();
-            //                 listOffice();
-            //                 listCompany();
-            //                 listClient(companySelected);
-            //                 listPICPM("add");
-
-            //                 $('#description').val(response.data.description);
-            //             },
-            //             error: function(xhr) {
-            //                 console.error("Error fetching data", xhr);
-            //                 alert('Failed to fetch data. Please try again.');
-            //             }
-            //         });
-            //     } else {
-            //         $('#project_name').val('');
-            //         $('#leads_number').val('');
-            //         $('#guid').val('');
-
-            //         officeSelected = null;
-            //         companySelected = null;
-            //         clientSelected = null;
-            //         picSelected = null;
-            //         leadsType = null;
-            //         leadsTop = null;
-            //         leadsCategory = null;
-
-            //         $('#description').val('');
-
-            //         listProjectType();
-            //         listProjectCategory();
-            //         listProjectTop();
-            //         listProjectStatus();
-            //         listOffice();
-            //         listCompany();
-            //         listClient(null);
-            //         listPICPM("add");
-            //     }
-            // });
-
-            //FUNCTION
-            function initialDataTable(isFilter) {
-
-                let listFilter = [];
-
-                if ($('#office_filter').val()) listFilter.push($('#office_filter option:selected').text());
-                if ($('#client_filter').val()) listFilter.push($('#client_filter option:selected').text());
-                if ($('#pm_filter').val()) listFilter.push($('#pm_filter option:selected').text());
-                if ($('#type_filter').val()) listFilter.push($('#type_filter option:selected').text());
-                if ($('#category_filter').val()) listFilter.push($('#category_filter option:selected').text());
-                if ($('#status_filter').val()) listFilter.push($('#status_filter option:selected').text());
-
-                if (listFilter.length > 0) {
-                    $("#listFilterBtnWrapper").html(`
-                        <div id="listFilterContainer" class="h-10 flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
-                        </div>
-                    `);
-
-                    listFilter.forEach(function(item) {
-                        $("#listFilterContainer").append(`
-                            <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                ${item}
-                            </span>
-                        `);
-                    });
-                    $('#listFilterBtnWrapper').addClass('mb-2');
-                } else {
-                    $("#listFilterBtnWrapper").html('');
-                    $('#listFilterBtnWrapper').removeClass('mb-2');
-                }
-
-                $('#basic_tables').DataTable({
-                    destroy: true,
-                    processing: true,
-                    serverSide: false,
-                    paging: true,
-                    length: false,
-                    order: [],
-                    autoWidth: false,
-                    ajax: {
-                        "url": "{{ route('project-datatable-data') }}",
-                        "type": "GET",
-                        "data": function(d) {
-                            return $.extend({}, d, {
-                                search: $('#customSearch').val(),
-                                draw: d.draw,
-                                start: d.start,
-                                length: d.length,
-                                pm: $('#pm_filter').val(),
-                                client: $('#client_filter').val(),
-                                office: $('#office_filter').val(),
-                                status: $('#status_filter').val(),
-                                type: $('#type_filter').val(),
-                                category: $('#category_filter').val(),
-                            });
-                        },
-                        "dataSrc": function(json) {
-                            return json.data;
-                        }
-                    },
-                    columns: [{
+                    let url = "{{ route('project-datatable-data') }}";
+                    let listFilter = ['office', 'client', 'pm', 'type', 'category', 'status'];
+                    let access_list = access['project-project-list'];
+                    let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
                             orderable: false,
@@ -1245,136 +1546,403 @@
                         {
                             data: null,
                             orderable: false,
-                            render: function(data, type, row) {
-                                let html = '';
+                            render: function(data) {
                                 let progress = Math.round(parseFloat(data['progress']) * 100);
                                 let label = progress + '%';
 
-                                html += '<div class="grow">';
-                                html += '<h6>' + data['project_name'] + '</h6>';
-                                html += '<p class="text-slate-500 dark:text-zink-200">' + data['project_number'] + '</p>';
-                                html += '<div class="flex space-x-2 mt-2">';
-                                
+                                let html = `<div class="grow">
+                                                        <h6>${data['project_name']}</h6>
+                                                        <p class="text-slate-500 dark:text-zink-200">${data['project_number']}</p>
+                                                        <div class="flex space-x-2 mt-2">`;
+
                                 html += (!data['project_status']['value3'] && data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['project_status']['icon'] + '" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>' : (!data['project_status']['value3'] && !data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['project_status']['value1'] + '</span>' : (data['project_status']['value3'] && data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '"><i data-lucide="' + data['project_status']['icon'] + '" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>' : (data['project_status']['value3'] && !data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '">' + data['project_status']['value1'] + '</span>' : '-';
-                               
 
-                                html += `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${
-                                    progress <= 25 ? 'bg-red-100 text-red-500 dark:bg-red-500/20' :
-                                    progress <= 50 ? 'bg-orange-100 text-orange-500 dark:bg-orange-500/20' :
-                                    progress <= 75 ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-500/20' :
-                                    progress < 100  ? 'bg-blue-100 text-blue-500 dark:bg-blue-500/20' :
-                                                    'bg-green-100 text-green-500 dark:bg-green-500/20'
-                                }">${label}</span>`;
-
-                                html += '</div>';
-                                html += '</div>';
-
+                                html += `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${ progress <= 25 ? 'bg-red-100 text-red-500 dark:bg-red-500/20' : progress <= 50 ? 'bg-orange-100 text-orange-500 dark:bg-orange-500/20' : progress <= 75 ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-500/20' : progress < 100  ? 'bg-blue-100 text-blue-500 dark:bg-blue-500/20' : 'bg-green-100 text-green-500 dark:bg-green-500/20' }">${label}</span>`;
+                                html += '</div></div>';
                                 return html;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
-                            render: function(data, type, row) {
-                                let html = '';
-                                html += '<div class="grow">'
-                                html += '<p>' + (data['client'] != null ? data['client']['client_name'] : "-") + '</p>'
-                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['company'] != null ? data['company']['company_name'] : "-") + '</p>'
-                                html += '</div>'
-
-                                return html;
+                            render: function(data) {
+                                return `<div class="grow">
+                                                    <p>${data['client']['client_name']}</p>
+                                                    <p class="text-slate-400 dark:text-slate-200">${data['company']['company_name']}</p>
+                                                </div>`;
                             }
                         },
                         {
                             data: null,
                             orderable: false,
-                            render: function(data, type, row) {
-                                let html = '';
-
-                                html += '<div class="grow">'
-                                html += '<p>' + (data['project_pm'] != null ? data['project_pm']['name'] : "-") + '</p>'
-                                html += '<p class="text-slate-400 dark:text-slate-200">' + (data['project_pm']['position'] != null ? data['project_pm']['position']['position_name'] : '-') + '</p>';
-                                html += '</div>'
-
-                                return html;
+                            render: function(data) {
+                                return `<div class="grow">
+                                                    <p>${data['project_pm']['name']}</p>
+                                                    <p class="text-slate-400 dark:text-slate-200">${data['project_pm']['position']['position_name']}</p>
+                                                </div>`;
                             }
                         },
                         {
                             data: null,
-                            render: function(data, type, full, meta) {
-                                let html = '';
-                                    html += `<div class="relative dropdown">
-                                            <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i data-lucide="more-horizontal" class="size-3"></i>
-                                            </button>
-                                            <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+                            orderable: false,
+                            searchable: false,
+                            render: function(data) {
+                                let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if(access['user']['is_read']){
+                                if (access['project-project-list']['is_read']) {
                                     html += `<li>
-                                               <a href="{{ route('project-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                    <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
-                                                </a>
-                                         </li>`;
+                                                        <a href="{{ route('project-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
                                 }
 
 
-                                if(access['user']['is_update']){
+                                if (access['project-project-list']['is_update']) {
                                     html += `<li>
-                                            <a href="{{ route('project-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
-                                            </a>
-                                         </li>`;
+                                                        <a href="{{ route('project-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
                                 }
 
-                                if(access['user']['is_delete']){
+                                if (access['project-project-list']['is_delete']) {
                                     html += `<li>
-                                            <a href="{{ route('project-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
-                                            </a>
-                                        </li>`;
+                                                        <a href="{{ route('project-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
                                 }
-                                            
-                                html += `</ul>
-                                        </div>
-                                    </div>`;
 
+                                html += `</ul></div>`;
                                 return html;
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#basic_tables',
+                        ajaxUrl: url,
+                        filters: listFilter,
+                        columns: columns,
+                        guid: null,
+                        isFilter: isFilter
+                    });
+                }
+
+                function openDrawerAdd() {
+                    renderChoices("leads_guid", 'Select leads', true, null);
+                    renderChoices("project_type", 'Select project type', false, typeSelected);
+                    renderChoices("project_category", 'Select project category', false, categorySelected);
+                    renderChoices("project_top", 'Select project top', false, topSelected);
+                    renderChoices("project_status", 'Select project status', false, statusSelected);
+                    renderChoices("office_guid", 'Select office', false, officeSelected);
+                    renderChoices("company_guid", 'Select company', false, companySelected);
+                    renderChoices("client_guid", 'Select client', false, clientSelected);
+                    renderChoices("commercial_guid", 'Select commercial', false, commercialSelected);
+                    renderChoices("pic_guid", 'Select pic', false, picSelected);
+                    renderChoices("pm_guid", 'Select project manager', false, pmSelected);
+
+                    $('#tab-menu').addClass('hidden');
+                    $('#header').removeClass('hidden');
+                    $('#header').text('Add Data');
+                    $('#div-back').removeClass('hidden');
+
+                    if (!$('#div-dashboard').hasClass('hidden')) {
+                        $('#div-dashboard').addClass('hidden');
+                    }
+
+                    if (!$('#div-edit').hasClass('hidden')) {
+                        $('#div-edit').addClass('hidden');
+                    }
+
+                    if (!$('#div-view').hasClass('hidden')) {
+                        $('#div-view').addClass('hidden');
+                    }
+
+                    $('#div-add').removeClass('hidden');
+                }
+
+                function openModalFilter() {
+                    renderChoices("office_filter", 'Select office', true, $('#office_filter').val());
+                    renderChoices("client_filter", 'Select client', true, $('#client_filter').val());
+                    renderChoices("pm_filter", 'Select project manager', true, $('#pm_filter').val());
+                    renderChoices("type_filter", 'Select project type', true, $('#type_filter').val());
+                    renderChoices("category_filter", 'Select project category', true, $('#category_filter').val());
+                    renderChoices("status_filter", 'Select project status', true, $('#status_filter').val());
+
+                    toggleElementState('filterModal', true, 0);
+                }
+
+                function editData(guid) {
+                    if (failedDataEdit == null) {
+                        var route = "{{ route('project-detail-data', ['guid' => '___GUID___']) }}".replace('___GUID___', guid);
+
+                        $.ajax({
+                            url: route,
+                            method: 'GET',
+                            success: function(response) {
+                                if (response.data.url_image != null) {
+                                    $('.profile-user').removeClass('hidden');
+                                    $('.user-profile-image-edit').attr('src', response.data.url_image);
+                                    $('#image-prev-edit').val(response.data.url_image);
+                                    $('.user-profile-image-edit').removeClass('hidden');
+                                    $('.div-inisial-edit').addClass('hidden');
+                                } else {
+                                    let inisialName = inisial(response.data.project_name);
+                                    $('.profile-user').removeClass('hidden');
+                                    $('.user-profile-image-edit').addClass('hidden');
+                                    $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
+                                    $('#labelInisialEdit').text(inisialName);
+                                }
+
+                                $('#project_name_edit').val(response.data.project_name);
+                                $('#projectProgress').val(response.data.progress * 100);
+                                $('#project').val(response.data.progress * 100);
+                                $('#progressValue').text(response.data.progress * 100);
+                                $('#project_number_edit').val(response.data.project_number);
+                                projectNumber = response.data.project_number;
+                                $('#guid').val(response.data.guid);
+
+                                renderChoices("leads_guid_edit", 'Select leads', true, response.data.leads_guid);
+                                renderChoices("project_type_edit", 'Select project type', false, response.data.type_project_id);
+                                renderChoices("project_category_edit", 'Select project category', false, response.data.category_project_id);
+                                renderChoices("project_top_edit", 'Select project top', false, response.data.top_project_id);
+                                renderChoices("project_status_edit", 'Select project status', false, response.data.status_project_id);
+                                renderChoices("office_guid_edit", 'Select office', false, response.data.office_guid);
+                                renderChoices("company_guid_edit", 'Select company', false, response.data.company_guid);
+                                renderChoices("client_guid_edit", 'Select client', false, response.data.client_guid);
+                                renderChoices("commercial_guid_edit", 'Select commercial', false, response.data.commercial_guid);
+                                renderChoices("pic_guid_edit", 'Select pic', false, response.data.pic_guid);
+                                renderChoices("pm_guid_edit", 'Select project manager', false, response.data.pm_guid);
+
+                                progressBar();
+                                if (response.data.start_date) {
+                                    let date = response.data.start_date;
+
+                                    // Tentukan elemen input date
+                                    const datePicker = document.getElementById("start_date_edit");
+                                    datePicker.value = date;
+
+                                    flatpickr(datePicker, {
+                                        dateFormat: "Y-m-d",
+                                        defaultDate: date,
+                                    });
+                                }
+
+                                if (response.data.due_date) {
+                                    let date = response.data.due_date;
+
+                                    // Tentukan elemen input date
+                                    const datePicker = document.getElementById("due_date_edit");
+                                    datePicker.value = date;
+
+                                    flatpickr(datePicker, {
+                                        dateFormat: "Y-m-d",
+                                        defaultDate: date,
+                                    });
+                                }
+
+                                initialDataTableMember();
+                                initialDataTablePlatform();
+                                initialDataTableIntegration();
+                                initialDataTableProgress();
+
+                                //PENGATURAN CONTENT CARD
+                                $('#header').addClass('hidden');
+                                $('#tab-menu').removeClass('hidden');
+                                $('#div-back').removeClass('hidden');
+
+                                if (!$('#div-add').hasClass('hidden')) {
+                                    $('#div-add').addClass('hidden');
+                                }
+
+                                if (!$('#div-dashboard').hasClass('hidden')) {
+                                    $('#div-dashboard').addClass('hidden');
+                                }
+
+                                if (!$('#div-view').hasClass('hidden')) {
+                                    $('#div-view').addClass('hidden');
+                                }
+
+                                document.querySelectorAll('#tab-menu li.active').forEach((el) => {
+                                    el.classList.remove('active');
+                                });
+
+                                $('#tab-project').addClass('active');
+
+                                $('#div-edit').removeClass('hidden');
+                                $('#project').removeClass('hidden');
+                                $('#member').addClass('hidden');
+                                $('#platform').addClass('hidden');
+                                $('#integration').addClass('hidden');
+                                $('#progress').addClass('hidden');
+
+                                $('.dropdown-menu-action').addClass('hidden');
                             },
-                            orderable: false,
-                            searchable: false
-                        },
-                    ],
-                    drawCallback: function() {
-                        lucide.createIcons();
-                    },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start" <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
-                    initComplete: function() {
-                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
-                    },
-                    displayLength: 10,
-                    lengthChange: false
-                });
-            }
+                            error: function(xhr) {
+                                console.error("Error fetching data", xhr);
+                                alert('Failed to fetch data. Please try again.');
+                            }
+                        });
+                    }
+                }
 
-            function initialDataTableMember() {
+                function failedInsert() {
 
-                var route = "{{ route('project-list.member.get.data', ['project_guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', $('#guid').val());
+                    if (failedData) {
+                        $('#project_number').val(failedData['project_number']);
+                        $('#project_name').val(failedData['project_name']);
+                        $('#description').val(failedData['description']);
+                        categorySelected = failedData['project_category'];
+                        topSelected = failedData['project_top'];
+                        typeSelected = failedData['project_type'];
+                        statusSelected = failedData['project_status'];
+                        picSelected = failedData['pic_guid'];
+                        clientSelected = failedData['client_guid'];
+                        companySelected = failedData['company_guid'];
+                        officeSelected = failedData['office_guid'];
+                        pmSelected = failedData['pm_guid'];
+                        commercialSelected = failedData['commercial_guid'];
+
+                        if (failedData['start_date']) {
+                            let date = failedData['start_date'];
+
+                            // Tentukan elemen input date
+                            const datePicker = document.getElementById("start_date");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        if (failedData['due_date']) {
+                            let date = failedData['due_date'];
+
+                            // Tentukan elemen input date
+                            const datePicker = document.getElementById("due_date");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        openDrawerAdd();
+                    }
+                }
+
+                function failedEdit() {
+
+                    if (failedDataEdit) {
+                        $('#project_number_edit').val(failedDataEdit['project_number_edit']);
+                        $('#project_name_edit').val(failedDataEdit['project_name_edit']);
+                        $('#description_edit').val(failedDataEdit['description_edit']);
+
+                        renderChoices("leads_guid_edit", 'Select leads', true, failedDataEdit['leads_guid_edit']);
+                        renderChoices("project_type_edit", 'Select project type', false, failedDataEdit['project_type_edit']);
+                        renderChoices("project_category_edit", 'Select project category', false, failedDataEdit['project_category_edit']);
+                        renderChoices("project_top_edit", 'Select project top', false, failedDataEdit['project_top_edit']);
+                        renderChoices("project_status_edit", 'Select project status', false, failedDataEdit['project_status_edit']);
+                        renderChoices("office_guid_edit", 'Select office', false, failedDataEdit['office_guid_edit']);
+                        renderChoices("company_guid_edit", 'Select company', false, failedDataEdit['company_guid_edit']);
+                        renderChoices("client_guid_edit", 'Select client', false, failedDataEdit['client_guid_edit']);
+                        renderChoices("commercial_guid_edit", 'Select commercial', false, failedDataEdit['commercial_guid_edit']);
+                        renderChoices("pic_guid_edit", 'Select pic', false, failedDataEdit['pic_guid_edit']);
+                        renderChoices("pm_guid_edit", 'Select project manager', false, failedDataEdit['pm_guid_edit']);
+
+                        if (failedDataEdit['start_date_edit']) {
+                            let date = failedDataEdit['start_date_edit'];
+
+                            // Tentukan elemen input date
+                            const datePicker = document.getElementById("start_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        if (failedDataEdit['due_date_edit']) {
+                            let date = failedDataEdit['due_date_edit'];
+
+                            // Tentukan elemen input date
+                            const datePicker = document.getElementById("due_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        $('#projectProgress').val(failedDataEdit['progress']);
+                        $('#project').val(failedDataEdit['progress']);
+                        $('#progressValue').text(failedDataEdit['progress']);
+                        progressBar();
+
+                        //PENGATURAN CONTENT CARD
+                        $('#header').addClass('hidden');
+                        $('#tab-menu').removeClass('hidden');
+                        $('#div-back').removeClass('hidden');
+
+                        if (!$('#div-add').hasClass('hidden')) {
+                            $('#div-add').addClass('hidden');
+                        }
+
+                        if (!$('#div-dashboard').hasClass('hidden')) {
+                            $('#div-dashboard').addClass('hidden');
+                        }
+
+                        if (!$('#div-view').hasClass('hidden')) {
+                            $('#div-view').addClass('hidden');
+                        }
+
+                        $('#div-edit').removeClass('hidden');
+
+                        $('.dropdown-menu-action').addClass('hidden');
+                    }
+                }
+
+                function progressBar() {
+                    const slider = document.getElementById('projectProgress');
+
+                    function updateSliderBackground(valueData = null) {
+                        const value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+                        slider.style.setProperty('--value', `${value}%`);
+                    }
+
+                    slider.addEventListener('input', updateSliderBackground);
+
+                    updateSliderBackground();
+
+                    function updateProgressValue(progressValue = null) {
+                        progressValue = parseFloat($('#projectProgress').val()).toFixed(2);
+                        $('#progress').val(progressValue);
+                        $('#progressValue').text(progressValue).css('color', 'rgb(59, 130, 246)');
+                    }
 
 
-                $('#member_tables').DataTable({
-                    destroy: true,
-                    processing: true,
-                    serverSide: false,
-                    paging: true,
-                    length: false,
-                    order: [],
-                    autoWidth: false,
-                    ajax: {
-                        "url": route,
-                        "type": "GET"
-                    },
-                    columns: [{
+                    $('#projectProgress').on('input', function() {
+                        updateProgressValue();
+                    });
+                }
+                //END
+
+                //MEMBER
+                function initialDataTableMember() {
+
+                    let url = "{{ route('member-datatable-data') }}";
+                    let access_list = access['project-project-list'];
+                    let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
                             orderable: false,
@@ -1410,1236 +1978,1082 @@
                         },
                         {
                             data: null,
-                            render: function(data, type, full, meta) {
-                                let html = '';
-
-                                html += '<div class="flex gap-2">'
-                                if (access['project-project-list']['is_read'] == true) {
-                                    html += '<a href="' + window.location.href + '?view=' + data['project_job_id'] + '&guid=' + data['pic_guid'] + '" target="_blank" data-id="' + data['project_job_id'] + '"data-guid="' + data['pic_guid'] + '"class="view-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-purple-100 text-purple-500 hover:text-purple-500 hover:bg-purple-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500"><i data-lucide="eye" class="inline-block size-3"></i> </a>';
-                                }
-
-                                if (access['project-project-list']['is_update'] == true) {
-                                    html += '<a href="' + window.location.href + '?edit=' + data['project_job_id'] + '&guid=' + data['pic_guid'] + '" target="_blank" data-id="' + data['project_job_id'] + '"data-guid="' + data['pic_guid'] + '" class="edit-btn flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-300"><i data-lucide="pencil" class="inline-block size-3"></i> </a>';
-                                }
-
-                                if (access['project-project-list']['is_delete'] == true) {
-                                    html += '<a href="' + window.location.href + '?delete=' + data['project_job_id'] + '&guid=' + data['pic_guid'] + '" target="_blank" data-id="' + data['project_job_id'] + '"data-guid="' + data['pic_guid'] + '" class="delete-data flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 remove-item-btn bg-red-100 text-red-500 hover:text-red-200 hover:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-custom-500/20 dark:hover:text-custom-500"><i data-lucide="trash-2" class="size-4"></i></a>';
-                                }
-
-                                html += '</div>'
-
-                                return html;
-                            },
                             orderable: false,
-                            searchable: false
+                            searchable: false,
+                            render: function(data) {
+                                let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                                if (access['project-project-list']['is_read']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
+                                }
+
+
+                                if (access['project-project-list']['is_update']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                if (access['project-project-list']['is_delete']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                html += `</ul></div>`;
+                                return html;
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#member_tables',
+                        ajaxUrl: url,
+                        filters: [],
+                        columns: columns,
+                        guid: $('#guid').val()
+                    });
+                }
+
+                function openAddMember() {
+                    $('#project_name_member').val($('#project_name_edit').val());
+                    renderChoices('project_job', 'Select project job', false, null);
+                    renderChoices('pic_guid_member', 'Select PIC', false, null);
+                    renderChoices('is_main_member', 'Select main member', false, null);
+
+                    $('#tabel-member').addClass('hidden');
+                    $('#add-member').removeClass('hidden');
+                    $('#btn-add-member').addClass('hidden');
+                }
+
+                $('#btn-add-member').on('click', function(e) {
+                    e.preventDefault();
+                    openAddMember();
+                });
+
+                $('#form-add-member').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-add-member').classList.remove('hidden');
+                    $('#button-add-member').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('member-add-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                         },
-                    ],
-                    drawCallback: function() {
-                        lucide.createIcons();
-                    },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start" <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
-                    initComplete: function() {
-                        $('#member_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
-                    },
-                    displayLength: 10,
-                    lengthChange: false
+                        data: {
+                            project_guid: $('#guid').val(),
+                            pic_guid: $('#pic_guid_member').val(),
+                            project_job: $('#project_job').val(),
+                            is_main_member: $('#is_main_member').val()
+                        },
+                        success: function(response) {
+                            initialDataTableMember();
+                            $('#tabel-member').removeClass('hidden');
+                            $('#add-member').addClass('hidden');
+                            $('#btn-add-member').removeClass('hidden');
+                            document.getElementById('loading-add-member').classList.add('hidden');
+                            $('#button-add-member').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
                 });
-            }
 
-            function listExcel() {
-                setTimeout(() => {
-                    let dropdown = $('#element-excel');
-                    dropdown.appendTo('#excelWrapper');
-
-                    if (isOpen) {
-                        dropdown.removeClass('block').addClass('hidden')
-                        isOpen = false;
-                    } else {
-                        dropdown.removeClass('hidden').addClass('block');
-                        isOpen = true;
-                    }
-
-                }, 100);
-            }
-
-            function openDrawerAdd() {
-                listLeads("add");
-                listProjectType("add");
-                listProjectCategory("add");
-                listProjectTop("add");
-                listProjectStatus("add");
-                listOffice("add");
-                listCompany("add");
-                listClient("add");
-                listPICPM("add");
-
-                $('#tab-menu').addClass('hidden');
-                $('#header').removeClass('hidden');
-                $('#header').text('Add Data');
-                $('#div-back').removeClass('hidden');
-
-                if (!$('#div-dashboard').hasClass('hidden')) {
-                    $('#div-dashboard').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-add').removeClass('hidden');
-            }
-
-            function listPICPM(tipe) {
-                pic.empty();
-                pic_edit.empty();
-                pm.empty();
-                pm_edit.empty();
-                pm_filter.empty();
-                commercial.empty();
-                commercial_edit.empty();
-
-                $.ajax({
-                    url: "{{ route('employee-dropdown-data') }}",
-                    method: 'GET',
-                    success: function(response) {
-                        commercial.append(new Option('', undefined, false, false));
-                        pm_filter.append(new Option('', undefined, false, false));
-                        response.data.forEach(function(user) {
-                            const option = new Option(user.name, user.guid, false, false);
-                            const option2 = new Option(user.name, user.guid, false, false);
-                            const option3 = new Option(user.name, user.guid, false, false);
-                            if (tipe === "add") {
-                                pic.append(option);
-                                pm.append(option2);
-                                commercial.append(option3);
-                            }
-                            else if (tipe === "edit") {
-                                pic_edit.append(option);
-                                pm_edit.append(option2);
-                                commercial_edit.append(option3);
-                            }
-                            else{
-                                pm_filter.append(option);
-                            }
-                        });
-
-                        if (tipe == "add") {
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementPic);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(pic[0], {
-                                placeholderValue: 'Select Pic',
-                                searchEnabled: true
-                            });
-                            pic.data('choices', newChoicesInstance);
-
-                            if (picSelected) {
-                                const choicesInstance = pic.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(picSelected.toString());
-                                }
-                            }
-
-                            const $element2 = $(elementPm);
-                            const choicesInstance2 = $element2.data('choices');
-                            if (choicesInstance2) {
-                                choicesInstance2.destroy();
-                            }
-
-                            const newChoicesInstance2 = new Choices(pm[0], {
-                                placeholderValue: 'Select PM',
-                                searchEnabled: true,
-                            });
-                            pm.data('choices', newChoicesInstance2);
-
-                            if (pmSelected) {
-                                const choicesInstance = pm.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(pmSelected.toString());
-                                }
-                            }
-
-                            const $element3 = $(elementCommercial);
-                            const choicesInstance3 = $element3.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.destroy();
-                            }
-
-                            const newChoicesInstance3 = new Choices(commercial[0], {
-                                placeholderValue: 'Select Commercial',
-                                searchEnabled: true
-                            });
-                            commercial.data('choices', newChoicesInstance3);
-
-                            if (commercialSelected) {
-                                const choicesInstance = commercial.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(commercialSelected.toString());
-                                }
-                            }
-                        }
-                        else if (tipe == "edit") {
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementPicEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(pic_edit[0], {
-                                placeholderValue: 'Select Pic',
-                                searchEnabled: true
-                            });
-                            pic_edit.data('choices', newChoicesInstance);
-
-                            if (picSelectedEdit) {
-                                const choicesInstance = pic_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(picSelectedEdit.toString());
-                                }
-                            }
-
-                            const $element2 = $(elementPmEdit);
-                            const choicesInstance2 = $element2.data('choices');
-                            if (choicesInstance2) {
-                                choicesInstance2.destroy();
-                            }
-
-                            const newChoicesInstance2 = new Choices(pm_edit[0], {
-                                placeholderValue: 'Select PM',
-                                searchEnabled: true,
-                            });
-                            pm_edit.data('choices', newChoicesInstance2);
-
-                            if (pmSelectedEdit) {
-                                const choicesInstance = pm_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(pmSelectedEdit.toString());
-                                }
-                            }
-
-                            const $element3 = $(elementCommercialEdit);
-                            const choicesInstance3 = $element3.data('choices');
-                            if (choicesInstance3) {
-                                choicesInstance3.destroy();
-                            }
-
-                            const newChoicesInstance3 = new Choices(commercial_edit[0], {
-                                placeholderValue: 'Select Commercial',
-                                searchEnabled: true
-                            });
-                            commercial_edit.data('choices', newChoicesInstance3);
-
-                            if (commercialSelectedEdit) {
-                                const choicesInstance = commercial_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(commercialSelectedEdit.toString());
-                                }
-                            }
-                        }
-                        else {
-                            const $element2 = $(elementPmFilter);
-                            const choicesInstance2 = $element2.data('choices');
-                            if (choicesInstance2) {
-                                choicesInstance2.destroy();
-                            }
-
-                            const newChoicesInstance2 = new Choices(pm_filter[0], {
-                                placeholderValue: 'Select PM',
-                                searchEnabled: true,
-                                removeItemButton: true
-                            });
-                            pm_filter.data('choices', newChoicesInstance2);
-
-                            if (pmSelectedFilter) {
-                                const choicesInstance = pm_filter.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(pmSelectedFilter.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listProjectType(type) {
-                project_type.empty();
-                project_type_edit.empty();
-                project_type_filter.empty();
-
-                $.ajax({
-                    url: "{{ route('parameter-dropdown-data', ['id' => '5']) }}",
-                    method: 'GET',
-                    success: function(response) {
-                        project_type_filter.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.value1, item.id, false, false);
-                            
-                            if(type == "add"){
-                                project_type.append(option);
-                            }else if(type == "edit"){
-                                project_type_edit.append(option);
-                            }else {
-                                project_type_filter.append(option);
-                            }
-                        });
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectType);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_type.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_type[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Type'
-                            });
-
-                            project_type.data('choices', newChoicesInstance);
-
-                            if (leadsType) {
-                                const choicesInstance = project_type.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(leadsType.toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectTypeEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_type_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_type_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Type'
-                            });
-
-                            project_type_edit.data('choices', newChoicesInstance);
-
-                            if (projectTypeEdit) {
-                                const choicesInstance = project_type_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectTypeEdit.toString());
-                                }
-                            }
-                        }
-                        else{
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectTypeFilter);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_type_filter.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_type_filter[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Type',
-                                removeItemButton:true
-                            });
-
-                            project_type_filter.data('choices', newChoicesInstance);
-
-                            if (projectTypeFilter) {
-                                const choicesInstance = project_type_filter.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectTypeFilter.toString());
-                                }
-                            }
-                        }
-
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listProjectCategory(type) {
-                project_category.empty();
-                project_category_edit.empty();
-                project_category_filter.empty();
-
-                $.ajax({
-                    url: "{{ route('parameter-dropdown-data', ['id' => '8']) }}",
-                    method: 'GET',
-                    success: function(response) {
-                        project_category_filter.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.value1, item.id, false, false);
-                            
-                            if(type == "add"){
-                                project_category.append(option);
-                            } else if(type == "edit"){
-                                project_category_edit.append(option);
-                            } else{
-                                project_category_filter.append(option);
-                            }
-                        });
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectCategory);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_category.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_category[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project category'
-                            });
-
-                            project_category.data('choices', newChoicesInstance);
-
-                            if (leadsCategory) {
-                                const choicesInstance = project_category.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(leadsCategory.toString());
-                                }
-                            }
-                        }  
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectCategoryEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_category_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_category_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project category'
-                            });
-
-                            project_category_edit.data('choices', newChoicesInstance);
-
-                            if (projectCategoryEdit) {
-                                const choicesInstance = project_category_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectCategoryEdit.toString());
-                                }
-                            }
-                        }
-                        else {
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectCategoryFilter);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_category_filter.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_category_filter[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project category',
-                                removeItemButton: true
-                            });
-
-                            project_category_filter.data('choices', newChoicesInstance);
-
-                            if (projectCategoryFilter) {
-                                const choicesInstance = project_category.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectCategoryFilter.toString());
-                                }
-                            }
-                        }
-
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listProjectTop(type) {
-                project_top.empty();
-                project_top_edit.empty();
-
-                $.ajax({
-                    url: "{{ route('parameter-dropdown-data', ['id' => '6']) }}",
-                    method: 'GET',
-                    success: function(response) {
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.value1, item.id, false, false);
-                            
-                            if(type == "add"){
-                                project_top.append(option);
-                            }
-                            else if(type == "edit"){
-                                project_top_edit.append(option);
-                            }
-                        });
-
-                        
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectTop);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_top.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_top[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project TOP'
-                            });
-
-                            project_top.data('choices', newChoicesInstance);
-
-                            if (leadsTop) {
-                                const choicesInstance = project_top.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(leadsTop.toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectTopEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_top_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_top_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project TOP'
-                            });
-
-                            project_top_edit.data('choices', newChoicesInstance);
-
-                            if (projectTopEdit) {
-                                const choicesInstance = project_top_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectTopEdit.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listLeads(type) {
-                leads.empty();
-                leads_edit.empty();
-
-                $.ajax({
-                    url: "{{ route('leads-dropdown-data') }}",
-                    method: 'GET',
-                    success: function(response) {
-
-                        if (response.data.length >= 0) {
-                            leads.append(new Option('- No Selected -', '', false, false));
-                            response.data.forEach(function(item) {
-                                const option = new Option(item.leads_name, item.guid, false, false);
-                                
-                                if(type == "add"){
-                                    leads.append(option);
-                                }
-                                else if(type == "edit"){
-                                    leads_edit.append(option);
-                                }
-                            });
-                        }
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementLeads);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                leads.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(leads[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Leads',
-                                shouldSort: false,
-                                shouldSortItems: false
-                            });
-                            leads.data('choices', newChoicesInstance);
-
-                            if (failedData['leads_guid']) {
-                                const choicesInstance = leads.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(failedData['leads_guid'].toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementLeadsEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                leads_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(leads_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Leads',
-                                shouldSort: false,
-                                shouldSortItems: false
-                            });
-                            leads_edit.data('choices', newChoicesInstance);
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listProjectStatus(type) {
-                project_status.empty();
-                project_status_edit.empty();
-                project_status_filter.empty();
-
-                $.ajax({
-                    url: "{{ route('parameter-dropdown-data', ['id' => '4']) }}",
-                    method: 'GET',
-                    success: function(response) {
-                         project_status_filter.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.value1, item.id, false, false);
-                            
-                            if(type == "add"){
-                                project_status.append(option);
-                            }
-                            else if(type == "edit"){
-                                project_status_edit.append(option);
-                            }
-                            else{
-                                project_status_filter.append(option);
-                            }
-                        });
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectStatus);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_status.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_status[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Status'
-                            });
-                            project_status.data('choices', newChoicesInstance);
-
-                            if (failedData['project_status']) {
-                                const choicesInstance = project_status.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(failedData['project_status'].toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectStatusEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_status_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_status_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Status'
-                            });
-                            project_status_edit.data('choices', newChoicesInstance);
-
-                            if (elementProjectStatusEdit) {
-                                const choicesInstance = project_status_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectStatusEdit.toString());
-                                }
-                            }
-                        }
-                        else{
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementProjectStatusFilter);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                project_status_filter.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(project_status_filter[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Project Status',
-                                removeItemButton: true
-                            });
-                            project_status_filter.data('choices', newChoicesInstance);
-
-                            if (projectStatusFilter) {
-                                const choicesInstance = project_status_filter.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(projectStatusFilter.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listCompany(type) {
-                company.empty();
-                company_edit.empty();
-
-                $.ajax({
-                    url: "{{ route('company-dropdown-data') }}",
-                    method: 'GET',
-                    success: function(response) {
-                        if (response.data) {
-                            response.data.forEach(function(item) {
-                                const option = new Option(item.company_name, item.guid, false, false);
-                                
-                                if(type == "add"){
-                                    company.append(option);
-                                }
-                                else if(type == "edit"){
-                                    company_edit.append(option);
-                                }
-                            });
-                        }
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementCompany);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                company.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(company[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Company'
-                            });
-
-                            company.data('choices', newChoicesInstance);
-
-                            if (companySelected) {
-                                const choicesInstance = company.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(companySelected.toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementCompanyEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-
-                                company_edit.removeData('choices');
-                            }
-
-                            const newChoicesInstance = new Choices(company_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Company'
-                            });
-
-                            company_edit.data('choices', newChoicesInstance);
-
-                            if (companySelectedEdit) {
-                                const choicesInstance = company_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(companySelectedEdit.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listClient(type) {
-                client.empty();
-                client_edit.empty();
-                client_filter.empty();
-
-                $.ajax({
-                    url: "{{ route('client-dropdown-data') }}",
-                    method: 'GET',
-                    success: function(response) {
-                        client_filter.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.client_name + ' (' + item.company.company_name + ')', item.guid, false, false);
-                            
-                            if(type == "add"){
-                                client.append(option);
-                            }
-                            else if(type == "edit"){
-                                client_edit.append(option);
-                            }
-                            else{
-                                client_filter.append(option);
-                            }
-                        });
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementClient);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(client[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Client'
-                            });
-
-                            client.data('choices', newChoicesInstance);
-
-                            if (clientSelected) {
-                                const choicesInstance = client.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(clientSelected.toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementClientEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(client_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Client'
-                            });
-
-                            client_edit.data('choices', newChoicesInstance);
-
-                            if (clientSelectedEdit) {
-                                const choicesInstance = client_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(clientSelectedEdit.toString());
-                                }
-                            }
-                        }
-                        else{
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementClientFilter);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(client_filter[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Client',
-                                removeItemButton: true
-                            });
-
-                            client_filter.data('choices', newChoicesInstance);
-
-                            if (clientSelectedFilter) {
-                                const choicesInstance = client_filter.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(clientSelectedFilter.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function listOffice(type) {
-                office.empty();
-                office_edit.empty();
-                office_filter.empty();
-
-                $.ajax({
-                    url: "{{ route('masterdata.office.list.data') }}",
-                    method: 'GET',
-                    success: function(response) {
-                        office_filter.append(new Option('- No Selected -', '', false, false));
-                        response.data.forEach(function(office1) {
-                            const option = new Option(office1.office_name, office1.guid, false, false);
-                            
-                            if(type == "add"){
-                                office.append(option);
-                            }
-                            else if(type == "edit"){
-                                office_edit.append(option);
-                            }
-                            else{
-                                office_filter.append(option);
-                            }
-                        });
-
-                        if(type == "add"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementOffice);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(office[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Office'
-                            });
-
-                            office.data('choices', newChoicesInstance);
-
-                            if (officeSelected) {
-                                const choicesInstance = office.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(officeSelected.toString());
-                                }
-                            }
-                        }
-                        else if(type == "edit"){
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementOfficeEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(office_edit[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Office'
-                            });
-
-                            office_edit.data('choices', newChoicesInstance);
-
-                            if (officeSelectedEdit) {
-                                const choicesInstance = office_edit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(officeSelectedEdit.toString());
-                                }
-                            }
-                        }
-                        else{
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementOfficeFilter);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(office_filter[0], {
-                                searchEnabled: true,
-                                placeholderValue: 'Select Office',
-                                removeItemButton: true
-                            });
-
-                            office_filter.data('choices', newChoicesInstance);
-
-                            if (officeSelectedFilter) {
-                                const choicesInstance = office_filter.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(officeSelectedFilter.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-
-            function renderChoices(element, placeholder) {
-                const $element = $(element);
-
-                const choicesInstance = $element.data('choices');
-
-                if (choicesInstance) {
-                    choicesInstance.destroy();
-                }
-
-                const newChoicesInstance = new Choices(element, {
-                    searchEnabled: false,
-                    placeholderValue: placeholder
-                });
-                $element.data('choices', newChoicesInstance);
-            }
-
-            function openModal() {
-                listOffice("filter");
-                listClient("filter");
-                listPICPM("filter");
-                listProjectType("filter");
-                listProjectCategory("filter");
-                listProjectStatus("filter");
-                toggleElementState('filterModal', true, 0);
-            }
-
-            //FOR DRAWER AND MODAL
-            function toggleElementState(elementId, show, delay) {
-                const bodyElement = document.body;
-
-                if (document.getElementById("backDropDiv")) {
-                    var backDropOverlay = document.getElementById("backDropDiv");
-                } else {
-                    var backDropOverlay = document.createElement('div');
-                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
-                    backDropOverlay.id = 'backDropDiv';
-                }
-                const element = document.getElementById(elementId);
-                if (element) {
-                    if (!show) {
-                        element.classList.add('show');
-                        backDropOverlay.classList.add('hidden');
-                        setTimeout(() => {
-                            element.classList.add("hidden");
-                        }, 350);
-                    } else {
-                        element.classList.remove("hidden");
-                        setTimeout(() => {
-                            element.classList.remove('show');
-                            backDropOverlay.classList.remove('hidden');
-                        }, delay);
-                    }
-                    bodyElement.classList.toggle('overflow-hidden', show);
-                    if (show) {
-                        openDrawerId = elementId;
-                        openModalId = elementId;
-                    } else {
-                        openDrawerId = null;
-                        openModalId = null;
-                    }
-                }
-
-                backDropOverlay?.addEventListener('click', function() {
-                    if (openDrawerId) {
-                        toggleElementState(openDrawerId, false, 0);
-                    }
-                    if (openModalId) {
-                        toggleElementState(openModalId, false, 200);
-                    }
-                });
-            }
-
-            function inisial(name) {
-                let namaPanjang = name.trim().split(/\s+/);
-                var inisial = "";
-
-                for (i = 0; i < Math.min(2, namaPanjang.length); i++) {
-                    inisial += namaPanjang[i][0].toUpperCase();
-                }
-
-                return inisial;
-            }
-
-             function editData(guid) {
-                if (failedDataEdit == null) {
-                    var route = "{{ route('project-detail-data', ['guid' => '__GUID__']) }}";
-                    route = route.replace('__GUID__', guid);
+                $("#member_tables").on('click', '.edit-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('member-detail-data', ['project_guid' => 'PROJECT', 'pic_guid' => 'PIC']) }}".replace('PROJECT', $('#guid').val()).replace('PIC', guid);
 
                     $.ajax({
                         url: route,
                         method: 'GET',
                         success: function(response) {
-                            if (response.data.url_image != null) {
-                                $('.profile-user').removeClass('hidden');
-                                $('.user-profile-image-edit').attr('src', response.data.url_image);
-                                $('#image-prev-edit').val(response.data.url_image);
-                                $('.user-profile-image-edit').removeClass('hidden');
-                                $('.div-inisial-edit').addClass('hidden');
-                            } else {
-                                let inisialName = inisial(response.data.project_name);
-                                    $('.profile-user').removeClass('hidden');
-                                    $('.user-profile-image-edit').addClass('hidden');
-                                    $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
-                                    $('#labelInisialEdit').text(inisialName);
-                            }
+                            $('#project_name_member_edit').val($('#project_name_edit').val());
+                            $('#pic_guid_member_past').val(response.data.pic_guid);
+                            renderChoices('project_job_edit', 'Select project job', false, response.data.project_job_id);
+                            renderChoices('pic_guid_member_edit', 'Select PIC', false, response.data.pic_guid);
+                            renderChoices('is_main_member_edit', 'Select main member', false, (response.data.is_main_member == 1 ? 'true' : 'false'));
 
-                            $('#project_name_edit').val(response.data.project_name);
-                            $('#projectProgress').val(response.data.progress);
-                            $('#project').val(response.data.progress);
-                            $('#progressValue').text(response.data.progress);
-                            $('#project_number_edit').val(response.data.project_number);
-                            projectNumber = response.data.project_number;
-                            $('#guid').val(response.data.guid);
+                            $('#tabel-member').addClass('hidden');
+                            $('#edit-member').removeClass('hidden');
+                            $('#btn-add-member').addClass('hidden');
 
-                            officeSelectedEdit = response.data.office_guid;
-                            companySelectedEdit = response.data.company_guid;
-                            clientSelectedEdit = response.data.client_guid;
-                            picSelectedEdit = response.data.pic_guid;
-                            pmSelectedEdit = response.data.pm_guid;
-                            commercialSelectedEdit = response.data.commercial_guid;
-                            projectTypeEdit = response.data.type_project_id;
-                            projectTopEdit = response.data.top_project_id;
-                            projectCategoryEdit = response.data.category_project_id;
-                            projectStatusEdit = response.data.status_project_id;
-                            leadsSelectedEdit = response.data.leads_guid;
-                            listLeads("edit");
-                            listProjectType("edit");
-                            listProjectCategory("edit");
-                            listProjectTop("edit");
-                            listProjectStatus("edit");
-                            listOffice("edit");
-                            listCompany("edit");
-                            listClient("edit");
-                            listPICPM("edit");
-
-
-                            if (response.data.start_date) {
-                                let date = response.data.start_date;
-
-                                // Tentukan elemen input date
-                                const datePicker = document.getElementById("start_date_edit");
-                                datePicker.value = date;
-
-                                flatpickr(datePicker, {
-                                    dateFormat: "Y-m-d",
-                                    defaultDate: date,
-                                });
-                            }
-
-                            if (response.data.due_date) {
-                                let date = response.data.due_date;
-
-                                // Tentukan elemen input date
-                                const datePicker = document.getElementById("due_date_edit");
-                                datePicker.value = date;
-
-                                flatpickr(datePicker, {
-                                    dateFormat: "Y-m-d",
-                                    defaultDate: date,
-                                });
-                            }
-
-                            initialDataTableMember();
-
-                             //PENGATURAN CONTENT CARD
-                            $('#header').addClass('hidden');
-                            $('#tab-menu').removeClass('hidden');
-                            $('#div-back').removeClass('hidden');
-
-                            if (!$('#div-add').hasClass('hidden')) {
-                                $('#div-add').addClass('hidden');
-                            }
-
-                            if (!$('#div-dashboard').hasClass('hidden')) {
-                                $('#div-dashboard').addClass('hidden');
-                            }
-
-                            if (!$('#div-view').hasClass('hidden')) {
-                                $('#div-view').addClass('hidden');
-                            }
-
-                            $('#div-edit').removeClass('hidden');
-
-                            $('.dropdown-menu-action').addClass('hidden');
                         },
                         error: function(xhr) {
-                            console.error("Error fetching data", xhr);
                             alert('Failed to fetch data. Please try again.');
                         }
                     });
+                });
+
+                $('#form-edit-member').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-edit-member').classList.remove('hidden');
+                    $('#button-edit-member').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('member-edit-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'contentType': 'application/x-www-form-urlencoded',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            _method: 'PUT',
+                            project_guid: $('#guid').val(),
+                            pic_guid: $('#pic_guid_member_edit').val(),
+                            pic_guid_past: $('#pic_guid_member_past').val(),
+                            project_job: $('#project_job_edit').val(),
+                            is_main_member: $('#is_main_member_edit').val()
+                        },
+                        success: function(response) {
+                            initialDataTableMember();
+                            $('#tabel-member').removeClass('hidden');
+                            $('#edit-member').addClass('hidden');
+                            $('#btn-add-member').removeClass('hidden');
+                            document.getElementById('loading-edit-member').classList.add('hidden');
+                            $('#button-edit-member').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#member_tables").on('click', '.delete-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('member-delete-data', ['project_guid' => 'PROJECT', 'pic_guid' => 'PIC']) }}".replace('PROJECT', $('#guid').val()).replace('PIC', guid);
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'No, cancel!',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                        },
+                        buttonsStyling: false,
+                        showCloseButton: true,
+                        willClose: () => {}
+                    }).then(function(result) {
+                        if (result.value) {
+                            Swal.fire({
+                                title: "Deleting...",
+                                text: "Please wait while we delete the data.",
+                                allowOutsideClick: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                            });
+
+                            fetch(route, {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'contentType': 'application/x-www-form-urlencoded',
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                    }
+                                })
+                                .then(response => {
+                                    console.log(response.json());
+                                })
+                                .then(data => {
+                                    Swal.close();
+                                    initialDataTableMember();
+                                    showToast('success', 'Deleted data successfully');
+                                })
+                                .catch(error => {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: 'There was a problem deleting your file.',
+                                        icon: 'error',
+                                        customClass: {
+                                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                        },
+                                    });
+                                });
+                        }
+                    });
+                });
+
+                $("#member_tables").on('click', '.view-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('member-detail-data', ['project_guid' => 'PROJECT', 'pic_guid' => 'PIC']) }}".replace('PROJECT', $('#guid').val()).replace('PIC', guid);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_name_member_view').text($('#project_name_edit').val());
+                            $('#pic_member_view').text(response.data.project_member.name);
+                            $('#job_member_view').text(response.data.project_job.value1);
+                            $('#is_main_member_view').text(response.data.is_main_member == 1 ? 'TRUE' : 'FALSE');
+
+                            $('#tabel-member').addClass('hidden');
+                            $('#view-member').removeClass('hidden');
+                            $('#btn-add-member').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+                //END
+
+                //PLATFORM
+                function initialDataTablePlatform() {
+
+                    let url = "{{ route('platform-datatable-data') }}";
+                    let access_list = access['project-project-list'];
+                    let columns = [{
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            className: "text-center"
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return data['project']['project_name'];
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return data['project_platform']['value1'];
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function(data) {
+                                let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                                if (access['project-project-list']['is_read']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_platform_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
+                                }
+
+
+                                if (access['project-project-list']['is_update']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_platform_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                if (access['project-project-list']['is_delete']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_platform_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                html += `</ul></div>`;
+                                return html;
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#platform_tables',
+                        ajaxUrl: url,
+                        filters: [],
+                        columns: columns,
+                        guid: $('#guid').val()
+                    });
                 }
-            }
 
-            function failedInsert() {
+                function openAddPlatform() {
+                    $('#project_name_platform').val($('#project_name_edit').val());
+                    renderChoices('project_platform', 'Select platform', false, null);
 
-                if (failedData) {
-                    $('#project_number').val(failedData['project_number']);
-                    $('#project_name').val(failedData['project_name']);
-                    $('#description').val(failedData['description']);
-                    leadsCategory = failedData['project_category'];
-                    leadsTop = failedData['project_top'];
-                    leadsType = failedData['project_type'];
-                    picSelected = failedData['pic_guid'];
-                    clientSelected = failedData['client_guid'];
-                    companySelected = failedData['company_guid'];
-                    officeSelected = failedData['office_guid'];
-                    pmSelected = failedData['pm_guid'];
-                    commercialSelected = failedData['commercial_guid'];
-
-                    if (failedData['start_date']) {
-                        let date = failedData['start_date'];
-
-                        // Tentukan elemen input date
-                        const datePicker = document.getElementById("start_date");
-                        datePicker.value = date;
-
-                        flatpickr(datePicker, {
-                            dateFormat: "Y-m-d",
-                            defaultDate: date,
-                        });
-                    }
-
-                    if (failedData['due_date']) {
-                        let date = failedData['due_date'];
-
-                        // Tentukan elemen input date
-                        const datePicker = document.getElementById("due_date");
-                        datePicker.value = date;
-
-                        flatpickr(datePicker, {
-                            dateFormat: "Y-m-d",
-                            defaultDate: date,
-                        });
-                    }
-
-                    openDrawerAdd();
+                    $('#tabel-platform').addClass('hidden');
+                    $('#add-platform').removeClass('hidden');
+                    $('#btn-add-platform').addClass('hidden');
                 }
-            }
 
-        });
-    </script>
-    @endpush
+                $('#btn-add-platform').on('click', function(e) {
+                    e.preventDefault();
+                    openAddPlatform();
+                });
+
+                $('#form-add-platform').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-add-platform').classList.remove('hidden');
+                    $('#button-add-platform').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('platform-add-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            project_guid: $('#guid').val(),
+                            project_platform: $('#project_platform').val()
+                        },
+                        success: function(response) {
+                            initialDataTablePlatform();
+                            $('#tabel-platform').removeClass('hidden');
+                            $('#add-platform').addClass('hidden');
+                            $('#btn-add-platform').removeClass('hidden');
+                            document.getElementById('loading-add-platform').classList.add('hidden');
+                            $('#button-add-platform').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#platform_tables").on('click', '.edit-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('platform-detail-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_name_platform_edit').val($('#project_name_edit').val());
+                            $('#project_platform_past').val(response.data.project_platform_id);
+                            renderChoices('project_platform_edit', 'Select platform', false, response.data.project_platform_id);
+
+                            $('#tabel-platform').addClass('hidden');
+                            $('#edit-platform').removeClass('hidden');
+                            $('#btn-add-platform').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $('#form-edit-platform').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-edit-platform').classList.remove('hidden');
+                    $('#button-edit-platform').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+                    $.ajax({
+                        url: "{{ route('platform-edit-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'contentType': 'application/x-www-form-urlencoded',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            _method: 'PUT',
+                            project_guid: $('#guid').val(),
+                            project_platform_past: $('#project_platform_past').val(),
+                            project_platform: $('#project_platform_edit').val(),
+                        },
+                        success: function(response) {
+                            initialDataTablePlatform();
+                            $('#tabel-platform').removeClass('hidden');
+                            $('#edit-platform').addClass('hidden');
+                            $('#btn-add-platform').removeClass('hidden');
+                            document.getElementById('loading-edit-platform').classList.add('hidden');
+                            $('#button-edit-platform').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#platform_tables").on('click', '.delete-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('platform-delete-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'No, cancel!',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                        },
+                        buttonsStyling: false,
+                        showCloseButton: true,
+                        willClose: () => {}
+                    }).then(function(result) {
+                        if (result.value) {
+                            Swal.fire({
+                                title: "Deleting...",
+                                text: "Please wait while we delete the data.",
+                                allowOutsideClick: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                            });
+
+                            fetch(route, {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'contentType': 'application/x-www-form-urlencoded',
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                    }
+                                })
+                                .then(response => {
+                                    console.log(response.json());
+                                })
+                                .then(data => {
+                                    Swal.close();
+                                    initialDataTablePlatform();
+                                    showToast('success', 'Deleted data successfully');
+                                })
+                                .catch(error => {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: 'There was a problem deleting your file.',
+                                        icon: 'error',
+                                        customClass: {
+                                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                        },
+                                    });
+                                });
+                        }
+                    });
+                });
+
+                $("#platform_tables").on('click', '.view-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('platform-detail-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_name_platform_view').text($('#project_name_edit').val());
+                            $('#platform_view').text(response.data.project_platform.value1);
+
+                            $('#tabel-platform').addClass('hidden');
+                            $('#view-platform').removeClass('hidden');
+                            $('#btn-add-platform').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+                //END
+
+                //PLATFORM
+                function initialDataTableIntegration() {
+
+                    let url = "{{ route('integration-datatable-data') }}";
+                    let access_list = access['project-project-list'];
+                    let columns = [{
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            className: "text-center"
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return data['project']['project_name'];
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return data['project_integration']['value1'];
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function(data) {
+                                let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                                if (access['project-project-list']['is_read']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_development_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
+                                }
+
+
+                                if (access['project-project-list']['is_update']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_development_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                if (access['project-project-list']['is_delete']) {
+                                    html += `<li>
+                                                        <a data-id="${data['project_development_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                html += `</ul></div>`;
+                                return html;
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#integration_tables',
+                        ajaxUrl: url,
+                        filters: [],
+                        columns: columns,
+                        guid: $('#guid').val()
+                    });
+                }
+
+                function openAddIntegration() {
+                    $('#project_name_integration').val($('#project_name_edit').val());
+                    renderChoices('project_integration', 'Select integration', false, null);
+
+                    $('#tabel-integration').addClass('hidden');
+                    $('#add-integration').removeClass('hidden');
+                    $('#btn-add-integration').addClass('hidden');
+                }
+
+                $('#btn-add-integration').on('click', function(e) {
+                    e.preventDefault();
+                    openAddIntegration();
+                });
+
+                $('#form-add-integration').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-add-integration').classList.remove('hidden');
+                    $('#button-add-integration').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('integration-add-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            project_guid: $('#guid').val(),
+                            project_development: $('#project_integration').val()
+                        },
+                        success: function(response) {
+                            initialDataTableIntegration();
+                            $('#tabel-integration').removeClass('hidden');
+                            $('#add-integration').addClass('hidden');
+                            $('#btn-add-integration').removeClass('hidden');
+                            document.getElementById('loading-add-integration').classList.add('hidden');
+                            $('#button-add-integration').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#integration_tables").on('click', '.edit-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('integration-detail-data', ['project_guid' => 'PROJECT', 'project_development_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_name_integration_edit').val($('#project_name_edit').val());
+                            $('#project_integration_past').val(response.data.project_development_id);
+                            renderChoices('project_integration_edit', 'Select platform', false, response.data.project_development_id);
+
+                            $('#tabel-integration').addClass('hidden');
+                            $('#edit-integration').removeClass('hidden');
+                            $('#btn-add-integration').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $('#form-edit-integration').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-edit-integration').classList.remove('hidden');
+                    $('#button-edit-integration').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+                    $.ajax({
+                        url: "{{ route('integration-edit-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'contentType': 'application/x-www-form-urlencoded',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            _method: 'PUT',
+                            project_guid: $('#guid').val(),
+                            project_development_past: $('#project_integration_past').val(),
+                            project_development: $('#project_integration_edit').val(),
+                        },
+                        success: function(response) {
+                            initialDataTableIntegration();
+                            $('#tabel-integration').removeClass('hidden');
+                            $('#edit-integration').addClass('hidden');
+                            $('#btn-add-integration').removeClass('hidden');
+                            document.getElementById('loading-edit-integration').classList.add('hidden');
+                            $('#button-edit-integration').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#integration_tables").on('click', '.delete-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('integration-delete-data', ['project_guid' => 'PROJECT', 'project_development_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'No, cancel!',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                        },
+                        buttonsStyling: false,
+                        showCloseButton: true,
+                        willClose: () => {}
+                    }).then(function(result) {
+                        if (result.value) {
+                            Swal.fire({
+                                title: "Deleting...",
+                                text: "Please wait while we delete the data.",
+                                allowOutsideClick: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                            });
+
+                            fetch(route, {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'contentType': 'application/x-www-form-urlencoded',
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                    }
+                                })
+                                .then(response => {
+                                    console.log(response.json());
+                                })
+                                .then(data => {
+                                    Swal.close();
+                                    initialDataTableIntegration();
+                                    showToast('success', 'Deleted data successfully');
+                                })
+                                .catch(error => {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: 'There was a problem deleting your file.',
+                                        icon: 'error',
+                                        customClass: {
+                                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                        },
+                                    });
+                                });
+                        }
+                    });
+                });
+
+                $("#integration_tables").on('click', '.view-data', function(e) {
+                    e.preventDefault();
+                    const id = $(this).data('id');
+                    var route = "{{ route('integration-detail-data', ['project_guid' => 'PROJECT', 'project_development_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#project_name_integration_view').text($('#project_name_edit').val());
+                            $('#integration_view').text(response.data.project_integration.value1);
+
+                            $('#tabel-integration').addClass('hidden');
+                            $('#view-integration').removeClass('hidden');
+                            $('#btn-add-integration').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+                //END
+
+                //PROGRESS
+                function initialDataTableProgress() {
+
+                    let url = "{{ route('progress-datatable-data') }}";
+                    let access_list = access['project-project-list'];
+                    let columns = [{
+                            data: 'DT_RowIndex',
+                            searchable: false,
+                            orderable: false,
+                            className: "text-center"
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            className: "wrap-div",
+                            render: function(data, type, row) {
+                                return data['progress'];
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            className: "wrap-div",
+                            render: function(data, type, row) {
+                                return data['issue'] != null ? data['issue'] : '-';
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            className: "wrap-div",
+                            render: function(data, type, row) {
+                                return data['change_request'] != null ? data['change_request'] : '-';
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            className: "wrap-div",
+                            render: function(data, type, row) {
+                                return data['notes'] != null ? data['notes'] : '-';
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function(data) {
+                                let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                                if (access['project-project-list']['is_read']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
+                                }
+
+
+                                if (access['project-project-list']['is_update']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                if (access['project-project-list']['is_delete']) {
+                                    html += `<li>
+                                                        <a data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
+                                }
+
+                                html += `</ul></div>`;
+                                return html;
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#progress_tables',
+                        ajaxUrl: url,
+                        filters: [],
+                        columns: columns,
+                        guid: $('#guid').val()
+                    });
+                }
+
+                function openAddProgress() {
+                    $('#project_name_progress').val($('#project_name_edit').val());
+
+                    $('#tabel-progress').addClass('hidden');
+                    $('#add-progress').removeClass('hidden');
+                    $('#btn-add-progress').addClass('hidden');
+                }
+
+                $('#btn-add-progress').on('click', function(e) {
+                    e.preventDefault();
+                    openAddProgress();
+                });
+
+                $('#form-add-progress').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-add-progress').classList.remove('hidden');
+                    $('#button-add-progress').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('progress-add-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            project_guid: $('#guid').val(),
+                            progress: $('#progress_data').val(),
+                            notes: $('#notes').val(),
+                            issue: $('#issue').val(),
+                            change_request: $('#change_request').val()
+                        },
+                        success: function(response) {
+                            initialDataTableProgress();
+                            $('#tabel-progress').removeClass('hidden');
+                            $('#add-progress').addClass('hidden');
+                            $('#btn-add-progress').removeClass('hidden');
+                            document.getElementById('loading-add-progress').classList.add('hidden');
+                            $('#button-add-progress').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#progress_tables").on('click', '.edit-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('progress-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            console.log(response.data);
+                            $('#project_name_progress_edit').val($('#project_name_edit').val());
+                            $('#progress_guid').val(response.data.guid);
+                            $('#progress_data_edit').val(response.data.progress);
+                            $('#notes_edit').val(response.data.notes);
+                            $('#change_request_edit').val(response.data.change_request);
+                            $('#issue_edit').val(response.data.issue);
+
+                            $('#tabel-progress').addClass('hidden');
+                            $('#edit-progress').removeClass('hidden');
+                            $('#btn-add-progress').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $('#form-edit-progress').on('submit', function(e) {
+                    e.preventDefault();
+                    document.getElementById('loading-edit-progress').classList.remove('hidden');
+                    $('#button-edit-progress').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+
+                    $.ajax({
+                        url: "{{ route('progress-edit-data') }}",
+                        method: 'POST',
+                        headers: {
+                            'contentType': 'application/x-www-form-urlencoded',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        data: {
+                            _method: 'PUT',
+                            project_guid: $('#guid').val(),
+                            progress_guid: $('#progress_guid').val(),
+                            progress: $('#progress_data_edit').val(),
+                            notes: $('#notes_edit').val(),
+                            issue: $('#issue_edit').val(),
+                            change_request: $('#change_request_edit').val()
+                        },
+                        success: function(response) {
+                            initialDataTableProgress();
+                            $('#tabel-progress').removeClass('hidden');
+                            $('#edit-progress').addClass('hidden');
+                            $('#btn-add-progress').removeClass('hidden');
+                            document.getElementById('loading-edit-progress').classList.add('hidden');
+                            $('#button-edit-progress').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
+
+                            showToast('success', response.message);
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+
+                $("#progress_tables").on('click', '.delete-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('progress-delete-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'No, cancel!',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                        },
+                        buttonsStyling: false,
+                        showCloseButton: true,
+                        willClose: () => {}
+                    }).then(function(result) {
+                        if (result.value) {
+                            Swal.fire({
+                                title: "Deleting...",
+                                text: "Please wait while we delete the data.",
+                                allowOutsideClick: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                            });
+
+                            fetch(route, {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'contentType': 'application/x-www-form-urlencoded',
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                    }
+                                })
+                                .then(response => {
+                                    console.log(response.json());
+                                })
+                                .then(data => {
+                                    Swal.close();
+                                    initialDataTableProgress();
+                                    showToast('success', 'Deleted data successfully');
+                                })
+                                .catch(error => {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: 'There was a problem deleting your file.',
+                                        icon: 'error',
+                                        customClass: {
+                                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                        },
+                                    });
+                                });
+                        }
+                    });
+                });
+
+                $("#progress_tables").on('click', '.view-data', function(e) {
+                    e.preventDefault();
+                    const guid = $(this).data('guid');
+                    var route = "{{ route('progress-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+
+                    $.ajax({
+                        url: route,
+                        method: 'GET',
+                        success: function(response) {
+                            $('#progress_view').text(response.data.progress);
+                            $('#issue_view').text(response.data.issue);
+                            $('#change_request_view').text(response.data.change_request);
+                            $('#notes_view').text(response.data.notes);
+
+                            $('#tabel-progress').addClass('hidden');
+                            $('#view-progress').removeClass('hidden');
+                            $('#btn-add-progress').addClass('hidden');
+
+                        },
+                        error: function(xhr) {
+                            alert('Failed to fetch data. Please try again.');
+                        }
+                    });
+                });
+                //END
+
+                //AGAR BISA DIAKSES DARI EXTERNAL FILE
+                window.openDrawerAdd = openDrawerAdd;
+                window.openModalFilter = openModalFilter;
+                window.initialDataTable = initialDataTable;
+                window.editData = editData;
+            });
+        </script>
+        @endpush
 </x-app-layout>

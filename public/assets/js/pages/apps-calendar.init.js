@@ -77,8 +77,8 @@ const getBusinessHours = () => (businessHoursCheckbox.checked ? { daysOfWeek: [1
 const weekNumber = () => weekNumberCalendar.checked;
 
 // Event Listeners
-businessHoursCheckbox.addEventListener('change', () => calendar.setOption('businessHours', getBusinessHours()));
-weekNumberCalendar.addEventListener('change', () => calendar.setOption('weekNumbers', weekNumber()));
+// businessHoursCheckbox.addEventListener('change', () => calendar.setOption('businessHours', getBusinessHours()));
+// weekNumberCalendar.addEventListener('change', () => calendar.setOption('weekNumbers', weekNumber()));
 
 // Main Calendar Initialization
 const calendar = new FullCalendar.Calendar(calendarEl, {
@@ -87,12 +87,12 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
     droppable: true,
     selectable: true,
     // longPressDelay: true,
-    weekNumbers: weekNumber(),
+    // weekNumbers: weekNumber(),
     initialView: getInitialView(),
     themeSystem: 'tailwindcss',
     headerToolbar: { left: 'prev,next,today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' },
     drop: (info) => checkbox.checked && info.draggedEl.parentNode.removeChild(info.draggedEl),
-    businessHours: getBusinessHours(),
+    // businessHours: getBusinessHours(),
     windowResize: (view) => calendar.changeView(getInitialView()),
     eventClick: (info) => {
         eventModal.classList.remove('hidden');
@@ -114,7 +114,7 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
         document.getElementById("calendarBtn").click();
         deleteEventBtn.classList.add('hidden');
     },
-    events: getDefaultEvents(),
+    // events: getDefaultEvents(),
 });
 
 // Localization

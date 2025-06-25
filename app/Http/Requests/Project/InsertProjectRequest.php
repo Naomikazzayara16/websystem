@@ -42,6 +42,23 @@ class InsertProjectRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'company_guid' => 'company',
+            'office_guid' => 'office',
+            'client_guid' => 'client',
+            'commercial_guid' => 'commercial',
+            'pm_guid' => 'project manager',
+            'pic_guid' => 'pic',
+            'project_category' => 'category',
+            'project_type' => 'type',
+            'project_status' => 'status',
+            'project_top' => 'top',
+            'url_image' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);

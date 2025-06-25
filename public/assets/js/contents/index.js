@@ -1,0 +1,426 @@
+//DATATABLE
+function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false }) {
+
+    //LIST FILTER
+    if (isFilter) {
+        if (filters.length > 0) {
+            let listFilter = [];
+
+            filters.forEach(id => {
+                if ($(`#${id}_filter`).val()) {
+                    listFilter.push($(`#${id}_filter option:selected`).text());
+                }
+            })
+
+            if (listFilter.length > 0) {
+                $("#listFilterBtnWrapper").html(`
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
+                            </div>
+                        `);
+
+                listFilter.forEach(function (item) {
+                    $("#listFilterContainer").append(`
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                    ${item}
+                                </span>
+                            `);
+                });
+                $('#listFilterBtnWrapper').addClass('mb-2');
+            } else {
+                $("#listFilterBtnWrapper").html('');
+                $('#listFilterBtnWrapper').removeClass('mb-2');
+            }
+        }
+    }
+    //END
+
+    $(tableId).DataTable({
+        destroy: true,
+        processing: true,
+        serverSide: false,
+        paging: true,
+        order: [],
+        autoWidth: false,
+        ajax: {
+            url: ajaxUrl,
+            type: 'GET',
+            data: function (d) {
+                const filterData = {};
+                filters.forEach(id => {
+                    filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
+                });
+                return Object.assign({}, d, filterData, {
+                    search: $('#customSearch').val(),
+                    guid: guid,
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                });
+            },
+            dataSrc: function (json) {
+                return json.data;
+            }
+        },
+        columns: columns,
+        drawCallback: function () {
+            lucide.createIcons();
+        },
+        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start" <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
+        initComplete: function () {
+            $(`${tableId} thead th`).removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+        },
+        displayLength: 10,
+        lengthChange: false
+    });
+}
+
+//CHOICES
+function initialChoices(id, removeButton, route, placeholder, selectedData, atribut) {
+    $(`#${id}`).empty();
+
+    $.ajax({
+        url: route,
+        method: 'GET',
+        success: function (response) {
+            if (removeButton) {
+                $(`#${id}`).append(new Option('- No Selected -', '', false, false));
+            }
+            response.data.forEach(function (item) {
+                if (atribut[0] == 'client_name') {
+                    const option = new Option(item[atribut[0]] + ' (' + item.company.company_name + ')', item[atribut[1]], false, false);
+                    $(`#${id}`).append(option);
+                }
+                else {
+                    const option = new Option(item[atribut[0]], item[atribut[1]], false, false);
+                    $(`#${id}`).append(option);
+                }
+            });
+
+            // Inisialisasi ulang Choices
+            const $element = $(document.getElementById(id));
+            const choicesInstance = $element.data('choices');
+            if (choicesInstance) {
+                choicesInstance.destroy();
+
+                $(`#${id}`).removeData('choices');
+            }
+
+            const newChoicesInstance = new Choices($(`#${id}`)[0], {
+                searchEnabled: true,
+                placeholderValue: placeholder,
+                removeItemButton: removeButton
+            });
+            $(`#${id}`).data('choices', newChoicesInstance);
+
+            if (selectedData) {
+                const choicesInstance = $(`#${id}`).data('choices');
+                if (choicesInstance) {
+                    choicesInstance.setChoiceByValue(selectedData.toString());
+                }
+            }
+        },
+        error: function (xhr) {
+            alert('Failed to fetch data. Please try again.');
+        }
+    });
+}
+
+function renderChoices(id, placeholder, removeButton, selectedData) {
+    const elementData = document.getElementById(id);
+    const $element = $(elementData);
+
+    const choicesInstance = $element.data('choices');
+
+    if (choicesInstance) {
+        choicesInstance.destroy();
+
+        $(`#${id}`).removeData('choices');
+    }
+
+    const newChoicesInstance = new Choices(elementData, {
+        searchEnabled: true,
+        placeholderValue: placeholder,
+        removeItemButton: removeButton,
+        shouldSort: false
+    });
+    $element.data('choices', newChoicesInstance);
+    if (selectedData) {
+        const choicesInstance = $(`#${id}`).data('choices');
+        if (choicesInstance) {
+            choicesInstance.setChoiceByValue(selectedData.toString());
+        }
+    }
+    else{
+        const choicesInstance = $(`#${id}`).data('choices');
+        if (choicesInstance) {
+            choicesInstance.removeActiveItems();
+            elementData.value = '';
+            $element.trigger('change');
+        }
+    }
+}
+
+//FOR DRAWER AND MODAL
+function toggleElementState(elementId, show, delay) {
+    const bodyElement = document.body;
+
+    if (document.getElementById("backDropDiv")) {
+        var backDropOverlay = document.getElementById("backDropDiv");
+    } else {
+        var backDropOverlay = document.createElement('div');
+        backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
+        backDropOverlay.id = 'backDropDiv';
+    }
+    const element = document.getElementById(elementId);
+    if (element) {
+        if (!show) {
+            element.classList.add('show');
+            backDropOverlay.classList.add('hidden');
+            setTimeout(() => {
+                element.classList.add("hidden");
+            }, 350);
+        } else {
+            element.classList.remove("hidden");
+            setTimeout(() => {
+                element.classList.remove('show');
+                backDropOverlay.classList.remove('hidden');
+            }, delay);
+        }
+        bodyElement.classList.toggle('overflow-hidden', show);
+        if (show) {
+            openDrawerId = elementId;
+            openModalId = elementId;
+        } else {
+            openDrawerId = null;
+            openModalId = null;
+        }
+    }
+
+    backDropOverlay?.addEventListener('click', function () {
+        if (openDrawerId) {
+            toggleElementState(openDrawerId, false, 0);
+        }
+        if (openModalId) {
+            toggleElementState(openModalId, false, 200);
+        }
+    });
+}
+
+//FUNCTION TOASTIFY
+function showToast(type, message) {
+
+    Toastify({
+        text: message,
+        duration: 4000,
+        gravity: "bottom",
+        position: "right",
+        close: true,
+        escapeMarkup: false,
+        style: {
+            background: type === 'success' ? "green" : "red",
+            width: "300px",
+            maxWidth: "90%",
+            borderRadius: "8px",
+            padding: "10px",
+            fontSize: "14px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+        }
+    }).showToast();
+}
+
+//RENDER IMAGE
+$(document).on('change', '[data-change-image]', function (event) {
+    const type = $(this).data('change-image');
+    let className = '.user-profile-image';
+
+    if (type == 'edit') {
+        className = '.user-profile-image-edit';
+        $(className).removeClass('hidden');
+        $('.div-inisial-edit').addClass('hidden');
+    }
+
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            document.querySelector(className).src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+//DROPDOWN BUTTON MENU ACTION
+$(document).on('click', '.dropdown-toggle-action', function (e) {
+    e.preventDefault();
+    const menu = $(this).siblings('.dropdown-menu-action');
+
+    $('.dropdown-menu-action').not(menu).addClass('hidden');
+
+    menu.toggleClass('hidden');
+});
+
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('.dropdown').length) {
+        $('.dropdown-menu-action').addClass('hidden');
+    }
+});
+
+//ACTION BUTTON FILTER
+$(document).on('click', '#filterBtnWrapper', function (e) {
+    e.preventDefault();
+
+    openModalFilter();
+});
+
+//ACTION TEXT INPUT PENCARIAN
+$(document).on('change', '#customSearch', function (e) {
+    e.preventDefault();
+
+    initialDataTable(true);
+});
+
+//ACTION BUTTON IN DATATABLE
+function actionButtonDatatableClick(id, className, type, route) {
+    $(`#${id}`).on("click", `.${className}`, function (e) {
+        e.preventDefault();
+        const guid = $(this).data('guid');
+
+        if (type == "edit") {
+            editData(guid);
+        }
+        else if (type == "view") {
+            viewData(guid);
+        }
+        else if (type == "delete") {
+            swal(route, guid);
+        }
+    });
+}
+
+//ACTION BUTTON
+$(document).on('click', '[data-action-class]', function (e) {
+    e.preventDefault();
+    const type = $(this).data('action-class');
+
+    if (type === 'add') {
+        openDrawerAdd();
+    } else if (type === 'cancel') {
+        $('#tab-menu').addClass('hidden');
+        $('#header').removeClass('hidden');
+        $('#header').text('Analytics');
+
+        $('#div-back').addClass('hidden');
+
+        if (!$('#div-add').hasClass('hidden')) {
+            $('#div-add').addClass('hidden');
+        }
+
+        if (!$('#div-edit').hasClass('hidden')) {
+            $('#div-edit').addClass('hidden');
+        }
+
+        if (!$('#div-view').hasClass('hidden')) {
+            $('#div-view').addClass('hidden');
+        }
+
+        $('#div-dashboard').removeClass('hidden');
+    }
+});
+
+$(document).on('click', '[data-cancel-tab-class]', function (e) {
+    e.preventDefault();
+    const type = $(this).data('cancel-tab-class');
+    $(`#tabel-${type}`).removeClass('hidden');
+    $(`#edit-${type}`).addClass('hidden');
+    $(`#add-${type}`).addClass('hidden');
+    $(`#view-${type}`).addClass('hidden');
+    $(`#btn-add-${type}`).removeClass('hidden');
+});
+
+//ACTION FORM FOR DISABLED BUTTON
+$(document).on('submit', '[data-action-form-class]', function (e) {
+    e.preventDefault();
+
+    const type = $(this).data('action-form-class');
+
+    if (type == 'add') {
+        document.getElementById('loadingAdd').classList.remove('hidden');
+        $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+    }
+    else if (type == 'edit') {
+        document.getElementById('loadingUpdate').classList.remove('hidden');
+        $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+    }
+
+    setTimeout(function () {
+        e.target.submit();
+    }, 500);
+});
+
+//SWAL
+function swal(route, guid) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'No, cancel!',
+        customClass: {
+            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+        },
+        buttonsStyling: false,
+        showCloseButton: true,
+        willClose: () => { }
+    }).then(function (result) {
+        if (result.value) {
+            Swal.fire({
+                title: "Deleting...",
+                text: "Please wait while we delete the data.",
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+            });
+
+            fetch(route + '/' + guid, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                }
+            })
+                .then(response => {
+                    console.log(response.json());
+                })
+                .then(data => {
+                    window.location.href = route;
+                })
+                .catch(error => {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'There was a problem deleting your file.',
+                        icon: 'error',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                        },
+                    });
+                });
+        }
+    });
+}
+
+//INISIAL NAME
+function inisial(name) {
+    let namaPanjang = name.trim().split(/\s+/);
+    var inisial = "";
+
+    for (i = 0; i < Math.min(2, namaPanjang.length); i++) {
+        inisial += namaPanjang[i][0].toUpperCase();
+    }
+
+    return inisial;
+}
