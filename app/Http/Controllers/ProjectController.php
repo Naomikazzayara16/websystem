@@ -5,8 +5,14 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Project\EditProjectRequest;
 use App\Http\Requests\Project\InsertProjectRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
+use App\Models\Client;
+use App\Models\Company;
 use App\Models\File;
+use App\Models\Lead;
+use App\Models\Office;
+use App\Models\ParameterDetail;
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
@@ -14,7 +20,20 @@ use Yajra\DataTables\Facades\DataTables;
 class ProjectController extends Controller
 {
     public function index(){
-        return view('dashboard.project.index');
+        $platforms = ParameterDetail::where('parameter_master_id', config('constant.project_platform_master'))->orderBy('order_number', 'asc')->get();
+        $integrations = ParameterDetail::where('parameter_master_id', config('constant.project_integration_master'))->orderBy('order_number', 'asc')->get();
+        $types = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
+        $status = ParameterDetail::where('parameter_master_id', config('constant.project_status_master'))->orderBy('order_number', 'asc')->get();
+        $tops = ParameterDetail::where('parameter_master_id', config('constant.project_top_master'))->orderBy('order_number', 'asc')->get();
+        $jobs = ParameterDetail::where('parameter_master_id', config('constant.project_job_master'))->orderBy('order_number', 'asc')->get();
+        $leads = Lead::select('leads_name', 'guid')->get();
+        $offices = Office::select('office_name', 'guid')->get();
+        $companies = Company::select('company_name', 'guid')->get();
+        $clients = Client::with('company')->select('client_name', 'guid', 'company_guid')->get();
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+
+        return view('dashboard.project.index', compact('platforms', 'integrations', 'leads', 'types', 'categories', 'status', 'tops', 'offices', 'companies', 'clients', 'users', 'jobs'));
     }
 
     public function getDataTable(SearchRequest $request){
@@ -48,7 +67,7 @@ class ProjectController extends Controller
         if ($request->input('category')) {
             $project = $project->where('category_project_id', $request->input('category'));
         }
-
+        
         $data = new DataTables;
 
         return $data::of($project)

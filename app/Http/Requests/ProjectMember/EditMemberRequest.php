@@ -24,16 +24,16 @@ class EditMemberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_job_id_edit' => 'required | exists:parameter_details,id',
-            'pic_guid_edit' => 'required | exists:users,guid'
+            'project_job' => 'required | exists:parameter_details,id',
+            'pic_guid' => 'required | exists:users,guid'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_job_id_edit' => 'job',
-            'pic_guid_edit' => 'pic'
+            'project_job' => 'job',
+            'pic_guid' => 'pic'
         ];
     }
 

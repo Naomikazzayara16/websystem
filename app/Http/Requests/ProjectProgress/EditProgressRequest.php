@@ -24,14 +24,14 @@ class EditProgressRequest extends FormRequest
     public function rules(): array
     {
         return [
-           'progress_edit' => 'required'
+           'progress' => 'required'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'progress_edit' => 'progress'
+            'progress' => 'progress'
         ];
     }
 

@@ -24,7 +24,7 @@ class InsertMemberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_job_id' => 'required | exists:parameter_details,id',
+            'project_job' => 'required | exists:parameter_details,id',
             'pic_guid' => 'required | exists:users,guid'
         ];
     }
@@ -32,7 +32,7 @@ class InsertMemberRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'project_job_id' => 'job',
+            'project_job' => 'job',
             'pic_guid' => 'pic'
         ];
     }

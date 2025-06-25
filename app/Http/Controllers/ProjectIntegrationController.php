@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProjectIntegration\EditIntegrationrequest;
 use App\Http\Requests\ProjectIntegration\InsertIntegrationrequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Project;
 use App\Models\ProjectRelationIntegration;
 use Illuminate\Http\Request;
@@ -17,9 +18,9 @@ class ProjectIntegrationController extends Controller
         return view('dashboard.project.integration', compact('project_guid', 'data'));
     }
 
-     public function getDataTable($project_guid)
+     public function getDataTable(SearchRequest $request)
      {
-         $integration = ProjectRelationIntegration::where('project_guid', $project_guid)->with('project', 'project_integration')->orderBy('created_at', 'desc');
+         $integration = ProjectRelationIntegration::where('project_guid', $request->input('guid'))->with('project', 'project_integration')->orderBy('created_at', 'desc');
  
          $data = new DataTables;
  
@@ -35,35 +36,39 @@ class ProjectIntegrationController extends Controller
         return response()->json(["data" => $data]);
     }
  
-     public function create($project_guid, InsertIntegrationrequest $request)
+     public function create(InsertIntegrationrequest $request)
      {
         ProjectRelationIntegration::create([
-             'project_guid' => $project_guid,
-             'project_development_id' => $request->input('project_development_id'),
+             'project_guid' => $request->input('project_guid'),
+             'project_development_id' => $request->input('project_development'),
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('project-list.integration.view.data', ['project_guid' => $project_guid])->with('success', 'created data successfully');
+        return response()->json([
+            'success' => true,
+            'message' => 'Created data successfully'
+        ]); 
      }
  
-     public function update($project_guid, EditIntegrationrequest $request)
+     public function update(EditIntegrationrequest $request)
      {
-         $data = ProjectRelationIntegration::where('project_guid', $project_guid)->where('project_development_id', $request->input('project_development_id_past'))->first();
+         $data = ProjectRelationIntegration::where('project_guid', $request->input('project_guid'))->where('project_development_id', $request->input('project_development_past'))
+                ->update([
+                        'project_development_id' => $request->input('project_development'),
+                    ]);
  
-         if (!$data) {
-             return redirect()->route('project-list.integration.view.data', ['project_guid' => $project_guid])->with('errors', 'data not found');
-         }
- 
-         $data->project_guid = $project_guid;
-         $data->project_development_id = $request->input('project_development_id_edit');
-         $data->save();
- 
-         return redirect()->route('project-list.integration.view.data', ['project_guid' => $project_guid])->with('success', 'updated data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Updated data successfully'
+        ]); 
      }
  
      public function destroy($project_guid, $project_development_id){
          $data = ProjectRelationIntegration::where('project_guid', $project_guid)->where('project_development_id', $project_development_id)->delete();
  
-         return redirect()->route('project-list.integration.view.data', ['project_guid' => $project_guid])->with('success', 'deleted data successfully');
+         return response()->json([
+            'success' => true,
+            'message' => 'Deleted data successfully'
+        ]); 
      }
 }
