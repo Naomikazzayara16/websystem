@@ -1371,6 +1371,7 @@
         @push('page-js')
         <!-- Sweet Alerts js -->
         <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
+        <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
         <script src="{{ asset('./assets/libs/fullcalendar/index.global.min.js') }}"></script>
         <script src="{{ asset('./assets/js/pages/apps-calendar.init.js') }}"></script>
 
@@ -1681,7 +1682,7 @@
                 function editData(guid) {
                     if (failedDataEdit == null) {
                         var route = "{{ route('project-detail-data', ['guid' => '___GUID___']) }}".replace('___GUID___', guid);
-
+                        
                         $.ajax({
                             url: route,
                             method: 'GET',
