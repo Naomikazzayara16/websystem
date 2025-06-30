@@ -99,13 +99,15 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/department-list/list', [DepartmentController::class, 'listData'])->name('masterdata.department.get.list.data')->middleware('permission:masterdata,is_read');
 
         //division-list
-        Route::get('/division-list', [DivisionController::class, 'index'])->name('masterdata.division.view')->middleware('permission:masterdata,is_read');
-        Route::get('/division-list/datatable', [DivisionController::class, 'getDataTable'])->name('masterdata.division.get.data')->middleware('permission:masterdata,is_read');
-        Route::post('/division-list/insert', [DivisionController::class, 'create'])->name('masterdata.division.add.data')->middleware('permission:masterdata,is_create');
-        Route::put('/division-list/edit', [DivisionController::class, 'update'])->name('masterdata.division.edit.data')->middleware('permission:masterdata,is_update');
-        Route::get('/division-list/view/{guid}', [DivisionController::class, 'viewEdit'])->name('masterdata.division.view.data')->middleware('permission:masterdata,is_read');
-        Route::delete('/division-list/{guid}', [DivisionController::class, 'destroy'])->name('masterdata.division.delete.edit.data')->middleware('permission:masterdata,is_delete');
-        Route::get('/division-list/list/{guid}', [DivisionController::class, 'listData'])->name('masterdata.division.get.list.data')->middleware('permission:masterdata,is_read');
+        Route::prefix('division')->group(function () {
+            Route::get('/', [DivisionController::class, 'index'])->name('division-view-data')->middleware('permission:masterdata,is_read');
+            Route::get('/datatable', [DivisionController::class, 'getDataTable'])->name('division-datatable-data')->middleware('permission:masterdata,is_read');
+            Route::get('/list/{guid}', [DivisionController::class, 'dropDownData'])->name('division-dropdown-data')->middleware('permission:masterdata,is_read');
+            Route::post('/insert', [DivisionController::class, 'create'])->name('division-add-data')->middleware('permission:masterdata,is_create');
+            Route::put('/edit', [DivisionController::class, 'update'])->name('division-edit-data')->middleware('permission:masterdata,is_update');
+            Route::get('/view/{guid}', [DivisionController::class, 'viewEdit'])->name('division-view-data')->middleware('permission:masterdata,is_read');
+            Route::delete('/{guid}', [DivisionController::class, 'destroy'])->name('division-delete-data')->middleware('permission:masterdata,is_delete');
+        });
 
         //position-list
         Route::get('/position-list', [PositionController::class, 'index'])->name('masterdata.position.view')->middleware('permission:masterdata,is_read');
@@ -139,14 +141,14 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      *************************/
 
     //EMPLOYEE
-    Route::prefix('employee-list')->middleware('permission:user')->group(function () {
-        Route::get('/', [UserController::class, 'index'])->name('employee-view-data')->middleware('permission:user,is_read');
-        Route::get('/list', [UserController::class, 'dropDownData'])->name('employee-dropdown-data')->middleware('permission:user,is_read');
-        Route::get('/datatable', [UserController::class, 'getDataTable'])->name('employee-datatable-data')->middleware('permission:user,is_read');
-        Route::post('/insert', [UserController::class, 'create'])->name('employee-add-data')->middleware('permission:user,is_create');
-        Route::put('/edit', [UserController::class, 'update'])->name('employee-edit-data')->middleware('permission:user,is_update');
-        Route::get('/{guid}', [UserController::class, 'viewData'])->name('employee-detail-data')->middleware('permission:user,is_update');
-        Route::delete('/{guid}', [UserController::class, 'destroy'])->name('employee-delete-data')->middleware('permission:user,is_delete');
+    Route::prefix('employee')->middleware('permission:human-resource-employee')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->name('employee-view-data')->middleware('permission:human-resource-employee,is_read');
+        Route::get('/list', [UserController::class, 'dropDownData'])->name('employee-dropdown-data')->middleware('permission:human-resource-employee,is_read');
+        Route::get('/datatable', [UserController::class, 'getDataTable'])->name('employee-datatable-data')->middleware('permission:human-resource-employee,is_read');
+        Route::post('/insert', [UserController::class, 'create'])->name('employee-add-data')->middleware('permission:human-resource-employee,is_create');
+        Route::put('/edit', [UserController::class, 'update'])->name('employee-edit-data')->middleware('permission:human-resource-employee,is_update');
+        Route::get('/{guid}', [UserController::class, 'viewData'])->name('employee-detail-data')->middleware('permission:human-resource-employee,is_update');
+        Route::delete('/{guid}', [UserController::class, 'destroy'])->name('employee-delete-data')->middleware('permission:human-resource-employee,is_delete');
     });
 
     //ROLE MANAGEMENT

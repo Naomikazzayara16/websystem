@@ -31,7 +31,6 @@ class EditUserRequest extends FormRequest
             'religion_edit' => 'required|string|max:255',
             'gender_edit' => 'required|string|max:255',
             'address_edit' => 'nullable|string|max:255',
-            'is_main_address_edit' => 'required',
             'email_edit' => 'required|email',
             'phone_edit' => 'nullable|string|max:255',
             'bank_account_edit' => 'nullable|string|max:255',
@@ -48,6 +47,11 @@ class EditUserRequest extends FormRequest
         return [
             'nik_edit' => 'nip',
             'name_edit' => 'name',
+            'department_guid_edit' => 'department',
+            'office_guid_edit' => 'office',
+            'position_guid_edit' => 'position',
+            'division_guid_edit' => 'division',
+            'role_guid_edit' => 'role',
             'birth_date_edit' => 'birth date',
             'religion_edit' => 'religion',
             'gender_edit' => 'gender',
@@ -58,7 +62,7 @@ class EditUserRequest extends FormRequest
             'bank_account_edit' => 'bank account',
             'account_number_edit' => 'account number',
             'signature_url_edit' => 'signature url',
-            'status_type_id_edit' => 'status type',
+            'status_type_id_edit' => 'type',
             'photo_url_edit' => 'photo url',
             'url_document_edit' => 'url document'
         ];

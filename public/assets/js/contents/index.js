@@ -108,7 +108,8 @@ function initialChoices(id, removeButton, route, placeholder, selectedData, atri
             const newChoicesInstance = new Choices($(`#${id}`)[0], {
                 searchEnabled: true,
                 placeholderValue: placeholder,
-                removeItemButton: removeButton
+                removeItemButton: removeButton,
+                shouldSort: false
             });
             $(`#${id}`).data('choices', newChoicesInstance);
 
@@ -150,7 +151,7 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
             choicesInstance.setChoiceByValue(selectedData.toString());
         }
     }
-    else{
+    else {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
             choicesInstance.removeActiveItems();
@@ -228,6 +229,132 @@ function showToast(type, message) {
             justifyContent: "space-between",
         }
     }).showToast();
+}
+
+function hideShowCard(header, type) {
+
+    $('#header').removeClass('hidden');
+    $('#header').text(header);
+    $('#div-back').removeClass('hidden');
+
+    if (type == "add") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-edit').hasClass('hidden')) {
+            $('#div-edit').addClass('hidden');
+        }
+
+        if (!$('#div-view').hasClass('hidden')) {
+            $('#div-view').addClass('hidden');
+        }
+
+        $('#div-add').removeClass('hidden');
+    }
+    else if (type == "edit") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-add').hasClass('hidden')) {
+            $('#div-add').addClass('hidden');
+        }
+
+        if (!$('#div-view').hasClass('hidden')) {
+            $('#div-view').addClass('hidden');
+        }
+
+        $('#div-edit').removeClass('hidden');
+    }
+    else if (type == "view") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-add').hasClass('hidden')) {
+            $('#div-add').addClass('hidden');
+        }
+
+        if (!$('#div-edit').hasClass('hidden')) {
+            $('#div-edit').addClass('hidden');
+        }
+
+        $('#div-view').removeClass('hidden');
+    }
+
+    $('.dropdown-menu-action').addClass('hidden');
+}
+
+//PIE CHART
+function pieChart(id, seriesData, labels, heightChart, widthChart) {
+    var options = {
+        series: seriesData,
+        labels: labels,
+        chart: {
+            height: heightChart,
+            type: 'pie',
+            offsetY: -10,
+            with:widthChart
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val, opts) {
+                const value = opts.w.config.series[opts.seriesIndex];
+                return `${value}`;
+            },
+            style: {
+                fontSize: '10px',
+                fontWeight: 'bold',
+            }
+        },
+        colors: getColor(seriesData.length),
+        fill: {
+            opacity: 1
+        },
+        states: {
+            hover: {
+                filter: {
+                    type: 'none'
+                }
+            }
+        },
+        tooltip: {
+            theme: "custom",
+            fillSeriesColor: false,
+            custom: function ({
+                seriesIndex,
+                w
+            }) {
+                return `
+                            <div style="
+                                background: #f1f5f9; 
+                                color: #64748b; 
+                                padding: 5px 10px; 
+                                border-radius: 5px; 
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                            ">
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} person
+                            </div>
+                        `;
+            }
+        },
+        legend: {
+            position: 'bottom',
+            fontSize: '12px',
+            markers: {
+                width: 10,
+                height: 10
+            },
+            itemMargin: {
+                horizontal: 10,
+                vertical: 2
+            }
+        },
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
 }
 
 //RENDER IMAGE
@@ -423,4 +550,17 @@ function inisial(name) {
     }
 
     return inisial;
+}
+
+//GENERATE RANDOM COLOR
+function getColor(count) {
+    const colors = [];
+    const hueStep = 360 / count;
+
+    for (let i = 0; i < count; i++) {
+        const hue = Math.round(i * hueStep);
+        colors.push(`hsl(${hue}, 65%, 60%)`);
+    }
+
+    return colors;
 }
