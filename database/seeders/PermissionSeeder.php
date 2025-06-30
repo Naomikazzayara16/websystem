@@ -197,15 +197,15 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
-                'name' => 'user',
+                'name' => 'human-resource-employee',
                 'id' => 8,
                 'code' => 'MENU-008',
                 'text_sidebar' => 'Employee',
                 'icon' => 'user2',
                 'has_page' => true,
                 'is_label' => false,
-                'url_path' => '/employee-list',
-                'slug' => 'employee-list',
+                'url_path' => '/employee',
+                'slug' => 'employee',
                 'level_sidebar' => 2,
                 'order_number' => 1,
                 'parent_id' => 7,
@@ -304,8 +304,8 @@ class PermissionSeeder extends Seeder
                 'icon' => 'user2',
                 'has_page' => true,
                 'is_label' => false,
-                'url_path' => '/company-list',
-                'slug' => 'company-list',
+                'url_path' => '/company',
+                'slug' => 'company',
                 'level_sidebar' => 2,
                 'order_number' => 1,
                 'parent_id' => 10,
@@ -1170,7 +1170,8 @@ class PermissionSeeder extends Seeder
                 'has_custom5' => false,
                 'created_by' => null,
                 'updated_by' => null,
-            ]
+            ],
+            
         ];
 
         $currentTime = Carbon::now();
