@@ -35,7 +35,7 @@ class DivisionController extends Controller
             ->make(true);
     }
 
-    public function listData($guid)
+    public function dropDownData($guid)
     {
         $division = Division::where('department_guid', $guid)->with(['department', 'user'])->get();
 
@@ -53,7 +53,7 @@ class DivisionController extends Controller
             'created_by' => $request->user()->guid
         ]);
 
-        return redirect()->route('masterdata.division.view')->with('success', 'created data successfully');
+        return redirect()->route('division-view-data')->with('success', 'created data successfully');
     }
 
     public function viewEdit($guid)
@@ -68,7 +68,7 @@ class DivisionController extends Controller
         $data = Division::where('guid', $request->input('guid_division'))->first();
 
         if (!$data) {
-            return redirect()->route('masterdata.division.view')->with('errors', 'data not found');
+            return redirect()->route('division-view-data')->with('errors', 'data not found');
         }
 
         $data->code = $request->input('code_edit');
@@ -79,7 +79,7 @@ class DivisionController extends Controller
 
         $data->save();
 
-        return redirect()->route('masterdata.division.view')->with('success', 'updated data successfully');
+        return redirect()->route('division-view-data')->with('success', 'updated data successfully');
     }
 
     public function destroy($guid)
@@ -87,11 +87,11 @@ class DivisionController extends Controller
         $data = Division::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('masterdata.division.view')->with('errors', 'data not found');
+            return redirect()->route('division-view-data')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('masterdata.division.view')->with('success', 'deleted data successfully');
+        return redirect()->route('division-view-data')->with('success', 'deleted data successfully');
     }
 }
