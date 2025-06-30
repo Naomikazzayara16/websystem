@@ -154,9 +154,13 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
     else {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
-            choicesInstance.removeActiveItems();
-            elementData.value = '';
-            $element.trigger('change');
+           const selectedItems = choicesInstance.getValue(true);
+
+            if (selectedItems && selectedItems.length > 0) {
+                choicesInstance.removeActiveItems();
+                elementData.value = '';
+                $element.trigger('change');
+            }
         }
     }
 }
