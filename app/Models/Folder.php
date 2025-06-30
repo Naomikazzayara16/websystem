@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Casts\Attribute; 
+
+class Folder extends Model
+{
+
+    
+    use HasFactory, HasUuids, SoftDeletes;
+    /**
+     * The table associated with the model
+     * @var string 
+     */
+    protected $table = 'folders';
+
+
+    protected $fillable = [
+        'name',
+        'parent_id',
+        'create_at',
+        'updated_by',
+    ];  
+
+    /**
+     * Get the parent folder of this folder
+     * @return BelongsTo<Folder, Folder>
+     */
+    public function folder_parent() : BelongsTo
+    {
+        return $this->belongsTo(Folder::class, 'parent_id');
+    }
+
+
+    /**
+     * Get all of the subfolders for this folder
+     * @return HasMany<Folder, Folder>
+     */
+    public function sub_folders() : HasMany
+    {
+        return $this->hasMany(Folder::class, 'parent_id');
+    }
+
+    /**
+     * Get all the files under this folder
+     * @return BelongsToMany<File, Folder>
+     */
+    public function files() : BelongsToMany
+    {
+        return $this->belongsToMany(File::class, 'file_folder', 'folder_id', 'file_id');
+    }
+
+
+    /**
+     * Get the breadcrumbs for the folder.
+     * This creates a new 'breadcrumbs' attribute on the model.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    public function breadcrumbs(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $breadcrumbs = collect();
+                $folder = $this;
+
+                // Traverse up the tree until we reach the root (a folder with no parent)
+                while ($folder) {
+                    // Add the current folder to the beginning of the collection
+                    $breadcrumbs->prepend($folder);
+                    
+                    // Move to the parent folder for the next iteration
+                    $folder = $folder->folder_parent;
+                }
+
+                return $breadcrumbs;
+            },
+        );
+    }
+
+    
+}
