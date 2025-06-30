@@ -287,7 +287,7 @@ function hideShowCard(header, type) {
 }
 
 //PIE CHART
-function pieChart(id, seriesData, labels, heightChart, widthChart) {
+function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
     var options = {
         series: seriesData,
         labels: labels,
@@ -334,7 +334,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart) {
                                 border-radius: 5px; 
                                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                             ">
-                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} person
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${satuan ? satuan : ''}
                             </div>
                         `;
             }
