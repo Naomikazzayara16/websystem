@@ -195,7 +195,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     //NETWORK
-    Route::prefix('network-list')->middleware('permission:marketing-network')->group(function () {
+    Route::prefix('network')->middleware('permission:marketing-network')->group(function () {
         Route::get('/', [NetworkController::class, 'index'])->name('network-view-data')->middleware('permission:marketing-network,is_read');
         Route::get('/list', [NetworkController::class, 'dropDownData'])->name('network-dropdown-data')->middleware('permission:marketing-network,is_read');
         Route::get('/datatable', [NetworkController::class, 'getDataTable'])->name('network-datatable-data')->middleware('permission:marketing-network,is_read');
