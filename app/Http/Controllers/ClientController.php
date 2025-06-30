@@ -6,6 +6,7 @@ use App\Http\Requests\Client\EditClientRequest;
 use App\Http\Requests\Client\InsertClientRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Client;
+use App\Models\Company;
 use App\Models\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -31,7 +32,9 @@ class ClientController extends Controller
         $lastYear = Client::whereYear('created_at', Carbon::now()->subYear()->year)
                             ->count();
 
-        return view('dashboard.marketing.client.index', compact('total', 'newThisMonth', 'lastMonth', 'thisYear', 'lastYear'));
+        $companies = Company::select('company_name', 'guid')->get();
+
+        return view('dashboard.marketing.client.index', compact('total', 'newThisMonth', 'lastMonth', 'thisYear', 'lastYear', 'companies'));
     }
 
     public function getDataTable(SearchRequest $request)

@@ -184,7 +184,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     //CLIENT
-    Route::prefix('client-list')->middleware('permission:marketing-client')->group(function () {
+    Route::prefix('client')->middleware('permission:marketing-client')->group(function () {
         Route::get('/', [ClientController::class, 'index'])->name('client-view-data')->middleware('permission:marketing-client,is_read');
         Route::get('/list', [ClientController::class, 'dropDownData'])->name('client-dropdown-data')->middleware('permission:marketing-client,is_read');
         Route::get('/datatable', [ClientController::class, 'getDataTable'])->name('client-datatable-data')->middleware('permission:marketing-client,is_read');
