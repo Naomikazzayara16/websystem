@@ -173,7 +173,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      *************************/
 
     //COMPANY
-    Route::prefix('company-list')->middleware('permission:marketing-company')->group(function () {
+    Route::prefix('company')->middleware('permission:marketing-company')->group(function () {
         Route::get('/', [CompanyController::class, 'index'])->name('company-view-data')->middleware('permission:marketing-company,is_read');
         Route::get('/list', [CompanyController::class, 'DropDownData'])->name('company-dropdown-data')->middleware('permission:marketing-company,is_read');
         Route::get('/datatable', [CompanyController::class, 'getDataTable'])->name('company-datatable-data')->middleware('permission:marketing-company,is_read');

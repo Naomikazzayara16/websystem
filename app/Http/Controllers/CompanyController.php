@@ -8,6 +8,7 @@ use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\File;
+use App\Models\Region;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -74,7 +75,9 @@ class CompanyController extends Controller
         $cityData = $city->pluck('total');
         //END
 
-        return view('dashboard.marketing.company.index', compact('total', 'newThisMonth', 'lastMonth', 'provinceLabels', 'provinceData', 'cityLabels', 'cityData', 'countryLabels', 'countryData'));
+        $region = Region::select('region_name', 'id', 'type')->get();
+
+        return view('dashboard.marketing.company.index', compact('total', 'newThisMonth', 'lastMonth', 'provinceLabels', 'provinceData', 'cityLabels', 'cityData', 'countryLabels', 'countryData', 'region'));
     }
 
     public function getDataTable(SearchRequest $request)
