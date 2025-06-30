@@ -23,7 +23,7 @@ class UploadImageRequest extends FormRequest
     {
         return [
             'file' => 'required',
-            'type' => 'required',
+            
         ];
     }
 }

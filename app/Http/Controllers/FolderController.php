@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Folder;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use App\Http\Requests\Document\StoreFolderRequest;
+use Illuminate\Support\Facades\Log;
+
+class FolderController extends Controller
+{
+     /**
+     * Store a newly created folder in storage.
+     *
+     * @param StoreFolderRequest $request The validated form request.
+     * @return JsonResponse
+     */
+    public function create(StoreFolderRequest $request): JsonResponse
+    {
+        try {
+            $folder = Folder::create($request->validated());
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Folder created successfully.',
+                'folder' => $folder,
+            ], 201); // 201 Created
+
+        } catch (\Exception $e) {
+            // Log the actual error for debugging purposes.
+            Log::error('Folder creation failed: ' . $e->getMessage());
+
+            // RESPONSE FOR SERVER ERROR
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred on the server.'
+            ], 500); // 500 Internal Server Error
+        }
+    }
+    /**
+     * Update the specified folder's name in storage.
+     *
+     * @param Request $request
+     * @param string $folder_guid
+     * @return JsonResponse
+     */
+    public function update(Request $request, string $folder_guid): JsonResponse
+    {
+        $folder = Folder::findOrFail($folder_guid);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $folder->update($validated);
+
+        return response()->json([
+            'success' => 'Folder renamed successfully.',
+            'folder' => $folder,
+        ]);
+    }
+
+    /**
+     * Remove the specified folder from storage.
+     *
+     * @param string $folder_guid
+     * @return JsonResponse
+     */
+    public function destroy(string $folder_guid): JsonResponse
+    {
+        $folder = Folder::findOrFail($folder_guid);
+        $folder->delete();
+
+        return response()->json(['success' => 'Folder deleted successfully.']);
+    }
+
+    /**
+     * Attach a file to a folder (add a file to a folder).
+     *
+     * @param Request $request
+     * @param string $folder_guid
+     * @return JsonResponse
+     */
+    public function attachFile(Request $request, string $folder_guid): JsonResponse
+    {
+        $folder = Folder::findOrFail($folder_guid);
+
+        $validated = $request->validate([
+            'file_id' => 'required|uuid|exists:files,guid',
+        ]);
+
+        $folder->files()->attach($validated['file_id'], [], false);
+
+        return response()->json(['success' => 'File added to folder.']);
+    }
+
+    /**
+     * Detach a file from a folder (remove a file from a folder).
+     *
+     * @param string $folder_guid
+     * @param string $file_guid
+     * @return JsonResponse
+     */
+    public function detachFile(string $folder_guid, string $file_guid): JsonResponse
+    {
+        $folder = Folder::findOrFail($folder_guid);
+        $folder->files()->detach($file_guid);
+
+        return response()->json(['success' => 'File removed from folder.']);
+    }
+}

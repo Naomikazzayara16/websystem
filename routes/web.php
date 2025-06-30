@@ -6,8 +6,11 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\FolderController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadDetailController;
@@ -48,6 +51,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile.change-password.data');
         Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile.profile-picture.data');
     });
+    
 
     /********************
      ** NAVBAR ROUTES **
@@ -262,6 +266,27 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::put('/progress/edit', [ProjectProgressController::class, 'update'])->name('progress-edit-data')->middleware('permission:project-project-list,is_update');
         Route::get('/progress/view/{guid}', [ProjectProgressController::class, 'viewData'])->name('progress-detail-data')->middleware('permission:project-project-list,is_read');
         Route::delete('/progress/{guid}', [ProjectProgressController::class, 'destroy'])->name('progress-delete-data')->middleware('permission:project-project-list,is_delete');
+    });
+
+    /********************
+     ** DOCUMENT ROUTES**
+     ********************/
+
+    Route::prefix('document')->middleware('permission:document-list')->group(function(){
+        Route::get('/view/{folder_guid?}', [DocumentController::class, 'index'])->name('document-view-data')->middleware('permission:document-list,is_read');
+        Route::get('/datatable/{folder_guid?}',[DocumentController::class, 'getDataTable'])->name('document-datatable-data')->middleware('permission:document-list,is_read');
+        //Folders
+        Route::post('/folders/insert', [FolderController::class,'create'])->name('folders-add-data')->middleware('permission:document-list,is_create');
+        Route::put('/folders/{folder_guid}', [FolderController::class, 'update'])->name('folders-edit-data')->middleware('permission:document-list,is_update');
+        Route::delete('/folders/{folder_guid}', [FolderController::class,'destroy'])->name('folders-delete-data')->middleware('permission:document-list,is_delete');
+        Route::post('/folders/{folder_guid}/files', [FolderController::class, 'attachFile'])->name('folders-attach-file')->middleware('permission:document-list,is_update');
+        Route::delete('/folders/{folder_guid}/files', [FolderController::class, 'detachFile'])->name('folders-detach-file')->middleware('permission:document-list,is_delete');
+        
+        //Files
+        Route::post('/files/insert/image', [FileController::class, 'uploadImage'])->name('files-add-image-data')->middleware('permission:document-list,is_create');
+        Route::post('/files/insert/pdf', [FileController::class, 'uploadPdf'])->name('files-add-pdf-data')->middleware('permission:document-list,is_create');
+
+        Route::get('/files/datatable/{file_guid}', [FileController::class, 'getDataTable'])->name('files-datatable-data')->middleware('permission:document-list,is_read');
     });
 
     /*****************************
