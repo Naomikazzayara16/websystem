@@ -422,7 +422,7 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
-                'name' => 'project-project-list',
+                'name' => 'project-project',
                 'id' => 14,
                 'code' => 'MENU-014',
                 'text_sidebar' => 'Project',
