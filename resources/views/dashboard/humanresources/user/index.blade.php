@@ -987,52 +987,6 @@
                 toggleElementState('filterModal', true, 0);
             }
 
-            //FOR DRAWER AND MODAL
-            function toggleElementState(elementId, show, delay) {
-                const bodyElement = document.body;
-
-                if (document.getElementById("backDropDiv")) {
-                    var backDropOverlay = document.getElementById("backDropDiv");
-                } else {
-                    var backDropOverlay = document.createElement('div');
-                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
-                    backDropOverlay.id = 'backDropDiv';
-                }
-                const element = document.getElementById(elementId);
-                if (element) {
-                    if (!show) {
-                        element.classList.add('show');
-                        backDropOverlay.classList.add('hidden');
-                        setTimeout(() => {
-                            element.classList.add("hidden");
-                        }, 350);
-                    } else {
-                        element.classList.remove("hidden");
-                        setTimeout(() => {
-                            element.classList.remove('show');
-                            backDropOverlay.classList.remove('hidden');
-                        }, delay);
-                    }
-                    bodyElement.classList.toggle('overflow-hidden', show);
-                    if (show) {
-                        openDrawerId = elementId;
-                        openModalId = elementId;
-                    } else {
-                        openDrawerId = null;
-                        openModalId = null;
-                    }
-                }
-
-                backDropOverlay?.addEventListener('click', function() {
-                    if (openDrawerId) {
-                        toggleElementState(openDrawerId, false, 0);
-                    }
-                    if (openModalId) {
-                        toggleElementState(openModalId, false, 200);
-                    }
-                });
-            }
-
             function failedInsert() {
 
                 if (failedData) {
@@ -1149,7 +1103,7 @@
             }
 
             function viewData(guid) {
-                var route = "{{ route('employee-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                var route = "{{ route('employee-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                 $.ajax({
                     url: route,
@@ -1279,7 +1233,7 @@
                             $('#document_view').removeClass('hidden');
                         }
 
-                        hideShowCard('View Employee', 'view');
+                        hideShowCard('Employee Details', 'view');
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -1291,7 +1245,7 @@
             function editData(guid) {
 
                 if (failedDataEdit == null) {
-                    var route = "{{ route('employee-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                    var route = "{{ route('employee-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     $.ajax({
                         url: route,
