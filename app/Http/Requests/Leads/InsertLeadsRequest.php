@@ -35,6 +35,27 @@ class InsertLeadsRequest extends FormRequest
             'leads_type' => 'required | exists:parameter_details,id',
             'leads_status' => 'required | exists:parameter_details,id',
             'leads_top' => 'required | exists:parameter_details,id',
+            'quotation_publish' => 'required_with:sender_guid',
+            'price' => 'required',
+            'client_email' => 'nullable | email'
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'leads_number' => 'number',
+            'leads_name' => 'name',
+            'company_guid' => 'company',
+            'office_guid' => 'office',
+            'client_guid' => 'client',
+            'network_guid' => 'network',
+            'pic_guid' => 'pic',
+            'leads_category' => 'category',
+            'leads_type' => 'type',
+            'leads_status' => 'status',
+            'leads_top' => 'top',
+            'sender_guid' => 'sender',
         ];
     }
 

@@ -154,7 +154,7 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
     else {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
-           const selectedItems = choicesInstance.getValue(true);
+            const selectedItems = choicesInstance.getValue(true);
 
             if (selectedItems && selectedItems.length > 0) {
                 choicesInstance.removeActiveItems();
@@ -299,7 +299,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             height: heightChart,
             type: 'pie',
             offsetY: -10,
-            with:widthChart
+            with: widthChart
         },
         dataLabels: {
             enabled: true,
@@ -359,6 +359,66 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
 
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
     chart.render();
+}
+
+function barChart(id, seriesData, labelData, heightChart) {
+    var options = {
+        series: [{
+            data: seriesData
+        }],
+        chart: {
+            type: 'bar',
+            height: heightChart
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: true,
+            }
+        },
+        colors: '#eab308',
+        dataLabels: {
+            enabled: false
+        },
+        xaxis: {
+            categories: labelData,
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function (val) {
+                    return parseInt(val);
+                }
+            }
+        }
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+//FORMAT RUPIAH
+function inputDecimal(id){
+    const priceInput = document.getElementById(id);
+
+    priceInput.addEventListener('input', function (e) {
+        let value = this.value;
+
+        value = value.replace(/[^0-9]/g, '');
+
+        let parts = value.split(',');
+
+        let integer = parts[0];
+        let decimal = parts[1] || '';
+
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+        this.value = decimal ? `${integer},${decimal}` : integer;
+    });
+
+    priceInput.addEventListener('blur', function () {
+        if (this.value && !this.value.includes(',')) {
+            this.value += ',00';
+        }
+    });
 }
 
 //RENDER IMAGE

@@ -206,7 +206,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     //LEADS
-    Route::prefix('leads-list')->middleware('permission:marketing-leads')->group(function () {
+    Route::prefix('leads')->middleware('permission:marketing-leads')->group(function () {
         Route::get('/', [LeadController::class, 'index'])->name('leads-view-data')->middleware('permission:marketing-leads,is_read');
         Route::get('/list', [LeadController::class, 'dropDownData'])->name('leads-dropdown-data')->middleware('permission:marketing-leads,is_read');
         Route::get('/datatable', [LeadController::class, 'getDataTable'])->name('leads-datatable-data')->middleware('permission:marketing-leads,is_read');
@@ -214,15 +214,6 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::put('/edit', [LeadController::class, 'update'])->name('leads-edit-data')->middleware('permission:marketing-leads,is_update');
         Route::get('/view/{guid}', [LeadController::class, 'viewData'])->name('leads-detail-data')->middleware('permission:marketing-leads,is_read');
         Route::delete('/{guid}', [LeadController::class, 'destroy'])->name('leads-delete-data')->middleware('permission:marketing-leads,is_delete');
-
-        //LEADS DETAIL
-        Route::get('/edit/{leads_guid}/detail-list', [LeadDetailController::class, 'index'])->name('leads-detail-list.view.data')->middleware('permission:marketing-leads,is_read');
-        Route::get('/edit/{leads_guid}/detail-list/list', [LeadDetailController::class, 'listData'])->name('leads-detail-list.get.all.data')->middleware('permission:marketing-leads,is_read');
-        Route::get('/edit/{leads_guid}/detail-list/datatable', [LeadDetailController::class, 'getDataTable'])->name('leads-detail-list.get.data')->middleware('permission:marketing-leads,is_read');
-        Route::post('/edit/{leads_guid}/detail-list/insert', [LeadDetailController::class, 'create'])->name('leads-detail-list.add.data')->middleware('permission:marketing-leads,is_create');
-        Route::put('/edit/{leads_guid}/detail-list/edit', [LeadDetailController::class, 'update'])->name('leads-detail-list.edit.data')->middleware('permission:marketing-leads,is_update');
-        Route::get('/edit/{leads_guid}/detail-list/view/{leads_detail_guid}', [LeadDetailController::class, 'viewData'])->name('leads-detail-list.view')->middleware('permission:marketing-leads,is_read');
-        Route::delete('/edit/{leads_guid}/detail-list/{leads_detail_guid}', [LeadDetailController::class, 'destroy'])->name('leads-detail-list.delete.data')->middleware('permission:marketing-leads,is_delete');
     });   
 
     /*****************************
