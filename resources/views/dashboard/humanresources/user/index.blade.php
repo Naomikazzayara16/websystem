@@ -797,8 +797,8 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('departmentChart', departmentData, departmentLabels, 350, 400);
-            pieChart('departmentGenderChart', departmentGenderData, departmentGenderLabels, 250, 200);
+            pieChart('departmentChart', departmentData, departmentLabels, 350, 400, 'person');
+            pieChart('departmentGenderChart', departmentGenderData, departmentGenderLabels, 250, 200, 'person');
             //END
 
             //PENGATURAN HREF OTHER TAB

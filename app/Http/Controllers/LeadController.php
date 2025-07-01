@@ -5,9 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Leads\EditLeadsRequest;
 use App\Http\Requests\Leads\InsertLeadsRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
+use App\Models\Client;
+use App\Models\Company;
 use App\Models\Lead;
+use App\Models\Network;
 use App\Models\Office;
 use App\Models\ParameterDetail;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -20,12 +24,12 @@ class LeadController extends Controller
         $total = Lead::count();
 
         //LEADS SETIAP OFFICE
-        $offices = Office::all();
+        $summaryOffices = Office::all();
 
         $leadCounts = Lead::select('office_guid', DB::raw('count(*) as total'))
             ->groupBy('office_guid')
             ->pluck('total', 'office_guid');
-        $offices = $offices->map(function ($office) use ($leadCounts) {
+        $summaryOffices = $summaryOffices->map(function ($office) use ($leadCounts) {
             $office->total_leads = $leadCounts[$office->guid] ?? 0;
             return $office;
         });
@@ -52,12 +56,25 @@ class LeadController extends Controller
         $statusData = $leads_status->pluck('leads_status_count');
         //END
 
-        return view('dashboard.marketing.leads.index', compact('total', 'offices', 'typeLabels', 'typeData', 'categoryLabels', 'categoryData', 'statusLabels', 'statusData'));
+        //DATA FOR DROPDOWN
+        $types = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
+        $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
+        $tops = ParameterDetail::where('parameter_master_id', config('constant.project_top_master'))->orderBy('order_number', 'asc')->get();
+        $leads = Lead::select('leads_name', 'guid')->get();
+        $offices = Office::select('office_name', 'guid')->get();
+        $companies = Company::select('company_name', 'guid')->get();
+        $clients = Client::with('company')->select('client_name', 'guid', 'company_guid', 'email')->get();
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+        $networks = Network::select('network_name', 'guid')->orderBy('network_name', 'asc')->get();
+        //END
+
+        return view('dashboard.marketing.leads.index', compact('total', 'summaryOffices', 'typeLabels', 'typeData', 'categoryLabels', 'categoryData', 'statusLabels', 'statusData', 'types', 'categories', 'status', 'offices', 'companies', 'clients', 'users', 'tops', 'networks'));
     }
 
     public function getDataTable(SearchRequest $request)
     {
-        $leads = Lead::with('leads_type', 'leads_status', 'leads_top', 'leads_category', 'leads_pic', 'leads_pic.position', 'network', 'company', 'client', 'office')->orderBy('created_at', 'desc');
+        $leads = Lead::with('type', 'status', 'top', 'category', 'pic', 'pic.position', 'network', 'company', 'client', 'office', 'sender')->orderBy('created_at', 'desc');
 
         if ($request->input('search')) {
             $leads = $leads->whereRaw('LOWER(leads_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
@@ -96,6 +113,8 @@ class LeadController extends Controller
 
     public function create(InsertLeadsRequest $request)
     {
+        $price = str_replace('.', '', $request->input('price'));
+
         $data = Lead::create([
             'leads_number' => $request->input('leads_number'),
             'leads_name' => $request->input('leads_name'),
@@ -109,6 +128,12 @@ class LeadController extends Controller
             'description' => $request->input('description'),
             'network_guid' => $request->input('network_guid'),
             'pic_guid' => $request->input('pic_guid'),
+            'client_email' => $request->input('client_email'),
+            'price' => $price,
+            'quotation_number' => $request->input('quotation_number'),
+            'sender_guid' => $request->input('sender_guid'),
+            'quotation_publish' => $request->input('quotation_publish'),
+            'portofolio_publish' => $request->input('portofolio_publish'),
             'created_by' => $request->user()->guid
         ]);
 
@@ -126,13 +151,16 @@ class LeadController extends Controller
     public function viewData($guid)
     {
 
-        $data = Lead::where('guid', $guid)->with('leads_type', 'leads_status', 'leads_top', 'leads_category', 'leads_pic', 'network', 'company', 'client', 'office')->first();
+        $data = Lead::where('guid', $guid)->with('type', 'status', 'top', 'category', 'pic', 'network', 'company', 'client', 'office', 'sender')->first();
 
         return response()->json(['data' => $data]);
     }
 
     public function update(EditLeadsRequest $request)
     {
+        $price = str_replace('.', '', $request->input('price_edit'));
+        $price = str_replace(',', '.', $price);
+
         $data = Lead::where('guid', $request->input('guid'))->first();
 
         $data->leads_number = $request->input('leads_number_edit');
@@ -147,6 +175,12 @@ class LeadController extends Controller
         $data->status_leads_id = $request->input('leads_status_edit');
         $data->top_leads_id = $request->input('leads_top_edit');
         $data->description = $request->input('description_edit');
+        $data->client_email = $request->input('client_email_edit');
+        $data->price = $price;
+        $data->quotation_number = $request->input('quotation_number_edit');
+        $data->sender_guid = $request->input('sender_guid_edit');
+        $data->quotation_publish = $request->input('quotation_publish_edit');
+        $data->portofolio_publish = $request->input('portofolio_publish_edit');
         $data->updated_by = $request->user()->guid;
 
         $data->save();

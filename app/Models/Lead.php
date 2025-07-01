@@ -43,6 +43,12 @@ class Lead extends Model
         'top_leads_id',
         'description',
         'status_leads_id',
+        'price',
+        'quotation_number',
+        'sender_guid',
+        'quotation_publish',
+        'portofolio_publish',
+        'client_email',
         'created_by',
         'updated_by'
     ];
@@ -94,7 +100,7 @@ class Lead extends Model
     /**
      * PROJECT TYPE OBJECT
      */
-    public function leads_type()
+    public function type()
     {
         return $this->belongsTo(ParameterDetail::class, 'type_leads_id');
     }
@@ -102,7 +108,7 @@ class Lead extends Model
      /**
      * PROJECT CATEGORY OBJECT
      */
-    public function leads_category()
+    public function category()
     {
         return $this->belongsTo(ParameterDetail::class, 'category_leads_id');
     }
@@ -110,7 +116,7 @@ class Lead extends Model
      /**
      * PROJECT STATUS OBJECT
      */
-    public function leads_status()
+    public function status()
     {
         return $this->belongsTo(ParameterDetail::class, 'status_leads_id');
     }
@@ -118,7 +124,7 @@ class Lead extends Model
      /**
      * PROJECT TOP OBJECT
      */
-    public function leads_top()
+    public function top()
     {
         return $this->belongsTo(ParameterDetail::class, 'top_leads_id');
     }
@@ -134,9 +140,17 @@ class Lead extends Model
      /**
      * PIC OBJECT
      */
-    public function leads_pic()
+    public function pic()
     {
         return $this->belongsTo(User::class, 'pic_guid');
+    }
+
+    /**
+     * SENDER OBJECT
+     */
+    public function sender()
+    {
+        return $this->belongsTo(User::class, 'sender_guid');
     }
 
     /**
