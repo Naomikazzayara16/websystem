@@ -114,6 +114,7 @@ class LeadController extends Controller
     public function create(InsertLeadsRequest $request)
     {
         $price = str_replace('.', '', $request->input('price'));
+        $price = str_replace(',', '.', $price);
 
         $data = Lead::create([
             'leads_number' => $request->input('leads_number'),

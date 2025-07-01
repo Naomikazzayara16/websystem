@@ -1083,7 +1083,7 @@
                         $('#pic_view').text(response.data.pic.name);
                         $('#network_view').text(response.data.network.network_name);
                         $('#email_view').text(response.data.client_email);
-                        $('#price_view').text(response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+                        $('#price_view').text('Rp. ' + response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
                         $('#sender_view').text(response.data.sender.name);
 
                         if (response.data.quotation_publish) {
