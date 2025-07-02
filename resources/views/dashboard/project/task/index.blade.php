@@ -371,12 +371,11 @@
     <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <script src="{{ asset('./assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
-        <script>    
+    <script>    
         console.log('Main script loaded');
         let taskTable;
 
         $(document).ready(function() {
-
             // Initialize DataTable
             taskTable = $('#task-table').DataTable({
                 processing: true,
@@ -393,8 +392,20 @@
                     { data: 'features', name: 'features' },
                     { data: 'task', name: 'task' },
                     { data: 'category', name: 'category' },
-                    { data: 'start_date', name: 'start_date' },
-                    { data: 'due_date', name: 'due_date' },
+                    { 
+                        data: 'start_date',
+                        name: 'start_date',
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
+                    { 
+                        data: 'due_date',
+                        name: 'due_date',
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
                     { data: 'assignee_name', name: 'assignee.name' },
                     { data: 'priority', name: 'priority' },
                     { 
@@ -406,12 +417,30 @@
                     },
                     { data: 'status', name: 'status' },
                     { data: 'requester_name', name: 'requester.name' },
-                    { data: 'request_date', name: 'request_date' },
+                    { 
+                        data: 'request_date',
+                        name: 'request_date',
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
                     { 
                         data: 'actions',
                         name: 'actions',
                         orderable: false,
-                        searchable: false
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return `
+                                <div class="flex gap-2">
+                                    <button type="button" class="edit-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit-task" data-drawer-show="drawer-edit-task">
+                                        <i data-lucide="pencil" class="size-4"></i>
+                                    </button>
+                                    <button type="button" class="delete-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-500" data-task-id="${row.guid}">
+                                        <i data-lucide="trash-2" class="size-4"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }
                     }
                 ],
                 drawCallback: function() {
@@ -419,39 +448,116 @@
                         lucide.createIcons();
                     }
                 },
-                
                 initComplete: function() {
                     $('#customSearch').on('keyup', function() {
                         taskTable.search(this.value).draw();
                     });
-
                     $('.dataTables_filter').hide();
-                    $('.dataTables thead ')
+                }
+            });
+
+            // Edit
+            $(document).on('click', '.edit-task', function() {
+                const taskId = $(this).data('task-id');
+                const row = taskTable.row($(this).closest('tr')).data();
+                
+                if (row) {
+                    const form = $('#editTaskForm');
+                    form.find('input[name="guid"]').val(row.guid);
+                    form.find('select[name="parent_task_guid"]').val(row.parent_task_guid || '');
+                    form.find('select[name="type"]').val(row.type);
+                    form.find('select[name="level"]').val(row.level);
+                    form.find('input[name="features"]').val(row.features);
+                    form.find('textarea[name="task"]').val(row.task);
+                    form.find('input[name="category"]').val(row.category);
+                    form.find('input[name="start_date"]').val(row.start_date ? row.start_date.split('T')[0] : '');
+                    form.find('input[name="due_date"]').val(row.due_date ? row.due_date.split('T')[0] : '');
+                    form.find('select[name="assignee_guid"]').val(row.assignee_guid);
+                    form.find('select[name="priority"]').val(row.priority);
+                    form.find('input[name="percentage_progress"]').val(row.percentage_progress);
+                    form.find('select[name="status"]').val(row.status);
+                    form.find('select[name="requester_guid"]').val(row.requester_guid);
+                    form.find('input[name="request_date"]').val(row.request_date ? row.request_date.split('T')[0] : '');
+
+                    toggleElementState('drawer-edit-task', true, 0);
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Failed to load task data',
+                        icon: 'error'
+                    });
+                }
+            });
+
+            function toggleElementState(elementId, show, delay) {
+                const bodyElement = document.body;
+
+                if (document.getElementById("backDropDiv")) {
+                    var backDropOverlay = document.getElementById("backDropDiv");
+                } else {
+                    var backDropOverlay = document.createElement('div');
+                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
+                    backDropOverlay.id = 'backDropDiv';
+                }
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (!show) {
+                        element.classList.add('show');
+                        backDropOverlay.classList.add('hidden');
+                        setTimeout(() => {
+                            element.classList.add("hidden");
+                        }, 350);
+                    } else {
+                        element.classList.remove("hidden");
+                        setTimeout(() => {
+                            element.classList.remove('show');
+                            backDropOverlay.classList.remove('hidden');
+                        }, delay);
+                    }
+                    bodyElement.classList.toggle('overflow-hidden', show);
+                    if (show) {
+                        openDrawerId = elementId;
+                        openModalId = elementId;
+                    } else {
+                        openDrawerId = null;
+                        openModalId = null;
+                    }
                 }
 
-            });
-            
-            // Submit Add Task Form
-            $('#addTaskForm').on('submit', function(e) {
-                // console.log('Form submitted');
-                e.preventDefault();
-                
-                const form = $(this);
-                const submitButton = $('#submitAddTaskButton');
-                const formData = form.serializeArray();
-                
-                formData.forEach(field => {
-                    console.log(`${field.name}: ${field.value}`);
+                backDropOverlay?.addEventListener('click', function() {
+                    if (openDrawerId) {
+                        toggleElementState(openDrawerId, false, 0);
+                    }
+                    if (openModalId) {
+                        toggleElementState(openModalId, false, 200);
+                    }
                 });
-                
+            }
+
+            let openDrawerId = null;
+            let openModalId = null;
+
+            document.querySelectorAll('[data-drawer-close]').forEach(element => {
+                const drawerId = element.getAttribute('data-drawer-close');
+                if (drawerId) {
+                    element.addEventListener('click', function() {
+                        toggleElementState(drawerId, false, 0);
+                    });
+                }
+            });
+
+            // Submit Edit Task Form
+            $('#editTaskForm').on('submit', function(e) {
+                e.preventDefault();
+                const form = $(this);
+                const formData = form.serializeArray();
                 const formDataObj = {};
                 formData.forEach(field => {
                     formDataObj[field.name] = field.value;
                 });
-                
-                // Validating
+                console.log('Edit Task Form Data:', formDataObj);
                 const requiredFields = [
-                    'board_guid',
+                    'guid',
                     'type',
                     'level',
                     'features',
@@ -465,7 +571,6 @@
                     'requester_guid',
                     'request_date'
                 ];
-                
                 const missingFields = requiredFields.filter(field => !formDataObj[field]);
                 if (missingFields.length > 0) {
                     console.error('Missing required fields:', missingFields);
@@ -476,92 +581,169 @@
                     });
                     return;
                 }
-                
-                submitButton.prop('disabled', true);
-
                 Swal.fire({
-                    title: 'Creating task...',
+                    title: 'Updating task...',
                     allowOutsideClick: false,
                     showConfirmButton: false,
                     willOpen: () => {
                         Swal.showLoading();
                     }
                 });
-
                 $.ajax({
-                    url: '{{ route("task-insert") }}',
-                    method: 'POST',
+                    url: '{{ route("task-update", ":id") }}'.replace(':id', form.find('input[name="guid"]').val()),
+                    method: 'PUT',
                     data: form.serialize(),
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                    'Accept': 'application/json'
-                },
+                        'Accept': 'application/json'
+                    },
                     success: function(response) {
                         console.log('Success Response:', response);
                         if (response.success) {
                             Swal.fire({
                                 title: 'Success!',
-                                        text: response.message,
+                                text: response.message,
                                 icon: 'success'
                             }).then(() => {
-                                    taskTable.ajax.reload();
-                                        
-                                    form[0].reset();
-                                        
-                                    const drawer = document.getElementById('drawer-add-task');
-                                    const options = {
-                                        onHide: () => {
-                                            console.log('Drawer is hidden');
-                                        }
-                                    };
-                                    const drawerInstance = new Drawer(drawer, options);
-                                    drawerInstance.hide();
-                                        
-                                    $('[data-drawer-hide="drawer-add-task"]').click();
-                                });
-                            } else {
+                                taskTable.ajax.reload();
+                                form[0].reset();
+                                // Close the drawer using toggleElementState
+                                toggleElementState('drawer-edit-task', false, 0);
+                            });
+                        } else {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: response.message || 'Failed to update task',
+                                icon: 'error'
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error Status:', status);
+                        console.error('Error:', error);
+                        console.error('Response:', xhr.responseText);
+
+                        let errorMessage = 'Failed to update task';
+                        try {
+                            if (xhr.responseJSON) {
+                                if (xhr.responseJSON.errors) {
+                                    errorMessage = Object.values(xhr.responseJSON.errors).flat().join('\n');
+                                } else if (xhr.responseJSON.message) {
+                                    errorMessage = xhr.responseJSON.message;
+                                }
+                            } else if (xhr.status === 419) {
+                                errorMessage = 'Your session has expired. Please refresh the page and try again.';
+                            } else if (xhr.status === 500) {
+                                errorMessage = 'Internal server error. Please try again later.';
+                            }
+                        } catch (e) {
+                            console.error('Error parsing response:', e);
+                        }
+                        Swal.fire({
+                            title: 'Error!',
+                            text: errorMessage,
+                            icon: 'error'
+                        });
+                    },
+                    complete: function() {
+                        console.log('Request completed');
+                    }
+                });
+            });
+
+            // Delete
+            $(document).on('click', '.delete-task', function(e) {
+                e.preventDefault();
+                const taskId = $(this).data('task-id');
+                
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    customClass: {
+                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20'
+                    },
+                    buttonsStyling: false
+                }).then(function(result) {
+                    if (result.value) {
+                        $.ajax({
+                            url: '{{ route("task-destroy", ":id") }}'.replace(':id', taskId),
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                                'Accept': 'application/json'
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    Swal.fire({
+                                        title: 'Deleted!',
+                                        text: response.message,
+                                        icon: 'success'
+                                    }).then(() => {
+                                        taskTable.ajax.reload();
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: response.message || 'Failed to delete task',
+                                        icon: 'error'
+                                    });
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error:', error);
                                 Swal.fire({
                                     title: 'Error!',
-                                    text: response.message || 'Failed to create task',
+                                    text: 'Failed to delete task',
                                     icon: 'error'
                                 });
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Error Status:', status);
-                            console.error('Error:', error);
-                            console.error('Response:', xhr.responseText);
-                            
-                            let errorMessage = 'Failed to create task';
-                            try {
-                                if (xhr.responseJSON) {
-                                    if (xhr.responseJSON.errors) {
-                                        errorMessage = Object.values(xhr.responseJSON.errors).flat().join('\n');
-                                    } else if (xhr.responseJSON.message) {
-                                        errorMessage = xhr.responseJSON.message;
-                                    }
-                                } else if (xhr.status === 419) {
-                                    errorMessage = 'Your session has expired. Please refresh the page and try again.';
-                                } else if (xhr.status === 500) {
-                                    errorMessage = 'Internal server error. Please try again later.';
-                                }
-                            } catch (e) {
-                                console.error('Error parsing response:', e);
-                            }
-
-                    Swal.fire({
-                        title: 'Error!',
-                                text: errorMessage,
-                        icon: 'error'
-                            });
-                        },
-                        complete: function() {
-                            console.log('Request completed');
-                            submitButton.prop('disabled', false);
-                        }
-                    });
+                        });
+                    }
                 });
             });
-        </script>
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const initializeDrawers = () => {
+                    const drawerButtons = document.querySelectorAll('[data-drawer-target]');
+                    drawerButtons.forEach(button => {
+                        const targetId = button.getAttribute('data-drawer-target');
+                        const drawerElement = document.getElementById(targetId);
+                        if (drawerElement) {
+                            const drawer = new Drawer(drawerElement, {
+                                placement: 'right',
+                                backdrop: true,
+                                bodyScrolling: false,
+                                edge: false,
+                                edgeOffset: '',
+                                onHide: () => {
+                                    console.log('Drawer is hidden');
+                                },
+                                onShow: () => {
+                                    console.log('Drawer is shown');
+                                }
+                            });
+
+                            button.addEventListener('click', () => {
+                                drawer.show();
+                            });
+                        }
+                    });
+                };
+
+                initializeDrawers();
+
+                if (typeof taskTable !== 'undefined') {
+                    taskTable.on('draw', function() {
+                        initializeDrawers();
+                    });
+                }
+            });
+        });
+    </script>
     @endpush
 </x-app-layout>
