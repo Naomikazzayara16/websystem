@@ -37,7 +37,8 @@ class InsertLeadsRequest extends FormRequest
             'leads_top' => 'required | exists:parameter_details,id',
             'quotation_publish' => 'required_with:sender_guid',
             'price' => 'required',
-            'client_email' => 'nullable | email'
+            'client_email' => 'nullable | email',
+            'description' => 'required'
         ];
     }
 

@@ -10,6 +10,7 @@ use App\Models\Office;
 use App\Models\ParameterDetail;
 use App\Models\ParameterMaster;
 use App\Models\User;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
@@ -68,20 +69,6 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             ]);
         }
 
-        //TOP
-        $top = ParameterDetail::where('value1', $row['top'])->first();
-        if ($top == null) {
-
-            $paramMaster = ParameterMaster::where('parameter_master_name', 'Project TOP')->first();
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
-
-            $top = ParameterDetail::create([
-                'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMaster->id,
-                'value1' => $row['top']
-            ]);
-        }
-
         //STATUS
         $paramMasterLeads = ParameterMaster::where('parameter_master_name', 'Leads Status')->first();
         $status = ParameterDetail::where('value1', $row['status'])->where('parameter_master_id', $paramMasterLeads->id)->first();
@@ -111,6 +98,19 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
         //NETWORK
         $network = Network::where('network_name', $row['network'])->first();
 
+        //SENDER
+        $sender = User::where('name', $row['sender'])->first();
+
+        //QUOTATION PUBLISH
+        $quotation_publish = $row['quotation_publish'];
+
+        if (is_numeric($quotation_publish) && $quotation_publish != null) {
+            $quotation_publish = Date::excelToDateTimeObject($quotation_publish)->format('Y-m-d');
+        }
+        else if($quotation_publish == null){
+            $quotation_publish = null;
+        }
+
         return new Lead([
             'leads_number' => $row['leads_number'],
             'leads_name' => $row['leads_name'],
@@ -123,7 +123,13 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             'pic_guid' => $pic->guid,
             'network_guid' => $network->guid,
             'client_guid' => $client->guid,
-            'description' => $row['description']
+            'client_email' => $row['client_email'],
+            'price' => $row['price'],
+            'quotation_number' => $row['quotation_number'],
+            'sender_guid' => $sender->guid,
+            'quotation_publish' => $quotation_publish,
+            'portofolio_publish' => $row['portofolio_publish'],
+            'description' => $row['description'],
         ]);
     }
 
@@ -141,6 +147,9 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             'type' => 'required',
             'status' => 'required',
             'top' => 'required',
+            'description' => 'required',
+            'sender' => 'nullable | exists:users,name',
+            'price' => 'required'
         ];
     }
 }
