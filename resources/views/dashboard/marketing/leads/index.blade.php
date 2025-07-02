@@ -365,8 +365,11 @@
                                     </div>
                                     <div class="xl:col-span-12">
                                         <div>
-                                            <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
+                                            <label for="description" class="inline-block mb-2 text-base font-medium">Description<span class="text-red-400 ">*</span></label>
                                             <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
+                                            @error('description')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
                                         </div>
                                     </div>
                                 </div>
@@ -590,8 +593,11 @@
                                         </div>
                                     </div>
                                     <div class="xl:col-span-12">
-                                        <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
+                                        <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description<span class="text-red-400 ">*</span></label>
                                         <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description_edit" rows="3"></textarea>
+                                        @error('description_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                        @endError
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
@@ -684,6 +690,10 @@
                                 <div class="xl:col-span-4 flex flex-col">
                                     <div class="text-slate-400 text-xs">Portofolio Publish</div>
                                     <label id="portofolio_publsih_view">-</label>
+                                </div>
+                                <div class="xl:col-span-12 flex flex-col">
+                                    <div class="text-slate-400 text-xs">Description</div>
+                                    <label id="description_view">-</label>
                                 </div>
                             </div>
                         </div>
@@ -1037,6 +1047,7 @@
                         $('#type_view').text(response.data.type.value1);
                         $('#category_view').text(response.data.category.value1);
                         $('#top_view').text(response.data.top.value1);
+                        $('#description_view').text(response.data.description != null ? response.data.description : '-');
 
                         if (response.data.status) {
                             let typeDetail = response.data.status;
@@ -1082,9 +1093,9 @@
                         $('#client_view').text(response.data.client.client_name);
                         $('#pic_view').text(response.data.pic.name);
                         $('#network_view').text(response.data.network.network_name);
-                        $('#email_view').text(response.data.client_email);
+                        $('#email_view').text(response.data.client_email != null ? response.data.client_email : '-');
                         $('#price_view').text('Rp. ' + response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
-                        $('#sender_view').text(response.data.sender.name);
+                        $('#sender_view').text(response.data.sender.name != null ? response.data.sender.name : '-');
 
                         if (response.data.quotation_publish) {
                             const date = new Date(response.data.quotation_publish);
@@ -1093,7 +1104,7 @@
                             $('#quotation_publish_view').text(formatted);
                         }
 
-                        $('#quotation_number_view').text(response.data.quotation_number);
+                        $('#quotation_number_view').text(response.data.quotation_number != null ? response.data.quotation_number : '-');
                         $('#portofolio_publsih_view').text(response.data.portofolio_publish ? 'True' : 'False');
                         
                         hideShowCard('Leads Details', 'view');
@@ -1136,10 +1147,10 @@
 
                             $('#quotation_number_edit').val(response.data.quotation_number);
 
+                            $('#quotation_publish_edit').prop('disabled', response.data.sender_guid != null ? false : true);
+
                             if (response.data.quotation_publish) {
                                 let date = response.data.quotation_publish;
-
-                                $('#quotation_publish_edit').prop('disabled', false);
                                 const datePicker = document.getElementById("quotation_publish_edit");
                                 datePicker.value = date;
 
