@@ -29,7 +29,7 @@ use App\Http\Controllers\ProjectProgressController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\BoardController;
-use App\Http\Controllers\TaskManagementController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -271,23 +271,21 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     //Board
     Route::prefix('board-list')->middleware('permission:project-board')->group(function () {
         Route::get('/', [BoardController::class, 'index'])->name('board-index')->middleware('permission:project-board,is_read');
-        Route::post('/boards', [BoardController::class, 'store'])->name('board-store')->middleware('permission:project-board,is_create');
+        Route::post('/boards', [BoardController::class, 'insert'])->name('board-insert')->middleware('permission:project-board,is_create');
         Route::put('/boards/{board}', [BoardController::class, 'update'])->name('board-update')->middleware('permission:project-board,is_update');
         Route::delete('/boards/{board}', [BoardController::class, 'destroy'])->name('board-destroy')->middleware('permission:project-board,is_delete');
     });
 
     //TASK
-    Route::prefix('task-management')->middleware('permission:project-project-task')->group(function () {
-
-        Route::get('/', [TaskManagementController::class, 'index'])->name('project-task-index')->middleware('permission:project-project-task,is_read');
-        Route::get('/get-projects', [TaskManagementController::class, 'getProjects'])->name('task-get-projects')->middleware('permission:project-project-task,is_read');
-        Route::get('/get-tasks', [TaskManagementController::class, 'getTasks'])->name('task-get-tasks')->middleware('permission:project-project-task,is_read');
-        Route::get('/datatable', [TaskManagementController::class, 'getDataTable'])->name('task-datatable-data')->middleware('permission:project-project-task,is_read');
-        Route::post('/create', [TaskManagementController::class, 'create'])->name('task-create')->middleware('permission:project-project-task,is_create');
-        Route::put('/edit', [TaskManagementController::class, 'update'])->name('task-edit-data')->middleware('permission:project-project-task,is_update');
-        Route::get('/view/{guid}', [TaskManagementController::class, 'viewData'])->name('task-detail-data')->middleware('permission:project-project-task,is_read');
-        Route::delete('/{guid}', [TaskManagementController::class, 'destroy'])->name('task-delete-data')->middleware('permission:project-project-task,is_delete');
-        Route::put('/update-status', [TaskManagementController::class, 'updateStatus'])->name('task-update-status')->middleware('permission:project-project-task,is_update');
+    Route::prefix('task-management')->middleware(['auth', 'permission:project-board,is_read'])->group(function () {
+        Route::get('/', [TaskController::class, 'index'])->name('task-index');
+        Route::get('/get-data', [TaskController::class, 'getData'])->name('task-get-data');
+        Route::get('/get-subtasks/{taskId}', [TaskController::class, 'getSubtasks'])->name('task-get-subtasks');
+        Route::post('/store', [TaskController::class, 'insert'])->name('task-insert')->middleware('permission:project-board,is_create');
+        Route::get('/{id}', [TaskController::class, 'show'])->name('task-show');
+        Route::put('/{id}', [TaskController::class, 'update'])->name('task-update')->middleware('permission:project-board,is_update');
+        Route::delete('/{id}', [TaskController::class, 'destroy'])->name('task-destroy')->middleware('permission:project-board,is_delete');
+        Route::get('/search-users', [TaskController::class, 'searchUsers'])->name('task-search-users');
     });
 
     /*****************************

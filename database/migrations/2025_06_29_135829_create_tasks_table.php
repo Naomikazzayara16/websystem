@@ -13,43 +13,46 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->uuid('guid')->primary();
-            
-            $table->foreignUuid('project_guid')->constrained('projects', 'guid')->onDelete('cascade');
-            $table->foreignUuid('board_guid')->constrained('boards', 'guid')->onDelete('cascade'); 
-            $table->foreignUuid('developer_guid')->nullable()->constrained('users', 'guid')->onDelete('set null');
-            $table->foreignUuid('requester_guid')->nullable()->constrained('users', 'guid')->onDelete('set null');
-            $table->foreignUuid('assigned_to')->nullable()->constrained('users', 'guid')->onDelete('set null');
-
-            $table->string('title');
-            $table->text('description')->nullable();
-            
-            $table->date('start_date')->nullable();
-            $table->date('due_date')->nullable();
-            $table->date('request_date')->nullable();
-
-            $table->unsignedTinyInteger('progress_percentage')->default(0);
-
-            $table->unsignedInteger('type_id')->nullable();
-            $table->unsignedInteger('level_id')->nullable();
-            $table->unsignedInteger('feature_id')->nullable();
-            $table->unsignedInteger('category_id')->nullable();
-            $table->unsignedInteger('priority_id')->nullable();
-            $table->unsignedInteger('status_id')->nullable();
-
-            $table->string('status')->default('todo');
-            $table->string('priority')->default('medium');
-
+            $table->uuid('board_guid');
+            $table->uuid('parent_task_guid')->nullable();
+            $table->enum('type', ['In Scope', 'Revision', 'New Features']);
+            $table->enum('level', ['Moderate', 'Minor', 'Major']);
+            $table->string('features');
+            $table->text('task');
+            $table->string('category');
+            $table->date('start_date');
+            $table->date('due_date');
+            $table->uuid('assignee_guid');
+            $table->enum('priority', ['low', 'medium', 'high']);
+            $table->integer('percentage_progress')->default(0);
+            $table->enum('status', ['In progress', 'Review', 'Done']);
+            $table->uuid('requester_guid');
+            $table->date('request_date');
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('type_id')->references('id')->on('parameter_details')->onDelete('set null');
-            $table->foreign('level_id')->references('id')->on('parameter_details')->onDelete('set null');
-            $table->foreign('feature_id')->references('id')->on('parameter_details')->onDelete('set null');
-            $table->foreign('category_id')->references('id')->on('parameter_details')->onDelete('set null');
-            $table->foreign('priority_id')->references('id')->on('parameter_details')->onDelete('set null');
-            $table->foreign('status_id')->references('id')->on('parameter_details')->onDelete('set null');
+            $table->foreign('board_guid')
+                  ->references('guid')
+                  ->on('boards')
+                  ->onDelete('cascade');
+
+            $table->foreign('parent_task_guid')
+                  ->references('guid')
+                  ->on('tasks')
+                  ->onDelete('cascade');
+
+            $table->foreign('assignee_guid')
+                  ->references('guid')
+                  ->on('users')
+                  ->onDelete('cascade');
+
+            $table->foreign('requester_guid')
+                  ->references('guid')
+                  ->on('users')
+                  ->onDelete('cascade');
         });
     }
+
     /**
      * Reverse the migrations.
      */

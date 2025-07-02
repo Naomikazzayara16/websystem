@@ -92,9 +92,9 @@
                         Created: {{ $board->created_at->format('M d, Y') }}
                     </p>
                     <div class="flex justify-end pt-2">
-                        <a href="{{ route('project-task-index', ['board' => $board->guid]) }}"
+                        <a href="{{ route('task-index', ['id' => $board->guid]) }}"
                         class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                            Detail Task
+                            <i data-lucide="list-todo" class="size-4"></i> Detail Task
                         </a>
                     </div>
                 </div>
@@ -111,7 +111,7 @@
             </button>
         </div>
         <div class="h-full p-4 overflow-y-auto">
-            <form action="{{ route('board-store') }}" method="POST">
+            <form action="{{ route('board-insert') }}" method="POST">
                 @csrf
                 <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
                     <div class="xl:col-span-12">
@@ -257,26 +257,22 @@
                         headers: {
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
                             'Content-Type': 'application/json',
-                            'Accept': 'application/json' // Tambahkan ini untuk memastikan Laravel tahu Anda mengharapkan JSON
+                            'Accept': 'application/json' 
                         }
                     })
                     .then(response => {
-                        // Ubah respons menjadi JSON
                         return response.json().then(data => ({ status: response.status, body: data }));
                     })
                     .then(data => {
                         if (data.status === 200) {
-                            // Tampilkan pesan sukses dari server
                             Swal.fire({
                             title: 'Deleted!',
-                            text: data.body.message, // Ambil pesan dari JSON
+                            text: data.body.message, 
                             icon: 'success'
                             }).then(() => {
-                                // Reload halaman SETELAH user klik "OK"
                                 window.location.reload();
                             });
                         } else {
-                            // Jika ada error dari server (misal: validasi), tampilkan pesannya
                             throw new Error(data.body.message || 'Something went wrong');
                         }
                     })
@@ -292,6 +288,4 @@
         }
     </script>
     @endpush
-
-    
 </x-app-layout>

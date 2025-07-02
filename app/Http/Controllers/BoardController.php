@@ -17,7 +17,7 @@ class BoardController extends Controller
         return view('dashboard.project.board.index', compact('boards', 'projects'));
     }
 
-    public function store(Request $request)
+    public function insert(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',

@@ -16,70 +16,57 @@ class Task extends Model
     public $incrementing = false;
 
     protected $fillable = [
-        'project_guid',
-        'title',
-        'description',
+        'board_guid',
+        'parent_task_guid',
+        'type',
+        'level',
+        'features',
+        'task',
+        'category',
         'start_date',
         'due_date',
-        'request_date',
-        'progress_percentage',
-        'type_id',
-        'level_id',
-        'feature_id',
-        'category_id',
-        'priority_id',
-        'status_id',
-        'developer_guid',
+        'assignee_guid',
+        'priority',
+        'percentage_progress',
+        'status',
         'requester_guid',
-        'created_by',
-        'updated_by',
-        'board_guid',
-        'assigned_to',
+        'request_date'
     ];
 
-    public function project() {
-        return $this->belongsTo(Project::class, 'project_guid', 'guid');
-    }
-
-    public function developer() {
-        return $this->belongsTo(User::class, 'developer_guid', 'guid');
-    }
-
-    public function requester() {
-        return $this->belongsTo(User::class, 'requester_guid', 'guid');
-    }
-
-    public function type() {
-        return $this->belongsTo(ParameterDetail::class, 'type_id', 'id');
-    }
-
-    public function level() {
-        return $this->belongsTo(ParameterDetail::class, 'level_id', 'id');
-    }
-
-    public function feature() {
-        return $this->belongsTo(ParameterDetail::class, 'feature_id', 'id');
-    }
-
-    public function category() {
-        return $this->belongsTo(ParameterDetail::class, 'category_id', 'id');
-    }
-
-    public function priority() {
-        return $this->belongsTo(ParameterDetail::class, 'priority_id', 'id');
-    }
-
-    public function status() {
-        return $this->belongsTo(ParameterDetail::class, 'status_id', 'id');
-    }
+    protected $casts = [
+        'start_date' => 'date',
+        'due_date' => 'date',
+        'request_date' => 'date',
+        'percentage_progress' => 'integer'
+    ];
 
     public function board()
     {
         return $this->belongsTo(Board::class, 'board_guid', 'guid');
     }
 
-    public function assignedUser()
+    public function parentTask()
     {
-        return $this->belongsTo(User::class, 'assigned_to', 'guid');
+        return $this->belongsTo(Task::class, 'parent_task_guid', 'guid');
+    }
+
+    public function subtasks()
+    {
+        return $this->hasMany(Task::class, 'parent_task_guid', 'guid');
+    }
+
+    public function assignee()
+    {
+        return $this->belongsTo(User::class, 'assignee_guid', 'guid');
+    }
+
+    public function requester()
+    {
+        return $this->belongsTo(User::class, 'requester_guid', 'guid');
+    }
+
+    public function hasSubtasks()
+    {
+        return $this->subtasks()->count() > 0;
     }
 }
