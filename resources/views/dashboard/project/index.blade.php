@@ -85,7 +85,7 @@
                                 </div>
                             </div>
                             <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
-                            <a href="{{ route('export.project.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
+                            <a href="{{ route('export-project-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
                             @php
@@ -1454,10 +1454,10 @@
                                 $('#project_name').val(response.data.leads_name);
                                 $('#leads_number').val(response.data.leads_number);
 
-                                initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1474,10 +1474,10 @@
                         $('#leads_number').val('');
                         $('#guid').val('');
 
-                        initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
-                        initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
-                        initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
@@ -1500,10 +1500,10 @@
                                 $('#project_name_edit').val(response.data.leads_name);
                                 $('#leads_number_edit').val(response.data.leads_number);
 
-                                initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1519,10 +1519,10 @@
                         $('#project_name_edit').val('');
                         $('#leads_number_edit').val('');
 
-                        initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
-                        initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
-                        initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);

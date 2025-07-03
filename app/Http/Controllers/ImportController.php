@@ -30,9 +30,25 @@ class ImportController extends Controller
      **************/
     public function importOffice(ImportRequest $request)
     {
-        Excel::import(new MainOfficeImport, $request->file('file'));
+        try {
+            Excel::import(new MainOfficeImport, $request->file('file'));
 
-        return redirect()->route('masterdata.office.view')->with('success', 'Import data successfully');
+            return redirect()->route('office-view-data')->with('success', 'Import data successfully');
+        } catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+            return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /********************
@@ -40,9 +56,25 @@ class ImportController extends Controller
      ********************/
     public function importDepartment(ImportRequest $request)
     {
-        Excel::import(new MainDepartmentImport, $request->file('file'));
+        try {
+            Excel::import(new MainDepartmentImport, $request->file('file'));
 
-        return redirect()->route('masterdata.department.view')->with('success', 'Import data successfully');
+            return redirect()->route('department-view-data')->with('success', 'Import data successfully');
+        } catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /*************
@@ -51,9 +83,25 @@ class ImportController extends Controller
 
     public function importDivision(ImportRequest $request)
     {
-        Excel::import(new MainDivisionImport, $request->file('file'));
+        try {
+            Excel::import(new MainDivisionImport, $request->file('file'));
 
-        return redirect()->route('masterdata.division.view')->with('success', 'Import data successfully');
+            return redirect()->route('division-view-data')->with('success', 'Import data successfully');
+        } catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /********************
@@ -61,9 +109,25 @@ class ImportController extends Controller
      ********************/
     public function importPosition(ImportRequest $request)
     {
-        Excel::import(new MainPositionImport, $request->file('file'));
+        try {
+            Excel::import(new MainPositionImport, $request->file('file'));
 
-        return redirect()->route('masterdata.position.view')->with('success', 'Import data successfully');
+            return redirect()->route('position-view-data')->with('success', 'Import data successfully');
+        } catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************
@@ -206,9 +270,25 @@ class ImportController extends Controller
      ************/
     public function importProject(ImportRequest $request)
     {
-        Excel::import(new MainProjectImport, $request->file('file'));
+        try {
+            Excel::import(new MainProjectImport, $request->file('file'));
 
-        return redirect()->route('project-list.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('project-view-data')->with('success', 'Import data successfully');
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 
     /************
@@ -216,8 +296,24 @@ class ImportController extends Controller
      ************/
     public function importAttendance(ImportRequest $request)
     {
-        Excel::import(new MainImportAttendance, $request->file('file'));
+        try {
+            Excel::import(new MainImportAttendance, $request->file('file'));
 
-        return redirect()->route('hr.attendance.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('hr.attendance.view.data')->with('success', 'Import data successfully');
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
     }
 }
