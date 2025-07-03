@@ -877,8 +877,8 @@
                     li.className = `flex items-center justify-between p-2 rounded-md hover:bg-gray-100 dark:hover:bg-zink-600 ${isSelf ? 'opacity-50' : 'cursor-pointer'}`;
                     
                     li.innerHTML = `
-                        <div class="flex items-center truncate">
-                            <i data-lucide="${folder.icon || 'folder'}" class="h-5 w-5 mr-3 text-blue-500 flex-shrink-0"></i>
+                        <div class="flex gap-3 items-center truncate">
+                            <i data-lucide="${folder.icon || 'folder'}" class="h-5 w-5  text-blue-500 flex-shrink-0"></i>
                             <span class="truncate">${escapeHtml(folder.name)}</span>
                         </div>
                         <button class="text-gray-500 hover:text-blue-600 p-1 rounded-full ${isSelf ? 'hidden' : ''}" data-folder-id="${folder.id}">
@@ -1349,8 +1349,6 @@
             fileInput.dispatchEvent(event);
         });
         dropZone.addEventListener('click', () => fileInput.click());
-
-
         
         // Create Items
         fileInput.addEventListener('change', function(e) {
