@@ -14,14 +14,21 @@ use Yajra\DataTables\Facades\DataTables;
 class ParameterDetailController extends Controller
 {
     public function index($id){
-        $parameter = ParameterDetail::where('id', $id)->with('parameter_master')->first();
- 
-        return response()->json(['data' => $parameter]);
+        $data = ParameterMaster::with('parameter_details')->get();
+
+        $data_master = ParameterMaster::where('id', $id)->with('parameter_details')->first();
+        return view('dashboard.configuration.masterdata.parameter.index', compact('data', 'data_master'));
     }
 
     public function getDataTable(SearchRequest $request)
-     {
-         $parameter = ParameterDetail::where('parameter_master_id', $request->input('id'))->orderBy('created_at', 'desc');
+    {
+        $search = $request->input('search');
+
+        $parameter = ParameterDetail::where('parameter_master_id', $request->input('id'))->orderBy('order_number', 'asc');
+
+        if ($search) {
+            $parameter = $parameter->whereRaw('LOWER(value1) LIKE ?', ['%' . strtolower($search) . '%']);
+        }
 
          $data = new DataTables;
  
@@ -37,30 +44,6 @@ class ParameterDetailController extends Controller
         return response()->json(['data' => $parameter]);
      }
 
-     public function dropDownStatusUser()
-     {
-         $data = ParameterDetail::where('parameter_master_id', config('constant.employee_status_master'))->orderBy('order_number', 'asc')->get();
-         
-         if(isset($data)){
-            return response()->json(['data' => $data]);
-         }
-         else{
-            return [];
-         }
-     }
-
-     public function dropDownStatusTypeUser()
-     {
-       $data = ParameterDetail::where('parameter_master_id', config('constant.employee_type_master'))->orderBy('order_number', 'asc')->get();
-         
-         if(isset($data)){
-            return response()->json(['data' => $data]);
-         }
-         else{
-            return [];
-         }
-     }
- 
      public function create(InsertParameterDetailRequest $request)
      {
         ParameterDetail::create([
@@ -88,7 +71,7 @@ class ParameterDetailController extends Controller
          $data = ParameterDetail::where('id', $request->input('id'))->first();
 
          if(!$data){
-            return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
+            return redirect()->route('parameter-detail-view-data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
         }
 
          $data->value1 = $request->input('value1_edit');
@@ -98,19 +81,19 @@ class ParameterDetailController extends Controller
          $data->order_number = $request->input('order_number_edit');
          $data->save();
  
-         return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('success', 'updated data successfully');
+         return redirect()->route('parameter-detail-view-data', ['id' => $data->parameter_master_id])->with('success', 'updated data successfully');
      }
  
      public function destroy($id){
          $data = ParameterDetail::where('id', $id)->first();
  
          if(!$data){
-             return redirect()->route('parameter-detail.view.data')->with('errors', 'data not found');
+             return redirect()->route('parameter-detail-view-data')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->back()->with('success', 'Deleted data successfully');
+         return redirect()->route('parameter-detail-view-data', ['id' => $data->parameter_master_id])->with('success', 'deleted data successfully');
      }
 
      public function editOrderNumber(EditOrderNumberRequest $request)
@@ -121,7 +104,7 @@ class ParameterDetailController extends Controller
          $orderNew = $data->order_number;
 
         if(!$data){
-            return redirect()->route('parameter.view.data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
+            return redirect()->route('parameter-detail-view-data', ['id' => $data->parameter_master_id])->with('errors', 'data not found');
         }
 
         $data->order_number = $request->input('order_number');

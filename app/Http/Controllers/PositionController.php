@@ -56,10 +56,10 @@ class PositionController extends Controller
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('masterdata.position.view')->with('success', 'created data successfully');
+         return redirect()->route('position-view-data')->with('success', 'created data successfully');
      }
  
-     public function viewEdit($guid)
+     public function viewData($guid)
      {
          $data = Position::where('guid', $guid)->first();
  
@@ -71,7 +71,7 @@ class PositionController extends Controller
          $data = Position::where('guid', $request->input('guid_position'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.position.view')->with('errors', 'data not found');
+             return redirect()->route('position-view-data')->with('errors', 'data not found');
          }
  
          $data->code = $request->input('code_edit');
@@ -79,18 +79,18 @@ class PositionController extends Controller
          $data->description = $request->input('description_edit');
          $data->save();
  
-         return redirect()->route('masterdata.position.view')->with('success', 'updated data successfully');
+         return redirect()->route('position-view-data')->with('success', 'updated data successfully');
      }
  
      public function destroy($guid){
          $data = Position::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.position.view')->with('errors', 'data not found');
+             return redirect()->route('position-view-data')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.position.view')->with('success', 'deleted data successfully');
+         return redirect()->route('position-view-data')->with('success', 'deleted data successfully');
      }
 }

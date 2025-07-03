@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Role\EditRoleRequest;
 use App\Http\Requests\Role\InsertRoleRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -19,15 +20,21 @@ class RoleController extends Controller
         return view('dashboard.configuration.role.index');
     }
 
-    public function listData(){
-        $data = Role::select('guid', 'name')->get();
+    public function dropDownData(){
+        $data = Role::select('guid', 'name')->with('permission')->get();
 
         return response()->json(['data' => $data]);
     }
 
-    public function getDataTable()
+    public function getDataTable(SearchRequest $request)
     {
+        $search = $request->input('search');
+
         $role = Role::select('guid', 'name');
+
+        if ($search) {
+            $role = $role->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($search) . '%']);
+        }
 
         $data = new DataTables;
 
@@ -36,37 +43,7 @@ class RoleController extends Controller
                 ->make(true);
     }
 
-    public function destroy($guid)
-    {
-        $role = Role::where('guid', '=', $guid)->first();
-
-        if (!$role) {
-            return back()->with('errors', 'Data not found');
-        }
-
-        // GUID role 'user'
-        $userRoleGuid = '2c2ce088-92f3-4ffa-b81d-9a1dd17a9076';
-
-        User::whereHas('role', function ($query) use ($guid) {
-            $query->where('guid', '=', $guid);
-        })->each(function ($user) use ($userRoleGuid) {
-            $user->syncRoles([$userRoleGuid]);
-        });
-
-
-        $role->delete();
-
-        return redirect()->route('role.view.data')->with('success', 'deleted data successfully');
-    }
-
-    public function viewAdd()
-    {
-        $data = Permission::orderBy('created_at', 'asc')->get();
-
-        return response()->json(['data' => $data]);
-    }
-
-    public function viewEdit($guid)
+    public function viewData($guid)
     {
         $data = Role::where('guid', '=', $guid)->with('permissions')->first();
 
@@ -140,23 +117,23 @@ class RoleController extends Controller
             }
         }
         
-        return redirect()->route('role.view.data')->with('success', 'Role created and permissions assigned successfully');
+        return redirect()->route('role-view-data')->with('success', 'Role created and permissions assigned successfully');
     }
 
     public function update(EditRoleRequest $request)
     {
-        $role = Role::where('guid', '=', $request['guid'])->first();
+        $role = Role::where('guid', '=', $request->input('guid'))->first();
 
         if (!$role) {
             return back()->with('errors', 'Data not found')->withInput();
         }
 
-        $role->name = $request->input('role');
+        $role->name = $request->input('role_edit');
         $role->save();
 
         $newPermissions = [];
 
-        foreach ($request->input('permissions') as $permissionName => $crudFlags) {
+        foreach ($request->input('permissions_edit') as $permissionName => $crudFlags) {
             $permission = Permission::where('name', $permissionName)->first();
 
             if ($permission) {
@@ -177,6 +154,28 @@ class RoleController extends Controller
         // Lakukan sinkronisasi permissions, dan ganti dengan data baru
         $role->permissions()->sync($newPermissions);
 
-        return redirect()->route('role.view.data')->with('success', 'Role name and permissions updated successfully');
+        return redirect()->route('role-view-data')->with('success', 'Role name and permissions updated successfully');
+    }
+
+    public function destroy($guid)
+    {
+        $role = Role::where('guid', '=', $guid)->first();
+
+        if (!$role) {
+            return back()->with('errors', 'Data not found');
+        }
+
+        $userRoleGuid = config('constant.user_role_guid');
+
+        User::whereHas('role', function ($query) use ($guid) {
+            $query->where('guid', '=', $guid);
+        })->each(function ($user) use ($userRoleGuid) {
+            $user->syncRoles([$userRoleGuid]);
+        });
+
+
+        $role->delete();
+
+        return redirect()->route('role-view-data')->with('success', 'deleted data successfully');
     }
 }

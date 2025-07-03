@@ -43,7 +43,7 @@ class EditProductTagRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $execption->redirectTo = route('masterdata.product-tag.view');
+        $execption->redirectTo = route('product-tag-view-data');
 
         throw $execption;
     }

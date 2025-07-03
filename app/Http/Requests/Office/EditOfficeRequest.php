@@ -41,19 +41,18 @@ class EditOfficeRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+    public function attributes(): array
     {
         return [
-            'code_edit.required' => 'The code field is required.',
-            'office_name_edit.required' => 'The office name field is required.',
-            'country_edit.required' => 'The country field is required.',
-            'province_edit.required' => 'The province field is required.',
-            'city_edit.required' => 'The city field is required.',
-            'address_edit.required' => 'The address field is required.',
-            'latitude_edit.required' => 'The latitude field is required.',
-            'longitude_edit.required' => 'The longitude field is required.',
-            'url_image_edit.image' => 'The image must be a valid image file (jpeg, png, jpg, or svg).',
-            'url_image_edit.max' => 'The image may not be greater than 2MB.',
+            'code_edit' => 'code',
+            'office_name_edit' => 'name',
+            'country_edit' => 'country',
+            'province_edit' => 'province',
+            'city_edit' => 'city',
+            'address_edit' => 'address',
+            'latitude_edit' => 'latitude',
+            'longitude_edit' => 'longitude',
+            'url_image_edit' => 'image',
         ];
     }
 
@@ -72,7 +71,7 @@ class EditOfficeRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('masterdata.office.view');
+        $exception->redirectTo = route('office-view-data');
 
         throw $exception;
     }

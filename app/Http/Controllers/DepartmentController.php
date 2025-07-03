@@ -7,6 +7,7 @@ use App\Http\Requests\Department\InsertDepartmentRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Department;
 use App\Models\ParameterMaster;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -15,7 +16,8 @@ class DepartmentController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.configuration.masterdata.department.index', compact('data'));
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+        return view('dashboard.configuration.masterdata.department.index', compact('data', 'users'));
     }
 
     public function getDataTable(SearchRequest $request)
@@ -36,7 +38,7 @@ class DepartmentController extends Controller
              ->make(true);
      }
 
-     public function listData()
+     public function dropDownData()
      {
          $department = Department::with('user')->get();
  
@@ -54,10 +56,10 @@ class DepartmentController extends Controller
         ]);
  
         session()->flash('success', 'created data successfully');
-         return redirect()->route('masterdata.department.view')->with('success', 'created data successfully');
+         return redirect()->route('department-view-data')->with('success', 'created data successfully');
      }
  
-     public function viewEdit($guid)
+     public function viewData($guid)
      {
          $data = Department::where('guid', $guid)->with('user')->first();
  
@@ -69,7 +71,7 @@ class DepartmentController extends Controller
          $data = Department::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.department.view')->with('errors', 'data not found');
+             return redirect()->route('department-view-data')->with('errors', 'data not found');
          }
  
          $data->code = $request->input('code_edit');
@@ -79,18 +81,18 @@ class DepartmentController extends Controller
  
          $data->save();
  
-         return redirect()->route('masterdata.department.view')->with('success', 'updated data successfully');
+         return redirect()->route('department-view-data')->with('success', 'updated data successfully');
      }
  
      public function destroy($guid){
          $data = Department::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.department.view')->with('errors', 'data not found');
+             return redirect()->route('department-view-data')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.department.view')->with('success', 'deleted data successfully');
+         return redirect()->route('department-view-data')->with('success', 'deleted data successfully');
      }
 }

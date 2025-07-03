@@ -23,8 +23,8 @@ class EditRoleRequest extends FormRequest
     {
         return [
             'guid' => 'required|string|max:36',
-            'role' => 'required|string|max:255',
-            'permissions' => 'required|array'
+            'role_edit' => 'required|string|max:255',
+            'permissions_edit' => 'required|array'
         ];
     }
 }

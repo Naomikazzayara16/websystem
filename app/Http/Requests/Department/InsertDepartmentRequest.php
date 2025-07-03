@@ -29,6 +29,13 @@ class InsertDepartmentRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'department_name' => 'name'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
@@ -36,7 +43,7 @@ class InsertDepartmentRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('masterdata.department.view');
+        $exception->redirectTo = route('department-view-data');
 
         throw $exception;
     }

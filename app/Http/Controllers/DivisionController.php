@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Division\EditDivisionRequest;
 use App\Http\Requests\Division\InsertDivisionRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
+use App\Models\Department;
 use App\Models\Division;
 use App\Models\ParameterMaster;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -15,7 +17,9 @@ class DivisionController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.configuration.masterdata.division.index', compact('data'));
+        $departments = Department::select('department_name', 'guid')->get();
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+        return view('dashboard.configuration.masterdata.division.index', compact('data', 'departments', 'users'));
     }
 
     public function getDataTable(SearchRequest $request)
@@ -56,7 +60,7 @@ class DivisionController extends Controller
         return redirect()->route('division-view-data')->with('success', 'created data successfully');
     }
 
-    public function viewEdit($guid)
+    public function viewData($guid)
     {
         $data = Division::where('guid', $guid)->with(['department', 'user'])->first();
 

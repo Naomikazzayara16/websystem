@@ -107,7 +107,7 @@ class CompanyController extends Controller
             ->make(true);
     }
 
-    public function DropDownData()
+    public function dropDownData()
     {
         $company = Company::all();
 

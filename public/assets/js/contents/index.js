@@ -74,6 +74,122 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
     });
 }
 
+function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = [] }) {
+    //LIST FILTER
+    if (isFilter) {
+        if (filters.length > 0) {
+            let listFilter = [];
+
+            filters.forEach(id => {
+                if ($(`#${id}_filter`).val()) {
+                    listFilter.push($(`#${id}_filter option:selected`).text());
+                }
+            })
+
+            if (listFilter.length > 0) {
+                $("#listFilterBtnWrapper").html(`
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
+                            </div>
+                        `);
+
+                listFilter.forEach(function (item) {
+                    $("#listFilterContainer").append(`
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                    ${item}
+                                </span>
+                            `);
+                });
+                $('#listFilterBtnWrapper').addClass('mb-2');
+            } else {
+                $("#listFilterBtnWrapper").html('');
+                $('#listFilterBtnWrapper').removeClass('mb-2');
+            }
+        }
+    }
+    //END
+
+    $(tableId).DataTable({
+        destroy: true,
+        processing: true,
+        serverSide: true,
+        paging: true,
+        order: [],
+        autoWidth: false,
+        ajax: {
+            url: ajaxUrl,
+            type: 'GET',
+            data: function (d) {
+                const filterData = {};
+                filters.forEach(id => {
+                    filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
+                });
+                return Object.assign({}, d, filterData, {
+                    search: d.search.value,
+                    id: guid,
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                });
+            },
+            dataSrc: function (json) {
+                return json.data;
+            }
+        },
+        columns: columns,
+        drawCallback: function () {
+            lucide.createIcons();
+        },
+        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+        buttons:button,
+        initComplete: function () {
+            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+            $('.dataTables_filter label').contents().filter(function () {
+                return this.nodeType === 3;
+            }).remove();
+            $('.dataTables_filter input')
+                .wrap('<div class="relative xl:w-3/6"></div>')
+                .attr('placeholder', 'Search')
+                .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                .before(`
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                    </svg>
+                                </div>
+                            `);
+
+            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            $('.table-data').wrap(wrapper);
+
+            function updateOverflow() {
+                if (window.innerWidth >= 1024) {
+                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                } else if (window.innerWidth >= 640) {
+                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                }
+            }
+
+            updateOverflow();
+
+            $('#excelWrapper').addClass('relative dropdown')
+            $(".btn-excel").appendTo("#excelWrapper");
+        },
+        displayLength: 10,
+        lengthChange: false
+    });
+
+    $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
+                    'padding-left': '2.5rem',
+                    'padding-right': '2.5rem',
+                });
+}
+
 //CHOICES
 function initialChoices(id, removeButton, route, placeholder, selectedData, atribut) {
     $(`#${id}`).empty();
@@ -396,7 +512,7 @@ function barChart(id, seriesData, labelData, heightChart) {
 }
 
 //FORMAT RUPIAH
-function inputDecimal(id){
+function inputDecimal(id) {
     const priceInput = document.getElementById(id);
 
     priceInput.addEventListener('input', function (e) {
@@ -487,6 +603,8 @@ function actionButtonDatatableClick(id, className, type, route) {
         else if (type == "delete") {
             swal(route, guid);
         }
+
+        $('.dropdown-menu-action').addClass('hidden');
     });
 }
 
