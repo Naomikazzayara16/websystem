@@ -275,10 +275,19 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::prefix('document')->middleware('permission:document-list')->group(function(){
         Route::get('/view/{folder_guid?}', [DocumentController::class, 'index'])->name('document-view-data')->middleware('permission:document-list,is_read');
         Route::get('/datatable/{folder_guid?}',[DocumentController::class, 'getDataTable'])->name('document-datatable-data')->middleware('permission:document-list,is_read');
+
         //Folders
         Route::post('/folders/insert', [FolderController::class,'create'])->name('folders-add-data')->middleware('permission:document-list,is_create');
+
+        Route::put('/folders/icon/{folder_guid}', [FolderController::class, 'updateIcon'])->name('folders-edit-icon-data')->middleware('permission:document-list,is_update');
+        
         Route::put('/folders/{folder_guid}', [FolderController::class, 'update'])->name('folders-edit-data')->middleware('permission:document-list,is_update');
         Route::delete('/folders/{folder_guid}', [FolderController::class,'destroy'])->name('folders-delete-data')->middleware('permission:document-list,is_delete');
+        Route::post('/folders/move', [FolderController::class, 'move'])->name('folders-move')->middleware('permission:document-list,is_update');
+        Route::get('/folders/tree', [FolderController::class, 'getFolderTree'])->name('folders-tree-data')->middleware('permission:document-list,is_read');
+        
+
+        //File Folder Relation
         Route::post('/folders/{folder_guid}/files', [FolderController::class, 'attachFile'])->name('folders-attach-file')->middleware('permission:document-list,is_update');
         Route::delete('/folders/{folder_guid}/files', [FolderController::class, 'detachFile'])->name('folders-detach-file')->middleware('permission:document-list,is_delete');
         
@@ -287,6 +296,12 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/files/insert/pdf', [FileController::class, 'uploadPdf'])->name('files-add-pdf-data')->middleware('permission:document-list,is_create');
 
         Route::get('/files/datatable/{file_guid}', [FileController::class, 'getDataTable'])->name('files-datatable-data')->middleware('permission:document-list,is_read');
+
+        Route::put('/files/{file:guid}', [FileController::class, 'update'])->name('files-edit-data')->middleware('permission:document-list,is_update');
+
+        Route::delete('/files/{file:guid}', [FileController::class, 'destroy'])->name('files-delete-data')->middleware('permission:document-list,is_delete');
+
+        Route::get('/files/download/{file:guid}', [FileController::class, 'download'])->name('files-download')->middleware('permission:document-list,is_read');
     });
 
     /*****************************

@@ -26,6 +26,7 @@ class Folder extends Model
     protected $fillable = [
         'name',
         'parent_id',
+        'icon',
         'create_at',
         'updated_by',
     ];  

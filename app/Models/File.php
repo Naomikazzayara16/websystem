@@ -76,5 +76,16 @@ class File extends Model
     }
 
 
+    // public function getUrlAttribute(): string
+    // {
+        
+    //     return route('files-stream-data', ['file' => $this->getKey()]);
+    // }
+
+    public function getIdAttribute()
+    {
+        return $this->attributes[$this->getKeyName()];
+    }
+
 
 }
