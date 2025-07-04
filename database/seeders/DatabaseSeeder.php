@@ -25,11 +25,11 @@ class DatabaseSeeder extends Seeder
         $this->call(PositionSeeder::class);
         $this->call(UserSeeder::class);
 
-        $this->call(CompanySeeder::class); 
-        $this->call(ClientSeeder::class); 
-        $this->call(NetworkSeeder::class); 
-        $this->call(LeadSeeder::class);    
-        $this->call(ProjectSeeder::class); 
+        // $this->call(CompanySeeder::class); 
+        // $this->call(ClientSeeder::class); 
+        // $this->call(NetworkSeeder::class); 
+        // $this->call(LeadSeeder::class);    
+        // $this->call(ProjectSeeder::class); 
         // $this->call(TaskSeeder::class);    
     }
 }
