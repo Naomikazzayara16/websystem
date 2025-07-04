@@ -230,7 +230,7 @@
                 const boardName = this.getAttribute('data-board-name');
                 const projectGuid = this.getAttribute('data-project-guid');
 
-                document.querySelector('#editBoardForm').action = `board-list/boards/${boardId}`;
+                document.querySelector('#editBoardForm').action = `project-board/boards/${boardId}`;
                 document.querySelector('#editBoardName').value = boardName;
                 document.querySelector('#editProjectGuid').value = projectGuid;
             });
@@ -252,7 +252,7 @@
                 buttonsStyling: false,
             }).then(function(result) {
                 if (result.value) {
-                    fetch(`/board-list/boards/${boardId}`, {
+                    fetch(`/project-board/boards/${boardId}`, {
                         method: 'DELETE',
                         headers: {
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

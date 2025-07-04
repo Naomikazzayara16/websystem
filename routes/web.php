@@ -269,7 +269,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     //Board
-    Route::prefix('board-list')->middleware('permission:project-board')->group(function () {
+    Route::prefix('project-board')->middleware('permission:project-board')->group(function () {
         Route::get('/', [BoardController::class, 'index'])->name('board-index')->middleware('permission:project-board,is_read');
         Route::post('/boards', [BoardController::class, 'insert'])->name('board-insert')->middleware('permission:project-board,is_create');
         Route::put('/boards/{board}', [BoardController::class, 'update'])->name('board-update')->middleware('permission:project-board,is_update');
