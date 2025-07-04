@@ -25,8 +25,7 @@ class FilterUserRequest extends FormRequest
             'user' => 'nullable|string',
             'department' => 'nullable|string',
             'office' => 'nullable|string',
-            'status' => 'nullable|integer',
-            'isFilter' => 'required'
+            'status' => 'nullable|integer'
         ];
     }
 }

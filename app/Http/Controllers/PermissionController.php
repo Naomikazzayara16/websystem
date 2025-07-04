@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Navigation\EditNavigationRequest;
 use App\Http\Requests\Navigation\InsertNavigationRequest;
 use App\Models\Permission;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -70,13 +71,21 @@ class PermissionController extends Controller
                 ->make(true);
     }
 
-    public function listData(){
+    public function dropDownDataParent(){
 
         //LIST PARENT FOT DROPDOWN
         $data =  Permission::where(['is_label' => false, 'url_path' => null ])->get();
 
         return response()->json(['data' => $data]);
     }
+
+    public function dropDownData(){
+
+        $data =  Permission::all();
+
+        return response()->json(['data' => $data]);
+    }
+
     public function viewEdit($id){
         $navbar = Permission::where('id' , $id)->first();
         return response()->json(['data' => $navbar]);
@@ -154,7 +163,7 @@ class PermissionController extends Controller
         $permission->has_custom5 = isset($request['has_custom5']) ? filter_var($request['has_custom5'], FILTER_VALIDATE_BOOLEAN) : false;
         $permission->save();
 
-        return redirect()->route('navbar.view.data')->with('success', 'Created permission successfully');
+        return redirect()->route('navbar-view-data')->with('success', 'Created permission successfully');
     }
 
     public function update(EditNavigationRequest $request) {
@@ -219,7 +228,7 @@ class PermissionController extends Controller
         $data->has_custom5 = isset($request['has_custom5_edit']) ? filter_var($request['has_custom5_edit'], FILTER_VALIDATE_BOOLEAN) : false;
         $data->save();
 
-        return redirect()->route('navbar.view.data')->with('success', 'updated data successfully');
+        return redirect()->route('navbar-view-data')->with('success', 'updated data successfully');
     }
 
     public function destroy($id)
@@ -232,6 +241,6 @@ class PermissionController extends Controller
 
         $data->delete();
 
-        return redirect()->route('navbar.view.data')->with('success', 'deleted data successfully');
+        return redirect()->route('navbar-view-data')->with('success', 'deleted data successfully');
     }
 }

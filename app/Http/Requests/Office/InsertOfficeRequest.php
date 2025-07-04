@@ -42,11 +42,10 @@ class InsertOfficeRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+   public function attributes(): array
     {
         return [
-            'url_image.image' => 'The image must be a valid image file (jpeg, png, jpg, or svg).',
-            'url_image.max' => 'The image may not be greater than 2MB.',
+            'url_image' => 'image',
         ];
     }
 
@@ -66,7 +65,7 @@ class InsertOfficeRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('masterdata.office.view');
+        $exception->redirectTo = route('office-view-data');
 
         throw $exception;
     }

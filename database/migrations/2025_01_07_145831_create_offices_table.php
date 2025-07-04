@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('offices', function (Blueprint $table) {
             $table->uuid('guid')->primary();
+            $table->string('code', 50)->unique();
             $table->string('office_name');
             $table->unsignedInteger('country_id');
             $table->unsignedInteger('province_id');

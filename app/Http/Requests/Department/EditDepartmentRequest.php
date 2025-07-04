@@ -29,11 +29,11 @@ class EditDepartmentRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+    public function attributes(): array
     {
         return [
-            'code_edit.required' => 'The code field is required.',
-            'department_name_edit.required' => 'The department name field is required.'
+            'code_edit' => 'code',
+            'department_name_edit' => 'name'
         ];
     }
   
@@ -52,7 +52,7 @@ class EditDepartmentRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('masterdata.department.view');
+        $exception->redirectTo = route('department-view-data');
 
         throw $exception;
     }

@@ -22,9 +22,9 @@ class ProductTagController extends Controller
      {
         $search = $request->input('search');
         
-         $product_tag = ProductTag::orderBy('created_at', 'desc');
+        $product_tag = ProductTag::orderBy('created_at', 'desc');
  
-         if ($search) {
+        if ($search) {
             $product_tag = $product_tag->whereRaw('LOWER(product_tag_name) LIKE ?', ['%' . strtolower($search) . '%']);
         }
 
@@ -35,7 +35,7 @@ class ProductTagController extends Controller
              ->make(true);
      }
 
-     public function listData()
+     public function dropDownData()
      {
          $product_tag = ProductTag::all();
  
@@ -49,10 +49,10 @@ class ProductTagController extends Controller
              'created_by' => $request->user()->guid
          ]);
  
-         return redirect()->route('masterdata.product-tag.view')->with('success', 'created data successfully');
+         return redirect()->route('product-tag-view-data')->with('success', 'created data successfully');
      }
  
-     public function viewEdit($guid)
+     public function viewData($guid)
      {
          $data = ProductTag::where('guid', $guid)->first();
  
@@ -64,24 +64,24 @@ class ProductTagController extends Controller
          $data = ProductTag::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('masterdata.product-tag.view')->with('errors', 'data not found');
+             return redirect()->route('product-tag-view-data')->with('errors', 'data not found');
          }
  
          $data->product_tag_name = $request->input('product_tag_name_edit');
          $data->save();
  
-         return redirect()->route('masterdata.product-tag.view')->with('success', 'updated data successfully');
+         return redirect()->route('product-tag-view-data')->with('success', 'updated data successfully');
      }
  
      public function destroy($guid){
          $data = ProductTag::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('masterdata.product-tag.view')->with('errors', 'data not found');
+             return redirect()->route('product-tag-view-data')->with('errors', 'data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('masterdata.product-tag.view')->with('success', 'deleted data successfully');
+         return redirect()->route('product-tag-view-data')->with('success', 'deleted data successfully');
      }
 }

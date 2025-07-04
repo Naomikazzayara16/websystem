@@ -85,14 +85,14 @@
                                 </div>
                             </div>
                             <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
-                            <a href="{{ route('export.project.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
+                            <a href="{{ route('export-project-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
                             @php
                             $access = session('permission_access');
                             @endphp
-                            @if ($access['project-project-list']['is_create'])
-                            <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500    hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                            @if ($access['project-project']['is_create'])
+                            <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                             @endif
                         </div>
                     </div>
@@ -435,6 +435,7 @@
                                                 <div>
                                                     <label for="leads_guid_edit" class="inline-block mb-2 text-base font-medium">Leads</label>
                                                     <select value="{{ old('leads_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid_edit" id="leads_guid_edit">
+                                                        <option value="">- No selected -</option>
                                                         @foreach($leads as $item)
                                                         <option value="{{ $item->guid }}">{{ $item->leads_name }}</option>
                                                         @endforeach
@@ -1418,12 +1419,12 @@
                 //FILTERING
                 $(document).on('click', '#reset-filter', function(e) {
                     e.preventDefault();
-                    renderChoices("office_filter", 'Select office', true, null);
-                    renderChoices("client_filter", 'Select client', true, null);
-                    renderChoices("pm_filter", 'Select project manager', true, null);
-                    renderChoices("type_filter", 'Select project type', true, null);
-                    renderChoices("category_filter", 'Select project category', true, null);
-                    renderChoices("status_filter", 'Select project status', true, null);
+                    renderChoices("office_filter", 'Select Office', true, null);
+                    renderChoices("client_filter", 'Select Client', true, null);
+                    renderChoices("pm_filter", 'Select Project Manager', true, null);
+                    renderChoices("type_filter", 'Select Type', true, null);
+                    renderChoices("category_filter", 'Select Category', true, null);
+                    renderChoices("status_filter", 'Select Status', true, null);
                 });
 
                 $(document).on('click', '#apply-filter', function(e) {
@@ -1442,7 +1443,7 @@
                 $('#leads_guid').on('change', function() {
                     const guid = $('#leads_guid').val();
 
-                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                    var route = "{{ route('leads-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     if (guid) {
                         $.ajax({
@@ -1453,10 +1454,10 @@
                                 $('#project_name').val(response.data.leads_name);
                                 $('#leads_number').val(response.data.leads_number);
 
-                                initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1473,10 +1474,10 @@
                         $('#leads_number').val('');
                         $('#guid').val('');
 
-                        initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
-                        initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
-                        initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
@@ -1488,7 +1489,7 @@
                 $('#leads_guid_edit').on('change', function() {
                     const guid = $('#leads_guid_edit').val();
 
-                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                    var route = "{{ route('leads-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     if (guid) {
                         $.ajax({
@@ -1499,10 +1500,10 @@
                                 $('#project_name_edit').val(response.data.leads_name);
                                 $('#leads_number_edit').val(response.data.leads_number);
 
-                                initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1518,10 +1519,10 @@
                         $('#project_name_edit').val('');
                         $('#leads_number_edit').val('');
 
-                        initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
-                        initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
-                        initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
@@ -1537,7 +1538,6 @@
 
                     let url = "{{ route('project-datatable-data') }}";
                     let listFilter = ['office', 'client', 'pm', 'type', 'category', 'status'];
-                    let access_list = access['project-project-list'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -1594,7 +1594,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a href="{{ route('project-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -1603,7 +1603,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a href="{{ route('project-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -1611,7 +1611,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a href="{{ route('project-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -1636,52 +1636,37 @@
                 }
 
                 function openDrawerAdd() {
-                    renderChoices("leads_guid", 'Select leads', true, null);
-                    renderChoices("project_type", 'Select project type', false, typeSelected);
-                    renderChoices("project_category", 'Select project category', false, categorySelected);
-                    renderChoices("project_top", 'Select project top', false, topSelected);
-                    renderChoices("project_status", 'Select project status', false, statusSelected);
-                    renderChoices("office_guid", 'Select office', false, officeSelected);
-                    renderChoices("company_guid", 'Select company', false, companySelected);
-                    renderChoices("client_guid", 'Select client', false, clientSelected);
-                    renderChoices("commercial_guid", 'Select commercial', false, commercialSelected);
-                    renderChoices("pic_guid", 'Select pic', false, picSelected);
-                    renderChoices("pm_guid", 'Select project manager', false, pmSelected);
+                    renderChoices("leads_guid", 'Select Leads', true, null);
+                    renderChoices("project_type", 'Select Type', false, typeSelected);
+                    renderChoices("project_category", 'Select Category', false, categorySelected);
+                    renderChoices("project_top", 'Select TOP', false, topSelected);
+                    renderChoices("project_status", 'Select Status', false, statusSelected);
+                    renderChoices("office_guid", 'Select Office', false, officeSelected);
+                    renderChoices("company_guid", 'Select Company', false, companySelected);
+                    renderChoices("client_guid", 'Select Client', false, clientSelected);
+                    renderChoices("commercial_guid", 'Select Commercial', false, commercialSelected);
+                    renderChoices("pic_guid", 'Select PIC', false, picSelected);
+                    renderChoices("pm_guid", 'Select Project Manager', false, pmSelected);
 
                     $('#tab-menu').addClass('hidden');
-                    $('#header').removeClass('hidden');
-                    $('#header').text('Add Data');
-                    $('#div-back').removeClass('hidden');
-
-                    if (!$('#div-dashboard').hasClass('hidden')) {
-                        $('#div-dashboard').addClass('hidden');
-                    }
-
-                    if (!$('#div-edit').hasClass('hidden')) {
-                        $('#div-edit').addClass('hidden');
-                    }
-
-                    if (!$('#div-view').hasClass('hidden')) {
-                        $('#div-view').addClass('hidden');
-                    }
-
-                    $('#div-add').removeClass('hidden');
+                    
+                    hideShowCard('Add Data', 'add');
                 }
 
                 function openModalFilter() {
-                    renderChoices("office_filter", 'Select office', true, $('#office_filter').val());
-                    renderChoices("client_filter", 'Select client', true, $('#client_filter').val());
-                    renderChoices("pm_filter", 'Select project manager', true, $('#pm_filter').val());
-                    renderChoices("type_filter", 'Select project type', true, $('#type_filter').val());
-                    renderChoices("category_filter", 'Select project category', true, $('#category_filter').val());
-                    renderChoices("status_filter", 'Select project status', true, $('#status_filter').val());
+                    renderChoices("office_filter", 'Select Office', true, $('#office_filter').val());
+                    renderChoices("client_filter", 'Select Client', true, $('#client_filter').val());
+                    renderChoices("pm_filter", 'Select Project Manager', true, $('#pm_filter').val());
+                    renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
+                    renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
+                    renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
 
                     toggleElementState('filterModal', true, 0);
                 }
 
                 function editData(guid) {
                     if (failedDataEdit == null) {
-                        var route = "{{ route('project-detail-data', ['guid' => '___GUID___']) }}".replace('___GUID___', guid);
+                        var route = "{{ route('project-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
                         
                         $.ajax({
                             url: route,
@@ -1706,20 +1691,19 @@
                                 $('#project').val(response.data.progress * 100);
                                 $('#progressValue').text(response.data.progress * 100);
                                 $('#project_number_edit').val(response.data.project_number);
-                                projectNumber = response.data.project_number;
                                 $('#guid').val(response.data.guid);
 
                                 renderChoices("leads_guid_edit", 'Select leads', true, response.data.leads_guid);
-                                renderChoices("project_type_edit", 'Select project type', false, response.data.type_project_id);
-                                renderChoices("project_category_edit", 'Select project category', false, response.data.category_project_id);
-                                renderChoices("project_top_edit", 'Select project top', false, response.data.top_project_id);
-                                renderChoices("project_status_edit", 'Select project status', false, response.data.status_project_id);
-                                renderChoices("office_guid_edit", 'Select office', false, response.data.office_guid);
-                                renderChoices("company_guid_edit", 'Select company', false, response.data.company_guid);
-                                renderChoices("client_guid_edit", 'Select client', false, response.data.client_guid);
-                                renderChoices("commercial_guid_edit", 'Select commercial', false, response.data.commercial_guid);
-                                renderChoices("pic_guid_edit", 'Select pic', false, response.data.pic_guid);
-                                renderChoices("pm_guid_edit", 'Select project manager', false, response.data.pm_guid);
+                                renderChoices("project_type_edit", 'Select Type', false, response.data.type_project_id);
+                                renderChoices("project_category_edit", 'Select Category', false, response.data.category_project_id);
+                                renderChoices("project_top_edit", 'Select TOP', false, response.data.top_project_id);
+                                renderChoices("project_status_edit", 'Select Status', false, response.data.status_project_id);
+                                renderChoices("office_guid_edit", 'Select Office', false, response.data.office_guid);
+                                renderChoices("company_guid_edit", 'Select Company', false, response.data.company_guid);
+                                renderChoices("client_guid_edit", 'Select Client', false, response.data.client_guid);
+                                renderChoices("commercial_guid_edit", 'Select Commercial', false, response.data.commercial_guid);
+                                renderChoices("pic_guid_edit", 'Select PIC', false, response.data.pic_guid);
+                                renderChoices("pm_guid_edit", 'Select Project Manager', false, response.data.pm_guid);
 
                                 progressBar();
                                 if (response.data.start_date) {
@@ -1753,27 +1737,11 @@
                                 initialDataTableIntegration();
                                 initialDataTableProgress();
 
-                                //PENGATURAN CONTENT CARD
-                                $('#header').addClass('hidden');
-                                $('#tab-menu').removeClass('hidden');
-                                $('#div-back').removeClass('hidden');
-
-                                if (!$('#div-add').hasClass('hidden')) {
-                                    $('#div-add').addClass('hidden');
-                                }
-
-                                if (!$('#div-dashboard').hasClass('hidden')) {
-                                    $('#div-dashboard').addClass('hidden');
-                                }
-
-                                if (!$('#div-view').hasClass('hidden')) {
-                                    $('#div-view').addClass('hidden');
-                                }
-
                                 document.querySelectorAll('#tab-menu li.active').forEach((el) => {
                                     el.classList.remove('active');
                                 });
 
+                                $('#tab-menu').removeClass('hidden');
                                 $('#tab-project').addClass('active');
 
                                 $('#div-edit').removeClass('hidden');
@@ -1783,7 +1751,8 @@
                                 $('#integration').addClass('hidden');
                                 $('#progress').addClass('hidden');
 
-                                $('.dropdown-menu-action').addClass('hidden');
+                                hideShowCard('Edit Data', 'edit');
+                                $('#header').addClass('hidden');
                             },
                             error: function(xhr) {
                                 console.error("Error fetching data", xhr);
@@ -1847,17 +1816,17 @@
                         $('#project_name_edit').val(failedDataEdit['project_name_edit']);
                         $('#description_edit').val(failedDataEdit['description_edit']);
 
-                        renderChoices("leads_guid_edit", 'Select leads', true, failedDataEdit['leads_guid_edit']);
-                        renderChoices("project_type_edit", 'Select project type', false, failedDataEdit['project_type_edit']);
-                        renderChoices("project_category_edit", 'Select project category', false, failedDataEdit['project_category_edit']);
-                        renderChoices("project_top_edit", 'Select project top', false, failedDataEdit['project_top_edit']);
-                        renderChoices("project_status_edit", 'Select project status', false, failedDataEdit['project_status_edit']);
-                        renderChoices("office_guid_edit", 'Select office', false, failedDataEdit['office_guid_edit']);
-                        renderChoices("company_guid_edit", 'Select company', false, failedDataEdit['company_guid_edit']);
-                        renderChoices("client_guid_edit", 'Select client', false, failedDataEdit['client_guid_edit']);
-                        renderChoices("commercial_guid_edit", 'Select commercial', false, failedDataEdit['commercial_guid_edit']);
-                        renderChoices("pic_guid_edit", 'Select pic', false, failedDataEdit['pic_guid_edit']);
-                        renderChoices("pm_guid_edit", 'Select project manager', false, failedDataEdit['pm_guid_edit']);
+                        renderChoices("leads_guid_edit", 'Select Leads', true, failedDataEdit['leads_guid_edit']);
+                        renderChoices("project_type_edit", 'Select Type', false, failedDataEdit['project_type_edit']);
+                        renderChoices("project_category_edit", 'Select Category', false, failedDataEdit['project_category_edit']);
+                        renderChoices("project_top_edit", 'Select TOP', false, failedDataEdit['project_top_edit']);
+                        renderChoices("project_status_edit", 'Select Status', false, failedDataEdit['project_status_edit']);
+                        renderChoices("office_guid_edit", 'Select Office', false, failedDataEdit['office_guid_edit']);
+                        renderChoices("company_guid_edit", 'Select Company', false, failedDataEdit['company_guid_edit']);
+                        renderChoices("client_guid_edit", 'Select Client', false, failedDataEdit['client_guid_edit']);
+                        renderChoices("commercial_guid_edit", 'Select Commercial', false, failedDataEdit['commercial_guid_edit']);
+                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
+                        renderChoices("pm_guid_edit", 'Select Project Manager', false, failedDataEdit['pm_guid_edit']);
 
                         if (failedDataEdit['start_date_edit']) {
                             let date = failedDataEdit['start_date_edit'];
@@ -1891,25 +1860,10 @@
                         progressBar();
 
                         //PENGATURAN CONTENT CARD
-                        $('#header').addClass('hidden');
                         $('#tab-menu').removeClass('hidden');
-                        $('#div-back').removeClass('hidden');
 
-                        if (!$('#div-add').hasClass('hidden')) {
-                            $('#div-add').addClass('hidden');
-                        }
-
-                        if (!$('#div-dashboard').hasClass('hidden')) {
-                            $('#div-dashboard').addClass('hidden');
-                        }
-
-                        if (!$('#div-view').hasClass('hidden')) {
-                            $('#div-view').addClass('hidden');
-                        }
-
-                        $('#div-edit').removeClass('hidden');
-
-                        $('.dropdown-menu-action').addClass('hidden');
+                        hideShowCard('Edit Data', 'edit');
+                        $('#header').addClass('hidden');
                     }
                 }
 
@@ -1942,7 +1896,7 @@
                 function initialDataTableMember() {
 
                     let url = "{{ route('member-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -1988,7 +1942,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -1997,7 +1951,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2005,7 +1959,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -2030,9 +1984,9 @@
 
                 function openAddMember() {
                     $('#project_name_member').val($('#project_name_edit').val());
-                    renderChoices('project_job', 'Select project job', false, null);
+                    renderChoices('project_job', 'Select Job', false, null);
                     renderChoices('pic_guid_member', 'Select PIC', false, null);
-                    renderChoices('is_main_member', 'Select main member', false, null);
+                    renderChoices('is_main_member', 'Select Main Member', false, null);
 
                     $('#tabel-member').addClass('hidden');
                     $('#add-member').removeClass('hidden');
@@ -2089,9 +2043,9 @@
                         success: function(response) {
                             $('#project_name_member_edit').val($('#project_name_edit').val());
                             $('#pic_guid_member_past').val(response.data.pic_guid);
-                            renderChoices('project_job_edit', 'Select project job', false, response.data.project_job_id);
+                            renderChoices('project_job_edit', 'Select Job', false, response.data.project_job_id);
                             renderChoices('pic_guid_member_edit', 'Select PIC', false, response.data.pic_guid);
-                            renderChoices('is_main_member_edit', 'Select main member', false, (response.data.is_main_member == 1 ? 'true' : 'false'));
+                            renderChoices('is_main_member_edit', 'Select Main Member', false, (response.data.is_main_member == 1 ? 'true' : 'false'));
 
                             $('#tabel-member').addClass('hidden');
                             $('#edit-member').removeClass('hidden');
@@ -2231,7 +2185,7 @@
                 function initialDataTablePlatform() {
 
                     let url = "{{ route('platform-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -2263,7 +2217,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-id="${data['project_platform_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -2272,7 +2226,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-id="${data['project_platform_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2280,7 +2234,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-id="${data['project_platform_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -2305,7 +2259,7 @@
 
                 function openAddPlatform() {
                     $('#project_name_platform').val($('#project_name_edit').val());
-                    renderChoices('project_platform', 'Select platform', false, null);
+                    renderChoices('project_platform', 'Select Platform', false, null);
 
                     $('#tabel-platform').addClass('hidden');
                     $('#add-platform').removeClass('hidden');
@@ -2360,7 +2314,7 @@
                         success: function(response) {
                             $('#project_name_platform_edit').val($('#project_name_edit').val());
                             $('#project_platform_past').val(response.data.project_platform_id);
-                            renderChoices('project_platform_edit', 'Select platform', false, response.data.project_platform_id);
+                            renderChoices('project_platform_edit', 'Select Platform', false, response.data.project_platform_id);
 
                             $('#tabel-platform').addClass('hidden');
                             $('#edit-platform').removeClass('hidden');
@@ -2495,7 +2449,7 @@
                 function initialDataTableIntegration() {
 
                     let url = "{{ route('integration-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -2527,7 +2481,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -2536,7 +2490,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2544,7 +2498,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -2569,7 +2523,7 @@
 
                 function openAddIntegration() {
                     $('#project_name_integration').val($('#project_name_edit').val());
-                    renderChoices('project_integration', 'Select integration', false, null);
+                    renderChoices('project_integration', 'Select Integration', false, null);
 
                     $('#tabel-integration').addClass('hidden');
                     $('#add-integration').removeClass('hidden');
@@ -2624,7 +2578,7 @@
                         success: function(response) {
                             $('#project_name_integration_edit').val($('#project_name_edit').val());
                             $('#project_integration_past').val(response.data.project_development_id);
-                            renderChoices('project_integration_edit', 'Select platform', false, response.data.project_development_id);
+                            renderChoices('project_integration_edit', 'Select Platform', false, response.data.project_development_id);
 
                             $('#tabel-integration').addClass('hidden');
                             $('#edit-integration').removeClass('hidden');
@@ -2759,7 +2713,7 @@
                 function initialDataTableProgress() {
 
                     let url = "{{ route('progress-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -2809,7 +2763,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -2818,7 +2772,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2826,7 +2780,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete

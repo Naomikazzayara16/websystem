@@ -8,6 +8,7 @@ use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\Office;
 use App\Models\ParameterMaster;
+use App\Models\Region;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -16,10 +17,11 @@ class OfficeController extends Controller
     public function index()
     {
         $data = ParameterMaster::all();
-        return view('dashboard.configuration.masterdata.office.index', compact('data'));
+        $region = Region::select('region_name', 'id', 'type')->get();
+        return view('dashboard.configuration.masterdata.office.index', compact('data', 'region'));
     }
 
-    public function listData()
+    public function dropDownData()
     {
         $data = Office::with('country', 'province', 'city')->get();
 
@@ -89,10 +91,10 @@ class OfficeController extends Controller
             $data->save();
         }
 
-        return redirect()->route('masterdata.office.view')->with('success', 'created data successfully');
+        return redirect()->route('office-view-data')->with('success', 'created data successfully');
     }
 
-    public function viewEdit($guid)
+    public function viewData($guid)
     {
         $data = Office::where('guid', $guid)->with('city', 'province', 'country')->first();
 
@@ -104,7 +106,7 @@ class OfficeController extends Controller
         $data = Office::where('guid', $request->input('guid_edit'))->first();
 
         if (!$data) {
-            return redirect()->route('masterdata.office.view')->with('errors', 'data not found');
+            return redirect()->route('office-view-data')->with('errors', 'data not found');
         }
 
         $data->office_name = $request->input('office_name_edit');
@@ -171,7 +173,7 @@ class OfficeController extends Controller
 
         $data->save();
 
-        return redirect()->route('masterdata.office.view')->with('success', 'updated data successfully');
+        return redirect()->route('office-view-data')->with('success', 'updated data successfully');
     }
 
     public function destroy($guid)
@@ -179,11 +181,11 @@ class OfficeController extends Controller
         $data = Office::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('masterdata.office.view')->with('errors', 'data not found');
+            return redirect()->route('office-view-data')->with('errors', 'data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('masterdata.office.view')->with('success', 'deleted data successfully');
+        return redirect()->route('office-view-data')->with('success', 'deleted data successfully');
     }
 }

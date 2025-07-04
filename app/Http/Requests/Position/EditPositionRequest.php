@@ -29,11 +29,11 @@ class EditPositionRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+    public function attributes(): array
     {
         return [
-            'code_edit.required' => 'The code field is required.',
-            'position_name_edit.required' => 'The position name field is required.',
+            'code_edit' => 'code',
+            'position_name_edit' => 'name',
         ];
     }
 
@@ -52,7 +52,7 @@ class EditPositionRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('masterdata.position.view');
+        $exception->redirectTo = route('position-view-data');
 
         throw $exception;
     }

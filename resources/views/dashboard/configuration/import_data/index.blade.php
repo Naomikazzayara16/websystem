@@ -62,7 +62,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport1" action="{{ route('import.user.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport1" action="{{ route('import-user-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -92,7 +92,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport2" action="{{ route('import.attendance.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport2" action="{{ route('import-attendance-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -122,7 +122,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport3" action="{{ route('import.company.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport3" action="{{ route('import-company-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -152,7 +152,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport4" action="{{ route('import.client.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport4" action="{{ route('import-client-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -182,7 +182,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport5" action="{{ route('import.network.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport5" action="{{ route('import-network-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -212,7 +212,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport6" action="{{ route('import.leads.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport6" action="{{ route('import-leads-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -242,7 +242,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport7" action="{{ route('import.project.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport7" action="{{ route('import-project-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -272,7 +272,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport8" action="{{ route('import.office.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport8" action="{{ route('import-office-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -302,7 +302,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport9" action="{{ route('import.department.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport9" action="{{ route('import-department-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -332,7 +332,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport10" action="{{ route('import.division.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport10" action="{{ route('import-division-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
@@ -362,7 +362,7 @@
                             Download Template
                         </a>
                     </p>
-                    <form id="formImport11" action="{{ route('import.position.data') }}" method="POST" enctype="multipart/form-data">
+                    <form id="formImport11" action="{{ route('import-position-data') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="flex items-center gap-2">
                             <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">

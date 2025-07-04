@@ -134,12 +134,6 @@ class ProjectController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function viewDataV2($guid){
-
-        $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_progress')->first();
-        return view('dashboard.project.detail', compact('data', 'progress'));
-    }
-
     public function update(EditProjectRequest $request){
 
         $data = Project::where('guid', $request->input('guid'))->first();

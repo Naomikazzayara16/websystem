@@ -33,6 +33,13 @@ class InsertClientRequest extends FormRequest
         ];
     }
 
+    public function attributes():array
+    {
+        return [
+            'client_name' => 'name'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
