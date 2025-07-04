@@ -2,7 +2,7 @@
     @section('title', 'Document')
 
     @push('page-css')
-    {{-- We'll rely mostly on TailwindCSS, but this is here for any custom tweaks --}}
+    
     <style>
         /* Ensures the table layout is consistent */
         table {
