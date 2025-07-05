@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Document\FolderUpdateIconRequest;
+use App\Http\Requests\Document\FolderUpdateRequest;
 use App\Models\Folder;
 use App\Models\File;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\Document\StoreFolderRequest;
 use App\Http\Requests\Document\MoveItemRequest;
+use App\Http\Requests\Document\AttachFileRequest;
 use Illuminate\Support\Facades\Log;
 
 
@@ -44,17 +47,15 @@ class FolderController extends Controller
     /**
      * Update the specified folder's name in storage.
      *
-     * @param Request $request
+     * @param FolderUpdateRequest $request
      * @param string $folder_guid
      * @return JsonResponse
      */
-    public function update(Request $request, string $folder_guid): JsonResponse
+    public function update(FolderUpdateRequest $request, string $folder_guid): JsonResponse
     {
         $folder = Folder::findOrFail($folder_guid);
 
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-        ]);
+        $validated = $request->validated();
 
         $folder->update($validated);
 
@@ -64,12 +65,10 @@ class FolderController extends Controller
         ]);
     }
 
-    public function updateIcon(Request $request, string $folder_guid){
+    public function updateIcon(FolderUpdateIconRequest $request, string $folder_guid){
         $folder = Folder::findOrFail($folder_guid);
 
-        $validated = $request->validate([
-            'icon' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
         $folder->update($validated);
 
@@ -97,17 +96,15 @@ class FolderController extends Controller
     /**
      * Attach a file to a folder (add a file to a folder).
      *
-     * @param Request $request
+     * @param AttachFileRequest $request
      * @param string $folder_guid
      * @return JsonResponse
      */
-    public function attachFile(Request $request, string $folder_guid): JsonResponse
+    public function attachFile(AttachFileRequest $request, string $folder_guid): JsonResponse
     {
         $folder = Folder::findOrFail($folder_guid);
 
-        $validated = $request->validate([
-            'file_id' => 'required|uuid|exists:files,guid',
-        ]);
+        $validated = $request->validated();
 
         $folder->files()->attach($validated['file_id'], [], false);
 

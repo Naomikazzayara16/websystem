@@ -235,18 +235,18 @@
 
         // Initialization Variables
         const BASE_DOCUMENT_URL = "{{ url('document/view') }}";
+        const ROOT_DOCUMENT_URL = "{{ url('document/') }}"
         const ROUTES = {
-            getContents: "{{ route('document-datatable-data', ['folder_guid' => ':folder_guid']) }}",
+            getContents: "{{ route('document-datatable-data', ['guid' => ':guid']) }}",
             createFolder: "{{ route('folders-add-data') }}",
-            linkFileToFolder: "{{ route('folders-attach-file', ['folder_guid' => ':folder_guid']) }}",
+            linkFileToFolder: "{    { route('folders-attach-file', ['guid' => ':guid']) }}",
             uploadImage: "{{ route('files-add-image-data') }}",
             uploadPdf: "{{ route('files-add-pdf-data') }}",
-            deleteFolder : "{{ route('folders-delete-data', ['folder_guid' => ':id']) }}",
+            deleteFolder : "{{ route('folders-delete-data', ['guid' => ':id']) }}",
             deleteFile: "{{ route('files-delete-data', ['file' => ':id']) }}",
-            updateFolder : "{{ route('folders-edit-data', ['folder_guid' => ':id']) }}",
+            updateFolder : "{{ route('folders-edit-data', ['guid' => ':id']) }}",
             updateFile : "{{ route('files-edit-data', ['file' => ':id']) }}",
-            updateFolderIcon : "{{ route('folders-edit-icon-data', ['folder_guid' => ':id']) }}",
-            
+            updateFolderIcon : "{{ route('folders-edit-icon-data', ['guid' => ':id']) }}",
             moveItem: "{{ route('folders-move') }}"
         };
         const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
@@ -386,8 +386,8 @@
             currentFolderId = folderId;
 
             const url = folderId 
-                ? ROUTES.getContents.replace(':folder_guid', folderId)
-                : ROUTES.getContents.replace('/:folder_guid', '');
+                ? ROUTES.getContents.replace(':guid', folderId)
+                : ROUTES.getContents.replace('/:guid', '');
 
             try {
                 const response = await fetch(url);
@@ -548,7 +548,7 @@
 
                 if (currentFolderId) {
                     uploadStatus.textContent = 'Linking file to folder...';
-                    const linkUrl = ROUTES.linkFileToFolder.replace(':folder_guid', currentFolderId);
+                    const linkUrl = ROUTES.linkFileToFolder.replace(':guid', currentFolderId);
                     const linkResponse = await fetch(linkUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF_TOKEN},
@@ -755,7 +755,7 @@
                     tr.className = 'bg-white dark:bg-zink-700 border-b dark:border-zink-600 hover:bg-gray-50 dark:hover:bg-zink-600/50 cursor-pointer';
                     tr.dataset.type = 'file';
                     tr.dataset.url = file.url;
-                    console.log(`File: ${file.source_name} - ID: ${file.id || file.guid}`)
+                    
                     tr.dataset.id = file.id || file.guid;
                     tr.dataset.name = file.source_name;
                     tr.dataset.extension = file.extension;
@@ -827,7 +827,7 @@
             moveModalEmptyState.style.display = 'none';
 
             let url = ROUTES.getContents;
-            url = folderId ? url.replace(':folder_guid', folderId) : url.replace('/:folder_guid', '');
+            url = folderId ? url.replace(':guid', folderId) : url.replace('/:guid', '');
 
             try {
                 const response = await fetch(url);
@@ -1171,7 +1171,7 @@
             const rootLink = document.createElement('a');
             rootLink.className = 'hover:text-blue-600';
             rootLink.textContent = 'My Drive';
-            rootLink.href = BASE_DOCUMENT_URL;
+            rootLink.href = ROOT_DOCUMENT_URL;
             breadcrumbsEl.appendChild(rootLink);
 
             // Create links for each parent folder

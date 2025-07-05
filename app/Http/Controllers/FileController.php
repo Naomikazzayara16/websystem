@@ -23,15 +23,16 @@ class FileController extends Controller
     public function uploadImage(UploadImageRequest $request): JsonResponse
     {
         $file = $request->file('file');
-        $type = 'image';
+        $type = 'drive-image';
         $guid = $request->input('guid');
-        $path = 'files/' . $type;
+        $path = 'files/drive/images/';
 
         // Use the private method to generate a unique filename
         $savedName = $this->generateRandomFilename($file);
 
         $file->storeAs($path, $savedName, 'public');
         $url = asset('storage/' . $path . '/' . $savedName);
+        
 
         $createdFile = File::create([
             'type'            => $type,
@@ -39,7 +40,7 @@ class FileController extends Controller
             'save_name'       => $savedName,
             'path'            => $path,
             'size'            => $file->getSize(),
-            'extension'       => $file->getClientOriginalExtension(),
+            'extension'       => $file->extension(),
             'references_guid' => $guid,
             'url'             => $url
         ]);
@@ -56,9 +57,9 @@ class FileController extends Controller
     public function uploadPdf(UploadPdfRequest $request): JsonResponse
     {
         $file = $request->file('file');
-        $type = 'pdf';
+        $type = 'drive-pdf';
         $guid = $request->input('guid');
-        $path = 'files/' . $type;
+        $path = 'files/drive/pdf/';
 
         // Use the private method here as well
         $savedName = $this->generateRandomFilename($file);
@@ -141,8 +142,6 @@ class FileController extends Controller
             abort(404, 'File not found on disk.');
         }
 
-        // Use Storage::download() to force a download prompt.
-        // The third argument is the filename the user will see.
         return Storage::disk('local')->download($fullPath, $file->source_name);
     }
 }
