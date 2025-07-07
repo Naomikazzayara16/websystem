@@ -111,7 +111,7 @@
                                             <table class="w-full whitespace-normal break-words">
                                                 <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
                                                     <tr>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Client Detail</th>
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Client</th>
                                                         <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
                                                     </tr>
                                                 </thead>
@@ -293,7 +293,7 @@
                                                         </td>
                                                         <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
                                                             <div id="div-end-date">
-                                                                {{ \Carbon\Carbon::parse($data->due_date)->format('d M Y') }}
+                                                                {{ $data->due_date != null ? \Carbon\Carbon::parse($data->due_date)->format('d M Y') : '-' }}
                                                             </div>
                                                             <div id="div-input-end-date" class="hidden">
                                                                 <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
@@ -1161,6 +1161,7 @@
             var picActivitySelected = null;
             var typeActivitySelected = null;
             var activitiesList = @json($activities);
+            let editorInstance;
 
             failedInsert();
             failedEdit();
@@ -1207,7 +1208,7 @@
                 e.preventDefault();
 
                 //DESCRIPTION
-                if ($('#description_edit').val() == null) {
+                if ($('#description_edit').val() == '') {
                     $('#label-description').removeClass('hidden');
                 }
                 $('#div-description').addClass('hidden');
@@ -1342,7 +1343,7 @@
                     enableTime: true,
                     time_24hr: true,
                     altInput: true,  
-                    altFormat: "d M Y",
+                    altFormat: "d M Y H:i",
                     dateFormat: "Y-m-d H:i"
                 });
 
@@ -1350,7 +1351,7 @@
                     enableTime: true,
                     time_24hr: true,
                     altInput: true,  
-                    altFormat: "d M Y",
+                    altFormat: "d M Y H:i",
                     dateFormat: "Y-m-d H:i"
                 });
 
@@ -1378,14 +1379,20 @@
                         $('#title_edit').val(response.data.title);
                         $('#activity_guid').val(response.data.guid);
 
-                        ClassicEditor
+                        if(editorInstance){
+                            editorInstance.setData(response.data.description);
+                        }
+                        else{
+                            ClassicEditor
                             .create(document.querySelector('#description_activity_edit'))
                             .then(editor => {
+                                editorInstance = editor;
                                 editor.setData(response.data.description);
                             })
                             .catch(error => {
                                 console.error(error);
                             });
+                        }
 
                         renderChoices("type_activity_edit", 'Select Type', false, response.data.type_activity_id);
                         renderChoices("pic_activity_edit", 'Select PIC', false, response.data.pic_guid);
@@ -1399,7 +1406,7 @@
                                 enableTime: true,
                                 time_24hr: true,
                                 altInput: true,  
-                                altFormat: "d M Y",
+                                altFormat: "d M Y H:i",
                                 dateFormat: "Y-m-d H:i",
                                 defaultDate: date,
                             });
@@ -1415,7 +1422,7 @@
                                 enableTime: true,
                                 time_24hr: true,
                                 altInput: true,  
-                                altFormat: "d M Y",
+                                altFormat: "d M Y H:i",
                                 dateFormat: "Y-m-d H:i",
                                 defaultDate: date,
                             });
@@ -1543,7 +1550,7 @@
                             title: '(' + item.type.value1 + ') ' + item.title,
                             start: item.start_date,
                             end: item.end_date,
-                            className: item.type.id == 77 ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3' : 'text-green-500 w-[100%] !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3',
+                            className: item.type.order_number == 1 ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3' : 'text-green-500 w-[100%] !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3',
                             extendedProps: {
                                 source: 'activity',
                                 activityId: item.guid,
@@ -2258,6 +2265,8 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
+                            altInput: true,  
+                            altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
                         });
@@ -2272,6 +2281,8 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
+                            altInput: true,  
+                            altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
                         });
@@ -2299,6 +2310,8 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
+                            altInput: true,  
+                            altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
                         });
@@ -2313,6 +2326,8 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
+                            altInput: true,  
+                            altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
                         });
