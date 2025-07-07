@@ -22,6 +22,14 @@ class ProjectIntegrationController extends Controller
      {
          $integration = ProjectRelationIntegration::where('project_guid', $request->input('guid'))->with('project', 'project_integration')->orderBy('created_at', 'desc');
  
+         if($request->input('search')){
+            $search = strtolower($request->input('search'));
+
+            $integration = $integration->whereHas('project_integration', function ($q) use ($search) {
+                $q->whereRaw('LOWER(value1) LIKE ?', ["%{$search}%"]);
+            });
+         }
+
          $data = new DataTables;
  
          return $data::of($integration)
@@ -39,28 +47,24 @@ class ProjectIntegrationController extends Controller
      public function create(InsertIntegrationrequest $request)
      {
         ProjectRelationIntegration::create([
-             'project_guid' => $request->input('project_guid'),
-             'project_development_id' => $request->input('project_development'),
+             'project_guid' => $request->input('project_guid_integration'),
+             'project_development_id' => $request->input('project_integration'),
              'created_by' => $request->user()->guid
          ]);
  
-        return response()->json([
-            'success' => true,
-            'message' => 'Created data successfully'
-        ]); 
+        session()->flash('section', 'integration');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_integration')])->with('success', 'Created data successfully');
      }
  
      public function update(EditIntegrationrequest $request)
      {
-         $data = ProjectRelationIntegration::where('project_guid', $request->input('project_guid'))->where('project_development_id', $request->input('project_development_past'))
+         $data = ProjectRelationIntegration::where('project_guid', $request->input('project_guid_integration_edit'))->where('project_development_id', $request->input('project_development_past'))
                 ->update([
-                        'project_development_id' => $request->input('project_development'),
+                        'project_development_id' => $request->input('project_integration_edit'),
                     ]);
  
-         return response()->json([
-            'success' => true,
-            'message' => 'Updated data successfully'
-        ]); 
+         session()->flash('section', 'integration');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_integration_edit')])->with('success', 'Updated data successfully');
      }
  
      public function destroy($project_guid, $project_development_id){

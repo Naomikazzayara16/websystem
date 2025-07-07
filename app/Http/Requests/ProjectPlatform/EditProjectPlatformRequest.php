@@ -24,14 +24,14 @@ class EditProjectPlatformRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_platform' => 'required | exists:parameter_details,id'
+            'project_platform_edit' => 'required | exists:parameter_details,id'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_platform' => 'platform'
+            'project_platform_edit' => 'platform'
         ];
     }
 

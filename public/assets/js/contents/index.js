@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false }) {
+function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -50,7 +50,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                     filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                 });
                 return Object.assign({}, d, filterData, {
-                    search: $('#customSearch').val(),
+                    search: searchID != null ? $(`#${searchID}`).val() : $('#customSearch').val(),
                     guid: guid,
                     draw: d.draw,
                     start: d.start,
@@ -74,7 +74,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
     });
 }
 
-function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = [] }) {
+function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = []}) {
     //LIST FILTER
     if (isFilter) {
         if (filters.length > 0) {
@@ -108,7 +108,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
     }
     //END
 
-    $(tableId).DataTable({
+     $(tableId).DataTable({
         destroy: true,
         processing: true,
         serverSide: true,
@@ -188,6 +188,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                     'padding-left': '2.5rem',
                     'padding-right': '2.5rem',
                 });
+
 }
 
 //CHOICES
@@ -645,6 +646,7 @@ $(document).on('click', '[data-cancel-tab-class]', function (e) {
     $(`#edit-${type}`).addClass('hidden');
     $(`#add-${type}`).addClass('hidden');
     $(`#view-${type}`).addClass('hidden');
+    $(`#main-${type}`).removeClass('hidden');
     $(`#btn-add-${type}`).removeClass('hidden');
 });
 
