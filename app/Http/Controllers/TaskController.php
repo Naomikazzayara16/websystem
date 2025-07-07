@@ -127,25 +127,42 @@ class TaskController extends Controller
             DB::commit();
             // \Log::info('DB Transaction committed');
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Task created successfully',
-                'data' => $task
-            ]);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Task created successfully',
+                    'data' => $task
+                ]);
+            } else {
+                return redirect()->route('task-index', ['id' => $task->board_guid])
+                    ->with('success', 'Task created successfully');
+            }
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
-            return response()->json([
-                'success' => false,
-                'message' => 'Validation failed',
-                'errors' => $e->errors()
-            ], 422);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $e->errors()
+                ], 422);
+            } else {
+                return redirect()->back()
+                    ->withErrors($e->errors())
+                    ->withInput();
+            }
         } catch (\Exception $e) {
             DB::rollBack();
             
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to create task: ' . $e->getMessage()
-            ], 500);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to create task: ' . $e->getMessage()
+                ], 500);
+            } else {
+                return redirect()->back()
+                    ->with('error', 'Failed to create task: ' . $e->getMessage())
+                    ->withInput();
+            }
         }
     }
 
@@ -172,16 +189,41 @@ class TaskController extends Controller
 
             DB::commit();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Task updated successfully'
-            ]);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Task updated successfully',
+                    'data' => $task
+                ]);
+            } else {
+                return redirect()->route('task-index', ['id' => $task->board_guid])
+                    ->with('success', 'Task updated successfully');
+            }
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            DB::rollBack();
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $e->errors()
+                ], 422);
+            } else {
+                return redirect()->back()
+                    ->withErrors($e->errors())
+                    ->withInput();
+            }
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to update task: ' . $e->getMessage()
-            ], 500);
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to update task: ' . $e->getMessage()
+                ], 500);
+            } else {
+                return redirect()->back()
+                    ->with('error', 'Failed to update task: ' . $e->getMessage())
+                    ->withInput();
+            }
         }
     }
 
