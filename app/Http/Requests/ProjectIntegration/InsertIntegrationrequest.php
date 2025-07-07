@@ -24,21 +24,20 @@ class InsertIntegrationrequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_development' => 'required | exists:parameter_details,id'
+            'project_integration' => 'required | exists:parameter_details,id'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_development' => 'integration'
+            'project_integration' => 'integration'
         ];
     }
 
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
-
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 

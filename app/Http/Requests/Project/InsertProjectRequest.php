@@ -27,7 +27,6 @@ class InsertProjectRequest extends FormRequest
             'project_number' => 'required | unique:projects,project_number',
             'project_name' => 'required',
             'start_date' => 'required',
-            'due_date' => 'required',
             'company_guid' => 'required | exists:companies,guid',
             'office_guid' => 'required | exists:offices,guid',
             'client_guid' => 'required | exists:clients,guid',

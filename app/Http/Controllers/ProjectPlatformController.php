@@ -39,28 +39,24 @@ class ProjectPlatformController extends Controller
      public function create(InsertProjectPlatformRequest $request)
      {
         ProjectRelationPlatform::create([
-             'project_guid' => $request->input('project_guid'),
+             'project_guid' => $request->input('project_guid_platform'),
              'project_platform_id' => $request->input('project_platform'),
              'created_by' => $request->user()->guid
          ]);
  
-         return response()->json([
-            'success' => true,
-            'message' => 'Created data successfully'
-        ]); 
+        session()->flash('section', 'platform');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_platform')])->with('success', 'Created data successfully');
      }
  
      public function update(EditProjectPlatformRequest $request)
      {
-         $data = ProjectRelationPlatform::where('project_guid', $request->input('project_guid'))->where('project_platform_id', $request->input('project_platform_past'))
+         $data = ProjectRelationPlatform::where('project_guid', $request->input('project_guid_platform_edit'))->where('project_platform_id', $request->input('project_platform_past'))
                 ->update([
-                        'project_platform_id' => $request->input('project_platform'),
+                        'project_platform_id' => $request->input('project_platform_edit'),
                     ]);
  
-         return response()->json([
-            'success' => true,
-            'message' => 'Updated data successfully'
-        ]); 
+         session()->flash('section', 'platform');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_platform_edit')])->with('success', 'Updated data successfully');
      }
  
      public function destroy($project_guid, $project_platform_id){

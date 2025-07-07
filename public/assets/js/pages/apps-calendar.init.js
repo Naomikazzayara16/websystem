@@ -81,6 +81,42 @@ const weekNumber = () => weekNumberCalendar.checked;
 // weekNumberCalendar.addEventListener('change', () => calendar.setOption('weekNumbers', weekNumber()));
 
 // Main Calendar Initialization
+// const calendar = new FullCalendar.Calendar(calendarEl, {
+//     timeZone: 'local',
+//     editable: true,
+//     droppable: true,
+//     selectable: true,
+//     // longPressDelay: true,
+//     // weekNumbers: weekNumber(),
+//     initialView: getInitialView(),
+//     themeSystem: 'tailwindcss',
+//     headerToolbar: { left: 'prev,next,today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' },
+//     drop: (info) => checkbox.checked && info.draggedEl.parentNode.removeChild(info.draggedEl),
+//     // businessHours: getBusinessHours(),
+//     windowResize: (view) => calendar.changeView(getInitialView()),
+//     eventClick: (info) => {
+//         eventModal.classList.remove('hidden');
+//         document.getElementById("calendarBtn").click();
+//         formEvent.reset();
+//         eventTitleInput.value = '';
+
+//         selectedEvent = info.event;
+//         eventTitleInput.value = selectedEvent.title;
+//         eventCategoryInput.value = selectedEvent.classNames[0];
+//         deleteEventBtn.classList.remove('hidden');
+
+//         newEventData = null;
+//         saveEventBtn.innerText = 'Edit Event';
+//     },
+//     dateClick: (info) => {
+//         addNewEvent(info);
+//         eventModal.classList.remove('hidden');
+//         document.getElementById("calendarBtn").click();
+//         deleteEventBtn.classList.add('hidden');
+//     },
+//     // events: getDefaultEvents(),
+// });
+
 const calendar = new FullCalendar.Calendar(calendarEl, {
     timeZone: 'local',
     editable: true,
@@ -95,18 +131,26 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
     // businessHours: getBusinessHours(),
     windowResize: (view) => calendar.changeView(getInitialView()),
     eventClick: (info) => {
-        eventModal.classList.remove('hidden');
-        document.getElementById("calendarBtn").click();
-        formEvent.reset();
-        eventTitleInput.value = '';
+        const clickedEvent = info.event;
 
-        selectedEvent = info.event;
-        eventTitleInput.value = selectedEvent.title;
-        eventCategoryInput.value = selectedEvent.classNames[0];
-        deleteEventBtn.classList.remove('hidden');
+        if (clickedEvent.extendedProps.source === 'activity') {
+            editDataActivity(clickedEvent.extendedProps.activityId);
+            return;
+        }
+        else{
+            eventModal.classList.remove('hidden');
+            document.getElementById("calendarBtn").click();
+            formEvent.reset();
+            eventTitleInput.value = '';
 
-        newEventData = null;
-        saveEventBtn.innerText = 'Edit Event';
+            selectedEvent = info.event;
+            eventTitleInput.value = selectedEvent.title;
+            eventCategoryInput.value = selectedEvent.classNames[0];
+            deleteEventBtn.classList.remove('hidden');
+
+            newEventData = null;
+            saveEventBtn.innerText = 'Edit Event';
+        }
     },
     dateClick: (info) => {
         addNewEvent(info);
@@ -121,37 +165,41 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
 const changeLocale = () => calendar.setOption('locale', localeSelect.value);
 
 // Form to add new event
-formEvent.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const updatedTitle = eventTitleInput.value;
-    const updatedCategory = eventCategoryInput.value;
-    const forms = document.getElementsByClassName('needs-validation');
-    if (forms[0].checkValidity() === false) {
-        forms[0].classList.add('was-validated');
-    } else {
-        if (selectedEvent) {
-            selectedEvent.setProp('title', updatedTitle);
-            selectedEvent.setProp('classNames', [updatedCategory]);
+if(formEvent){
+    formEvent.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const updatedTitle = eventTitleInput.value;
+        const updatedCategory = eventCategoryInput.value;
+        const forms = document.getElementsByClassName('needs-validation');
+        if (forms[0].checkValidity() === false) {
+            forms[0].classList.add('was-validated');
         } else {
-            const newEvent = {
-                title: updatedTitle,
-                start: newEventData.date,
-                allDay: newEventData.allDay,
-                className: updatedCategory,
-            };
-            calendar.addEvent(newEvent);
+            if (selectedEvent) {
+                selectedEvent.setProp('title', updatedTitle);
+                selectedEvent.setProp('classNames', [updatedCategory]);
+            } else {
+                const newEvent = {
+                    title: updatedTitle,
+                    start: newEventData.date,
+                    allDay: newEventData.allDay,
+                    className: updatedCategory,
+                };
+                calendar.addEvent(newEvent);
+            }
+            eventModalCloseBtn.click();
         }
-        eventModalCloseBtn.click();
-    }
-});
+    });
+}
 
-deleteEventBtn.addEventListener('click', () => {
-    if (selectedEvent) {
-        selectedEvent.remove();
-        selectedEvent = null;
-        eventModalCloseBtn.click();
-    }
-});
+if(deleteEventBtn){
+    deleteEventBtn.addEventListener('click', () => {
+        if (selectedEvent) {
+            selectedEvent.remove();
+            selectedEvent = null;
+            eventModalCloseBtn.click();
+        }
+    });
+}
 
 // Calendar Rendering
 calendar.render();
