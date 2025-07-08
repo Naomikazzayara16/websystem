@@ -25,7 +25,7 @@ class InsertMemberRequest extends FormRequest
     {
         return [
             'project_job' => 'required | exists:parameter_details,id',
-            'pic_guid' => 'required | exists:users,guid'
+            'pic_member' => 'required | exists:users,guid'
         ];
     }
 
@@ -33,7 +33,7 @@ class InsertMemberRequest extends FormRequest
     {
         return [
             'project_job' => 'job',
-            'pic_guid' => 'pic'
+            'pic_member' => 'pic'
         ];
     }
 

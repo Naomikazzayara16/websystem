@@ -27,7 +27,6 @@ class EditProjectRequest extends FormRequest
             'project_number_edit' => 'required',
             'project_name_edit' => 'required',
             'start_date_edit' => 'required',
-            'due_date_edit' => 'required',
             'company_guid_edit' => 'required | exists:companies,guid',
             'office_guid_edit' => 'required | exists:offices,guid',
             'client_guid_edit' => 'required | exists:clients,guid',

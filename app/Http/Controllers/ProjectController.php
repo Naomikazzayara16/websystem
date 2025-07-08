@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Project\EditDetailProjectRequest;
 use App\Http\Requests\Project\EditProjectRequest;
 use App\Http\Requests\Project\InsertProjectRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
@@ -12,6 +13,7 @@ use App\Models\Lead;
 use App\Models\Office;
 use App\Models\ParameterDetail;
 use App\Models\Project;
+use App\Models\ProjectActivity;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +22,7 @@ use Yajra\DataTables\Facades\DataTables;
 class ProjectController extends Controller
 {
     public function index(){
-        $platforms = ParameterDetail::where('parameter_master_id', config('constant.project_platform_master'))->orderBy('order_number', 'asc')->get();
+        $services = ParameterDetail::where('parameter_master_id', config('constant.project_service_master'))->orderBy('order_number', 'asc')->get();
         $integrations = ParameterDetail::where('parameter_master_id', config('constant.project_integration_master'))->orderBy('order_number', 'asc')->get();
         $types = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->orderBy('order_number', 'asc')->get();
         $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
@@ -33,7 +35,7 @@ class ProjectController extends Controller
         $clients = Client::with('company')->select('client_name', 'guid', 'company_guid')->get();
         $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
 
-        return view('dashboard.project.index', compact('platforms', 'integrations', 'leads', 'types', 'categories', 'status', 'tops', 'offices', 'companies', 'clients', 'users', 'jobs'));
+        return view('dashboard.project.index', compact('services', 'integrations', 'leads', 'types', 'categories', 'status', 'tops', 'offices', 'companies', 'clients', 'users', 'jobs'));
     }
 
     public function getDataTable(SearchRequest $request){
@@ -75,6 +77,30 @@ class ProjectController extends Controller
             ->make(true);
     }
 
+    public function viewData($guid){
+
+        $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_service', 'project_member', 'project_integration')->first();
+        return response()->json(['data' => $data]);
+    }
+
+    public function viewPage($guid){
+        $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_service', 'project_member', 'project_integration')->first();
+        $status = ParameterDetail::where('parameter_master_id', config('constant.project_status_master'))->orderBy('order_number', 'asc')->get();
+        $clients = Client::with('company')->select('client_name', 'guid', 'company_guid')->get();
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+        $types = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->orderBy('order_number', 'asc')->get();
+        $services = ParameterDetail::where('parameter_master_id', config('constant.project_service_master'))->orderBy('order_number', 'asc')->get();
+        $integrations = ParameterDetail::where('parameter_master_id', config('constant.project_integration_master'))->orderBy('order_number', 'asc')->get();
+        $jobs = ParameterDetail::where('parameter_master_id', config('constant.project_job_master'))->orderBy('order_number', 'asc')->get();
+        $type_activities = ParameterDetail::where('parameter_master_id', config('constant.project_activity_type_master'))->orderBy('order_number', 'asc')->get();
+        $activities = ProjectActivity::where('project_guid', $guid)->with('type')->get();
+
+       if(session('section') == null || session('section') == 'activity'){
+         session()->flash('section', 'activity');
+       }
+        return view('dashboard.project.detail', compact('data', 'status', 'clients', 'users', 'types', 'type_activities', 'activities', 'jobs', 'integrations', 'services'));
+    }
+
     public function create(InsertProjectRequest $request)
     {
         $data = Project::create([
@@ -91,7 +117,7 @@ class ProjectController extends Controller
                 'start_date' => $request->input('start_date'),
                 'due_date' => $request->input('due_date'),
                 'end_date' => $request->input('end_date'),
-                'description' => $request->input('end_date'),
+                'description' => $request->input('description'),
                 'commercial_guid' => $request->input('commercial_guid'),
                 'pic_guid' => $request->input('pic_guid'),
                 'pm_guid' => $request->input('pm_guid'),
@@ -126,12 +152,6 @@ class ProjectController extends Controller
             }
 
         return redirect()->route('project-view-data')->with('success', 'created data successfully');
-    }
-
-    public function viewData($guid){
-
-        $data = Project::where('guid', $guid)->with('project_type', 'project_status', 'project_top', 'project_category', 'project_pic', 'project_commercial', 'company', 'client', 'office', 'project_pm', 'project_platform', 'project_member', 'project_integration')->first();
-        return response()->json(['data' => $data]);
     }
 
     public function update(EditProjectRequest $request){
@@ -202,9 +222,31 @@ class ProjectController extends Controller
             $data->url_image = $url;
         }
 
+        $data->updated_by = $request->user()->guid;
         $data->save();
 
         return redirect()->route('project-view-data')->with('success', 'Updated data successfully');
+    }
+
+    public function updateDetail(EditDetailProjectRequest $request){
+
+        $data = Project::where('guid', $request->input('guid'))->first();
+
+        $data->status_project_id = $request->input('project_status');
+        $data->type_project_id = $request->input('project_type');
+        $data->description = $request->input('description');
+        $data->client_guid = $request->input('client_guid');
+        $data->pic_guid = $request->input('pic_guid');
+        $data->commercial_guid = $request->input('commercial_guid');
+        $data->pm_guid = $request->input('pm_guid');
+        $data->start_date = $request->input('start_date');
+        $data->due_date = $request->input('due_date');
+
+
+        $data->updated_by = $request->user()->guid;
+        $data->save();
+
+        return redirect()->route('project-view-page', ['guid' => $data->guid])->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid){
