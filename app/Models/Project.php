@@ -174,9 +174,9 @@ class Project extends Model
     /**
      * PLATFORM OBJECT
      */
-    public function project_platform()
+    public function project_service()
     {
-        return $this->hasMany(ProjectRelationPlatform::class, 'project_guid');
+        return $this->hasMany(ProjectRelationService::class, 'project_guid');
     }
 
     /**

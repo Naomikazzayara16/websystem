@@ -30,6 +30,14 @@ class InsertDivisionRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'division_name' => 'name',
+            'department_guid' => 'department',
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
@@ -37,7 +45,7 @@ class InsertDivisionRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('masterdata.division.view');
+        $exception->redirectTo = route('division-view-data');
 
         throw $exception;
     }

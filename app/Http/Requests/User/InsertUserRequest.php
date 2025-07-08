@@ -26,6 +26,7 @@ class InsertUserRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'role_guid' => 'required|string|max:36|exists:roles,guid',
+            'department_guid' => 'required|string|max:36|exists:departments,guid',
             'position_guid' => 'required|string|max:36|exists:positions,guid',
             'office_guid' => 'required|string|max:36|exists:offices,guid',
             'email' => 'required|email|max:255|unique:users,email',
@@ -40,6 +41,12 @@ class InsertUserRequest extends FormRequest
     {
         return [
             'nik' => 'nip',
+            'role_guid' => 'role',
+            'position_guid' => 'position',
+            'office_guid' => 'office',
+            'status_type_id' => 'type',
+            'department_guid' => 'department',
+            ''
         ];
     }
 

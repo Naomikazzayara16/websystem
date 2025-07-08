@@ -29,6 +29,13 @@ class InsertPositionRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'position_name' => 'name',
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
@@ -36,7 +43,7 @@ class InsertPositionRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('masterdata.position.view');
+        $exception->redirectTo = route('position-view-data');
 
         throw $exception;
     }

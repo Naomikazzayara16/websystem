@@ -24,14 +24,14 @@ class EditIntegrationrequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_development' => 'required | exists:parameter_details,id'
+            'project_integration_edit' => 'required | exists:parameter_details,id'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'project_development' => 'integration'
+            'project_integration_edit' => 'integration'
         ];
     }
 

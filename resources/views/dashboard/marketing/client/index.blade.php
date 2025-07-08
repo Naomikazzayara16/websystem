@@ -38,14 +38,14 @@
                                         class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                 </div>
                             </div>
-                            <a href="{{ route('export.client.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
+                            <a href="{{ route('export-client-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
                             @php
                                 $access = session('permission_access');
                             @endphp
                             @if ($access['marketing-client']['is_create'])
-                                <a id="btnAddData" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                             @endif
                         </div>
                     </div>
@@ -59,7 +59,7 @@
                                 <h5 id="header">Analytics</h5>
                             </div>
                             <div id="div-back" class="hidden flex justify-end">
-                                <button id="btnBack" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -148,7 +148,7 @@
                             </div>
                         </div>
                         <div id="div-add" class="hidden">
-                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('client-add-data') }}" method="POST" enctype="multipart/form-data">
+                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('client-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">
                                 @csrf
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-6">
@@ -163,6 +163,9 @@
                                     <div class="xl:col-span-6">
                                         <label for="company" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                                         <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company" id="company">
+                                            @foreach($companies as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                            @endforeach
                                         </select>
                                         @error('company')
                                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -207,7 +210,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="cancelAdd" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                                    <button type="reset" id="cancelAdd" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
 
                                     <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                                         <div id="loadingAdd" class="hidden">
@@ -222,7 +225,7 @@
                             </form>
                         </div>
                         <div id="div-edit" class="hidden">
-                            <form id="formEdit" class="flex flex-col h-full" action="{{ route('client-edit-data') }}" method="POST" enctype="multipart/form-data">
+                            <form id="formEdit" class="flex flex-col h-full" action="{{ route('client-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="edit">
                                 @csrf
                                 @method('PUT')
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
@@ -239,6 +242,9 @@
                                     <div class="xl:col-span-6">
                                         <label for="company_edit" class="inline-block mb-2 text-base font-medium">Company <span class="text-red-400 ">*</span></label>
                                         <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_edit" id="company_edit">
+                                            @foreach($companies as $item)
+                                                <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                            @endforeach
                                         </select>
                                         @error('company_edit')
                                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -290,7 +296,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="cancelEdit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
+                                    <button type="reset" id="cancelEdit" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
                                         Cancel
                                     </button>
                                     <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
@@ -367,101 +373,27 @@
     <!-- Content End -->
 
     @push('page-js')
-    <script src="{{ asset('./assets/libs/dropzone/dropzone-min.js') }}"></script>
     <!-- Sweet Alerts js -->
     <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
-    <script>
-        var access = <?php echo json_encode(session('permission_access')); ?>;
-        const urlParams = new URLSearchParams(window.location.search);
-        let isOpen = false;
+    <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 
+    <script>
         $(document).ready(function() {
 
+            var access = <?php echo json_encode(session('permission_access')); ?>;
+            const urlParams = new URLSearchParams(window.location.search);
             var failedData = <?php echo json_encode(session('data_failed')); ?>;
             var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
-            var elementCompanyEdit = document.getElementById('company_edit');
-            const companyEdit = $('#company_edit');
-            var elementCompany = document.getElementById('company');
-            const company = $('#company');
             var companySelected = null;
 
             failedInsert();
             failedEdit();
             initialDataTable(false);
 
-            //ACTION BY BUTTON DATATABLE
-            $("#basic_tables").on('click', '.view-data', function(e) {
-                e.preventDefault();
-                const guid = $(this).data('guid');
-
-                viewData(guid);
-            });
-
-            $("#basic_tables").on('click', '.edit-data', function(e) {
-                e.preventDefault();
-                const guid = $(this).data('guid');
-
-               editData(guid);
-            });
-
-            $("#basic_tables").on("click", ".delete-data", function(e) {
-                e.preventDefault();
-                const guid = $(this).data('guid');
-
-                var route = "{{ route('client-delete-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
-
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                window.location.href = "{{ route('client-view-data') }}";
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
-            });
+            ///ACTION BUTTON IN DATATABLE
+            actionButtonDatatableClick('basic_tables', 'view-data', 'view', null, null);
+            actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
+            actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('client-view-data') }}");
             //END
 
             //PENGATURAN HREF OTHER TAB
@@ -484,214 +416,23 @@
             if (urlParams.has("delete")) {
                 const guid = urlParams.get("delete");
 
-                var route = "{{ route('client-delete-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
+                var route = "{{ route('client-delete-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
-
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                window.location.href = "{{ route('client-view-data') }}";
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swal("{{ route('client-view-data') }}", guid);
             }
-
-            //START ACTION BUTTON
-            $('#btnAddData').on('click', function(e) {
-                e.preventDefault();
-
-                openDrawerAdd();
-            });
-
-            $('#btnBack').on('click', function(e) {
-                e.preventDefault();
-
-                $('#header').text('Analytics');
-
-                $('#div-back').addClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-dashboard').removeClass('hidden');
-
-            });
-
-            $('#cancelAdd').on('click', function(e) {
-                e.preventDefault();
-
-                $('#header').text('Analytics');
-
-                $('#div-back').addClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-dashboard').removeClass('hidden');
-
-            });
-
-            $('#cancelEdit').on('click', function(e) {
-                e.preventDefault();
-
-                $('#header').text('Analytics');
-
-                $('#div-back').addClass('hidden');
-
-                if (!$('#div-add').hasClass('hidden')) {
-                    $('#div-add').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-dashboard').removeClass('hidden');
-
-            });
-            //END
-
-             //ACTION FOR DISABLED BUTTON
-            $('#formAdd').on('submit', function(e) {
-                e.preventDefault();
-
-                document.getElementById('loadingAdd').classList.remove('hidden');
-                $('#buttonAdd').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-                setTimeout(function() {
-                    e.target.submit();
-                }, 500);
-            });
-
-            $('#formEdit').on('submit', function(e) {
-                e.preventDefault();
-
-                document.getElementById('loadingUpdate').classList.remove('hidden');
-                $('#buttonEdit').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-                setTimeout(function() {
-                    e.target.submit();
-                }, 500);
-            });
-
-            //FOR DROPDOWN ACTION BUTTON DATATABLE
-            $(document).on('click', '.dropdown-toggle-action', function(e) {
-                e.preventDefault();
-                const menu = $(this).siblings('.dropdown-menu-action');
-
-                $('.dropdown-menu-action').not(menu).addClass('hidden');
-
-                menu.toggleClass('hidden');
-            });
-
-            $(document).on('click', function(e) {
-                if (!$(e.target).closest('.dropdown').length) {
-                    $('.dropdown-menu-action').addClass('hidden');
-                }
-            });
-            //END
-
-            //FOR ACTION INPUT SEARCH
-            $('#customSearch').on('change', function() {
-                initialDataTable(true);
-            });
             //END
 
             function initialDataTable(isFilter) {
 
-                $('#basic_tables').DataTable({
-                    destroy: true,
-                    processing: true,
-                    serverSide: false,
-                    paging: true,
-                    length: false,
-                    order: [],
-                    ajax: {
-                        "url": "{{ route('client-datatable-data') }}",
-                        "type": "GET",
-                        "data": function(d) {
-                            return $.extend({}, d, {
-                                search: $('#customSearch').val(),
-                                draw: d.draw,
-                                start: d.start,
-                                length: d.length
-                            });
-                        },
-                        "dataSrc": function(json) {
-                            return json.data;
-                        }
+                let url = "{{ route('client-datatable-data') }}";
+                let listFilter = [];
+                let columns = [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        className: "text-center"
                     },
-                    columns: [{
-                            data: 'DT_RowIndex',
-                            searchable: false,
-                            orderable: false
-                        },
-                        {
+                    {
                             data: null,
                             orderable: false,
                             render: function(data, type, row) {
@@ -756,7 +497,7 @@
 
                                 if (access['marketing-client']['is_delete'] == true) {
                                      html += `<li>
-                                            <a href="{{ route('company-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                            <a href="{{ route('client-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                 <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
                                             </a>
                                         </li>`;
@@ -769,44 +510,27 @@
                             orderable: false,
                             searchable: false
                         },
-                    ],
-                    drawCallback: function() {
-                        lucide.createIcons();
-                    },
-                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"<"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
-                    initComplete: function() {
-                        $('#basic_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
-                    },
-                    displayLength: 10,
-                    lengthChange: false
+                ];
+
+                loadDataTable({
+                    tableId: '#basic_tables',
+                    ajaxUrl: url,
+                    filters: listFilter,
+                    columns: columns,
+                    guid: null,
+                    isFilter: isFilter
                 });
             }
 
             function openDrawerAdd() {
-                listCompany('add');
+                renderChoices("company", 'Select Company', false, companySelected);
 
-                $('#header').text('Add Data');
-                $('#div-back').removeClass('hidden');
-
-                if (!$('#div-dashboard').hasClass('hidden')) {
-                    $('#div-dashboard').addClass('hidden');
-                }
-
-                if (!$('#div-edit').hasClass('hidden')) {
-                    $('#div-edit').addClass('hidden');
-                }
-
-                if (!$('#div-view').hasClass('hidden')) {
-                    $('#div-view').addClass('hidden');
-                }
-
-                $('#div-add').removeClass('hidden');
+                hideShowCard("Add Data", "add");
             }
 
             function viewData(guid) {
 
-                var route = "{{ route('client-detail-data', ['guid' => '__GUID__']) }}";
-                route = route.replace('__GUID__', guid);
+                var route = "{{ route('client-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                 $.ajax({
                     url: route,
@@ -844,28 +568,7 @@
                             $('#document_view').removeClass('hidden');
                         }
 
-                         //PENGATURAN CONTENT CARD
-                        $('#header').text('Client Detail');
-                        $('#div-back').removeClass('hidden');
-
-                        if (!$('#div-add').hasClass('hidden')) {
-                            $('#div-add').addClass('hidden');
-                        }
-
-                        if (!$('#div-dahsboard').hasClass('hidden')) {
-                            $('#div-dashboard').addClass('hidden');
-                        }
-
-                        if (!$('#div-edit').hasClass('hidden')) {
-                            $('#div-edit').addClass('hidden');
-                        }
-
-                        if (!$('#div-view').hasClass('hidden')) {
-                            $('#div-view').addClass('hidden');
-                        }
-
-                        $('#div-view').removeClass('hidden');
-                        $('.dropdown-menu-action').addClass('hidden');
+                        hideShowCard("Client Details", "view");
                     },
                     error: function(xhr) {
                         console.error("Error fetching data", xhr);
@@ -876,8 +579,7 @@
 
              function editData(guid) {
                 if (failedDataEdit == null) {
-                    var route = "{{ route('client-detail-data', ['guid' => '__GUID__']) }}";
-                    route = route.replace('__GUID__', guid);
+                    var route = "{{ route('client-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                      $.ajax({
                         url: route,
@@ -892,9 +594,7 @@
                             $('#phone_number_edit').val(response.data.phone_number);
                             $('#npwp_edit').val(response.data.npwp);
 
-                            companySelected = response.data.company_guid;
-
-                            listCompany('edit');
+                            renderChoices("company_edit", 'Select Company', false, response.data.company_guid);
 
                             if (response.data.url_legal != null) {
                                 const url = response.data.url_legal;
@@ -916,143 +616,15 @@
                             } else {
                                 $('#document-preview-wrapper').hide();
                             }
+
+                            hideShowCard("Edit Data", "edit");
                         },
                         error: function(xhr) {
                             console.error("Error fetching data", xhr);
                             alert('Failed to fetch data. Please try again.');
                         }
                     });
-
-                    //PENGATURAN CONTENT CARD
-                    $('#header').text('Edit Data');
-                    $('#div-back').removeClass('hidden');
-
-                    if (!$('#div-add').hasClass('hidden')) {
-                        $('#div-add').addClass('hidden');
-                    }
-
-                    if (!$('#div-dashboard').hasClass('hidden')) {
-                        $('#div-dashboard').addClass('hidden');
-                    }
-
-                    if (!$('#div-view').hasClass('hidden')) {
-                        $('#div-view').addClass('hidden');
-                    }
-
-                    $('#div-edit').removeClass('hidden');
-
-                    $('.dropdown-menu-action').addClass('hidden');
                 }
-            }
-
-            function listCompany(tipe) {
-                company.empty();
-                companyEdit.empty();
-
-                $.ajax({
-                    url: "{{ route('company-dropdown-data') }}",
-                    method: 'GET',
-                    success: function(response) {
-                        response.data.forEach(function(item) {
-                            const option = new Option(item.company_name, item.guid, false, false);
-                            if (tipe === "add") {
-                                company.append(option);
-                            } else if (tipe === "edit") {
-                                companyEdit.append(option);
-                            }
-                        });
-
-                        if (tipe == "add") {
-                            // Inisialisasi ulang Choices
-                            const $element = $(elementCompany);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(company[0], {
-                                placeholderValue: 'Select Company',
-                                searchEnabled: true,
-                            });
-                            company.data('choices', newChoicesInstance);
-
-                            if (failedData['company']) {
-                                const choicesInstance = company.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(failedData['company'].toString());
-                                }
-                            }
-
-                        } else if (tipe == "edit") {
-                            const $element = $(elementCompanyEdit);
-                            const choicesInstance = $element.data('choices');
-                            if (choicesInstance) {
-                                choicesInstance.destroy();
-                            }
-
-                            const newChoicesInstance = new Choices(companyEdit[0], {
-                                placeholderValue: 'Select Company',
-                                searchEnabled: true,
-                            });
-                            companyEdit.data('choices', newChoicesInstance);
-
-                            if (companySelected) {
-                                const choicesInstance = companyEdit.data('choices');
-                                if (choicesInstance) {
-                                    choicesInstance.setChoiceByValue(companySelected.toString());
-                                }
-                            }
-                        }
-                    },
-                    error: function(xhr) {
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
-            }
-            //FOR DRAWER AND MODAL
-            function toggleElementState(elementId, show, delay) {
-                const bodyElement = document.body;
-
-                if (document.getElementById("backDropDiv")) {
-                    var backDropOverlay = document.getElementById("backDropDiv");
-                } else {
-                    var backDropOverlay = document.createElement('div');
-                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
-                    backDropOverlay.id = 'backDropDiv';
-                }
-                const element = document.getElementById(elementId);
-                if (element) {
-                    if (!show) {
-                        element.classList.add('show');
-                        backDropOverlay.classList.add('hidden');
-                        setTimeout(() => {
-                            element.classList.add("hidden");
-                        }, 350);
-                    } else {
-                        element.classList.remove("hidden");
-                        setTimeout(() => {
-                            element.classList.remove('show');
-                            backDropOverlay.classList.remove('hidden');
-                        }, delay);
-                    }
-                    bodyElement.classList.toggle('overflow-hidden', show);
-                    if (show) {
-                        openDrawerId = elementId;
-                        openModalId = elementId;
-                    } else {
-                        openDrawerId = null;
-                        openModalId = null;
-                    }
-                }
-
-                backDropOverlay?.addEventListener('click', function() {
-                    if (openDrawerId) {
-                        toggleElementState(openDrawerId, false, 0);
-                    }
-                    if (openModalId) {
-                        toggleElementState(openModalId, false, 200);
-                    }
-                });
             }
 
             function failedInsert() {
@@ -1098,28 +670,16 @@
                         $('#document-preview-wrapper').hide();
                     }
 
-                    companySelected = failedDataEdit['company_edit'];
-                    listCompany('edit');
-
-                    //PENGATURAN CONTENT CARD
-                    $('#header').text('Edit Data');
-                    $('#div-back').removeClass('hidden');
-
-                    if (!$('#div-add').hasClass('hidden')) {
-                        $('#div-add').addClass('hidden');
-                    }
-
-                    if (!$('#div-dashboard').hasClass('hidden')) {
-                        $('#div-dashboard').addClass('hidden');
-                    }
-
-                    if (!$('#div-view').hasClass('hidden')) {
-                        $('#div-view').addClass('hidden');
-                    }
-
-                    $('#div-edit').removeClass('hidden');
+                    renderChoices("company_edit", 'Select Company', false, failedDataEdit['company_edit']);
+                    hideShowCard("Edit Data", "edit");
                 }
             }
+
+            //AGAR BISA DIAKSES DARI EXTERNAL FILE
+            window.openDrawerAdd = openDrawerAdd;
+            window.initialDataTable = initialDataTable;
+            window.editData = editData;
+            window.viewData = viewData;
         });
     </script>
     @endpush

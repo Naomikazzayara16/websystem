@@ -22,6 +22,14 @@ class ProjectMemberController extends Controller
      public function getDataTable(SearchRequest $request)
      {
          $member = ProjectRelationMember::where('project_guid', $request->input('guid'))->with('project', 'project_member', 'project_job')->orderBy('created_at', 'desc');
+
+         if($request->input('search')){
+            $search = strtolower($request->input('search'));
+
+            $member = $member->whereHas('project_member', function ($q) use ($search) {
+                $q->whereRaw('LOWER(name) LIKE ?', ["%{$search}%"]);
+            });
+         }
  
          $data = new DataTables;
  
@@ -42,33 +50,29 @@ class ProjectMemberController extends Controller
      public function create(InsertMemberRequest $request)
      {
         ProjectRelationMember::create([
-             'project_guid' => $request->input('project_guid'),
+             'project_guid' => $request->input('project_guid_member'),
              'project_job_id' => $request->input('project_job'),
-             'pic_guid' => $request->input('pic_guid'),
+             'pic_guid' => $request->input('pic_member'),
              'is_main_member' => filter_var($request->input('is_main_member'), FILTER_VALIDATE_BOOLEAN),
              'created_by' => $request->user()->guid
          ]);
  
-        return response()->json([
-            'success' => true,
-            'message' => 'Created data successfully'
-        ]); 
+        session()->flash('section', 'member');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_member')])->with('success', 'created data successfully');
      }
  
      public function update(EditMemberRequest $request)
      {
-        $updated = ProjectRelationMember::where('project_guid', $request->input('project_guid'))
-            ->where('pic_guid', $request->input('pic_guid_past'))
+        $updated = ProjectRelationMember::where('project_guid', $request->input('project_guid_member_edit'))
+            ->where('pic_guid', $request->input('pic_member_past'))
             ->update([
-                'project_job_id' => $request->input('project_job'),
-                'pic_guid' => $request->input('pic_guid'),
-                'is_main_member' => filter_var($request->input('is_main_member'), FILTER_VALIDATE_BOOLEAN),
+                'project_job_id' => $request->input('project_job_edit'),
+                'pic_guid' => $request->input('pic_member_edit'),
+                'is_main_member' => filter_var($request->input('is_main_member_edit'), FILTER_VALIDATE_BOOLEAN),
             ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Updated data successfully'
-        ]); 
+        session()->flash('section', 'member');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_member_edit')])->with('success', 'Updated data successfully');
      }
  
      public function destroy($project_guid, $pic_guid){

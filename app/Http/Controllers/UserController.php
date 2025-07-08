@@ -2,25 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UploadFile\UploadImageRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Http\Requests\User\EditUserRequest;
-use App\Http\Requests\User\FilterUserRequest;
 use App\Http\Requests\User\InsertUserRequest;
+use App\Models\Department;
+use App\Models\Division;
 use App\Models\File;
+use App\Models\Office;
 use App\Models\ParameterDetail;
-use App\Models\ParameterMaster;
+use App\Models\Position;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
-use Illuminate\Support\Str;
 use Mailjet\Client;
 use Mailjet\Resources;
-use Yajra\DataTables\Contracts\DataTable;
 
 class UserController extends Controller
 {
@@ -60,7 +59,16 @@ class UserController extends Controller
         $departmentGenderLabels = $departmentGender->pluck('label');
         $departmentGenderData = $departmentGender->pluck('total');
 
-        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData'));
+        $offices = Office::select('office_name', 'guid')->get();
+        $roles = Role::select('name', 'guid')->get();
+        $types = ParameterDetail::where('parameter_master_id', config('constant.employee_type_master'))->select('id', 'value1')->orderBy('order_number', 'asc')->get();
+        $status = ParameterDetail::where('parameter_master_id', config('constant.employee_status_master'))->select('id', 'value1')->orderBy('order_number', 'asc')->get();
+        $departments = Department::select('department_name', 'guid')->get();
+        $positions = Position::select('position_name', 'guid')->get();
+        $divisions = Division::select('division_name', 'guid')->get();
+        $listUsers = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+
+        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData', 'offices', 'roles', 'types', 'departments', 'divisions', 'positions', 'listUsers', 'status'));
     }
 
     public function dropDownData()
@@ -70,20 +78,18 @@ class UserController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getDataTable(FilterUserRequest $request)
+    public function getDataTable(SearchRequest $request)
     {
-        $isFilter = $request->input('isFilter');
-
         $data = User::with(['office', 'department', 'division', 'position', 'status_user', 'status_type', 'role']);
 
-        if($request->input('search_custome')){
-            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search_custome')) . '%']);
+        if($request->input('search')){
+            $data = $data->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
         }
 
         //COUNT FILTER DATA
         $countFilter = 0;
-        $data->when($request->filled('user'), function ($query) use ($request, &$countFilter) {
-            $query->where('guid', $request->input('user'));
+        $data->when($request->filled('name'), function ($query) use ($request, &$countFilter) {
+            $query->where('guid', $request->input('name'));
             $countFilter += 1;
         });
 
@@ -107,8 +113,7 @@ class UserController extends Controller
         $dt = DataTables::of($data)
         ->addIndexColumn()
         ->with([
-            'countFilter' => $countFilter,
-            'isFilter' => $isFilter,
+            'countFilter' => $countFilter
         ]);
 
         return $dt->make(true);

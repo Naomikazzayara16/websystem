@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false }) {
+function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -50,7 +50,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                     filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                 });
                 return Object.assign({}, d, filterData, {
-                    search: $('#customSearch').val(),
+                    search: searchID != null ? $(`#${searchID}`).val() : $('#customSearch').val(),
                     guid: guid,
                     draw: d.draw,
                     start: d.start,
@@ -72,6 +72,123 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         displayLength: 10,
         lengthChange: false
     });
+}
+
+function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = []}) {
+    //LIST FILTER
+    if (isFilter) {
+        if (filters.length > 0) {
+            let listFilter = [];
+
+            filters.forEach(id => {
+                if ($(`#${id}_filter`).val()) {
+                    listFilter.push($(`#${id}_filter option:selected`).text());
+                }
+            })
+
+            if (listFilter.length > 0) {
+                $("#listFilterBtnWrapper").html(`
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
+                            </div>
+                        `);
+
+                listFilter.forEach(function (item) {
+                    $("#listFilterContainer").append(`
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                    ${item}
+                                </span>
+                            `);
+                });
+                $('#listFilterBtnWrapper').addClass('mb-2');
+            } else {
+                $("#listFilterBtnWrapper").html('');
+                $('#listFilterBtnWrapper').removeClass('mb-2');
+            }
+        }
+    }
+    //END
+
+     $(tableId).DataTable({
+        destroy: true,
+        processing: true,
+        serverSide: true,
+        paging: true,
+        order: [],
+        autoWidth: false,
+        ajax: {
+            url: ajaxUrl,
+            type: 'GET',
+            data: function (d) {
+                const filterData = {};
+                filters.forEach(id => {
+                    filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
+                });
+                return Object.assign({}, d, filterData, {
+                    search: d.search.value,
+                    id: guid,
+                    draw: d.draw,
+                    start: d.start,
+                    length: d.length,
+                });
+            },
+            dataSrc: function (json) {
+                return json.data;
+            }
+        },
+        columns: columns,
+        drawCallback: function () {
+            lucide.createIcons();
+        },
+        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+        buttons:button,
+        initComplete: function () {
+            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+            $('.dataTables_filter label').contents().filter(function () {
+                return this.nodeType === 3;
+            }).remove();
+            $('.dataTables_filter input')
+                .wrap('<div class="relative xl:w-3/6"></div>')
+                .attr('placeholder', 'Search')
+                .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                .before(`
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                    </svg>
+                                </div>
+                            `);
+
+            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            $('.table-data').wrap(wrapper);
+
+            function updateOverflow() {
+                if (window.innerWidth >= 1024) {
+                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                } else if (window.innerWidth >= 640) {
+                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                }
+            }
+
+            updateOverflow();
+
+            $('#excelWrapper').addClass('relative dropdown')
+            $(".btn-excel").appendTo("#excelWrapper");
+        },
+        displayLength: 10,
+        lengthChange: false
+    });
+
+    $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
+                    'padding-left': '2.5rem',
+                    'padding-right': '2.5rem',
+                });
+
 }
 
 //CHOICES
@@ -108,7 +225,8 @@ function initialChoices(id, removeButton, route, placeholder, selectedData, atri
             const newChoicesInstance = new Choices($(`#${id}`)[0], {
                 searchEnabled: true,
                 placeholderValue: placeholder,
-                removeItemButton: removeButton
+                removeItemButton: removeButton,
+                shouldSort: false
             });
             $(`#${id}`).data('choices', newChoicesInstance);
 
@@ -150,12 +268,16 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
             choicesInstance.setChoiceByValue(selectedData.toString());
         }
     }
-    else{
+    else {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
-            choicesInstance.removeActiveItems();
-            elementData.value = '';
-            $element.trigger('change');
+            const selectedItems = choicesInstance.getValue(true);
+
+            if (selectedItems && selectedItems.length > 0) {
+                choicesInstance.removeActiveItems();
+                elementData.value = '';
+                $element.trigger('change');
+            }
         }
     }
 }
@@ -230,6 +352,192 @@ function showToast(type, message) {
     }).showToast();
 }
 
+function hideShowCard(header, type) {
+
+    $('#header').removeClass('hidden');
+    $('#header').text(header);
+    $('#div-back').removeClass('hidden');
+
+    if (type == "add") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-edit').hasClass('hidden')) {
+            $('#div-edit').addClass('hidden');
+        }
+
+        if (!$('#div-view').hasClass('hidden')) {
+            $('#div-view').addClass('hidden');
+        }
+
+        $('#div-add').removeClass('hidden');
+    }
+    else if (type == "edit") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-add').hasClass('hidden')) {
+            $('#div-add').addClass('hidden');
+        }
+
+        if (!$('#div-view').hasClass('hidden')) {
+            $('#div-view').addClass('hidden');
+        }
+
+        $('#div-edit').removeClass('hidden');
+    }
+    else if (type == "view") {
+        if (!$('#div-dashboard').hasClass('hidden')) {
+            $('#div-dashboard').addClass('hidden');
+        }
+
+        if (!$('#div-add').hasClass('hidden')) {
+            $('#div-add').addClass('hidden');
+        }
+
+        if (!$('#div-edit').hasClass('hidden')) {
+            $('#div-edit').addClass('hidden');
+        }
+
+        $('#div-view').removeClass('hidden');
+    }
+
+    $('.dropdown-menu-action').addClass('hidden');
+}
+
+//PIE CHART
+function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
+    var options = {
+        series: seriesData,
+        labels: labels,
+        chart: {
+            height: heightChart,
+            type: 'pie',
+            offsetY: -10,
+            with: widthChart
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val, opts) {
+                const value = opts.w.config.series[opts.seriesIndex];
+                return `${value}`;
+            },
+            style: {
+                fontSize: '10px',
+                fontWeight: 'bold',
+            }
+        },
+        colors: getColor(seriesData.length),
+        fill: {
+            opacity: 1
+        },
+        states: {
+            hover: {
+                filter: {
+                    type: 'none'
+                }
+            }
+        },
+        tooltip: {
+            theme: "custom",
+            fillSeriesColor: false,
+            custom: function ({
+                seriesIndex,
+                w
+            }) {
+                return `
+                            <div style="
+                                background: #f1f5f9; 
+                                color: #64748b; 
+                                padding: 5px 10px; 
+                                border-radius: 5px; 
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                            ">
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${satuan ? satuan : ''}
+                            </div>
+                        `;
+            }
+        },
+        legend: {
+            position: 'bottom',
+            fontSize: '12px',
+            markers: {
+                width: 10,
+                height: 10
+            },
+            itemMargin: {
+                horizontal: 10,
+                vertical: 2
+            }
+        },
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+function barChart(id, seriesData, labelData, heightChart) {
+    var options = {
+        series: [{
+            data: seriesData
+        }],
+        chart: {
+            type: 'bar',
+            height: heightChart
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: true,
+            }
+        },
+        colors: '#eab308',
+        dataLabels: {
+            enabled: false
+        },
+        xaxis: {
+            categories: labelData,
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function (val) {
+                    return parseInt(val);
+                }
+            }
+        }
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+//FORMAT RUPIAH
+function inputDecimal(id) {
+    const priceInput = document.getElementById(id);
+
+    priceInput.addEventListener('input', function (e) {
+        let value = this.value;
+
+        value = value.replace(/[^0-9]/g, '');
+
+        let parts = value.split(',');
+
+        let integer = parts[0];
+        let decimal = parts[1] || '';
+
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+        this.value = decimal ? `${integer},${decimal}` : integer;
+    });
+
+    priceInput.addEventListener('blur', function () {
+        if (this.value && !this.value.includes(',')) {
+            this.value += ',00';
+        }
+    });
+}
+
 //RENDER IMAGE
 $(document).on('change', '[data-change-image]', function (event) {
     const type = $(this).data('change-image');
@@ -296,6 +604,8 @@ function actionButtonDatatableClick(id, className, type, route) {
         else if (type == "delete") {
             swal(route, guid);
         }
+
+        $('.dropdown-menu-action').addClass('hidden');
     });
 }
 
@@ -336,6 +646,7 @@ $(document).on('click', '[data-cancel-tab-class]', function (e) {
     $(`#edit-${type}`).addClass('hidden');
     $(`#add-${type}`).addClass('hidden');
     $(`#view-${type}`).addClass('hidden');
+    $(`#main-${type}`).removeClass('hidden');
     $(`#btn-add-${type}`).removeClass('hidden');
 });
 
@@ -423,4 +734,17 @@ function inisial(name) {
     }
 
     return inisial;
+}
+
+//GENERATE RANDOM COLOR
+function getColor(count) {
+    const colors = [];
+    const hueStep = 360 / count;
+
+    for (let i = 0; i < count; i++) {
+        const hue = Math.round(i * hueStep);
+        colors.push(`hsl(${hue}, 65%, 60%)`);
+    }
+
+    return colors;
 }

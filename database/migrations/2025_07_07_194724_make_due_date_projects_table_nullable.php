@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('offices', function (Blueprint $table) {
-            $table->string('code', 50)->unique()->after('guid');
+        Schema::table('projects', function (Blueprint $table) {
+            $table->dateTime('due_date')->nullable()->change();
         });
     }
 

@@ -30,12 +30,12 @@ class EditDivisionRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+    public function attributes(): array
     {
         return [
-            'code_edit.required' => 'The code field is required.',
-            'division_name_edit.required' => 'The division name field is required.',
-            'department_guid_edit.required' => 'The department name field is required.',
+            'code_edit' => 'code',
+            'division_name_edit' => 'name',
+            'department_guid_edit' => 'department',
         ];
     }
 
@@ -54,7 +54,7 @@ class EditDivisionRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed_edit', request()->input());
 
-        $exception->redirectTo = route('masterdata.division.view');
+        $exception->redirectTo = route('division-view-data');
 
         throw $exception;
     }

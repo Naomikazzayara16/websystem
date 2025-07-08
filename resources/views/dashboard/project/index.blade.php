@@ -85,13 +85,13 @@
                                 </div>
                             </div>
                             <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
-                            <a href="{{ route('export.project.data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
+                            <a href="{{ route('export-project-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
                                 <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
                             </a>
                             @php
                             $access = session('permission_access');
                             @endphp
-                            @if ($access['project-project-list']['is_create'])
+                            @if ($access['project-project']['is_create'])
                             <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                             @endif
                         </div>
@@ -110,9 +110,6 @@
                                     </li>
                                     <li id="tab-member" class="group">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="member" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Member</a>
-                                    </li>
-                                    <li id="tab-platform" class="group">
-                                        <a href="javascript:void(0);" data-tab-toggle data-target="platform" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Platform</a>
                                     </li>
                                     <li id="tab-integration" class="group">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="integration" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Integration</a>
@@ -363,7 +360,7 @@
                                     </div>
                                     <div class="xl:col-span-6">
                                         <div>
-                                            <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date<span class="text-red-400">*</span></label>
+                                            <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
                                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                                             @error('due_date')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -435,6 +432,7 @@
                                                 <div>
                                                     <label for="leads_guid_edit" class="inline-block mb-2 text-base font-medium">Leads</label>
                                                     <select value="{{ old('leads_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_guid_edit" id="leads_guid_edit">
+                                                        <option value="">- No selected -</option>
                                                         @foreach($leads as $item)
                                                         <option value="{{ $item->guid }}">{{ $item->leads_name }}</option>
                                                         @endforeach
@@ -592,7 +590,7 @@
                                             </div>
                                             <div class="xl:col-span-6">
                                                 <div>
-                                                    <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date<span class="text-red-400">*</span></label>
+                                                    <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
                                                     <input type="text" name="due_date_edit" id="due_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                                                     @error('due_date_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -809,258 +807,6 @@
                                         </div>
                                         <div class="flex items-right justify-end gap-2 mt-4">
                                             <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- END -->
-
-                                <!-- TAB PLATFORM -->
-                                <div class="hidden tab-pane" id="platform">
-                                    <div class="flex justify-end mb-2">
-                                        <button id="btn-add-platform" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
-                                    </div>
-                                    <div id="tabel-platform">
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                            <div class="xl:col-span-12">
-                                                <table id="platform_tables" class="table-data w-full display hover group">
-                                                    <thead>
-                                                        <tr class="text-center">
-                                                            <th style="width: 50px;">NO</th>
-                                                            <th>PROJECT</th>
-                                                            <th>PLATFORM</th>
-                                                            <th style="width: 5%;">ACTION</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
-                                                    </tbody>
-                                                </table>
-                                                <div class="noresult" style="display: none">
-                                                    <div class="text-center p-7">
-                                                        <h5 class="mb-2">Sorry! No Result Found</h5>
-                                                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="add-platform" class="hidden">
-                                        <form id="form-add-platform" class="flex flex-col h-full" action="{{ route('platform-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
-                                            @csrf
-                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                                <div class="xl:col-span-6">
-                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                                                    <input type="text" name="project_name_platform" id="project_name_platform" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
-                                                </div>
-                                                <div class="xl:col-span-6">
-                                                    <div>
-                                                        <label for="project_platform_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
-                                                        <select value="{{ old('project_platform') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform" id="project_platform">
-                                                            @foreach($platforms as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        @error('project_platform')
-                                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                                        @endError
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-right justify-end gap-2 mt-4">
-                                                <button type="reset" id="btn-cancel-platform" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
-
-                                                <button id="button-add-platform" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                                    <div id="loading-add-platform" class="hidden">
-                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                        </svg>
-                                                    </div>
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <div id="edit-platform" class="hidden">
-                                        <form id="form-edit-platform" class="flex flex-col h-full" action="{{ route('platform-edit-data') }}" method="POST" enctype="multipart/form-data">
-                                            @csrf
-                                            @method('PUT')
-                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                                <div class="xl:col-span-6">
-                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                                                    <input type="text" name="project_name_platform_edit" id="project_name_platform_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
-                                                </div>
-                                                <div class="xl:col-span-6">
-                                                    <div>
-                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
-                                                        <select value="{{ old('project_platform_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_platform_edit" id="project_platform_edit">
-                                                            @foreach($platforms as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        <input type="hidden" name="project_platform_past" id="project_platform_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
-                                                        @error('project_platform_edit')
-                                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                                        @endError
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-right justify-end gap-2 mt-4">
-                                                <button type="reset" id="btn-cancel-platform-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
-
-                                                <button id="button-edit-platform" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                                    <div id="loading-edit-platform" class="hidden">
-                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                        </svg>
-                                                    </div>
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <div id="view-platform" class="hidden">
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
-                                                General Information
-                                            </div>
-                                            <div class="xl:col-span-6 flex flex-col">
-                                                <div class="text-slate-400 text-xs">Project Name</div>
-                                                <label id="project_name_platform_view">-</label>
-                                            </div>
-                                            <div class="xl:col-span-6 flex flex-col">
-                                                <div class="text-slate-400 text-xs">Platform</div>
-                                                <label id="platform_view">-</label>
-                                            </div>
-                                        </div>
-                                        <div class="flex items-right justify-end gap-2 mt-4">
-                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="platform">Cancel</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- END -->
-
-                                <!-- TAB INTEGRATION -->
-                                <div class="hidden tab-pane" id="integration">
-                                    <div class="flex justify-end mb-2">
-                                        <button id="btn-add-integration" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
-                                    </div>
-                                    <div id="tabel-integration">
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                            <div class="xl:col-span-12">
-                                                <table id="integration_tables" class="table-data w-full display hover group">
-                                                    <thead>
-                                                        <tr class="text-center">
-                                                            <th style="width: 50px;">NO</th>
-                                                            <th>PROJECT</th>
-                                                            <th>INTEGRATION</th>
-                                                            <th style="width: 5%;">ACTION</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
-                                                    </tbody>
-                                                </table>
-                                                <div class="noresult" style="display: none">
-                                                    <div class="text-center p-7">
-                                                        <h5 class="mb-2">Sorry! No Result Found</h5>
-                                                        <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="add-integration" class="hidden">
-                                        <form id="form-add-integration" class="flex flex-col h-full" action="{{ route('integration-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-type-class="add">
-                                            @csrf
-                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                                <div class="xl:col-span-6">
-                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                                                    <input type="text" name="project_name_integration" id="project_name_integration" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
-                                                </div>
-                                                <div class="xl:col-span-6">
-                                                    <div>
-                                                        <label for="project_platform_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
-                                                        <select value="{{ old('project_integration') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration" id="project_integration">
-                                                            @foreach($integrations as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        @error('project_integration')
-                                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                                        @endError
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-right justify-end gap-2 mt-4">
-                                                <button type="reset" id="btn-cancel-integration" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
-
-                                                <button id="button-add-integration" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                                    <div id="loading-add-integration" class="hidden">
-                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                        </svg>
-                                                    </div>
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <div id="edit-integration" class="hidden">
-                                        <form id="form-edit-integration" class="flex flex-col h-full" action="{{ route('integration-edit-data') }}" method="POST" enctype="multipart/form-data">
-                                            @csrf
-                                            @method('PUT')
-                                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                                <div class="xl:col-span-6">
-                                                    <label for="email" class="inline-block mb-2 text-base font-medium">Project Name <span class="text-red-400 ">*</span></label>
-                                                    <input type="text" name="project_name_integration_edit" id="project_name_integration_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name" disabled>
-                                                </div>
-                                                <div class="xl:col-span-6">
-                                                    <div>
-                                                        <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
-                                                        <select value="{{ old('project_integration_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration_edit" id="project_integration_edit">
-                                                            @foreach($integrations as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        <input type="hidden" name="project_integration_past" id="project_integration_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
-                                                        @error('project_integration_edit')
-                                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                                        @endError
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-right justify-end gap-2 mt-4">
-                                                <button type="reset" id="btn-cancel-integration-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
-
-                                                <button id="button-edit-integration" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                                    <div id="loading-edit-integration" class="hidden">
-                                                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                        </svg>
-                                                    </div>
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <div id="view-integration" class="hidden">
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                            <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
-                                                General Information
-                                            </div>
-                                            <div class="xl:col-span-6 flex flex-col">
-                                                <div class="text-slate-400 text-xs">Project Name</div>
-                                                <label id="project_name_integration_view">-</label>
-                                            </div>
-                                            <div class="xl:col-span-6 flex flex-col">
-                                                <div class="text-slate-400 text-xs">Integration</div>
-                                                <label id="integration_view">-</label>
-                                            </div>
-                                        </div>
-                                        <div class="flex items-right justify-end gap-2 mt-4">
-                                            <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="integration">Cancel</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1418,12 +1164,12 @@
                 //FILTERING
                 $(document).on('click', '#reset-filter', function(e) {
                     e.preventDefault();
-                    renderChoices("office_filter", 'Select office', true, null);
-                    renderChoices("client_filter", 'Select client', true, null);
-                    renderChoices("pm_filter", 'Select project manager', true, null);
-                    renderChoices("type_filter", 'Select project type', true, null);
-                    renderChoices("category_filter", 'Select project category', true, null);
-                    renderChoices("status_filter", 'Select project status', true, null);
+                    renderChoices("office_filter", 'Select Office', true, null);
+                    renderChoices("client_filter", 'Select Client', true, null);
+                    renderChoices("pm_filter", 'Select Project Manager', true, null);
+                    renderChoices("type_filter", 'Select Type', true, null);
+                    renderChoices("category_filter", 'Select Category', true, null);
+                    renderChoices("status_filter", 'Select Status', true, null);
                 });
 
                 $(document).on('click', '#apply-filter', function(e) {
@@ -1442,7 +1188,7 @@
                 $('#leads_guid').on('change', function() {
                     const guid = $('#leads_guid').val();
 
-                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                    var route = "{{ route('leads-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     if (guid) {
                         $.ajax({
@@ -1453,10 +1199,10 @@
                                 $('#project_name').val(response.data.leads_name);
                                 $('#leads_number').val(response.data.leads_number);
 
-                                initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1473,10 +1219,10 @@
                         $('#leads_number').val('');
                         $('#guid').val('');
 
-                        initialChoices("project_type", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
-                        initialChoices("project_category", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
-                        initialChoices("project_top", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
@@ -1488,7 +1234,7 @@
                 $('#leads_guid_edit').on('change', function() {
                     const guid = $('#leads_guid_edit').val();
 
-                    var route = "{{ route('leads-detail-data', ['guid' => '__GUID__']) }}".replace('__GUID__', guid);
+                    var route = "{{ route('leads-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     if (guid) {
                         $.ajax({
@@ -1499,10 +1245,10 @@
                                 $('#project_name_edit').val(response.data.leads_name);
                                 $('#leads_number_edit').val(response.data.leads_number);
 
-                                initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
+                                initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
+                                initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
+                                initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
+                                initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
                                 initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
                                 initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
                                 initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
@@ -1518,10 +1264,10 @@
                         $('#project_name_edit').val('');
                         $('#leads_number_edit').val('');
 
-                        initialChoices("project_type_edit", false, "{{ route('parameter-dropdown-data', ['id' => '5']) }}", "Select Project Type", null, ['value1', 'id']);
-                        initialChoices("project_category_edit", false, "{{ route('parameter-dropdown-data', ['id' => '8']) }}", "Select Project Category", null, ['value1', 'id']);
-                        initialChoices("project_top_edit", false, "{{ route('parameter-dropdown-data', ['id' => '6']) }}", "Select Project TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid_edit", false, "{{ route('masterdata.office.list.data') }}", "Select Office", null, ['office_name', 'guid']);
+                        initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
+                        initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
+                        initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
+                        initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
                         initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
                         initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
                         initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
@@ -1537,7 +1283,6 @@
 
                     let url = "{{ route('project-datatable-data') }}";
                     let listFilter = ['office', 'client', 'pm', 'type', 'category', 'status'];
-                    let access_list = access['project-project-list'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -1558,7 +1303,7 @@
 
                                 html += (!data['project_status']['value3'] && data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['project_status']['icon'] + '" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>' : (!data['project_status']['value3'] && !data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['project_status']['value1'] + '</span>' : (data['project_status']['value3'] && data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '"><i data-lucide="' + data['project_status']['icon'] + '" class="size-3 mr-1.5"></i>' + data['project_status']['value1'] + '</span>' : (data['project_status']['value3'] && !data['project_status']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + data['project_status']['value3'] + '; color:' + data['project_status']['value2'] + '">' + data['project_status']['value1'] + '</span>' : '-';
 
-                                html += `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${ progress <= 25 ? 'bg-red-100 text-red-500 dark:bg-red-500/20' : progress <= 50 ? 'bg-orange-100 text-orange-500 dark:bg-orange-500/20' : progress <= 75 ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-500/20' : progress < 100  ? 'bg-blue-100 text-blue-500 dark:bg-blue-500/20' : 'bg-green-100 text-green-500 dark:bg-green-500/20' }">${label}</span>`;
+                                html += `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${ progress <= 25 ? 'bg-red-100 text-red-500 dark:bg-red-500/20' : progress <= 50 ? 'bg-orange-100 text-orange-500 dark:bg-orange-500/20' : progress <= 75 ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-500/20' : progress < 100  ? 'bg-custom-100 text-custom-500 dark:bg-custom-500/20' : 'bg-green-100 text-green-500 dark:bg-green-500/20' }">${label}</span>`;
                                 html += '</div></div>';
                                 return html;
                             }
@@ -1588,22 +1333,23 @@
                             orderable: false,
                             searchable: false,
                             render: function(data) {
+                                let route = "{{ route('project-view-page', ['guid' => 'GUID']) }}".replace('GUID', data['guid']);
                                 let html = `<div class="relative dropdown">
                                                         <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
                                                             <i data-lucide="more-horizontal" class="size-3"></i>
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
-                                                        <a href="{{ route('project-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                        <a href="${route}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
                                                             </a>
                                                     </li>`;
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a href="{{ route('project-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -1611,7 +1357,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a href="{{ route('project-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -1636,52 +1382,37 @@
                 }
 
                 function openDrawerAdd() {
-                    renderChoices("leads_guid", 'Select leads', true, null);
-                    renderChoices("project_type", 'Select project type', false, typeSelected);
-                    renderChoices("project_category", 'Select project category', false, categorySelected);
-                    renderChoices("project_top", 'Select project top', false, topSelected);
-                    renderChoices("project_status", 'Select project status', false, statusSelected);
-                    renderChoices("office_guid", 'Select office', false, officeSelected);
-                    renderChoices("company_guid", 'Select company', false, companySelected);
-                    renderChoices("client_guid", 'Select client', false, clientSelected);
-                    renderChoices("commercial_guid", 'Select commercial', false, commercialSelected);
-                    renderChoices("pic_guid", 'Select pic', false, picSelected);
-                    renderChoices("pm_guid", 'Select project manager', false, pmSelected);
+                    renderChoices("leads_guid", 'Select Leads', true, null);
+                    renderChoices("project_type", 'Select Type', false, typeSelected);
+                    renderChoices("project_category", 'Select Category', false, categorySelected);
+                    renderChoices("project_top", 'Select TOP', false, topSelected);
+                    renderChoices("project_status", 'Select Status', false, statusSelected);
+                    renderChoices("office_guid", 'Select Office', false, officeSelected);
+                    renderChoices("company_guid", 'Select Company', false, companySelected);
+                    renderChoices("client_guid", 'Select Client', false, clientSelected);
+                    renderChoices("commercial_guid", 'Select Commercial', false, commercialSelected);
+                    renderChoices("pic_guid", 'Select PIC', false, picSelected);
+                    renderChoices("pm_guid", 'Select Project Manager', false, pmSelected);
 
                     $('#tab-menu').addClass('hidden');
-                    $('#header').removeClass('hidden');
-                    $('#header').text('Add Data');
-                    $('#div-back').removeClass('hidden');
-
-                    if (!$('#div-dashboard').hasClass('hidden')) {
-                        $('#div-dashboard').addClass('hidden');
-                    }
-
-                    if (!$('#div-edit').hasClass('hidden')) {
-                        $('#div-edit').addClass('hidden');
-                    }
-
-                    if (!$('#div-view').hasClass('hidden')) {
-                        $('#div-view').addClass('hidden');
-                    }
-
-                    $('#div-add').removeClass('hidden');
+                    
+                    hideShowCard('Add Data', 'add');
                 }
 
                 function openModalFilter() {
-                    renderChoices("office_filter", 'Select office', true, $('#office_filter').val());
-                    renderChoices("client_filter", 'Select client', true, $('#client_filter').val());
-                    renderChoices("pm_filter", 'Select project manager', true, $('#pm_filter').val());
-                    renderChoices("type_filter", 'Select project type', true, $('#type_filter').val());
-                    renderChoices("category_filter", 'Select project category', true, $('#category_filter').val());
-                    renderChoices("status_filter", 'Select project status', true, $('#status_filter').val());
+                    renderChoices("office_filter", 'Select Office', true, $('#office_filter').val());
+                    renderChoices("client_filter", 'Select Client', true, $('#client_filter').val());
+                    renderChoices("pm_filter", 'Select Project Manager', true, $('#pm_filter').val());
+                    renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
+                    renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
+                    renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
 
                     toggleElementState('filterModal', true, 0);
                 }
 
                 function editData(guid) {
                     if (failedDataEdit == null) {
-                        var route = "{{ route('project-detail-data', ['guid' => '___GUID___']) }}".replace('___GUID___', guid);
+                        var route = "{{ route('project-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
                         
                         $.ajax({
                             url: route,
@@ -1706,20 +1437,20 @@
                                 $('#project').val(response.data.progress * 100);
                                 $('#progressValue').text(response.data.progress * 100);
                                 $('#project_number_edit').val(response.data.project_number);
-                                projectNumber = response.data.project_number;
                                 $('#guid').val(response.data.guid);
+                                 $('#description_edit').val(response.data.description);
 
                                 renderChoices("leads_guid_edit", 'Select leads', true, response.data.leads_guid);
-                                renderChoices("project_type_edit", 'Select project type', false, response.data.type_project_id);
-                                renderChoices("project_category_edit", 'Select project category', false, response.data.category_project_id);
-                                renderChoices("project_top_edit", 'Select project top', false, response.data.top_project_id);
-                                renderChoices("project_status_edit", 'Select project status', false, response.data.status_project_id);
-                                renderChoices("office_guid_edit", 'Select office', false, response.data.office_guid);
-                                renderChoices("company_guid_edit", 'Select company', false, response.data.company_guid);
-                                renderChoices("client_guid_edit", 'Select client', false, response.data.client_guid);
-                                renderChoices("commercial_guid_edit", 'Select commercial', false, response.data.commercial_guid);
-                                renderChoices("pic_guid_edit", 'Select pic', false, response.data.pic_guid);
-                                renderChoices("pm_guid_edit", 'Select project manager', false, response.data.pm_guid);
+                                renderChoices("project_type_edit", 'Select Type', false, response.data.type_project_id);
+                                renderChoices("project_category_edit", 'Select Category', false, response.data.category_project_id);
+                                renderChoices("project_top_edit", 'Select TOP', false, response.data.top_project_id);
+                                renderChoices("project_status_edit", 'Select Status', false, response.data.status_project_id);
+                                renderChoices("office_guid_edit", 'Select Office', false, response.data.office_guid);
+                                renderChoices("company_guid_edit", 'Select Company', false, response.data.company_guid);
+                                renderChoices("client_guid_edit", 'Select Client', false, response.data.client_guid);
+                                renderChoices("commercial_guid_edit", 'Select Commercial', false, response.data.commercial_guid);
+                                renderChoices("pic_guid_edit", 'Select PIC', false, response.data.pic_guid);
+                                renderChoices("pm_guid_edit", 'Select Project Manager', false, response.data.pm_guid);
 
                                 progressBar();
                                 if (response.data.start_date) {
@@ -1748,42 +1479,27 @@
                                     });
                                 }
 
-                                initialDataTableMember();
-                                initialDataTablePlatform();
-                                initialDataTableIntegration();
-                                initialDataTableProgress();
+                                // initialDataTableMember();
+                                // initialDataTablePlatform();
+                                // initialDataTableIntegration();
+                                // initialDataTableProgress();
 
-                                //PENGATURAN CONTENT CARD
-                                $('#header').addClass('hidden');
-                                $('#tab-menu').removeClass('hidden');
-                                $('#div-back').removeClass('hidden');
+                                // document.querySelectorAll('#tab-menu li.active').forEach((el) => {
+                                //     el.classList.remove('active');
+                                // });
 
-                                if (!$('#div-add').hasClass('hidden')) {
-                                    $('#div-add').addClass('hidden');
-                                }
-
-                                if (!$('#div-dashboard').hasClass('hidden')) {
-                                    $('#div-dashboard').addClass('hidden');
-                                }
-
-                                if (!$('#div-view').hasClass('hidden')) {
-                                    $('#div-view').addClass('hidden');
-                                }
-
-                                document.querySelectorAll('#tab-menu li.active').forEach((el) => {
-                                    el.classList.remove('active');
-                                });
-
-                                $('#tab-project').addClass('active');
+                                // $('#tab-menu').removeClass('hidden');
+                                // $('#tab-project').addClass('active');
 
                                 $('#div-edit').removeClass('hidden');
-                                $('#project').removeClass('hidden');
-                                $('#member').addClass('hidden');
-                                $('#platform').addClass('hidden');
-                                $('#integration').addClass('hidden');
-                                $('#progress').addClass('hidden');
+                                // $('#project').removeClass('hidden');
+                                // $('#member').addClass('hidden');
+                                // $('#platform').addClass('hidden');
+                                // $('#integration').addClass('hidden');
+                                // $('#progress').addClass('hidden');
 
-                                $('.dropdown-menu-action').addClass('hidden');
+                                hideShowCard('Edit Data', 'edit');
+                                // $('#header').addClass('hidden');
                             },
                             error: function(xhr) {
                                 console.error("Error fetching data", xhr);
@@ -1847,17 +1563,17 @@
                         $('#project_name_edit').val(failedDataEdit['project_name_edit']);
                         $('#description_edit').val(failedDataEdit['description_edit']);
 
-                        renderChoices("leads_guid_edit", 'Select leads', true, failedDataEdit['leads_guid_edit']);
-                        renderChoices("project_type_edit", 'Select project type', false, failedDataEdit['project_type_edit']);
-                        renderChoices("project_category_edit", 'Select project category', false, failedDataEdit['project_category_edit']);
-                        renderChoices("project_top_edit", 'Select project top', false, failedDataEdit['project_top_edit']);
-                        renderChoices("project_status_edit", 'Select project status', false, failedDataEdit['project_status_edit']);
-                        renderChoices("office_guid_edit", 'Select office', false, failedDataEdit['office_guid_edit']);
-                        renderChoices("company_guid_edit", 'Select company', false, failedDataEdit['company_guid_edit']);
-                        renderChoices("client_guid_edit", 'Select client', false, failedDataEdit['client_guid_edit']);
-                        renderChoices("commercial_guid_edit", 'Select commercial', false, failedDataEdit['commercial_guid_edit']);
-                        renderChoices("pic_guid_edit", 'Select pic', false, failedDataEdit['pic_guid_edit']);
-                        renderChoices("pm_guid_edit", 'Select project manager', false, failedDataEdit['pm_guid_edit']);
+                        renderChoices("leads_guid_edit", 'Select Leads', true, failedDataEdit['leads_guid_edit']);
+                        renderChoices("project_type_edit", 'Select Type', false, failedDataEdit['project_type_edit']);
+                        renderChoices("project_category_edit", 'Select Category', false, failedDataEdit['project_category_edit']);
+                        renderChoices("project_top_edit", 'Select TOP', false, failedDataEdit['project_top_edit']);
+                        renderChoices("project_status_edit", 'Select Status', false, failedDataEdit['project_status_edit']);
+                        renderChoices("office_guid_edit", 'Select Office', false, failedDataEdit['office_guid_edit']);
+                        renderChoices("company_guid_edit", 'Select Company', false, failedDataEdit['company_guid_edit']);
+                        renderChoices("client_guid_edit", 'Select Client', false, failedDataEdit['client_guid_edit']);
+                        renderChoices("commercial_guid_edit", 'Select Commercial', false, failedDataEdit['commercial_guid_edit']);
+                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
+                        renderChoices("pm_guid_edit", 'Select Project Manager', false, failedDataEdit['pm_guid_edit']);
 
                         if (failedDataEdit['start_date_edit']) {
                             let date = failedDataEdit['start_date_edit'];
@@ -1891,25 +1607,10 @@
                         progressBar();
 
                         //PENGATURAN CONTENT CARD
-                        $('#header').addClass('hidden');
                         $('#tab-menu').removeClass('hidden');
-                        $('#div-back').removeClass('hidden');
 
-                        if (!$('#div-add').hasClass('hidden')) {
-                            $('#div-add').addClass('hidden');
-                        }
-
-                        if (!$('#div-dashboard').hasClass('hidden')) {
-                            $('#div-dashboard').addClass('hidden');
-                        }
-
-                        if (!$('#div-view').hasClass('hidden')) {
-                            $('#div-view').addClass('hidden');
-                        }
-
-                        $('#div-edit').removeClass('hidden');
-
-                        $('.dropdown-menu-action').addClass('hidden');
+                        hideShowCard('Edit Data', 'edit');
+                        $('#header').addClass('hidden');
                     }
                 }
 
@@ -1919,6 +1620,7 @@
                     function updateSliderBackground(valueData = null) {
                         const value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
                         slider.style.setProperty('--value', `${value}%`);
+                        $('#progress').val(slider.value);
                     }
 
                     slider.addEventListener('input', updateSliderBackground);
@@ -1942,7 +1644,7 @@
                 function initialDataTableMember() {
 
                     let url = "{{ route('member-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -1988,7 +1690,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -1997,7 +1699,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2005,7 +1707,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-guid="${data['pic_guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -2030,9 +1732,9 @@
 
                 function openAddMember() {
                     $('#project_name_member').val($('#project_name_edit').val());
-                    renderChoices('project_job', 'Select project job', false, null);
+                    renderChoices('project_job', 'Select Job', false, null);
                     renderChoices('pic_guid_member', 'Select PIC', false, null);
-                    renderChoices('is_main_member', 'Select main member', false, null);
+                    renderChoices('is_main_member', 'Select Main Member', false, null);
 
                     $('#tabel-member').addClass('hidden');
                     $('#add-member').removeClass('hidden');
@@ -2089,9 +1791,9 @@
                         success: function(response) {
                             $('#project_name_member_edit').val($('#project_name_edit').val());
                             $('#pic_guid_member_past').val(response.data.pic_guid);
-                            renderChoices('project_job_edit', 'Select project job', false, response.data.project_job_id);
+                            renderChoices('project_job_edit', 'Select Job', false, response.data.project_job_id);
                             renderChoices('pic_guid_member_edit', 'Select PIC', false, response.data.pic_guid);
-                            renderChoices('is_main_member_edit', 'Select main member', false, (response.data.is_main_member == 1 ? 'true' : 'false'));
+                            renderChoices('is_main_member_edit', 'Select Main Member', false, (response.data.is_main_member == 1 ? 'true' : 'false'));
 
                             $('#tabel-member').addClass('hidden');
                             $('#edit-member').removeClass('hidden');
@@ -2228,274 +1930,10 @@
                 //END
 
                 //PLATFORM
-                function initialDataTablePlatform() {
-
-                    let url = "{{ route('platform-datatable-data') }}";
-                    let access_list = access['project-project-list'];
-                    let columns = [{
-                            data: 'DT_RowIndex',
-                            searchable: false,
-                            orderable: false,
-                            className: "text-center"
-                        },
-                        {
-                            data: null,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                return data['project']['project_name'];
-                            }
-                        },
-                        {
-                            data: null,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                return data['project_platform']['value1'];
-                            }
-                        },
-                        {
-                            data: null,
-                            orderable: false,
-                            searchable: false,
-                            render: function(data) {
-                                let html = `<div class="relative dropdown">
-                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i data-lucide="more-horizontal" class="size-3"></i>
-                                                        </button>
-                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
-
-                                if (access['project-project-list']['is_read']) {
-                                    html += `<li>
-                                                        <a data-id="${data['project_platform_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
-                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
-                                                            </a>
-                                                    </li>`;
-                                }
-
-
-                                if (access['project-project-list']['is_update']) {
-                                    html += `<li>
-                                                        <a data-id="${data['project_platform_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
-                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
-                                                        </a>
-                                                    </li>`;
-                                }
-
-                                if (access['project-project-list']['is_delete']) {
-                                    html += `<li>
-                                                        <a data-id="${data['project_platform_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
-                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
-                                                        </a>
-                                                    </li>`;
-                                }
-
-                                html += `</ul></div>`;
-                                return html;
-                            }
-                        }
-                    ];
-
-                    loadDataTable({
-                        tableId: '#platform_tables',
-                        ajaxUrl: url,
-                        filters: [],
-                        columns: columns,
-                        guid: $('#guid').val()
-                    });
-                }
-
-                function openAddPlatform() {
-                    $('#project_name_platform').val($('#project_name_edit').val());
-                    renderChoices('project_platform', 'Select platform', false, null);
-
-                    $('#tabel-platform').addClass('hidden');
-                    $('#add-platform').removeClass('hidden');
-                    $('#btn-add-platform').addClass('hidden');
-                }
-
-                $('#btn-add-platform').on('click', function(e) {
-                    e.preventDefault();
-                    openAddPlatform();
-                });
-
-                $('#form-add-platform').on('submit', function(e) {
-                    e.preventDefault();
-                    document.getElementById('loading-add-platform').classList.remove('hidden');
-                    $('#button-add-platform').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-
-                    $.ajax({
-                        url: "{{ route('platform-add-data') }}",
-                        method: 'POST',
-                        headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                        },
-                        data: {
-                            project_guid: $('#guid').val(),
-                            project_platform: $('#project_platform').val()
-                        },
-                        success: function(response) {
-                            initialDataTablePlatform();
-                            $('#tabel-platform').removeClass('hidden');
-                            $('#add-platform').addClass('hidden');
-                            $('#btn-add-platform').removeClass('hidden');
-                            document.getElementById('loading-add-platform').classList.add('hidden');
-                            $('#button-add-platform').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
-
-                            showToast('success', response.message);
-                        },
-                        error: function(xhr) {
-                            alert('Failed to fetch data. Please try again.');
-                        }
-                    });
-                });
-
-                $("#platform_tables").on('click', '.edit-data', function(e) {
-                    e.preventDefault();
-                    const id = $(this).data('id');
-                    var route = "{{ route('platform-detail-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
-
-                    $.ajax({
-                        url: route,
-                        method: 'GET',
-                        success: function(response) {
-                            $('#project_name_platform_edit').val($('#project_name_edit').val());
-                            $('#project_platform_past').val(response.data.project_platform_id);
-                            renderChoices('project_platform_edit', 'Select platform', false, response.data.project_platform_id);
-
-                            $('#tabel-platform').addClass('hidden');
-                            $('#edit-platform').removeClass('hidden');
-                            $('#btn-add-platform').addClass('hidden');
-
-                        },
-                        error: function(xhr) {
-                            alert('Failed to fetch data. Please try again.');
-                        }
-                    });
-                });
-
-                $('#form-edit-platform').on('submit', function(e) {
-                    e.preventDefault();
-                    document.getElementById('loading-edit-platform').classList.remove('hidden');
-                    $('#button-edit-platform').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
-
-                    $.ajax({
-                        url: "{{ route('platform-edit-data') }}",
-                        method: 'POST',
-                        headers: {
-                            'contentType': 'application/x-www-form-urlencoded',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                        },
-                        data: {
-                            _method: 'PUT',
-                            project_guid: $('#guid').val(),
-                            project_platform_past: $('#project_platform_past').val(),
-                            project_platform: $('#project_platform_edit').val(),
-                        },
-                        success: function(response) {
-                            initialDataTablePlatform();
-                            $('#tabel-platform').removeClass('hidden');
-                            $('#edit-platform').addClass('hidden');
-                            $('#btn-add-platform').removeClass('hidden');
-                            document.getElementById('loading-edit-platform').classList.add('hidden');
-                            $('#button-edit-platform').prop('disabled', false).removeClass('bg-custom-400 border-custom-400').addClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600');
-
-                            showToast('success', response.message);
-
-                        },
-                        error: function(xhr) {
-                            alert('Failed to fetch data. Please try again.');
-                        }
-                    });
-                });
-
-                $("#platform_tables").on('click', '.delete-data', function(e) {
-                    e.preventDefault();
-                    const id = $(this).data('id');
-                    var route = "{{ route('platform-delete-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
-
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: "You won't be able to revert this!",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonText: 'Yes, delete it!',
-                        cancelButtonText: 'No, cancel!',
-                        customClass: {
-                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                        },
-                        buttonsStyling: false,
-                        showCloseButton: true,
-                        willClose: () => {}
-                    }).then(function(result) {
-                        if (result.value) {
-                            Swal.fire({
-                                title: "Deleting...",
-                                text: "Please wait while we delete the data.",
-                                allowOutsideClick: false,
-                                didOpen: () => {
-                                    Swal.showLoading();
-                                },
-                            });
-
-                            fetch(route, {
-                                    method: 'DELETE',
-                                    headers: {
-                                        'contentType': 'application/x-www-form-urlencoded',
-                                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                    }
-                                })
-                                .then(response => {
-                                    console.log(response.json());
-                                })
-                                .then(data => {
-                                    Swal.close();
-                                    initialDataTablePlatform();
-                                    showToast('success', 'Deleted data successfully');
-                                })
-                                .catch(error => {
-                                    Swal.fire({
-                                        title: 'Error!',
-                                        text: 'There was a problem deleting your file.',
-                                        icon: 'error',
-                                        customClass: {
-                                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                        },
-                                    });
-                                });
-                        }
-                    });
-                });
-
-                $("#platform_tables").on('click', '.view-data', function(e) {
-                    e.preventDefault();
-                    const id = $(this).data('id');
-                    var route = "{{ route('platform-detail-data', ['project_guid' => 'PROJECT', 'project_platform_id' => 'ID']) }}".replace('PROJECT', $('#guid').val()).replace('ID', id);
-
-                    $.ajax({
-                        url: route,
-                        method: 'GET',
-                        success: function(response) {
-                            $('#project_name_platform_view').text($('#project_name_edit').val());
-                            $('#platform_view').text(response.data.project_platform.value1);
-
-                            $('#tabel-platform').addClass('hidden');
-                            $('#view-platform').removeClass('hidden');
-                            $('#btn-add-platform').addClass('hidden');
-
-                        },
-                        error: function(xhr) {
-                            alert('Failed to fetch data. Please try again.');
-                        }
-                    });
-                });
-                //END
-
-                //PLATFORM
                 function initialDataTableIntegration() {
 
                     let url = "{{ route('integration-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -2527,7 +1965,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -2536,7 +1974,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2544,7 +1982,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-id="${data['project_development_id']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
@@ -2569,7 +2007,7 @@
 
                 function openAddIntegration() {
                     $('#project_name_integration').val($('#project_name_edit').val());
-                    renderChoices('project_integration', 'Select integration', false, null);
+                    renderChoices('project_integration', 'Select Integration', false, null);
 
                     $('#tabel-integration').addClass('hidden');
                     $('#add-integration').removeClass('hidden');
@@ -2624,7 +2062,7 @@
                         success: function(response) {
                             $('#project_name_integration_edit').val($('#project_name_edit').val());
                             $('#project_integration_past').val(response.data.project_development_id);
-                            renderChoices('project_integration_edit', 'Select platform', false, response.data.project_development_id);
+                            renderChoices('project_integration_edit', 'Select Platform', false, response.data.project_development_id);
 
                             $('#tabel-integration').addClass('hidden');
                             $('#edit-integration').removeClass('hidden');
@@ -2759,7 +2197,7 @@
                 function initialDataTableProgress() {
 
                     let url = "{{ route('progress-datatable-data') }}";
-                    let access_list = access['project-project-list'];
+                    let access_list = access['project-project'];
                     let columns = [{
                             data: 'DT_RowIndex',
                             searchable: false,
@@ -2809,7 +2247,7 @@
                                                         </button>
                                                         <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['project-project-list']['is_read']) {
+                                if (access['project-project']['is_read']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                                 <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
@@ -2818,7 +2256,7 @@
                                 }
 
 
-                                if (access['project-project-list']['is_update']) {
+                                if (access['project-project']['is_update']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
@@ -2826,7 +2264,7 @@
                                                     </li>`;
                                 }
 
-                                if (access['project-project-list']['is_delete']) {
+                                if (access['project-project']['is_delete']) {
                                     html += `<li>
                                                         <a data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
                                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
