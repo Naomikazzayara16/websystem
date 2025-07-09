@@ -33,473 +33,463 @@
 
     <!-- Content Start -->
     <div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+        <div class="grid grid-cols-1 gap-x-5 xl:grid-cols-12">
             <div class="xl:col-span-6">
-                <div class="card rounded-lg h-20 bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
-                    <div class="card-body rounded-lg">
-                        <div class="flex justify-between text-center items-center w-full">
-                            <div class="w-full max-w-[300px] xl:max-w-[30rem]">
-                                <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
-                                    <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
-                                        placeholder="Search" autocomplete="off">
-                                    <i data-lucide="search"
-                                        class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
+                <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
+                    <div class="card rounded-lg h-20 bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
+                        <div class="card-body rounded-lg">
+                            <div class="flex items-center gap-3">
+                                <div class="grow">
+                                    <div class="relative">
+                                        <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
+                                            placeholder="Search" autocomplete="off">
+                                        <i data-lucide="search"
+                                            class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
+                                    </div>
                                 </div>
-                            </div>
-                            <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
-                            <a href="{{ route('export-company-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
-                                <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
-                            </a>
-                            @php
-                            $access = session('permission_access');
-                            @endphp
-                            @if ($access['marketing-company']['is_create'])
-                            <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="xl:col-span-6">
-                <div class="card rounded-lg h-20">
-                    <div class="card-body rounded-lg">
-                        <div class="flex justify-between">
-                            <div class="flex justify-start">
-                                <h5 id="header">Analytics</h5>
-                            </div>
-                            <div id="div-back" class="hidden flex justify-end">
-                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
+                                <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
+                                <a href="{{ route('export-company-data') }}" target="_blank" class="hidden mr-2 btn-excel text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10">
+                                    <i data-lucide="download" class="inline-block size-3 mr-1"></i><span>Export</span>
+                                </a>
+                                @php
+                                $access = session('permission_access');
+                                @endphp
+                                @if ($access['marketing-company']['is_create'])
+                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                @endif
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-            <div class="xl:col-span-6">
-                <div class="card rounded-lg max-w-4xl overflow-auto">
-                    <div class="card-body rounded-lg max-w-4xl">
-                        <div class="flex space-x-2">
-                            <div id="listFilterBtnWrapper"></div>
-                        </div>
-                        <table id="basic_tables" class="table-data w-full display hover group">
-                            <thead>
-                                <tr class="text-center">
-                                    <th style="width: 50px;">NO</th>
-                                    <th>NAME</th>
-                                    <th style="width:10%">CONTACT</th>
-                                    <th style="width:25%">ADDRESS</th>
-                                    <th style="width: 5%;">ACTION</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
-                            </tbody>
-                        </table>
-                        <div class="noresult" style="display: none">
-                            <div class="text-center p-7">
-                                <h5 class="mb-2">Sorry! No Result Found</h5>
-                                <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+
+                    <div class="card rounded-lg w-full overflow-auto">
+                        <div class="card-body rounded-lg w-full">
+                            <div class="flex space-x-2">
+                                <div id="listFilterBtnWrapper"></div>
+                            </div>
+                            <table id="basic_tables" class="table-data w-full display hover group">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th style="width: 50px;">NO</th>
+                                        <th>NAME</th>
+                                        <th style="width:10%">CONTACT</th>
+                                        <th style="width:25%">ADDRESS</th>
+                                        <th style="width: 5%;">ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                                </tbody>
+                            </table>
+                            <div class="noresult" style="display: none">
+                                <div class="text-center p-7">
+                                    <h5 class="mb-2">Sorry! No Result Found</h5>
+                                    <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="xl:col-span-6">
-                <div class="card rounded-lg max-w-full">
-                    <div class="card-body rounded-lg">
-                        <div id="div-dashboard" class="flex flex-col h-full">
-                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                <div class="xl:col-span-4 flex flex-col bg-purple-100 rounded-md p-6">
-                                    <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
-                                        <i data-lucide="building"></i>
-                                    </div>
-                                    <div class="mt-4">
-                                        <p class="text-slate-400 text-xs">Total</p>
-                                        <h5>{{ $total }}</h5>
-                                    </div>
+                <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
+                    <div class="card rounded-lg h-20">
+                        <div class="card-body rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <div class="grow">
+                                    <h5 id="header">Analytics</h5>
                                 </div>
-
-                                <div class="xl:col-span-4 flex flex-col bg-green-100 rounded-md p-6">
-                                    <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
-                                        <i data-lucide="building"></i>
-                                    </div>
-                                    <div class="mt-4">
-                                        <p class="text-slate-400 text-xs">This Month</p>
-                                        <h5>{{ $newThisMonth }}</h5>
-                                    </div>
-                                </div>
-
-                                <div class="xl:col-span-4 flex flex-col bg-orange-100 rounded-md p-6">
-                                    <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
-                                        <i data-lucide="building"></i>
-                                    </div>
-                                    <div class="mt-4">
-                                        <p class="text-slate-400 text-xs">Last Month</p>
-                                        <h5>{{ $lastMonth }}</h5>
-                                    </div>
-                                </div>
-
-                                <div class="xl:col-span-6 flex flex-col font-medium">
-                                    Country
-                                </div>
-
-                                <div class="xl:col-span-6 flex flex-col font-medium">
-                                    Province
-                                </div>
-
-                                <div class="xl:col-span-6 flex flex-col">
-                                    <div id="countryChart" class="apex-charts w-full h-full" dir="ltr"></div>
-                                </div>
-
-                                <div class="xl:col-span-6 flex flex-col mr-2">
-                                    <div id="provinceChart" class="apex-charts w-full h-full"></div>
-                                </div>
-
-                                <div class="xl:col-span-12 flex flex-col font-medium">
-                                    City
-                                </div>
-
-                                <div class="xl:col-span-6 flex flex-col">
-                                    <div id="cityChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                <div id="div-back" class="hidden flex justify-end">
+                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                                 </div>
                             </div>
                         </div>
-                        <div id="div-add" class="hidden">
-                            <form id="formAdd" class="flex flex-col h-full" action="{{ route('company-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">
-                                @csrf
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                    <div class="xl:col-span-12">
-                                        <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
-                                            <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
-                                            <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                                <input id="profile-img-file-input" name="url_image" type="file" class="hidden profile-img-file-input" data-change-image="add">
-                                                <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
-                                                    <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
-                                        @error('url_image')
-                                        <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
-                                            @error('code')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('company_name') }}" id="company_name" type="text" name="company_name" class="form-input mb-1 {{ $errors->has('company_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                            @error('company_name')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <label for="institute" class="inline-block mb-2 text-base font-medium">Institute <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('institute') }}" id="institute" type="text" name="institute" class="form-input mb-1 {{ $errors->has('institute') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Institute">
-                                            @error('institute')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city" id="city">
-                                            @foreach($region->where('type', 'city') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('city')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province" id="province">
-                                            @foreach($region->where('type', 'province') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('province')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country" id="country">
-                                            @foreach($region->where('type', 'country') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('country')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-12">
-                                        <div>
-                                            <label for="address" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
-                                            <textarea class="mt-1 mb-1 form-input {{ $errors->has('address') ? 'border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address" name="address" rows="3"></textarea>
-                                            @error('address')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="npwp" class="inline-block mb-2 text-base font-medium">NPWP</label>
-                                        <input type="text" name="npwp" value="{{ old('npwp') }}" id="npwp" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="email" class="inline-block mb-2 text-base font-medium">Email</label>
-                                        <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
-                                        @error('email')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="phone_number" class="inline-block mb-2 text-base font-medium">Phone</label>
-                                        <input type="text" name="phone_number" value="{{ old('phone_number') }}" id="phone_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
-                                        @error('phone_number')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="url_website" class="inline-block mb-2 text-base font-medium">Website</label>
-                                        <input type="text" name="url_website" value="{{ old('url_website') }}" id="url_website" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
-                                    </div>
-                                    <div class="xl:col-span-12">
-                                        <div>
-                                            <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
-                                            <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file {{ $errors->has('url_legal') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
-                                        </div>
-                                        @error('url_legal')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                </div>
-                                <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="cancelAdd" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-
-                                    <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                        <div id="loadingAdd" class="hidden">
-                                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                            </svg>
-                                        </div>
-                                        Save
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                        <div id="div-edit" class="hidden">
-                            <form id="formEdit" class="flex flex-col h-full" action="{{ route('company-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="edit">
-                                @csrf
-                                @method('PUT')
+                    </div>
+                    <div class="card rounded-lg w-full">
+                        <div class="card-body rounded-lg w-full">
+                            <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-12">
-                                        <div class="mb-1 relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
-                                            <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image-edit">
-                                            <div class="div-inisial-edit hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="labelInisialEdit"></label></div>
-                                            <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
-                                                <input id="profile-img-file-input-edit" name="url_image_edit" type="file" class="hidden profile-img-file-input-edit" data-change-image="edit">
-                                                <label for="profile-img-file-input-edit" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
-                                                    <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
-                                                </label>
-                                            </div>
+                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 rounded-md p-6">
+                                        <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
+                                            <i data-lucide="building"></i>
                                         </div>
-                                        <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
-                                        @error('url_image_edit')
-                                        <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
-                                            <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
-                                            @error('code_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
+                                        <div class="mt-4">
+                                            <p class="text-slate-400 text-xs">Total</p>
+                                            <h5>{{ $total }}</h5>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <label for="name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('company_name_edit') }}" id="company_name_edit" type="text" name="company_name_edit" class="form-input mb-1 {{ $errors->has('company_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                            @error('company_name_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <div>
-                                            <label for="institute_edit" class="inline-block mb-2 text-base font-medium">Institute <span class="text-red-400 ">*</span></label>
-                                            <input value="{{ old('institute_edit') }}" id="institute_edit" type="text" name="institute_edit" class="form-input mb-1 {{ $errors->has('institute_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Institute">
-                                            @error('institute_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city_edit" id="city_edit">
-                                            @foreach($region->where('type', 'city') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('city_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province_edit" id="province_edit">
-                                            @foreach($region->where('type', 'province') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('province_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
-                                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country_edit" id="country_edit">
-                                            @foreach($region->where('type', 'country') as $item)
-                                            <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('country_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-12">
-                                        <div>
-                                            <label for="address_edit" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
-                                            <textarea class="mt-1 mb-1 form-input {{ $errors->has('address_edit') ? 'border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address_edit" name="address_edit" rows="3"></textarea>
-                                            @error('address_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="npwp_edit" class="inline-block mb-2 text-base font-medium">NPWP</label>
-                                        <input type="text" name="npwp_edit" value="{{ old('npwp_edit') }}" id="npwp_edit" class="form-input mb-1 {{ $errors->has('npwp_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email</label>
-                                        <input type="email" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input mb-1 {{ $errors->has('email_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
-                                        @error('email_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="phone_number_edit" class="inline-block mb-2 text-base font-medium">Phone</label>
-                                        <input type="text" name="phone_number_edit" value="{{ old('phone_number_edit') }}" id="phone_number_edit" class="form-input mb-1 {{ $errors->has('phone_number_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
-                                        @error('phone_number_edit')
-                                        <span class="text-sm text-red-400">{{ $message }}</span>
-                                        @endError
-                                    </div>
-                                    <div class="xl:col-span-6">
-                                        <label for="url_website_edit" class="inline-block mb-2 text-base font-medium">Website</label>
-                                        <input type="text" name="url_website_edit" value="{{ old('url_website_edit') }}" id="url_website_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
-                                    </div>
-                                    <div class="xl:col-span-12">
-                                        <div>
-                                            <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
-                                            <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                                            <input id="url_legal_edit_prev" name="url_legal_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
-                                            <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
-                                                <a href="#" id="document-preview-link" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
-                                                    <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
-                                                    <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
-                                                </a>
-                                            </div>
-                                            @error('url_legal_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex items-right justify-end gap-2 mt-4">
-                                    <button type="reset" id="cancelEdit" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
-                                        Cancel
-                                    </button>
-                                    <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                        <div id="loadingUpdate" class="hidden">
-                                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                            </svg>
-                                        </div>
-                                        Save
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                        <div id="div-view" class="hidden flex flex-col h-full">
-                            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                <div class="xl:col-span-7 flex items-center">
-                                    <div id="div-image" class="size-24 overflow-hidden hidden">
-                                        <img id="image" alt="" class="object-cover w-full h-full rounded-md">
-                                    </div>
-                                    <div id="div-inisial" class="flex items-center justify-center rounded-md size-24 bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="inisial_view" class="text-lg"></label></div>
 
-                                    <div class="ml-2 flex flex-col justify-center items-start">
-                                        <h5 id="name_view" class="mb-1"></h5>
-                                        <div class="flex space-x-2">
-                                            <label id="npwp_view" class="text-slate-400"></label>
+                                    <div class="xl:col-span-4 flex flex-col bg-green-100 rounded-md p-6">
+                                        <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
+                                            <i data-lucide="building"></i>
+                                        </div>
+                                        <div class="mt-4">
+                                            <p class="text-slate-400 text-xs">This Month</p>
+                                            <h5>{{ $newThisMonth }}</h5>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="xl:col-span-4 flex flex-col justify-center items-center border-l border-gray-300 pl-5">
-                                    <div class="flex w-full">
-                                        <div class="text-slate-400 mr-2 w-14">Code:</div>
-                                        <label id="code_view">-</label>
+
+                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 rounded-md p-6">
+                                        <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
+                                            <i data-lucide="building"></i>
+                                        </div>
+                                        <div class="mt-4">
+                                            <p class="text-slate-400 text-xs">Last Month</p>
+                                            <h5>{{ $lastMonth }}</h5>
+                                        </div>
                                     </div>
-                                    <div class="flex w-full mt-2">
-                                        <div class="text-slate-400 mr-2 w-16">Institute:</div>
-                                        <div id="institute_view">-</div>
+
+                                    <div class="xl:col-span-6 flex flex-col">
+                                        <label class="mb-4">Country</label>
+                                        <div id="countryChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                    </div>
+
+                                    <div class="xl:col-span-6 flex flex-col mr-2">
+                                        <label class="mb-4">Province</label>
+                                        <div id="provinceChart" class="apex-charts w-full h-full"></div>
+                                    </div>
+
+                                    <div class="xl:col-span-6 flex flex-col">
+                                        <label class="mb-4">City</label>
+                                        <div id="cityChart" class="apex-charts w-full h-full" dir="ltr"></div>
                                     </div>
                                 </div>
-                                <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
-                                    General Information
-                                </div>
-                                <div class="xl:col-span-4 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Phone Number</div>
-                                    <label id="phone_view">-</label>
-                                </div>
-                                <div class="xl:col-span-4 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Email</div>
-                                    <label id="email_view">-</label>
-                                </div>
-                                <div class="xl:col-span-4 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Website</div>
-                                    <label id="website_view">-</label>
-                                </div>
-                                <div class="xl:col-span-12 flex flex-col">
-                                    <div class="text-slate-400 text-xs">Address</div>
-                                    <label id="address_view">-</label>
-                                </div>
-                                <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
-                                    Document Information
-                                </div>
-                                <div class="xl:col-span-6 flex flex-col">
-                                    <div class="text-slate-400 text-xs">URL Legal</div>
-                                    <label id="document_view">-</label>
-                                    <div class="flex items-center gap-3" id="document-preview-wrapper-view" style="display: none;">
-                                        <a href="#" id="document-preview-link-view" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
-                                            <i id="file-icon-view" class="mt-2 block text-2xl leading-none mb-0"></i>
-                                            <p id="file-name-view" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
-                                        </a>
+                            </div>
+                            <div id="div-add" class="hidden">
+                                <form id="formAdd" class="flex flex-col h-full" action="{{ route('company-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">
+                                    @csrf
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="xl:col-span-12">
+                                            <div class="relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
+                                                <img src="data:image/jpeg;base64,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" alt="" class="object-cover w-full h-full rounded-full user-profile-image">
+                                                <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
+                                                    <input id="profile-img-file-input" name="url_image" type="file" class="hidden profile-img-file-input" data-change-image="add">
+                                                    <label for="profile-img-file-input" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
+                                                        <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
+                                            @error('url_image')
+                                            <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="code" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('code') }}" id="code" type="text" name="code" class="form-input mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                                @error('code')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('company_name') }}" id="company_name" type="text" name="company_name" class="form-input mb-1 {{ $errors->has('company_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                @error('company_name')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="institute" class="inline-block mb-2 text-base font-medium">Institute <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('institute') }}" id="institute" type="text" name="institute" class="form-input mb-1 {{ $errors->has('institute') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Institute">
+                                                @error('institute')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city" id="city">
+                                                @foreach($region->where('type', 'city') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('city')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province" id="province">
+                                                @foreach($region->where('type', 'province') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('province')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country" id="country">
+                                                @foreach($region->where('type', 'country') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('country')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="address" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
+                                                <textarea class="mt-1 mb-1 form-input {{ $errors->has('address') ? 'border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address" name="address" rows="3"></textarea>
+                                                @error('address')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="npwp" class="inline-block mb-2 text-base font-medium">NPWP</label>
+                                            <input type="text" name="npwp" value="{{ old('npwp') }}" id="npwp" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="email" class="inline-block mb-2 text-base font-medium">Email</label>
+                                            <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                                            @error('email')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="phone_number" class="inline-block mb-2 text-base font-medium">Phone</label>
+                                            <input type="text" name="phone_number" value="{{ old('phone_number') }}" id="phone_number" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
+                                            @error('phone_number')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="url_website" class="inline-block mb-2 text-base font-medium">Website</label>
+                                            <input type="text" name="url_website" value="{{ old('url_website') }}" id="url_website" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file {{ $errors->has('url_legal') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
+                                            </div>
+                                            @error('url_legal')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                    </div>
+                                    <div class="flex items-right justify-end gap-2 mt-4">
+                                        <button type="reset" id="cancelAdd" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+
+                                        <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                            <div id="loadingAdd" class="hidden">
+                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                </svg>
+                                            </div>
+                                            Save
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div id="div-edit" class="hidden">
+                                <form id="formEdit" class="flex flex-col h-full" action="{{ route('company-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="edit">
+                                    @csrf
+                                    @method('PUT')
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                        <div class="xl:col-span-12">
+                                            <div class="mb-1 relative mx-auto rounded-full shadow-md size-24 bg-slate-100 profile-user dark:bg-zink-500">
+                                                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wgARCAH0AfQDAREAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAgED/9oADAMBAAIQAxAAAAD7MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaNR9ajwzNuJWMwAAAAAAAAAAAAAAAAAAAAAAAAAAQtU9o2gAB6WEriG0AAAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAABsOi5pGAAAAAAAAAAAAAAAAAAAAAAAAIeud6AAAAABvx0vNkAAAAAAAAAAAAAAAAAAAAAAADnOiJoAAAAAC8hZSAAAAAAAAAAAAAAAAAAAAAAA1HLdQAAAAAAmY6LmAAAAAAAAAAAAAAAAAAAAAAAgUoLAAAAAADI6zkAAAAAAAAAAAAAAAAAAAAAAAqaU9gAAAAAAOp5NoAAAAAAAAAAAAAAAAAAAAAAKW1XQAAAAAADpeaTgAAAAAAAAAAAAAAAAAAAAAAUdq2gAAAAAAHSc0rAAAAAAAAAAAAAAAAAAAAAAAo7VtAAAAAAAOj5peAAAAAAAAAAAAAAAAAAAAAABTWqqAAAAAAAdPzb8AAAAAAAAAAAAAAAAAAAAAACtpR2AAAAAAHp1fJkAAAAAAAAAAAAAAAAAAAAAADScv1AAAAAACZjouYAAAAAAAAAAAAAAAAAAAAAAAc50RNAAAAAAXkLKQAAAAAAAAAAAAAAAAAAAAAAAha57oAAAAAG3HT82QAAAAAAAAAAAAAAAAAAAAAAABQWgUAAAAA6DmnYAAAAAAAAAAAAAAAAAAAAAAAAGBz3RF0AAABcwtZAAAAAAAAAAAAAAAAAAAAAAAAADApbV1AABmXULGQAAAAAAAAAAAAAAAAAAAAAAAAAAEXVfSLrA3EyVjLYAAAAAAAAAAAAAAAAAAAAAAAAAAYEbUrGQAABH14SMegAAAAAAAAAAAAAAAAAAAAAA8IuoFIeo+hIxdQl49AMCtpUWxMiVibKfLcAAAAAAAAAAAAAAAAAAAAeEClRTRoAADYSMZGsja8AAAJ0riUjAAAAAAAAAAAAAAAAAAAxKG0GgAAAAAAAAAA9LyFjIAAAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAAAAIFKCwAAAAAAAAAAAA2nT8mQAAAAAAAAAAAAAAAAOc6ImgAAAAAAAAAAAAL2FjIAAAAAAAAAAAAAAADA5Xq8AAAAAAAAAAAAAJ8r+AAAAAAAAAAAAAAAAEPXO9AAAAAAAAAAAAAA246nmAAAAAAAAAAAAAAAArKUlgAAAAAAAAAAAAAOs5MgAAAAAAAAAAAAAAAU9qmgAAAAAAAAAAAAAHUc27AAAAAAAAAAAAAAAApLVlAAAAAAAAAAAAAAOk5pWAAAAAAAAAAAAAAABRWrqAAAAAAAAAAAAAAdFzTMAAAAAAAAAAAAAAACgtAoAAAAAAAAAAAAAB0PNNwAAAAAAAAAAAAAAAOftBoAAAAAAAAAAAAAB0EJ0gAAAAAAAAAAAAAABQ2r6AAAAAAAAAAAAAAdDzTcAAAAAAAAAAAAAAADSc90aNAAAAAAAAAAAAAWcrqHoAAAAAAAAAAAAAAABgU9q2ngAAAAAAAAAABtxcysJAAAAAAAAAAAAAAAAAAaSttX606AAAAAAAAHpLxYynyyAAAAAAAAAAAAAAAAAAAANGouo2tGtJq1iAAD0zNuN2JBJlLxmAAAAAAAAAAAAAAAAAAAAAAAADwxPDw9MjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//xAA8EAACAQICBQgGCQUBAAAAAAABAgMEBQAREjFBUFETISIwQFJhcRQjMjM0ciBCQ2KBkZKhsRA1U4KQwf/aAAgBAQABPwD/AJoy1kEPtyoMNeaVdRdvIYN8j2RPgX1NsLfnhb3BtSQYS7Uj/aFfMYjljlGcbq3kd71dzipc0HTk4DZiouE9RmGche6vMPpo7I2aMVPEYprxLEQJvWL++IKmOpj04mz4jaN6XO5FCYID0vrN1cE8lPIHjbI4o6tKyHSXmYe0OG8rlV+i03RPTfmXGvrKOpalnDjVqYcRhWDqGU5gjMHeNzn5esbup0R11mn06cxHWn8bwqZeRppJO6vX2mXkq5Rsfo7wvDlKEjvMB18TmKVHGtSDvC+t0YV8z2CmbTpYm4oN33w+uiH3T2C3/AQ/Lu++fEx/J2C2nO3w+W7758TH8nYLZ/b4vI/zu++r04W8COwUS6FFCPuDd96j0qRX7jdeil3CjWTlhVCIFGoDIbvqouXpZI+I6+1Q8rXJwTpHeNyp/R6xshkrdJeussGhTmU631eW8bpS+kU2ajN05x1tLTtUzrGu3WeAwihECqMgBkN5XSi5CXlU92/7HrLZReiw6b+8fX4DeckayxsjjNWGRGK6hejk4xnU3VWy2lMp5x0vqrvWSNZUKSKGU6xistLw5vBm6cNo+nFC8z6MaljihtawZSTZNJsGwb4qLfBU5l0ybvLzHEtjkHupA3nzYa2Vaa4SfIg4FBVH7B8R2iqfWgT5jiCyIuRmkLeC4ihjgXRiQKPDezzRx+26r5nLD3WlT7TS8hhHWRA6EFTqPUVNZDS5cq3OdgxHX00nszL+PNgEMMwQRvCe5U0HMX0jwXnxNe3PNDGF8WxJX1MvtTN5DmwSTzk/0pK6WkbonNdqnFNc4J9baDcG+i8iRDORwo8TiqvKqCtOMz3jiSR5XLuxZj/RJXjOaOynwOIrrVR63DjgwxDe0PNNGV8VxDUw1AzikDeG3ddXdooM1i9Y/wCwxPWz1JOm5y7o1dRHUzQ+7ldfI4F2qx9oD5qMG8VXeX9OHudU+uUjyGWGdnObsWPifpgkHMHI4pbtNDzSesTx14pqyKrXOM8+1Tr3O7rGhdzko1nFdc3qSUjJWL+ezo7RsGQkMNoxb7mJ8opiBJsPHc1zrjUSmND6pT+faQcsWyu9KjKP7xP3G5LtU8hS6Cnpyc34drpp2p51kXYcI4kRXXUwzG47pPy1a/dTojtllm06UxnWh/bcUr8lE7n6oJwSWJPHtlmk0K3R2OpG4rq+hb5PHIdtpH5Krifgw3Fe3ypkXi3bQcjhG041biAdw31vcr5nt1G2lRwn7g3DfD6+Ifd7dbjnQQ+W4b2c6xPBP/T261nO3Rfj/O4b18cPkHbrR/b08z/O4bx8eflHbrP8APmO4bzGy1mmR0WAyPbrTG0dCNMZZkkbhqKdKqIxyDyPDFVRyUkmTjm2NsPbLdbDIRLOMk1heO45IklQpIoZTsOKuzOmb050h3duCpUkMCCO0QU0tS+UaE+OwYo7THB05cpH/YbmnpYagZSoD47cT2Q64H/1bE1HPB7yJgOOsdjVSxyUEnwxDaqmX6mgOL4gs0MfPKTIfyGFVUXJQFHAbqko6eX24kOJLLA3sM6YexyfUlU+Yyw1pq1+oD5NhqGpTXA+DFINaMPwwQR9IIx1KThaaZzksTn/AFOEt1U+qFh582Es1S3taC+Zwli7835DEdppY9al/mOI4o4vdoq+Q3mQDrGOSj7i/lgwRHXEn6Rj0aH/AAx/pGBBENUSfpGBGg1Kv/NP/8QAHxEAAQQDAQEBAQAAAAAAAAAAAQACEVASMEAxIJAQ/9oACAECAQE/APzRhYlYrFYrE3AEoDQW2rRsIiyAnaRNkNzrAb3eWDfb9t+3gPte3gPte3gPte3gNe2/G8+WIO51i07SbNp2E2gM6ibYO0E3AKyUhSFkFlcQdIEqDYgFYqB/SJRH0G/GIWKirDUBohYhYhQNJaiIqAOgimA6iIpGjrNI3zsdfuom+9pom37e40Le4+0Le4+0LfO53tC3zud7Qt7j7QgoGewmkDuoupgUHIHkyCyq5WSyWQUjVIWQWSyP6Gf/xAAUEQEAAAAAAAAAAAAAAAAAAACw/9oACAEDAQE/AHgf/9k=" alt="" class="object-cover w-full h-full rounded-full user-profile-image-edit">
+                                                <div class="div-inisial-edit hidden flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="labelInisialEdit"></label></div>
+                                                <div class="absolute bottom-0 flex items-center justify-center rounded-full size-8 ltr:right-0 rtl:left-0 profile-photo-edit">
+                                                    <input id="profile-img-file-input-edit" name="url_image_edit" type="file" class="hidden profile-img-file-input-edit" data-change-image="edit">
+                                                    <label for="profile-img-file-input-edit" class="flex items-center justify-center bg-white rounded-full shadow-lg cursor-pointer size-8 dark:bg-zink-600 profile-photo-edit">
+                                                        <i data-lucide="image-plus" class="size-4 text-slate-500 fill-slate-200 dark:text-zink-200 dark:fill-zink-500"></i>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <span class="flex mt-2 mb-1 items-center justify-center text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG (Max 2MB)</span>
+                                            @error('url_image_edit')
+                                            <span class="flex items-center justify-center text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <input id="guid" type="hidden" name="guid" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                                                <label for="code_edit" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('code_edit') }}" id="code_edit" type="text" name="code_edit" class="form-input mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Code">
+                                                @error('code_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="name_edit" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('company_name_edit') }}" id="company_name_edit" type="text" name="company_name_edit" class="form-input mb-1 {{ $errors->has('company_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                @error('company_name_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="institute_edit" class="inline-block mb-2 text-base font-medium">Institute <span class="text-red-400 ">*</span></label>
+                                                <input value="{{ old('institute_edit') }}" id="institute_edit" type="text" name="institute_edit" class="form-input mb-1 {{ $errors->has('institute_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Institute">
+                                                @error('institute_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">City <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="city_edit" id="city_edit">
+                                                @foreach($region->where('type', 'city') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('city_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Province <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="province_edit" id="province_edit">
+                                                @foreach($region->where('type', 'province') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('province_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="city_edit" class="inline-block mb-2 text-base font-medium">Country <span class="text-red-400 ">*</span></label>
+                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="country_edit" id="country_edit">
+                                                @foreach($region->where('type', 'country') as $item)
+                                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('country_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="address_edit" class="inline-block mb-2 text-base font-medium">Address<span class="text-red-400 ">*</span></label>
+                                                <textarea class="mt-1 mb-1 form-input {{ $errors->has('address_edit') ? 'border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="address_edit" name="address_edit" rows="3"></textarea>
+                                                @error('address_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="npwp_edit" class="inline-block mb-2 text-base font-medium">NPWP</label>
+                                            <input type="text" name="npwp_edit" value="{{ old('npwp_edit') }}" id="npwp_edit" class="form-input mb-1 {{ $errors->has('npwp_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Npwp">
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="email_edit" class="inline-block mb-2 text-base font-medium">Email</label>
+                                            <input type="email" name="email_edit" value="{{ old('email') }}" id="email_edit" class="form-input mb-1 {{ $errors->has('email_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                                            @error('email_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="phone_number_edit" class="inline-block mb-2 text-base font-medium">Phone</label>
+                                            <input type="text" name="phone_number_edit" value="{{ old('phone_number_edit') }}" id="phone_number_edit" class="form-input mb-1 {{ $errors->has('phone_number_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone Number">
+                                            @error('phone_number_edit')
+                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                            @endError
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <label for="url_website_edit" class="inline-block mb-2 text-base font-medium">Website</label>
+                                            <input type="text" name="url_website_edit" value="{{ old('url_website_edit') }}" id="url_website_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Website">
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                                <input id="url_legal_edit_prev" name="url_legal_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
+                                                <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
+                                                    <a href="#" id="document-preview-link" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                                        <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                                        <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                                                    </a>
+                                                </div>
+                                                @error('url_legal_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-right justify-end gap-2 mt-4">
+                                        <button type="reset" id="cancelEdit" data-action-class="cancel" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">
+                                            Cancel
+                                        </button>
+                                        <button id="buttonEdit" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                            <div id="loadingUpdate" class="hidden">
+                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                </svg>
+                                            </div>
+                                            Save
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div id="div-view" class="hidden flex flex-col h-full">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                    <div class="xl:col-span-7 flex items-center">
+                                        <div id="div-image" class="size-24 overflow-hidden hidden">
+                                            <img id="image" alt="" class="object-cover w-full h-full rounded-md">
+                                        </div>
+                                        <div id="div-inisial" class="flex items-center justify-center rounded-md size-24 bg-custom-100 text-custom-500 dark:bg-custom-950"><label id="inisial_view" class="text-lg"></label></div>
+
+                                        <div class="ml-2 flex flex-col justify-center items-start">
+                                            <h5 id="name_view" class="mb-1"></h5>
+                                            <div class="flex space-x-2">
+                                                <label id="npwp_view" class="text-slate-400"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="xl:col-span-4 flex flex-col justify-center items-center border-l border-gray-300 pl-5">
+                                        <div class="flex w-full">
+                                            <div class="text-slate-400 mr-2 w-14">Code:</div>
+                                            <label id="code_view">-</label>
+                                        </div>
+                                        <div class="flex w-full mt-2">
+                                            <div class="text-slate-400 mr-2 w-16">Institute:</div>
+                                            <div id="institute_view">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                        General Information
+                                    </div>
+                                    <div class="xl:col-span-4 flex flex-col">
+                                        <div class="text-slate-400 text-xs">Phone Number</div>
+                                        <label id="phone_view">-</label>
+                                    </div>
+                                    <div class="xl:col-span-4 flex flex-col">
+                                        <div class="text-slate-400 text-xs">Email</div>
+                                        <label id="email_view">-</label>
+                                    </div>
+                                    <div class="xl:col-span-4 flex flex-col">
+                                        <div class="text-slate-400 text-xs">Website</div>
+                                        <label id="website_view">-</label>
+                                    </div>
+                                    <div class="xl:col-span-12 flex flex-col">
+                                        <div class="text-slate-400 text-xs">Address</div>
+                                        <label id="address_view">-</label>
+                                    </div>
+                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                        Document Information
+                                    </div>
+                                    <div class="xl:col-span-6 flex flex-col">
+                                        <div class="text-slate-400 text-xs">URL Legal</div>
+                                        <label id="document_view">-</label>
+                                        <div class="flex items-center gap-3" id="document-preview-wrapper-view" style="display: none;">
+                                            <a href="#" id="document-preview-link-view" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                                <i id="file-icon-view" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                                <p id="file-name-view" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -508,58 +498,59 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- MODAL FILTER -->
-        <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                    <h5 class="text-16">Filtering Data</h5>
-                    <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-                </div>
-                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="office_filter" class="inline-block mb-2 text-base font-medium">Country</label>
-                                <select value="{{ old('country_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="country_filter" id="country_filter">
-                                    <option value="">- No selected -</option>
-                                    @foreach($region->where('type', 'country') as $item)
-                                    <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+    <!-- MODAL FILTER -->
+    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Filtering Data</h5>
+                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Country</label>
+                            <select value="{{ old('country_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="country_filter" id="country_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($region->where('type', 'country') as $item)
+                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">Province</label>
-                                <select value="{{ old('province_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="province_filter" id="province_filter">
-                                    <option value="">- No selected -</option>
-                                    @foreach($region->where('type', 'province') as $item)
-                                    <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Province</label>
+                            <select value="{{ old('province_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="province_filter" id="province_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($region->where('type', 'province') as $item)
+                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <div class="xl:col-span-12">
-                            <div>
-                                <label for="department_guid" class="inline-block mb-2 text-base font-medium">City</label>
-                                <select value="{{ old('city_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="city_filter" id="city_filter">
-                                    <option value="">- No selected -</option>
-                                    @foreach($region->where('type', 'city') as $item)
-                                    <option value="{{ $item->id }}">{{ $item->region_name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">City</label>
+                            <select value="{{ old('city_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="city_filter" id="city_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($region->where('type', 'city') as $item)
+                                <option value="{{ $item->id }}">{{ $item->region_name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
-                    <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
-                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
-        <!-- Modal Filter End -->
+    </div>
+    <!-- Modal Filter End -->
     </div>
     <!-- Content End -->
 
