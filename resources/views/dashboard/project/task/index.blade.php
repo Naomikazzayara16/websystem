@@ -73,7 +73,7 @@
 
         .table-data tbody td,
         .table-data tbody tr {
-            position: relative; /* If this is present, it will confine absolute children */
+            position: relative;
         }
 
         table.dataTable thead th.sorting,
@@ -86,7 +86,7 @@
         }
 
         .table-data {
-            white-space: nowrap; /* Prevents text wrapping within table cells, forcing horizontal expansion */
+            white-space: nowrap; 
         }
 
         #warpper-scrollbar {
@@ -155,23 +155,25 @@
                             @endforeach
                         </select>
                     </div>
-                    <div>
-                        <label for="type" class="inline-block mb-2 text-base font-medium">Type</label>
-                        <select name="type" id="type" class="form-input" required>
-                            <option value="">Select Type</option>
-                            <option value="In Scope">In Scope</option>
-                            <option value="Revision">Revision</option>
-                            <option value="New Features">New Features</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="level" class="inline-block mb-2 text-base font-medium">Level</label>
-                        <select name="level" id="level" class="form-input" required>
-                            <option value="">Select Level</option>
-                            <option value="Minor">Minor</option>
-                            <option value="Moderate">Moderate</option>
-                            <option value="Major">Major</option>
-                        </select>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="type" class="inline-block mb-2 text-base font-medium">Type</label>
+                            <select name="type" id="type" class="form-input" required>
+                                <option value="">Select Type</option>
+                                <option value="In Scope">In Scope</option>
+                                <option value="Revision">Revision</option>
+                                <option value="New Features">New Features</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="level" class="inline-block mb-2 text-base font-medium">Level</label>
+                            <select name="level" id="level" class="form-input" required>
+                                <option value="">Select Level</option>
+                                <option value="Minor">Minor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <label for="features" class="inline-block mb-2 text-base font-medium">Features</label>
@@ -179,61 +181,69 @@
                     </div>
                     <div>
                         <label for="task" class="inline-block mb-2 text-base font-medium">Task</label>
-                        <textarea name="task" id="task" rows="3" class="form-input" required></textarea>
+                        <input name="task" id="task" rows="3" class="form-input" required></input>
                     </div>
                     <div>
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category</label>
                         <input type="text" name="category" id="category" class="form-input" required>
                     </div>
-                    <div>
-                        <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
-                        <input type="date" name="start_date" id="start_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
+                            <input type="date" name="start_date" id="start_date" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
+                            <input type="date" name="due_date" id="due_date" class="form-input" required>
+                        </div>
                     </div>
-                    <div>
-                        <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
-                        <input type="date" name="due_date" id="due_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
+                            <select name="assignee_guid" id="assignee_guid" class="form-input" required>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
+                            <select name="requester_guid" id="requester_guid" class="form-input" required>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
-                        <select name="assignee_guid" id="assignee_guid" class="form-input" required>
-                            @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="priority" class="inline-block mb-2 text-base font-medium">Priority</label>
+                            <select name="priority" id="priority" class="form-input" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="status" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select name="status" id="status" class="form-input" required>
+                                <option value="">Select Status</option>
+                                <option value="In progress">In Progress</option>
+                                <option value="Review">Review</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label for="priority" class="inline-block mb-2 text-base font-medium">Priority</label>
-                        <select name="priority" id="priority" class="form-input" required>
-                            <option value="">Select Priority</option>
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
-                        <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0" required>
-                    </div>
-                    <div>
-                        <label for="status" class="inline-block mb-2 text-base font-medium">Status</label>
-                        <select name="status" id="status" class="form-input" required>
-                            <option value="">Select Status</option>
-                            <option value="In progress">In Progress</option>
-                            <option value="Review">Review</option>
-                            <option value="Done">Done</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
-                        <select name="requester_guid" id="requester_guid" class="form-input" required>
-                            @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
-                        <input type="date" name="request_date" id="request_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
+                            <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0" required>
+                        </div>
+                        <div>
+                            <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
+                            <input type="date" name="request_date" id="request_date" class="form-input" required>
+                        </div>
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 p-4 mt-4 border-t border-slate-200 dark:border-zink-500">
@@ -274,23 +284,25 @@
                             @endforeach
                         </select>
                     </div>
-                    <div>
-                        <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type</label>
-                        <select name="type" id="edit_type" class="form-input" required>
-                            <option value="">Select Type</option>
-                            <option value="In Scope">In Scope</option>
-                            <option value="Revision">Revision</option>
-                            <option value="New Features">New Features</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level</label>
-                        <select name="level" id="edit_level" class="form-input" required>
-                            <option value="">Select Level</option>
-                            <option value="Minor">Minor</option>
-                            <option value="Moderate">Moderate</option>
-                            <option value="Major">Major</option>
-                        </select>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type</label>
+                            <select name="type" id="edit_type" class="form-input" required>
+                                <option value="">Select Type</option>
+                                <option value="In Scope">In Scope</option>
+                                <option value="Revision">Revision</option>
+                                <option value="New Features">New Features</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level</label>
+                            <select name="level" id="edit_level" class="form-input" required>
+                                <option value="">Select Level</option>
+                                <option value="Minor">Minor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <label for="edit_features" class="inline-block mb-2 text-base font-medium">Features</label>
@@ -298,61 +310,69 @@
                     </div>
                     <div>
                         <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task</label>
-                        <textarea name="task" id="edit_task" rows="3" class="form-input" required></textarea>
+                        <input name="task" id="edit_task" rows="3" class="form-input" required></input>
                     </div>
                     <div>
                         <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category</label>
                         <input type="text" name="category" id="edit_category" class="form-input" required>
                     </div>
-                    <div>
-                        <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
-                        <input type="date" name="start_date" id="edit_start_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
+                            <input type="date" name="start_date" id="edit_start_date" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
+                            <input type="date" name="due_date" id="edit_due_date" class="form-input" required>
+                        </div>
                     </div>
-                    <div>
-                        <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
-                        <input type="date" name="due_date" id="edit_due_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
+                            <select name="assignee_guid" id="edit_assignee_guid" class="form-input" required>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
+                            <select name="requester_guid" id="edit_requester_guid" class="form-input" required>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
-                        <select name="assignee_guid" id="edit_assignee_guid" class="form-input" required>
-                            @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority</label>
+                            <select name="priority" id="edit_priority" class="form-input" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select name="status" id="edit_status" class="form-input" required>
+                                <option value="">Select Status</option>
+                                <option value="In progress">In Progress</option>
+                                <option value="Review">Review</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority</label>
-                        <select name="priority" id="edit_priority" class="form-input" required>
-                            <option value="">Select Priority</option>
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
-                        <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0" required>
-                    </div>
-                    <div>
-                        <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status</label>
-                        <select name="status" id="edit_status" class="form-input" required>
-                            <option value="">Select Status</option>
-                            <option value="In progress">In Progress</option>
-                            <option value="Review">Review</option>
-                            <option value="Done">Done</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
-                        <select name="requester_guid" id="edit_requester_guid" class="form-input" required>
-                            @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
-                        <input type="date" name="request_date" id="edit_request_date" class="form-input" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
+                            <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0" required>
+                        </div>
+                        <div>
+                            <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
+                            <input type="date" name="request_date" id="edit_request_date" class="form-input" required>
+                        </div>
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 mt-4">
@@ -494,7 +514,7 @@
                     form.attr('action', `/task-management/${row.guid}`);
                     form.find('input[name="guid"]').val(row.guid);
                     form.find('input[name="features"]').val(row.features);
-                    form.find('textarea[name="task"]').val(row.task);
+                    form.find('input[name="task"]').val(row.task);
                     form.find('input[name="category"]').val(row.category);
                     form.find('input[name="start_date"]').val(row.start_date ? row.start_date.split('T')[0] : '');
                     form.find('input[name="due_date"]').val(row.due_date ? row.due_date.split('T')[0] : '');
