@@ -35,26 +35,22 @@
 
     <div class="container-fluid">
         <div class="grid grid-cols-1 mb-5">
-            <div class="card">
-                <div class="card-body">
-                    <div class="flex flex-wrap items-center justify-between gap-5 mb-5">
+                    <div class="flex flex-wrap items-center bg-transparent justify-between gap-5 mb-5">
 
                         <div class="relative grow">
-                            <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-slate-600 bg-white border border-slate-200 rounded pl-8 placeholder:text-slate-400 focus-visible:outline-0 focus:border-blue-400 dark:bg-zink-700 dark:border-zink-500 dark:text-zink-100 dark:placeholder:text-zink-400"
+                            <input id="customSearch" type="text" class="w-1/2 py-2 pr-8 text-sm text-slate-600 bg-white border border-slate-200 rounded pl-8 placeholder:text-slate-400 focus-visible:outline-0 focus:border-blue-400 dark:bg-zink-700 dark:border-zink-500 dark:text-zink-100 dark:placeholder:text-zink-400"
                                 placeholder="Search boards..." autocomplete="off">
                             <i data-lucide="search"
                             class="inline-block size-4 absolute left-3 translate-y-1/2 text-slate-500 dark:text-zink-200"></i>
                         </div>
 
                         <div class="flex-shrink-0">
-                            <button type="button" data-drawer-target="drawer-add" data-drawer-show="drawer-add" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <button type="button" data-drawer-target="drawer-add" data-drawer-show="drawer-add" id="btnAddBoard" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 hidden">
                                 <i class="ri-add-line align-middle"></i> Add Board
                             </button>
                         </div>
 
                     </div>
-                </div>
-            </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="board-list">
@@ -203,6 +199,15 @@
     <script src="{{ asset('assets/js/contents/index.js') }}"></script>
     <script src="{{ asset('./assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
     <script>
+        var access = @json(session('permission_access'));
+        $(document).ready(function() {
+            let button = access['project-board'] && access['project-board']['is_create'] == 1 ? [
+                $('#btnAddBoard').removeClass('hidden')
+            ] : [
+                $('#btnAddBoard').addClass('hidden')
+            ];
+        });
+
         // Dropdown 
         document.querySelectorAll('.dropdown button').forEach(button => {
             button.addEventListener('click', function (e) {
@@ -243,10 +248,24 @@
                 const boardName = this.getAttribute('data-board-name');
                 const projectGuid = this.getAttribute('data-project-guid');
 
-                document.querySelector('#editBoardForm').action = `project-board/boards/${boardId}`;
+                document.querySelector('#editBoardForm').action = `board/board/${boardId}`;
                 document.querySelector('#editBoardName').value = boardName;
                 document.querySelector('#editProjectGuid').value = projectGuid;
+                renderChoices('editProjectGuid', 'Select Project', false, projectGuid);
             });
+        });
+
+        function openDrawerAdd() {
+            renderChoices('project_guid', 'Select Project', false, null);
+            document.getElementById('drawer-add').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('drawer-add').classList.remove('show');
+            }, 0);
+            document.body.classList.add('overflow-hidden');
+        }
+
+        document.querySelectorAll('[data-drawer-target="drawer-add"]').forEach(button => {
+            button.addEventListener('click', openDrawerAdd);
         });
 
         // Delete 
@@ -265,7 +284,7 @@
                 buttonsStyling: false,
             }).then(function(result) {
                 if (result.value) {
-                    fetch(`/project-board/boards/${boardId}`, {
+                    fetch(`/board/boards/${boardId}`, {
                         method: 'DELETE',
                         headers: {
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

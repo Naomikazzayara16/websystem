@@ -21,8 +21,11 @@ class TaskController extends Controller
 
     public function getData(Request $request)
     {
+        
+        $boardGuid = $request->id;
+
         $tasks = Task::with(['assignee', 'requester', 'subtasks'])
-            ->where('board_guid', $request->board_id)
+            ->where('board_guid', $boardGuid) // <-- USE $boardGuid (from $request->id)
             ->whereNull('parent_task_guid')
             ->get();
 
@@ -74,11 +77,6 @@ class TaskController extends Controller
         // \Log::info('Request Data:', $request->all());
 
         try {
-            $permissions = session('permission_access');
-            if (!$permissions || !isset($permissions['project-board']['is_create']) || $permissions['project-board']['is_create'] != 1) {
-                throw new \Exception('You do not have permission to create tasks.');
-            }
-
             DB::beginTransaction();
             // \Log::info('Started DB Transaction');
 
@@ -130,12 +128,12 @@ class TaskController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Task created successfully',
+                    'message' => 'created data successfully',
                     'data' => $task
                 ]);
             } else {
                 return redirect()->route('task-index', ['id' => $task->board_guid])
-                    ->with('success', 'Task created successfully');
+                    ->with('success', 'created data successfully');
             }
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
@@ -192,12 +190,12 @@ class TaskController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Task updated successfully',
+                    'message' => 'updated data successfully',
                     'data' => $task
                 ]);
             } else {
                 return redirect()->route('task-index', ['id' => $task->board_guid])
-                    ->with('success', 'Task updated successfully');
+                    ->with('success', 'updated data successfully');
             }
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
@@ -239,7 +237,7 @@ class TaskController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Task deleted successfully'
+                'message' => 'deleted data successfully'
             ]);
         } catch (\Exception $e) {
             DB::rollBack();

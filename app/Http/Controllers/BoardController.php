@@ -26,7 +26,7 @@ class BoardController extends Controller
 
         Board::create($request->all());
 
-        return redirect()->back()->with('success', 'Board created successfully');
+        return redirect()->back()->with('success', 'created data successfully');
     }
 
     public function update(Request $request, Board $board)
@@ -38,7 +38,7 @@ class BoardController extends Controller
 
         $board->update($request->all());
 
-        return redirect()->back()->with('success', 'Board updated successfully');
+        return redirect()->back()->with('success', 'updated data successfully');
     }
 
     public function destroy(Board $board)
@@ -46,7 +46,7 @@ class BoardController extends Controller
         $board->delete();
 
         return response()->json([
-            'message' => 'Board deleted successfully.'
+            'message' => 'deleted data successfully'
         ]);
     }
 } 

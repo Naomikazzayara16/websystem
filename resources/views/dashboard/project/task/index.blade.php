@@ -27,7 +27,7 @@
         }
 
         #drawer-add, #drawer-edit {
-            width: 30%;
+            width: 35%;
         }
 
         .subtask-row {
@@ -36,16 +36,6 @@
 
         .dark .subtask-row {
             background-color: rgba(255, 255, 255, 0.02);
-        }
-
-        .dataTables_wrapper .dataTables_filter {
-            float: none;
-            text-align: left;
-        }
-
-        .dataTables_wrapper .dataTables_filter input {
-            width: 300px;
-            margin-left: 0;
         }
 
         .table-data thead th {
@@ -81,6 +71,11 @@
             background-image: none !important; 
         }
 
+        .table-data tbody td,
+        .table-data tbody tr {
+            position: relative; /* If this is present, it will confine absolute children */
+        }
+
         table.dataTable thead th.sorting,
         table.dataTable thead th.sorting_asc,
         table.dataTable thead th.sorting_desc {
@@ -90,31 +85,30 @@
             background-size: 0 !important;
         }
 
+        .table-data {
+            white-space: nowrap; /* Prevents text wrapping within table cells, forcing horizontal expansion */
+        }
+
+        #warpper-scrollbar {
+            overflow:visible;
+        }
+
     </style> 
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
     @endpush
-
     <!-- Content Start -->
     <div>
         <div class="card">
             <div class="card-body">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
-                    <div class="relative grow">
-                        <input id="customSearch" type="text" class="w-full py-2 pr-4 text-sm text-slate-600 bg-white border border-slate-200 rounded pl-8 placeholder:text-slate-400 focus-visible:outline-0 focus:border-blue-400 dark:bg-zink-700 dark:border-zink-500 dark:text-zink-100 dark:placeholder:text-zink-400"
-                            placeholder="Search task" autocomplete="off">
-                        <i data-lucide="search"
-                        class="inline-block size-4 absolute left-3 translate-y-1/2 text-slate-500 dark:text-zink-200"></i>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-drawer-target="drawer-add" data-drawer-show="drawer-add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100">
+                    <div class="flex items-center gap-2 mb-4">
+                        <button type="button" onclick="openDrawerAdd()" id="btnAddTask" class="mr-2 btn-excel text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-10 flex items-center hidden">
                             <i class="align-bottom ri-add-line me-1"></i> Add Task
                         </button>
                     </div>
                 </div>
-
-                <div id="wrapper-scrollbar">
-                    <table id="task-table" class="table-data display hover group w-full">
+                    <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
                         <thead>
                             <tr>
                                 <th>TYPE</th>
@@ -136,7 +130,6 @@
                         <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
                         </tbody>
                     </table>
-                </div>
             </div>
         </div>
     </div>
@@ -148,13 +141,13 @@
                 <i data-lucide="x" class="size-5"></i>
             </button>
         </div>
-        <form action="{{ route('task-insert') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
+        <form id="addTaskForm" action="{{ route('task-insert') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
                 @csrf
                 <input type="hidden" name="board_guid" value="{{ $board->guid }}">
             <div class="p-4">
                 <div class="grid grid-cols-1 gap-4">
-                    <div>
-                        <label for="parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task</label>
+                    <div class="hidden">
+                        <label for="parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task <span class="text-sm text-gray-500">(Optional)</span></label>
                         <select name="parent_task_guid" id="parent_task_guid" class="form-input">
                             <option value="">None (Main Task)</option>
                             @foreach($tasks as $task)
@@ -272,8 +265,8 @@
                 @method('PUT')
                 <input type="hidden" name="guid" id="edit_guid">
                 <div class="grid grid-cols-1 gap-4">
-                    <div>
-                        <label for="edit_parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task</label>
+                    <div class="hidden">
+                        <label for="edit_parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task <span class="text-sm text-gray-500">(Optional)</span></label>
                         <select name="parent_task_guid" id="edit_parent_task_guid" class="form-input">
                             <option value="">None (Main Task)</option>
                             @foreach($tasks as $task)
@@ -386,115 +379,134 @@
     <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <script src="{{ asset('./assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
-    <script>    
-        console.log('Main script loaded');
-        let taskTable;
-
+    <script>
+        var access = @json(session('permission_access'));
         $(document).ready(function() {
-            // Initialize DataTable
-            taskTable = $('#task-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: '{{ route("task-get-data") }}',
-                    data: function(d) {
-                        d.board_id = '{{ $board->guid }}';
+            let button = access['project-board'] && access['project-board']['is_create'] == 1 ? [
+                $('#btnAddTask').removeClass('hidden')
+            ] : [
+                $('#btnAddTask').addClass('hidden')
+            ];
+
+            const columns = [
+                { data: 'type', name: 'type' },
+                { data: 'level', name: 'level' },
+                { data: 'features', name: 'features' },
+                { data: 'task', name: 'task' },
+                { data: 'category', name: 'category' },
+                { 
+                    data: 'start_date',
+                    name: 'start_date',
+                    render: function(data) {
+                        return data ? data.split('T')[0] : '';
                     }
                 },
-                columns: [
-                    { data: 'type', name: 'type' },
-                    { data: 'level', name: 'level' },
-                    { data: 'features', name: 'features' },
-                    { data: 'task', name: 'task' },
-                    { data: 'category', name: 'category' },
-                    { 
-                        data: 'start_date',
-                        name: 'start_date',
-                        render: function(data) {
-                            return data ? data.split('T')[0] : '';
-                        }
-                    },
-                    { 
-                        data: 'due_date',
-                        name: 'due_date',
-                        render: function(data) {
-                            return data ? data.split('T')[0] : '';
-                        }
-                    },
-                    { data: 'assignee_name', name: 'assignee.name' },
-                    { data: 'priority', name: 'priority' },
-                    { 
-                        data: 'percentage_progress',
-                        name: 'percentage_progress',
-                        render: function(data) {
-                            return data + '%';
-                        }
-                    },
-                    { data: 'status', name: 'status' },
-                    { data: 'requester_name', name: 'requester.name' },
-                    { 
-                        data: 'request_date',
-                        name: 'request_date',
-                        render: function(data) {
-                            return data ? data.split('T')[0] : '';
-                        }
-                    },
-                    { 
-                        data: 'actions',
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return `
-                                <div class="flex gap-2">
-                                    <button type="button" class="edit-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
-                                        <i data-lucide="pencil" class="size-4"></i>
+                { 
+                    data: 'due_date',
+                    name: 'due_date',
+                    render: function(data) {
+                        return data ? data.split('T')[0] : '';
+                    }
+                },
+                { data: 'assignee_name', name: 'assignee.name' },
+                { data: 'priority', name: 'priority' },
+                { 
+                    data: 'percentage_progress',
+                    name: 'percentage_progress',
+                    render: function(data) {
+                        return data + '%';
+                    }
+                },
+                { data: 'status', name: 'status' },
+                { data: 'requester_name', name: 'requester.name' },
+                { 
+                    data: 'request_date',
+                    name: 'request_date',
+                    render: function(data) {
+                        return data ? data.split('T')[0] : '';
+                    }
+                },
+                { 
+                    data: null, 
+                    name: 'actions',
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row) { 
+                        let html = '';
+                        html += `
+                            <div class="flex justify-center items-center">
+                                <div class="relative dropdown">
+                                    <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i data-lucide="more-horizontal" class="size-3"></i>
                                     </button>
-                                    <button type="button" class="delete-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-500" data-task-id="${row.guid}">
-                                        <i data-lucide="trash-2" class="size-4"></i>
-                                    </button>
-                                </div>
+                                    <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">
+                        `;
+
+                        if (access['project-board']['is_update'] == true) {
+                            html += `
+                                <li>
+                                    <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
+                                        <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                    </a>
+                                </li>
                             `;
                         }
+
+                        if (access['project-board'] && access['project-board']['is_delete'] == 1) {
+                            html += `
+                                <li>
+                                    <a href="#" class="delete-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}">
+                                        <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                    </a>
+                                </li>
+                            `;
+                        }
+
+                        html += `
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                        return html;
                     }
-                ],
-                drawCallback: function() {
-                    if (typeof lucide !== 'undefined') {
-                        lucide.createIcons();
-                    }
-                },
-                initComplete: function() {
-                    $('#customSearch').on('keyup', function() {
-                        taskTable.search(this.value).draw();
-                    });
-                    $('.dataTables_filter').hide();
                 }
+            ];
+
+            loadDataTableWithButton({
+                tableId: '#basic_tables',
+                ajaxUrl: '{{ route("task-get-data") }}',
+                filters: [],
+                columns: columns,
+                guid: '{{ $board->guid }}',
+                isFilter: false,
+                button: [],
             });
 
-            
+            window.taskTable = $('#basic_tables').DataTable();
+
             // Edit
             $(document).on('click', '.edit-task', function() {
                 const taskId = $(this).data('task-id');
-                const row = taskTable.row($(this).closest('tr')).data();
+                const row = window.taskTable.row($(this).closest('tr')).data();
                 
                 if (row) {
                     const form = $('#editTaskForm');
                     form.attr('action', `/task-management/${row.guid}`);
                     form.find('input[name="guid"]').val(row.guid);
-                    form.find('select[name="parent_task_guid"]').val(row.parent_task_guid || '');
-                    form.find('select[name="type"]').val(row.type);
-                    form.find('select[name="level"]').val(row.level);
                     form.find('input[name="features"]').val(row.features);
                     form.find('textarea[name="task"]').val(row.task);
                     form.find('input[name="category"]').val(row.category);
                     form.find('input[name="start_date"]').val(row.start_date ? row.start_date.split('T')[0] : '');
                     form.find('input[name="due_date"]').val(row.due_date ? row.due_date.split('T')[0] : '');
-                    form.find('select[name="assignee_guid"]').val(row.assignee_guid);
-                    form.find('select[name="priority"]').val(row.priority);
                     form.find('input[name="percentage_progress"]').val(row.percentage_progress);
-                    form.find('select[name="status"]').val(row.status);
-                    form.find('select[name="requester_guid"]').val(row.requester_guid);
                     form.find('input[name="request_date"]').val(row.request_date ? row.request_date.split('T')[0] : '');
+                    renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
+                    renderChoices('edit_type', 'Select Type', false, row.type);
+                    renderChoices('edit_level', 'Select Level', false, row.level);
+                    renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
+                    renderChoices('edit_priority', 'Select Priority', false, row.priority);
+                    renderChoices('edit_status', 'Select Status', false, row.status);
+                    renderChoices('edit_requester_guid', 'Select Requester', false, row.requester_guid);
 
                     toggleElementState('drawer-edit', true, 0);
                 } else {
@@ -505,51 +517,6 @@
                     });
                 }
             });
-
-            function toggleElementState(elementId, show, delay) {
-                const bodyElement = document.body;
-
-                if (document.getElementById("backDropDiv")) {
-                    var backDropOverlay = document.getElementById("backDropDiv");
-                } else {
-                    var backDropOverlay = document.createElement('div');
-                    backDropOverlay.className = 'fixed inset-0 bg-slate-900/40 dark:bg-zink-800/70 z-[1003] backdrop-overlay hidden';
-                    backDropOverlay.id = 'backDropDiv';
-                }
-                const element = document.getElementById(elementId);
-                if (element) {
-                    if (!show) {
-                        element.classList.add('show');
-                        backDropOverlay.classList.add('hidden');
-                        setTimeout(() => {
-                            element.classList.add("hidden");
-                        }, 350);
-                    } else {
-                        element.classList.remove("hidden");
-                        setTimeout(() => {
-                            element.classList.remove('show');
-                            backDropOverlay.classList.remove('hidden');
-                        }, delay);
-                    }
-                    bodyElement.classList.toggle('overflow-hidden', show);
-                    if (show) {
-                        openDrawerId = elementId;
-                        openModalId = elementId;
-                    } else {
-                        openDrawerId = null;
-                        openModalId = null;
-                    }
-                }
-
-                backDropOverlay?.addEventListener('click', function() {
-                    if (openDrawerId) {
-                        toggleElementState(openDrawerId, false, 0);
-                    }
-                    if (openModalId) {
-                        toggleElementState(openModalId, false, 200);
-                    }
-                });
-            }
 
             let openDrawerId = null;
             let openModalId = null;
@@ -596,7 +563,7 @@
                                         text: response.message,
                                         icon: 'success'
                                     }).then(() => {
-                                        taskTable.ajax.reload();
+                                        window.taskTable.ajax.reload(null,false);
                                     });
                                 } else {
                                     Swal.fire({
@@ -649,13 +616,28 @@
 
                 initializeDrawers();
 
-                if (typeof taskTable !== 'undefined') {
-                    taskTable.on('draw', function() {
+                if (typeof window.taskTable !== 'undefined' && window.taskTable) {
+                    window.taskTable.on('draw', function() {
                         initializeDrawers();
                     });
                 }
             });
         });
+
+        function openDrawerAdd() {
+            $('#addTaskForm')[0].reset();
+            renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
+            renderChoices('type', 'Select Type', false, null);
+            renderChoices('level', 'Select Level', false, null);
+            renderChoices('assignee_guid', 'Select Assignee', false, null);
+            renderChoices('priority', 'Select Priority', false, null);
+            renderChoices('status', 'Select Status', false, null);
+            renderChoices('requester_guid', 'Select Requester', false, null);
+            toggleElementState('drawer-add', true, 0);
+        }
+
+        window.openDrawerAdd = openDrawerAdd;
+
     </script>
     @endpush
 </x-app-layout>
