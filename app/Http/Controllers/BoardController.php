@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Board;
 use App\Models\Project;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\Board\InsertBoardRequest;
+use App\Http\Requests\Board\EditBoardRequest;
 
 class BoardController extends Controller
 {
@@ -17,26 +17,16 @@ class BoardController extends Controller
         return view('dashboard.project.board.index', compact('boards', 'projects'));
     }
 
-    public function insert(Request $request)
+    public function insert(InsertBoardRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'project_guid' => 'required|exists:projects,guid',
-        ]);
-
-        Board::create($request->all());
+        Board::create($request->validated());
 
         return redirect()->back()->with('success', 'created data successfully');
     }
 
-    public function update(Request $request, Board $board)
+    public function update(EditBoardRequest $request, Board $board)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'project_guid' => 'required|exists:projects,guid',
-        ]);
-
-        $board->update($request->all());
+        $board->update($request->validated());
 
         return redirect()->back()->with('success', 'updated data successfully');
     }

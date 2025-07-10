@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Task;
 use App\Models\Board;
 use App\Models\User;
+use App\Http\Requests\Task\InsertTaskRequest;
+use App\Http\Requests\Task\EditTaskRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
@@ -25,7 +27,7 @@ class TaskController extends Controller
         $boardGuid = $request->id;
 
         $tasks = Task::with(['assignee', 'requester', 'subtasks'])
-            ->where('board_guid', $boardGuid) // <-- USE $boardGuid (from $request->id)
+            ->where('board_guid', $boardGuid) 
             ->whereNull('parent_task_guid')
             ->get();
 
@@ -68,7 +70,7 @@ class TaskController extends Controller
         ]);
     }
 
-    public function insert(Request $request)
+    public function insert(InsertTaskRequest $request)
     {
         // \Log::info('=== Task Store Method Started ===');
         // \Log::info('Request Method: ' . $request->method());
@@ -80,23 +82,7 @@ class TaskController extends Controller
             DB::beginTransaction();
             // \Log::info('Started DB Transaction');
 
-            $validated = $request->validate([
-                'board_guid' => 'required|uuid|exists:boards,guid',
-                'parent_task_guid' => 'nullable|uuid|exists:tasks,guid',
-                'type' => 'required|in:In Scope,Revision,New Features',
-                'level' => 'required|in:Minor,Moderate,Major',
-                'features' => 'required|string',
-                'task' => 'required|string',
-                'category' => 'required|string',
-                'start_date' => 'required|date',
-                'due_date' => 'required|date|after_or_equal:start_date',
-                'assignee_guid' => 'required|uuid|exists:users,guid',
-                'priority' => 'required|in:low,medium,high',
-                'percentage_progress' => 'nullable|integer|min:0|max:100',
-                'status' => 'required|in:In progress,Review,Done',
-                'requester_guid' => 'required|uuid|exists:users,guid',
-                'request_date' => 'nullable|date'
-            ]);
+            $validated = $request->validated();
 
             // \Log::info('Validation passed', $validated);
 
@@ -164,25 +150,27 @@ class TaskController extends Controller
         }
     }
 
-    public function update(Request $request, $id)
+    public function update(EditTaskRequest $request, $id)
     {
         try {
             DB::beginTransaction();
 
             $task = Task::findOrFail($id);
-            $task->type = $request->type;
-            $task->level = $request->level;
-            $task->features = $request->features;
-            $task->task = $request->task;
-            $task->category = $request->category;
-            $task->start_date = $request->start_date;
-            $task->due_date = $request->due_date;
-            $task->assignee_guid = $request->assignee_guid;
-            $task->priority = $request->priority;
-            $task->percentage_progress = $request->percentage_progress;
-            $task->status = $request->status;
-            $task->requester_guid = $request->requester_guid;
-            $task->request_date = $request->request_date;
+            $validated = $request->validated();
+            
+            $task->type = $validated['type'];
+            $task->level = $validated['level'];
+            $task->features = $validated['features'];
+            $task->task = $validated['task'];
+            $task->category = $validated['category'];
+            $task->start_date = $validated['start_date'];
+            $task->due_date = $validated['due_date'];
+            $task->assignee_guid = $validated['assignee_guid'];
+            $task->priority = $validated['priority'];
+            $task->percentage_progress = $validated['percentage_progress'];
+            $task->status = $validated['status'];
+            $task->requester_guid = $validated['requester_guid'];
+            $task->request_date = $validated['request_date'];
             $task->save();
 
             DB::commit();

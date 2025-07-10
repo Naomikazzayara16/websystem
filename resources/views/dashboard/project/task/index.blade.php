@@ -93,6 +93,68 @@
             overflow:visible;
         }
 
+        .dataTables_filter input[type="search"] {
+            padding: 0.5rem 1.5rem !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 0.375rem !important;
+            background-color: white !important;
+            font-size: 0.875rem !important;
+            padding-left: 2.5rem !important;
+            line-height: 1.25rem !important;
+            color: 'text-slate-500' !important;
+            transition: all 0.15s ease-in-out !important;
+            outline: none !important;
+        }
+
+        .dataTables_filter input[type="search"]:focus {
+            border-color: #3b82f6 !important;
+        }
+
+        .dark .dataTables_filter input[type="search"] {
+            background-color: #3f4751 !important;
+            border-color: #52525b !important;
+            color: #e2e8f0 !important;
+        }
+
+        .dark .dataTables_filter input[type="search"]:focus {
+            border-color: #3b82f6 !important;
+        }
+
+        .dark .dataTables_filter input[type="search"]:hover {
+            border-color: #71717a !important;
+        }
+
+        .dataTables_filter input[type="search"]::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        .dark .dataTables_filter input[type="search"]::placeholder {
+            color: #64748b !important;
+        }
+
+        .dataTables_filter input {
+            margin-right: 0 !important;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            display: inline-block !important;
+        }
+
+        .dataTables_filter .relative > .absolute.inset-y-0.left-0.flex.items-center {
+            top: 45%; 
+            transform: translateY(-75%); 
+            bottom: auto !important; 
+            align-items: center; 
+            height: auto; 
+        }
+
+        .dataTables_filter svg {
+            position: static; 
+            left: auto;
+            top: auto;
+            transform: none; 
+            width:1.2rem;
+        }
+
     </style> 
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
@@ -101,7 +163,7 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-2 mb-4">
                         <button type="button" onclick="openDrawerAdd()" id="btnAddTask" class="mr-2 btn-excel text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-10 flex items-center hidden">
                             <i class="align-bottom ri-add-line me-1"></i> Add Task
@@ -409,11 +471,11 @@
             ];
 
             const columns = [
-                { data: 'type', name: 'type' },
-                { data: 'level', name: 'level' },
-                { data: 'features', name: 'features' },
-                { data: 'task', name: 'task' },
-                { data: 'category', name: 'category' },
+                { data: 'type', name: 'type', searchable:false, orderable:false},
+                { data: 'level', name: 'level', searchable:false, orderable:false},
+                { data: 'features', name: 'features', searchable:true, orderable:false},
+                { data: 'task', name: 'task',searchable:true, orderable:false },
+                { data: 'category', name: 'category', searchable:false, orderable:false },
                 { 
                     data: 'start_date',
                     name: 'start_date',
@@ -428,20 +490,24 @@
                         return data ? data.split('T')[0] : '';
                     }
                 },
-                { data: 'assignee_name', name: 'assignee.name' },
-                { data: 'priority', name: 'priority' },
+                { data: 'assignee_name', name: 'assignee.name', searchable:false, orderable:false },
+                { data: 'priority', name: 'priority', searchable:false, orderable:false },
                 { 
                     data: 'percentage_progress',
                     name: 'percentage_progress',
+                    searchable: false,
+                    orderable: false,
                     render: function(data) {
                         return data + '%';
                     }
                 },
-                { data: 'status', name: 'status' },
-                { data: 'requester_name', name: 'requester.name' },
+                { data: 'status', name: 'status', searchable:false, orderable:false },
+                { data: 'requester_name', name: 'requester.name', searchable:false, orderable:false },
                 { 
                     data: 'request_date',
                     name: 'request_date',
+                    searchable: false,
+                    orderable: false,
                     render: function(data) {
                         return data ? data.split('T')[0] : '';
                     }
