@@ -155,21 +155,30 @@
             width:1.2rem;
         }
 
+        .dt-buttons {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        #listFilterBtnWrapper {
+            width: fit-content;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #listFilterContainer {
+            width: fit-content;
+            max-width: none;
+        }
     </style> 
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
     @endpush
     <!-- Content Start -->
     <div>
         <div class="card">
             <div class="card-body">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-2 mb-4">
-                        <button type="button" onclick="openDrawerAdd()" id="btnAddTask" class="mr-2 btn-excel text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-10 flex items-center hidden">
-                            <i class="align-bottom ri-add-line me-1"></i> Add Task
-                        </button>
-                    </div>
-                </div>
+                <div id="listFilterBtnWrapper"></div>
                     <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
                         <thead>
                             <tr>
@@ -453,6 +462,90 @@
         </div>
     </div>
 
+    <!-- MODAL FILTER -->
+    <div id="filterModal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Filtering Data</h5>
+                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
+                            <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
+                                <option value="">- No selected -</option>
+                                <option value="In Scope">In Scope</option>
+                                <option value="Revision">Revision</option>
+                                <option value="New Features">New Features</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="level_filter" class="inline-block mb-2 text-base font-medium">Level</label>
+                            <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
+                                <option value="">- No selected -</option>
+                                <option value="Minor">Minor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="assignee_filter" class="inline-block mb-2 text-base font-medium">Assignee</label>
+                            <select value="{{ old('assignee_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="assignee_filter" id="assignee_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="priority_filter" class="inline-block mb-2 text-base font-medium">Priority</label>
+                            <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
+                                <option value="">- No selected -</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
+                                <option value="">- No selected -</option>
+                                <option value="In progress">In Progress</option>
+                                <option value="Review">Review</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="requester_filter" class="inline-block mb-2 text-base font-medium">Requester</label>
+                            <select value="{{ old('requester_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="requester_filter" id="requester_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Content End -->
     </div>
 
@@ -464,111 +557,179 @@
     <script>
         var access = @json(session('permission_access'));
         $(document).ready(function() {
-            let button = access['project-board'] && access['project-board']['is_create'] == 1 ? [
-                $('#btnAddTask').removeClass('hidden')
-            ] : [
+            let button = access['project-board'] && access['project-board']['is_create'] == 1 ? (
+                $('#btnAddTask').removeClass('hidden').addClass('flex')
+            ) : (
                 $('#btnAddTask').addClass('hidden')
-            ];
+            );
 
-            const columns = [
-                { data: 'type', name: 'type', searchable:false, orderable:false},
-                { data: 'level', name: 'level', searchable:false, orderable:false},
-                { data: 'features', name: 'features', searchable:true, orderable:false},
-                { data: 'task', name: 'task',searchable:true, orderable:false },
-                { data: 'category', name: 'category', searchable:false, orderable:false },
-                { 
-                    data: 'start_date',
-                    name: 'start_date',
-                    render: function(data) {
-                        return data ? data.split('T')[0] : '';
-                    }
-                },
-                { 
-                    data: 'due_date',
-                    name: 'due_date',
-                    render: function(data) {
-                        return data ? data.split('T')[0] : '';
-                    }
-                },
-                { data: 'assignee_name', name: 'assignee.name', searchable:false, orderable:false },
-                { data: 'priority', name: 'priority', searchable:false, orderable:false },
-                { 
-                    data: 'percentage_progress',
-                    name: 'percentage_progress',
-                    searchable: false,
-                    orderable: false,
-                    render: function(data) {
-                        return data + '%';
-                    }
-                },
-                { data: 'status', name: 'status', searchable:false, orderable:false },
-                { data: 'requester_name', name: 'requester.name', searchable:false, orderable:false },
-                { 
-                    data: 'request_date',
-                    name: 'request_date',
-                    searchable: false,
-                    orderable: false,
-                    render: function(data) {
-                        return data ? data.split('T')[0] : '';
-                    }
-                },
-                { 
-                    data: null, 
-                    name: 'actions',
-                    orderable: false,
-                    searchable: false,
-                    render: function(data, type, row) { 
-                        let html = '';
-                        html += `
-                            <div class="flex justify-center items-center">
-                                <div class="relative dropdown">
-                                    <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i data-lucide="more-horizontal" class="size-3"></i>
-                                    </button>
-                                    <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">
-                        `;
-
-                        if (access['project-board']['is_update'] == true) {
-                            html += `
-                                <li>
-                                    <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
-                                        <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
-                                    </a>
-                                </li>
-                            `;
-                        }
-
-                        if (access['project-board'] && access['project-board']['is_delete'] == 1) {
-                            html += `
-                                <li>
-                                    <a href="#" class="delete-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}">
-                                        <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
-                                    </a>
-                                </li>
-                            `;
-                        }
-
-                        html += `
-                                    </ul>
-                                </div>
-                            </div>
-                        `;
-                        return html;
-                    }
-                }
-            ];
-
-            loadDataTableWithButton({
-                tableId: '#basic_tables',
-                ajaxUrl: '{{ route("task-get-data") }}',
-                filters: [],
-                columns: columns,
-                guid: '{{ $board->guid }}',
-                isFilter: false,
-                button: [],
-            });
+            initialDataTable(false);
 
             window.taskTable = $('#basic_tables').DataTable();
+
+            //FILTERING
+            $(document).on('click', '#reset-filter', function(e) {
+                e.preventDefault();
+                renderChoices("type_filter", 'Select Type', true, null);
+                renderChoices("level_filter", 'Select Level', true, null);
+                renderChoices("assignee_filter", 'Select Assignee', true, null);
+                renderChoices("priority_filter", 'Select Priority', true, null);
+                renderChoices("status_filter", 'Select Status', true, null);
+                renderChoices("requester_filter", 'Select Requester', true, null);
+            });
+
+            $(document).on('click', '#apply-filter', function(e) {
+                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                } else {
+                    initialDataTable(true);
+                    toggleElementState('filterModal', false, 0);
+                }
+            });
+
+            //MODAL CLOSE HANDLER
+            document.querySelectorAll('[data-modal-close]').forEach(element => {
+                const modalId = element.getAttribute('data-modal-close');
+                if (modalId) {
+                    element.addEventListener('click', function() {
+                        toggleElementState(modalId, false, 0);
+                    });
+                }
+            });
+
+            //FUNCTION
+            function initialDataTable(isFilter) {
+                let url = "{{ route('task-get-data') }}";
+                let listFilter = ['type', 'level', 'assignee', 'priority', 'status', 'requester'];
+                const columns = [
+                    { data: 'type', name: 'type', searchable:false, orderable:false},
+                    { data: 'level', name: 'level', searchable:false, orderable:false},
+                    { data: 'features', name: 'features', searchable:true, orderable:false},
+                    { data: 'task', name: 'task',searchable:true, orderable:false },
+                    { data: 'category', name: 'category', searchable:false, orderable:false },
+                    { 
+                        data: 'start_date',
+                        name: 'start_date',
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
+                    { 
+                        data: 'due_date',
+                        name: 'due_date',
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
+                    { data: 'assignee_name', name: 'assignee.name', searchable:false, orderable:false },
+                    { data: 'priority', name: 'priority', searchable:false, orderable:false },
+                    { 
+                        data: 'percentage_progress',
+                        name: 'percentage_progress',
+                        searchable: false,
+                        orderable: false,
+                        render: function(data) {
+                            return data + '%';
+                        }
+                    },
+                    { data: 'status', name: 'status', searchable:false, orderable:false },
+                    { data: 'requester_name', name: 'requester.name', searchable:false, orderable:false },
+                    { 
+                        data: 'request_date',
+                        name: 'request_date',
+                        searchable: false,
+                        orderable: false,
+                        render: function(data) {
+                            return data ? data.split('T')[0] : '';
+                        }
+                    },
+                    { 
+                        data: null, 
+                        name: 'actions',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) { 
+                            let html = '';
+                            html += `
+                                <div class="flex justify-center items-center">
+                                    <div class="relative dropdown">
+                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                        </button>
+                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">
+                            `;
+
+                            if (access['project-board']['is_update'] == true) {
+                                html += `
+                                    <li>
+                                        <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
+                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                        </a>
+                                    </li>
+                                `;
+                            }
+
+                            if (access['project-board'] && access['project-board']['is_delete'] == 1) {
+                                html += `
+                                    <li>
+                                        <a href="#" class="delete-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}">
+                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                        </a>
+                                    </li>
+                                `;
+                            }
+
+                            html += `
+                                        </ul>
+                                    </div>
+                                </div>
+                            `;
+                            return html;
+                        }
+                    }
+                ];
+
+                let button = access['project-board']['is_create'] ? [{
+                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                        className: "mr-2 btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
+                        action: function(e, dt, node, config) {
+                            openModalFilter();
+                        }
+                    },
+                    {
+                        text: `<a href="{{ route('task-insert', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Task</span></a>`,
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        }
+                    }
+                ] : [];
+
+                loadDataTableWithButton({
+                    tableId: '#basic_tables',
+                    ajaxUrl: url,
+                    filters: listFilter,
+                    columns: columns,
+                    guid: '{{ $board->guid }}',
+                    isFilter: isFilter,
+                    button: button
+                });
+            }
+
+            function openModalFilter() {
+                renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
+                renderChoices("level_filter", 'Select Level', true, $('#level_filter').val());
+                renderChoices("assignee_filter", 'Select Assignee', true, $('#assignee_filter').val());
+                renderChoices("priority_filter", 'Select Priority', true, $('#priority_filter').val());
+                renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
+                renderChoices("requester_filter", 'Select Requester', true, $('#requester_filter').val());
+
+                toggleElementState('filterModal', true, 0);
+            }
+
+            window.openModalFilter = openModalFilter;
+            window.initialDataTable = initialDataTable;
 
             // Edit
             $(document).on('click', '.edit-task', function() {
@@ -649,7 +810,7 @@
                                         text: response.message,
                                         icon: 'success'
                                     }).then(() => {
-                                        window.taskTable.ajax.reload(null,false);
+                                        initialDataTable(true);
                                     });
                                 } else {
                                     Swal.fire({
