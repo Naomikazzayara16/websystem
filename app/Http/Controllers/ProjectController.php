@@ -232,15 +232,15 @@ class ProjectController extends Controller
 
         $data = Project::where('guid', $request->input('guid'))->first();
 
-        $data->status_project_id = $request->input('project_status');
-        $data->type_project_id = $request->input('project_type');
-        $data->description = $request->input('description');
-        $data->client_guid = $request->input('client_guid');
-        $data->pic_guid = $request->input('pic_guid');
-        $data->commercial_guid = $request->input('commercial_guid');
-        $data->pm_guid = $request->input('pm_guid');
-        $data->start_date = $request->input('start_date');
-        $data->due_date = $request->input('due_date');
+        $data->status_project_id = $request->input('project_status') ?? $data->status_project_id;
+        $data->type_project_id = $request->input('project_type') ?? $data->type_project_id;
+        $data->description = $request->input('description') ?? $data->description;
+        $data->client_guid = $request->input('client_guid') ?? $data->client_guid;
+        $data->pic_guid = $request->input('pic_guid') ?? $data->pic_guid;
+        $data->commercial_guid = $request->input('commercial_guid') ?? $data->commercial_guid;
+        $data->pm_guid = $request->input('pm_guid') ?? $data->pm_guid;
+        $data->start_date = $request->input('start_date') ?? $data->start_date;
+        $data->due_date = $request->input('due_date') ?? $data->due_date;
 
 
         $data->updated_by = $request->user()->guid;
