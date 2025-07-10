@@ -137,11 +137,13 @@
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Department</label>
                                         <div id="departmentChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                        <div id="departmentChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
                                     <div class="xl:col-span-6 flex flex-col mr-2">
                                         <label class="mb-4">Gender</label>
-                                        <div id="departmentGenderChart" style="width: 100%; max-width: 500px; height: 400px; margin: auto;"></div>
+                                        <div id="departmentGenderChart"></div>
+                                        <div id="departmentGenderChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
                             </div>
@@ -792,8 +794,8 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('departmentChart', departmentData, departmentLabels, 350, 400, 'person');
-            pieChart('departmentGenderChart', departmentGenderData, departmentGenderLabels, 250, 200, 'person');
+            pieChart('departmentChart', departmentData, departmentLabels, 300, 250, 'person');
+            pieChart('departmentGenderChart', departmentGenderData, departmentGenderLabels, 300, 250, 'person');
             //END
 
             //PENGATURAN HREF OTHER TAB

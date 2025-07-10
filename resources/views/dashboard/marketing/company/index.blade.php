@@ -140,16 +140,19 @@
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Country</label>
                                         <div id="countryChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                        <div id="countryChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
                                     <div class="xl:col-span-6 flex flex-col mr-2">
                                         <label class="mb-4">Province</label>
                                         <div id="provinceChart" class="apex-charts w-full h-full"></div>
+                                        <div id="provinceChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">City</label>
                                         <div id="cityChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                        <div id="cityChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
                             </div>
@@ -611,9 +614,9 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('countryChart', countryData, countryLabels, 250, 200, 'company');
-            pieChart('provinceChart', provinceData, provinceLabels, 250, 200, 'company');
-            pieChart('cityChart', cityData, cityLabels, 250, 200);
+            pieChart('countryChart', countryData, countryLabels, 300, 250, 'company');
+            pieChart('provinceChart', provinceData, provinceLabels, 300, 250, 'company');
+            pieChart('cityChart', cityData, cityLabels, 300, 250, 'company');
             //END
 
             //FILTERING
