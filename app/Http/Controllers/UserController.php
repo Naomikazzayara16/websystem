@@ -16,6 +16,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Mailjet\Client;
@@ -223,6 +224,8 @@ class UserController extends Controller
             true,
             ['version' => 'v3.1']
         );
+        $mj->setConnectionTimeout(10);
+        $mj->setTimeout(20); 
         $body = [
             'Messages' => [
                 [
@@ -247,7 +250,12 @@ class UserController extends Controller
                 ]
             ]
         ];
-        $response = $mj->post(Resources::$Email, ['body' => $body]);
+        
+        try {
+            $response = $mj->post(Resources::$Email, ['body' => $body]);
+        } catch (\Exception $e) {
+            Log::error('Mailjet send failed: '.$e->getMessage());
+        }
 
         return redirect()->route('employee-view-data')->with('success', 'created data successfully');
     }

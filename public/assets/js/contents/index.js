@@ -68,6 +68,9 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start" <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
         initComplete: function () {
             $(`${tableId} thead th`).removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+
+            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            $('.table-data').wrap(wrapper);
         },
         displayLength: 10,
         lengthChange: false
