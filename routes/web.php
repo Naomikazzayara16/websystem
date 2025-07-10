@@ -89,7 +89,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::prefix('office')->group(function () {
             Route::get('/', [OfficeController::class, 'index'])->name('office-view-data')->middleware('permission:configuration-masterdata,is_read');
             Route::get('/datatable', [OfficeController::class, 'getDataTable'])->name('office-datatable-data')->middleware('permission:configuration-masterdata,is_read');
-            Route::get('/list', [OfficeController::class, 'dropdDownData'])->name('office-dropdown-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/list', [OfficeController::class, 'dropDownData'])->name('office-dropdown-data')->middleware('permission:configuration-masterdata,is_read');
             Route::post('/insert', [OfficeController::class, 'create'])->name('office-add-data')->middleware('permission:configuration-masterdata,is_create');
             Route::put('/edit', [OfficeController::class, 'update'])->name('office-edit-data')->middleware('permission:configuration-masterdata,is_update');
             Route::get('/view/{guid}', [OfficeController::class, 'viewData'])->name('office-detail-data')->middleware('permission:configuration-masterdata,is_read');

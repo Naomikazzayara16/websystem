@@ -1198,14 +1198,13 @@
                                 $('#project_name').val(response.data.leads_name);
                                 $('#leads_number').val(response.data.leads_number);
 
-                                initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
-                                initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
-                                initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
-                                initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
-
+                                renderChoices("project_type", 'Select Type', false, response.data.type_leads_id);
+                                renderChoices("project_category", 'Select Category', false, response.data.category_leads_id);
+                                renderChoices("project_top", 'Select TOP', false, response.data.top_leads_id);
+                                renderChoices("office_guid", 'Select Office', false, response.data.office_guid);
+                                renderChoices("company_guid", 'Select Company', false, response.data.company_guid);
+                                renderChoices("client_guid", 'Select Client', false, response.data.client_guid);
+                                renderChoices("pic_guid", 'Select PIC', false, response.data.pic_guid);
                                 $('#description').val(response.data.description);
                             },
                             error: function(xhr) {
@@ -1218,13 +1217,13 @@
                         $('#leads_number').val('');
                         $('#guid').val('');
 
-                        initialChoices("project_type", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
-                        initialChoices("project_category", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
-                        initialChoices("project_top", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
-                        initialChoices("company_guid", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
-                        initialChoices("client_guid", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
-                        initialChoices("pic_guid", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
+                        renderChoices("project_type", 'Select Type', false, null);
+                        renderChoices("project_category", 'Select Category', false, null);
+                        renderChoices("project_top", 'Select TOP', false, null);
+                        renderChoices("office_guid", 'Select Office', false, null);
+                        renderChoices("company_guid", 'Select Company', false, null);
+                        renderChoices("client_guid", 'Select Client', false, null);
+                        renderChoices("pic_guid", 'Select PIC', false, null);
 
                         $('#description').val('');
                     }
@@ -1244,13 +1243,13 @@
                                 $('#project_name_edit').val(response.data.leads_name);
                                 $('#leads_number_edit').val(response.data.leads_number);
 
-                                initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", response.data.type_leads_id, ['value1', 'id']);
-                                initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", response.data.category_leads_id, ['value1', 'id']);
-                                initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", response.data.top_leads_id, ['value1', 'id']);
-                                initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", response.data.office_guid, ['office_name', 'guid']);
-                                initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", response.data.company_guid, ['company_name', 'guid']);
-                                initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", response.data.client_guid, ['client_name', 'guid']);
-                                initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", response.data.pic_guid, ['name', 'guid']);
+                                renderChoices("project_type_edit", 'Select Type', false, response.data.type_leads_id);
+                                renderChoices("project_category_edit", 'Select Category', false, response.data.category_leads_id);
+                                renderChoices("project_top_edit", 'Select TOP', false, response.data.top_leads_id);
+                                renderChoices("office_guid_edit", 'Select Office', false, response.data.office_guid);
+                                renderChoices("company_guid_edit", 'Select Company', false, response.data.company_guid);
+                                renderChoices("client_guid_edit", 'Select Client', false, response.data.client_guid);
+                                renderChoices("pic_guid_edit", 'Select PIC', false, response.data.pic_guid);
 
                                 $('#description_edit').val(response.data.description);
                             },
@@ -1263,13 +1262,13 @@
                         $('#project_name_edit').val('');
                         $('#leads_number_edit').val('');
 
-                        initialChoices("project_type_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '5']) }}", "Select Type", null, ['value1', 'id']);
-                        initialChoices("project_category_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '8']) }}", "Select Category", null, ['value1', 'id']);
-                        initialChoices("project_top_edit", false, "{{ route('parameter-detail-dropdown-data', ['id' => '6']) }}", "Select TOP", null, ['value1', 'id']);
-                        initialChoices("office_guid_edit", false, "{{ route('office-dropdown-data') }}", "Select Office", null, ['office_name', 'guid']);
-                        initialChoices("company_guid_edit", false, "{{ route('company-dropdown-data') }}", "Select Company", null, ['company_name', 'guid']);
-                        initialChoices("client_guid_edit", false, "{{ route('client-dropdown-data') }}", "Select Client", null, ['client_name', 'guid']);
-                        initialChoices("pic_guid_edit", false, "{{ route('employee-dropdown-data') }}", "Select PIC", null, ['name', 'guid']);
+                        renderChoices("project_type_edit", 'Select Type', false, null);
+                        renderChoices("project_category_edit", 'Select Category', false, null);
+                        renderChoices("project_top_edit", 'Select TOP', false, null);
+                        renderChoices("office_guid_edit", 'Select Office', false, null);
+                        renderChoices("company_guid_edit", 'Select Company', false, null);
+                        renderChoices("client_guid_edit", 'Select Client', false, null);
+                        renderChoices("pic_guid_edit", 'Select PIC', false, null);
 
                         $('#description_edit').val('');
                     }
