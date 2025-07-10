@@ -135,11 +135,13 @@
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Type</label>
                                         <div id="typeChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                        <div id="typeChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
                                     <div class="xl:col-span-6 flex flex-col mr-2">
                                         <label class="mb-4">Category</label>
                                         <div id="categoryChart" class="apex-charts w-full h-full"></div>
+                                        <div id="categoryChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-12 mb-9">
@@ -904,6 +906,12 @@
                 }
             });
             //END
+
+            //ACTION DISABLE QUOTATION PUBLISH
+            $(document).on('mousedown', '.choices__button', function() {
+                $('#quotation_publish').prop('disabled', true);
+                $('#quotation_publish_edit').prop('disabled', true);
+            });
 
             //FUNCTION
             function initialDataTable(isFilter) {
