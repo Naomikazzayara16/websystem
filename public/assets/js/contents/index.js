@@ -419,7 +419,13 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             height: heightChart,
             type: 'pie',
             offsetY: -10,
-            with: widthChart
+            width: widthChart
+        },
+        plotOptions: {
+            pie: {
+                customScale: 1,
+                expandOnClick: false
+            }
         },
         dataLabels: {
             enabled: true,
@@ -464,21 +470,27 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             }
         },
         legend: {
-            position: 'bottom',
-            fontSize: '12px',
-            markers: {
-                width: 10,
-                height: 10
-            },
-            itemMargin: {
-                horizontal: 10,
-                vertical: 2
-            }
+            show: false
         },
     };
 
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
-    chart.render();
+
+    chart.render().then(() => {
+        const legendContainer = document.querySelector(`#${id}Legend`);
+        legendContainer.innerHTML = labels.map((label, i) => `
+        <div class="flex items-center text-sm">
+            <div style="
+            width: 10px;
+            height: 10px;
+            background: ${getColor(seriesData.length)[i]};
+            border-radius: 9999px; /* BULAT */
+            margin-right: 8px;
+            "></div>
+            <span>${label}</span>
+        </div>
+        `).join('');
+    });
 }
 
 function barChart(id, seriesData, labelData, heightChart) {

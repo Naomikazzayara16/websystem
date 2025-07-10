@@ -135,11 +135,13 @@
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Type</label>
                                         <div id="typeChart" class="apex-charts w-full h-full" dir="ltr"></div>
+                                        <div id="typeChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
                                     <div class="xl:col-span-6 flex flex-col mr-2">
                                         <label class="mb-4">Category</label>
                                         <div id="categoryChart" class="apex-charts w-full h-full"></div>
+                                        <div id="categoryChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-12 mb-9">
@@ -582,7 +584,7 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description<span class="text-red-400 ">*</span></label>
-                                            <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description_edit" rows="3"></textarea>
+                                            <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
                                             @error('description_edit')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
@@ -905,6 +907,12 @@
             });
             //END
 
+            //ACTION DISABLE QUOTATION PUBLISH
+            $(document).on('mousedown', '.choices__button', function() {
+                $('#quotation_publish').prop('disabled', true);
+                $('#quotation_publish_edit').prop('disabled', true);
+            });
+
             //FUNCTION
             function initialDataTable(isFilter) {
 
@@ -1084,8 +1092,9 @@
                         $('#network_view').text(response.data.network.network_name);
                         $('#email_view').text(response.data.client_email != null ? response.data.client_email : '-');
                         $('#price_view').text('Rp. ' + response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
-                        $('#sender_view').text(response.data.sender.name != null ? response.data.sender.name : '-');
+                        $('#sender_view').text(response.data.sender != null ? response.data.sender.name : '-');
 
+                        $('#quotation_publish_view').text('-');
                         if (response.data.quotation_publish) {
                             const date = new Date(response.data.quotation_publish);
                             const options = {
@@ -1142,6 +1151,7 @@
 
                             $('#quotation_publish_edit').prop('disabled', response.data.sender_guid != null ? false : true);
 
+                            $('#quotation_publish_edit').val('');
                             if (response.data.quotation_publish) {
                                 let date = response.data.quotation_publish;
                                 const datePicker = document.getElementById("quotation_publish_edit");
