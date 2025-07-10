@@ -7,6 +7,7 @@ use App\Models\Board;
 use App\Models\User;
 use App\Http\Requests\Task\InsertTaskRequest;
 use App\Http\Requests\Task\EditTaskRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
@@ -21,17 +22,53 @@ class TaskController extends Controller
         return view('dashboard.project.task.index', compact('board', 'users', 'tasks'));
     }
 
-    public function getData(Request $request)
+    public function getData(SearchRequest $request)
     {
-        
         $boardGuid = $request->id;
+        $search = $request->input('search');
 
-        $tasks = Task::with(['assignee', 'requester', 'subtasks'])
+        $query = Task::with(['assignee', 'requester', 'subtasks'])
             ->where('board_guid', $boardGuid) 
             ->whereNull('parent_task_guid')
-            ->get();
+            ->orderBy('created_at', 'desc');
 
-        return DataTables::of($tasks)
+        // FILTERING
+        if ($request->filled('type')) {
+            $query->where('type', $request->type);
+        }
+
+        if ($request->filled('level')) {
+            $query->where('level', $request->level);
+        }
+
+        if ($request->filled('assignee')) {
+            $query->where('assignee_guid', $request->assignee);
+        }
+
+        if ($request->filled('priority')) {
+            $query->where('priority', $request->priority);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('requester')) {
+            $query->where('requester_guid', $request->requester);
+        }
+
+        // sEARCH
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->whereRaw('LOWER(features) LIKE ?', ['%' . strtolower($search) . '%'])
+                  ->orWhereRaw('LOWER(task) LIKE ?', ['%' . strtolower($search) . '%'])
+                  ->orWhereRaw('LOWER(category) LIKE ?', ['%' . strtolower($search) . '%']);
+            });
+        }
+
+        $data = new DataTables;
+
+        return $data::of($query)
             ->addIndexColumn()
             ->addColumn('has_subtasks', function ($task) {
                 return $task->hasSubtasks();
