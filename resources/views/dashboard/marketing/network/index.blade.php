@@ -43,7 +43,7 @@
                                 $access = session('permission_access');
                                 @endphp
                                 @if ($access['marketing-network']['is_create'])
-                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                                 @endif
                             </div>
                         </div>
@@ -75,15 +75,13 @@
             </div>
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
-                    <div class="card rounded-lg h-20">
-                        <div class="card-body rounded-lg">
-                            <div class="flex items-center gap-3">
-                                <div class="grow">
-                                    <h5 id="header">Analytics</h5>
-                                </div>
-                                <div id="div-back" class="hidden flex justify-end">
-                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
-                                </div>
+                    <div class="card rounded-lg h-20 flex items-center gap-2">
+                        <div class="card-body rounded-lg flex items-center justify-between w-full">
+                            <div class="flex justify-start">
+                                <h5 id="header">Analytics</h5>
+                            </div>
+                            <div id="div-back" class="hidden flex justify-end">
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -92,7 +90,7 @@
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -102,7 +100,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-green-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-green-100 dark:bg-green-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -112,7 +110,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 dark:bg-orange-950 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -122,7 +120,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-yellow-100 rounded-md p-6">
+                                    <div class="xl:col-span-6 flex flex-col bg-yellow-100 dark:bg-yellow-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-yellow-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -132,7 +130,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-red-100 rounded-md p-6">
+                                    <div class="xl:col-span-6 flex flex-col bg-red-100 dark:bg-red-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-red-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -228,7 +226,7 @@
                             </div>
                             <div id="div-view" class="hidden flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                         General Information
                                     </div>
                                     <div class="xl:col-span-4 flex flex-col">
@@ -251,94 +249,94 @@
             </div>
         </div>
     </div>
-        <!-- Content End -->
+    <!-- Content End -->
 
-        @push('page-js')
-        <!-- Sweet Alerts js -->
-        <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
-        <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
+    @push('page-js')
+    <!-- Sweet Alerts js -->
+    <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
+    <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 
-        <script>
-            $(document).ready(function() {
-                var failedData = <?php echo json_encode(session('data_failed')); ?>;
-                var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
-                var access = <?php echo json_encode(session('permission_access')); ?>;
-                const urlParams = new URLSearchParams(window.location.search);
+    <script>
+        $(document).ready(function() {
+            var failedData = <?php echo json_encode(session('data_failed')); ?>;
+            var failedDataEdit = <?php echo json_encode(session('data_failed_edit')); ?>;
+            var access = <?php echo json_encode(session('permission_access')); ?>;
+            const urlParams = new URLSearchParams(window.location.search);
 
 
-                failedInsert();
-                failedEdit();
-                initialDataTable(false);
+            failedInsert();
+            failedEdit();
+            initialDataTable(false);
 
-                ///ACTION BUTTON IN DATATABLE
-                actionButtonDatatableClick('basic_tables', 'view-data', 'view', null, null);
-                actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
-                actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('network-view-data') }}");
-                //END
+            ///ACTION BUTTON IN DATATABLE
+            actionButtonDatatableClick('basic_tables', 'view-data', 'view', null, null);
+            actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
+            actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('network-view-data') }}");
+            //END
 
-                //PENGATURAN HREF OTHER TAB
-                if (urlParams.has("add")) {
-                    openDrawerAdd();
-                }
+            //PENGATURAN HREF OTHER TAB
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
 
-                if (urlParams.has("view")) {
-                    const guid = urlParams.get("view");
+            if (urlParams.has("view")) {
+                const guid = urlParams.get("view");
 
-                    viewData(guid);
-                }
+                viewData(guid);
+            }
 
-                if (urlParams.has("edit")) {
-                    const guid = urlParams.get("edit");
-                    editData(guid);
-                }
+            if (urlParams.has("edit")) {
+                const guid = urlParams.get("edit");
+                editData(guid);
+            }
 
-                if (urlParams.has("delete")) {
-                    const guid = urlParams.get("delete");
+            if (urlParams.has("delete")) {
+                const guid = urlParams.get("delete");
 
-                    var route = "{{ route('network-delete-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+                var route = "{{ route('network-delete-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
-                    swal("{{ route('network-view-data') }}", guid);
-                }
-                //END
-                function initialDataTable(isFilter) {
+                swal("{{ route('network-view-data') }}", guid);
+            }
+            //END
+            function initialDataTable(isFilter) {
 
-                    let url = "{{ route('network-datatable-data') }}";
-                    let listFilter = [];
-                    let columns = [{
-                            data: 'DT_RowIndex',
-                            searchable: false,
-                            orderable: false,
-                            className: "text-center"
-                        },
-                        {
-                            data: 'network_name',
-                            orderable: false,
-                        },
-                        {
-                            data: null,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                let phone = data['phone_number'] != null ? data['phone_number'].startsWith('0') ? '+62 ' + data['phone_number'].substr(1, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'].startsWith('8') ? '+62 ' + data['phone_number'].substr(0, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'].startsWith('62') ? '+62 ' + data['phone_number'].substr(2, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'] : '-';
+                let url = "{{ route('network-datatable-data') }}";
+                let listFilter = [];
+                let columns = [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        className: "text-center"
+                    },
+                    {
+                        data: 'network_name',
+                        orderable: false,
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function(data, type, row) {
+                            let phone = data['phone_number'] != null ? data['phone_number'].startsWith('0') ? '+62 ' + data['phone_number'].substr(1, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'].startsWith('8') ? '+62 ' + data['phone_number'].substr(0, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'].startsWith('62') ? '+62 ' + data['phone_number'].substr(2, 4) + '-' + data['phone_number'].substr(5, 4) + '-' + data['phone_number'].substr(9) : data['phone_number'] : '-';
 
-                                let html = '';
-                                if (phone != '-' || data['email'] != null) {
-                                    html += '<div class="grow">'
-                                    html += '<p>' + (data['email'] != null ? data['email'] : "-") + '</p>'
-                                    html += '<p class="text-slate-400 dark:text-slate-200">' + phone + '</p>'
-                                    html += '</div>';
-                                } else {
-                                    html += '-';
-                                }
-                                return html;
+                            let html = '';
+                            if (phone != '-' || data['email'] != null) {
+                                html += '<div class="grow">'
+                                html += '<p>' + (data['email'] != null ? data['email'] : "-") + '</p>'
+                                html += '<p class="text-slate-400 dark:text-slate-200">' + phone + '</p>'
+                                html += '</div>';
+                            } else {
+                                html += '-';
                             }
-                        },
-                        {
-                            data: null,
-                            render: function(data, type, full, meta) {
-                                let html = '';
+                            return html;
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function(data, type, full, meta) {
+                            let html = '';
 
 
-                                html += `
+                            html += `
                                     <div class="flex justify-center items-center">
                                         <div class="relative dropdown">
                                             <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
@@ -346,147 +344,147 @@
                                             </button>
                                             <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
 
-                                if (access['marketing-network']['is_read'] == true) {
-                                    html += `<li>
+                            if (access['marketing-network']['is_read'] == true) {
+                                html += `<li>
                                                <a href="{{ route('network-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                     <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
                                                 </a>
                                          </li>`;
-                                }
+                            }
 
-                                if (access['marketing-network']['is_update'] == true) {
-                                    html += `<li>
+                            if (access['marketing-network']['is_update'] == true) {
+                                html += `<li>
                                             <a href="{{ route('network-view-data') }}?edit=${data['guid']}" data-guid="${data['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                 <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
                                             </a>
                                          </li>`;
-                                }
+                            }
 
-                                if (access['marketing-network']['is_delete'] == true) {
-                                    html += `<li>
+                            if (access['marketing-network']['is_delete'] == true) {
+                                html += `<li>
                                             <a href="{{ route('network-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
                                                 <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
                                             </a>
                                         </li>`;
-                                }
+                            }
 
-                                html += '</div>'
+                            html += '</div>'
 
-                                return html;
-                            },
-                            orderable: false,
-                            searchable: false
+                            return html;
                         },
-                    ];
+                        orderable: false,
+                        searchable: false
+                    },
+                ];
 
-                    loadDataTable({
-                        tableId: '#basic_tables',
-                        ajaxUrl: url,
-                        filters: listFilter,
-                        columns: columns,
-                        guid: null,
-                        isFilter: isFilter
-                    });
-                }
+                loadDataTable({
+                    tableId: '#basic_tables',
+                    ajaxUrl: url,
+                    filters: listFilter,
+                    columns: columns,
+                    guid: null,
+                    isFilter: isFilter
+                });
+            }
 
-                function openDrawerAdd() {
-                    hideShowCard('Add Data', 'add');
-                }
+            function openDrawerAdd() {
+                hideShowCard('Add Data', 'add');
+            }
 
-                function viewData(guid) {
+            function viewData(guid) {
+                var route = "{{ route('network-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+
+                $.ajax({
+                    url: route,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#name_view').text(response.data.network_name);
+                        $('#email_view').text(response.data.email != null ? response.data.email : '-');
+                        $('#phone_view').text(response.data.phone_number ? response.data.phone_number.startsWith('0') ? '+62 ' + response.data.phone_number.substr(1, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number.startsWith('8') ? '+62 ' + response.data.phone_number.substr(0, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number.startsWith('62') ? '+62 ' + response.data.phone_number.substr(2, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number : '-');
+
+                        if (response.data.url_legal != null) {
+                            $('#document_view').addClass('hidden');
+                            const url = response.data.url_legal;
+                            const extension = url.split('.').pop().toLowerCase();
+                            const fileName = url.split('/').pop();
+
+                            if (extension == 'pdf') {
+                                $('#file-icon-view').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon-view').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon-view').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                            $('#url_document_edit_prev_view').val(response.data.url_legal);
+                            $('#file-name-view').text(fileName);
+                            $('#document-preview-wrapper-view').show();
+                            $('#document-preview-link-view').attr('href', response.data.url_legal);
+                        } else {
+                            $('#document-preview-wrapper-view').hide();
+                            $('#document_view').removeClass('hidden');
+                        }
+
+                        hideShowCard('Network Details', 'view');
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
+
+            function editData(guid) {
+                if (failedDataEdit == null) {
                     var route = "{{ route('network-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                     $.ajax({
                         url: route,
                         method: 'GET',
                         success: function(response) {
-                            $('#name_view').text(response.data.network_name);
-                            $('#email_view').text(response.data.email != null ? response.data.email : '-');
-                            $('#phone_view').text(response.data.phone_number ? response.data.phone_number.startsWith('0') ? '+62 ' + response.data.phone_number.substr(1, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number.startsWith('8') ? '+62 ' + response.data.phone_number.substr(0, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number.startsWith('62') ? '+62 ' + response.data.phone_number.substr(2, 4) + '-' + response.data.phone_number.substr(5, 4) + '-' + response.data.phone_number.substr(9) : response.data.phone_number : '-');
-
-                            if (response.data.url_legal != null) {
-                                $('#document_view').addClass('hidden');
-                                const url = response.data.url_legal;
-                                const extension = url.split('.').pop().toLowerCase();
-                                const fileName = url.split('/').pop();
-
-                                if (extension == 'pdf') {
-                                    $('#file-icon-view').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
-                                } else if (extension == 'xlsx') {
-                                    $('#file-icon-view').addClass('ri-file-excel-2-line leading-none align-middle');
-                                } else if (extension == 'doc' || extension == 'docx') {
-                                    $('#file-icon-view').addClass('ri-file-word-2-line leading-none align-middle');
-                                }
-
-                                $('#url_document_edit_prev_view').val(response.data.url_legal);
-                                $('#file-name-view').text(fileName);
-                                $('#document-preview-wrapper-view').show();
-                                $('#document-preview-link-view').attr('href', response.data.url_legal);
-                            } else {
-                                $('#document-preview-wrapper-view').hide();
-                                $('#document_view').removeClass('hidden');
-                            }
-
-                            hideShowCard('Network Details', 'view');
+                            $('#network_name_edit').val(response.data.network_name);
+                            $('#email_edit').val(response.data.email);
+                            $('#guid').val(response.data.guid);
+                            $('#phone_number_edit').val(response.data.phone_number);
                         },
                         error: function(xhr) {
                             console.error("Error fetching data", xhr);
                             alert('Failed to fetch data. Please try again.');
                         }
                     });
+
+                    hideShowCard('Edit Data', 'edit');
                 }
+            }
 
-                function editData(guid) {
-                    if (failedDataEdit == null) {
-                        var route = "{{ route('network-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+            function failedInsert() {
 
-                        $.ajax({
-                            url: route,
-                            method: 'GET',
-                            success: function(response) {
-                                $('#network_name_edit').val(response.data.network_name);
-                                $('#email_edit').val(response.data.email);
-                                $('#guid').val(response.data.guid);
-                                $('#phone_number_edit').val(response.data.phone_number);
-                            },
-                            error: function(xhr) {
-                                console.error("Error fetching data", xhr);
-                                alert('Failed to fetch data. Please try again.');
-                            }
-                        });
+                if (failedData) {
+                    $('#network_name').val(failedData['network_name']);
+                    $('#email').val(failedData['email']);
+                    $('#phone_number').val(failedData['phone_number']);
 
-                        hideShowCard('Edit Data', 'edit');
-                    }
+                    openDrawerAdd();
                 }
+            }
 
-                function failedInsert() {
+            function failedEdit() {
 
-                    if (failedData) {
-                        $('#network_name').val(failedData['network_name']);
-                        $('#email').val(failedData['email']);
-                        $('#phone_number').val(failedData['phone_number']);
+                if (failedDataEdit) {
+                    $('#network_name_edit').val(failedDataEdit['network_name_edit']);
+                    $('#email_edit').val(failedDataEdit['email_edit']);
+                    $('#phone_number_edit').val(failedDataEdit['phone_number_edit']);
 
-                        openDrawerAdd();
-                    }
+                    hideShowCard('Edit Data', 'edit');
                 }
+            }
 
-                function failedEdit() {
-
-                    if (failedDataEdit) {
-                        $('#network_name_edit').val(failedDataEdit['network_name_edit']);
-                        $('#email_edit').val(failedDataEdit['email_edit']);
-                        $('#phone_number_edit').val(failedDataEdit['phone_number_edit']);
-
-                        hideShowCard('Edit Data', 'edit');
-                    }
-                }
-
-                //AGAR BISA DIAKSES DARI EXTERNAL FILE
-                window.openDrawerAdd = openDrawerAdd;
-                window.initialDataTable = initialDataTable;
-                window.editData = editData;
-                window.viewData = viewData;
-            });
-        </script>
-        @endpush
+            //AGAR BISA DIAKSES DARI EXTERNAL FILE
+            window.openDrawerAdd = openDrawerAdd;
+            window.initialDataTable = initialDataTable;
+            window.editData = editData;
+            window.viewData = viewData;
+        });
+    </script>
+    @endpush
 </x-app-layout>

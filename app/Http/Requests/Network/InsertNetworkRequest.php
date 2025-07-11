@@ -29,6 +29,13 @@ class InsertNetworkRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'network_name' => 'name'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
