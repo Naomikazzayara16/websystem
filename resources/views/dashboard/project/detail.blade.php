@@ -444,7 +444,7 @@
                                         <a href="javascript:void(0);" data-tab-toggle data-target="integration_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Integration</a>
                                     </li>
                                 </ul>
-                                <a href="{{ route('project-view-data') }}" id="button-cancel" type="button" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]">
+                                <a href="{{ route('project-view-data') }}" id="button-cancel" type="button" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]">
                                     <span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span>
                                 </a>
                             </div>
@@ -1189,10 +1189,10 @@
                 e.preventDefault();
                 if ($('#description').hasClass('max-h-[100px]')) {
                     $('#description').removeClass('max-h-[100px] overflow-hidden');
-                    $('#toggle-description').innerText = 'See Less';
+                    $('#toggle-description').text('Less More')
                 } else {
                     $('#description').addClass('max-h-[100px] overflow-hidden');
-                    $('#toggle-description').innerText = 'See More';
+                    $('#toggle-description').text('See More')
                 }
             });
 
@@ -1274,7 +1274,6 @@
                 $('#div-start-date').addClass('hidden');
                 $('#div-input-start-date').removeClass('hidden');
                 flatpickr("#start_date", {
-                    enableTime: true,
                     altInput: true,
                     altFormat: "d M Y",
                     dateFormat: "Y-m-d",
@@ -1285,7 +1284,6 @@
                 $('#div-end-date').addClass('hidden');
                 $('#div-input-end-date').removeClass('hidden');
                 flatpickr("#due_date", {
-                    enableTime: true,
                     altInput: true,
                     altFormat: "d M Y",
                     dateFormat: "Y-m-d",
