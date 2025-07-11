@@ -48,7 +48,7 @@
                                 $access = session('permission_access');
                                 @endphp
                                 @if ($access['marketing-leads']['is_create'])
-                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                                 @endif
                             </div>
                         </div>
@@ -83,15 +83,13 @@
             </div>
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
-                    <div class="card rounded-lg h-20">
-                        <div class="card-body rounded-lg">
-                            <div class="flex items-center gap-3">
-                                <div class="grow">
-                                    <h5 id="header">Analytics</h5>
-                                </div>
-                                <div id="div-back" class="hidden flex justify-end">
-                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
-                                </div>
+                    <div class="card rounded-lg h-20 flex items-center gap-2">
+                        <div class="card-body rounded-lg flex items-center justify-between w-full">
+                            <div class="flex justify-start">
+                                <h5 id="header">Analytics</h5>
+                            </div>
+                            <div id="div-back" class="hidden flex justify-end">
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -99,7 +97,7 @@
                         <div class="card-body rounded-lg w-full">
                             <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 rounded-md p-6">
+                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="file-edit"></i>
                                         </div>
@@ -113,9 +111,9 @@
                                     @php
                                     $officeName = $item->office_name ?? '-';
                                     $colors = [
-                                    'WIT Bandung' => ['bg' => 'bg-custom-100', 'icon' => 'bg-custom-500'],
-                                    'WIT Jakarta' => ['bg' => 'bg-orange-100', 'icon' => 'bg-orange-500'],
-                                    'WIT Surabaya' => ['bg' => 'bg-green-100', 'icon' => 'bg-green-500'],
+                                    'WIT Bandung' => ['bg' => 'bg-custom-100 dark:bg-custom-950', 'icon' => 'bg-custom-500'],
+                                    'WIT Jakarta' => ['bg' => 'bg-orange-100 dark:bg-orange-950', 'icon' => 'bg-orange-500'],
+                                    'WIT Surabaya' => ['bg' => 'bg-green-100 dark:bg-green-500/20', 'icon' => 'bg-green-500'],
                                     'default' => ['bg' => 'bg-gray-100', 'icon' => 'bg-gray-500'],
                                     ];
                                     $color = $colors[$officeName] ?? $colors['default'];
@@ -165,8 +163,8 @@
                                             </div>
                                         </div>
                                         <div class="xl:col-span-12">
-                                            <label for="email" class="inline-block mb-2 text-base font-medium">Name</label>
-                                            <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                            <label for="email" class="inline-block mb-2 text-base font-medium">Name<span class="text-red-400 ">*</span></label>
+                                            <input type="text" name="leads_name" value="{{ old('leads_name') }}" id="leads_name" class="form-input {{ $errors->has('leads_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                                             @error('leads_name')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
@@ -630,58 +628,60 @@
                                             <div id="pic_view">-</div>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium mt-4">
                                         General Information
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Company</div>
                                         <label id="company_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Client</div>
                                         <label id="client_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Network</div>
                                         <label id="network_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Category</div>
                                         <label id="category_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Type</div>
                                         <label id="type_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">TOP</div>
                                         <label id="top_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Email</div>
                                         <label id="email_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Price</div>
                                         <label id="price_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Quotation Number</div>
                                         <label id="quotation_number_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Sender</div>
                                         <label id="sender_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Quotation Publish</div>
                                         <label id="quotation_publish_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Portofolio Publish</div>
                                         <label id="portofolio_publsih_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col">
+                                    <div class="col-span-12 flex flex-col">
                                         <div class="text-slate-400 text-xs">Description</div>
                                         <label id="description_view">-</label>
                                     </div>
@@ -771,7 +771,7 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
                     <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
                 </div>
             </div>
@@ -836,12 +836,45 @@
             //ENABLE DATE
             $('#sender_guid').on('change', function() {
                 $('#quotation_publish').prop('disabled', false);
+
+                flatpickr(document.getElementById("quotation_publish"), {
+                    altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d"
+                });
             });
 
             $('#sender_guid_edit').on('change', function() {
                 $('#quotation_publish_edit').prop('disabled', false);
+
+                flatpickr(document.getElementById("quotation_publish_edit"), {
+                    altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d"
+                });
             });
             //END
+
+            //ACTION DISABLE QUOTATION PUBLISH
+            $(document).on('mousedown', '.choices__button', function() {
+                $('#quotation_publish').val('');
+                $('#quotation_publish').prop('disabled', true);
+
+                $('#quotation_publish_edit').val('');
+                $('#quotation_publish_edit').prop('disabled', true);
+
+                flatpickr(document.getElementById("quotation_publish"), {
+                    altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d"
+                });
+
+                flatpickr(document.getElementById("quotation_publish_edit"), {
+                    altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d"
+                });
+            });
 
             //EMAIL CLIENT
             $('#client_guid').on('change', function() {
@@ -906,12 +939,6 @@
                 }
             });
             //END
-
-            //ACTION DISABLE QUOTATION PUBLISH
-            $(document).on('mousedown', '.choices__button', function() {
-                $('#quotation_publish').prop('disabled', true);
-                $('#quotation_publish_edit').prop('disabled', true);
-            });
 
             //FUNCTION
             function initialDataTable(isFilter) {
@@ -1158,6 +1185,8 @@
                                 datePicker.value = date;
 
                                 flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
                                     dateFormat: "Y-m-d",
                                     defaultDate: date,
                                 });
