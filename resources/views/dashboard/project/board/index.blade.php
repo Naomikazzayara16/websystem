@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Board List')
+    @section('title', 'Board')
 
     @push('page-css')
     <style>
@@ -39,7 +39,7 @@
 
                         <div class="relative grow">
                             <input id="customSearch" type="text" class="w-1/2 py-2 pr-8 text-sm text-slate-600 bg-white border border-slate-200 rounded pl-8 placeholder:text-slate-400 focus-visible:outline-0 focus:border-blue-400 dark:bg-zink-700 dark:border-zink-500 dark:text-zink-100 dark:placeholder:text-zink-400"
-                                placeholder="Search boards..." autocomplete="off">
+                                placeholder="Search" autocomplete="off">
                             <i data-lucide="search"
                             class="inline-block size-4 absolute left-3 translate-y-1/2 text-slate-500 dark:text-zink-200"></i>
                         </div>
@@ -113,7 +113,7 @@
                     <div class="xl:col-span-12">
                         <label for="name" class="inline-block mb-2 text-base font-medium">Board Name <span class="text-red-500">*</span></label>
                         <input type="text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" 
-                            id="name" name="name" required placeholder="Enter board name">
+                            id="name" name="name" required placeholder="Input Board Name">
                     </div>
                     <div class="xl:col-span-12">
                         <label for="project_guid" class="inline-block mb-2 text-base font-medium">Project <span class="text-red-500">*</span></label>
@@ -188,7 +188,7 @@
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         </div>
-                        Update
+                        Save
                     </button>
                 </div>
             </form>

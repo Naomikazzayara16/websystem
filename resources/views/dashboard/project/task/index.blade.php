@@ -136,21 +136,21 @@
                     </div>
                     <div>
                         <label for="features" class="inline-block mb-2 text-base font-medium">Features <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="features" id="features" class="form-input">
+                        <input type="text" name="features" id="features" class="form-input" placeholder="Input Feature Name">
                         @error('features')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
-                        <input name="task" id="task" rows="3" class="form-input"></input>
+                        <input name="task" id="task" rows="3" class="form-input" placeholder="Input Task Name"></input>
                         @error('task')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="category" id="category" class="form-input">
+                        <input type="text" name="category" id="category" class="form-input" placeholder="Input Category">
                         @error('category')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
@@ -158,14 +158,14 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="start_date" id="start_date" class="form-input">
+                            <input type="date" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                             @error('start_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="due_date" id="due_date" class="form-input">
+                            <input type="date" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                             @error('due_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -184,19 +184,6 @@
                             @endError
                         </div>
                         <div>
-                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                            <select name="requester_guid" id="requester_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('requester_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="priority" class="form-input">
                                 <option value="">Select Priority</option>
@@ -208,6 +195,8 @@
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="status" class="form-input">
@@ -220,8 +209,6 @@
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
                             <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0">
@@ -229,9 +216,22 @@
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <select name="requester_guid" id="requester_guid" class="form-input">
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                            @error('requester_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="request_date" id="request_date" class="form-input">
+                            <input type="date" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
                             @error('request_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -247,7 +247,7 @@
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         </div>
-                        Add Task
+                        Save
                     </button>
                 </div>
             </div>
@@ -352,19 +352,6 @@
                             @endError
                         </div>
                         <div>
-                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                            <select name="requester_guid" id="edit_requester_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('requester_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="edit_priority" class="form-input">
                                 <option value="">Select Priority</option>
@@ -376,6 +363,9 @@
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        
                         <div>
                             <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="edit_status" class="form-input">
@@ -388,12 +378,24 @@
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
                             <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0">
                             @error('percentage_progress')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <div>
+                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <select name="requester_guid" id="edit_requester_guid" class="form-input">
+                                @foreach($users as $user)
+                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                            @error('requester_guid')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
@@ -415,7 +417,7 @@
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         </div>
-                        Update Task
+                        Save
                     </button>
                 </div>
             </form>
@@ -575,6 +577,8 @@
                     { 
                         data: 'start_date',
                         name: 'start_date',
+                        searchable: false,
+                        orderable: false,
                         render: function(data) {
                             return data ? data.split('T')[0] : '';
                         }
@@ -582,6 +586,8 @@
                     { 
                         data: 'due_date',
                         name: 'due_date',
+                        searchable: false,
+                        orderable: false,
                         render: function(data) {
                             return data ? data.split('T')[0] : '';
                         }
@@ -662,7 +668,7 @@
                         }
                     },
                     {
-                        text: `<a href="{{ route('task-insert', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Task</span></a>`,
+                        text: `<a href="{{ route('task-insert', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
                         className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
                         action: function(e, dt, node, config) {
                             openDrawerAdd();
