@@ -51,7 +51,7 @@ class EditCompanyRequest extends FormRequest
             'city_edit' => 'city',
             'province_edit' => 'province',
             'country_edit' => 'country',
-            'url_legal_edit' => 'url_legal'
+            'url_legal_edit' => 'document legal'
         ];
     }
 
