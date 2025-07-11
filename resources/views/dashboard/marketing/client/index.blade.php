@@ -47,7 +47,7 @@
                                 $access = session('permission_access');
                                 @endphp
                                 @if ($access['marketing-client']['is_create'])
-                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                                 @endif
                             </div>
                         </div>
@@ -79,15 +79,13 @@
             </div>
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
-                    <div class="card rounded-lg h-20">
-                        <div class="card-body rounded-lg">
-                            <div class="flex items-center gap-2">
-                                <div class="grow">
-                                    <h5 id="header">Analytics</h5>
-                                </div>
-                                <div id="div-back" class="hidden flex justify-end">
-                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
-                                </div>
+                    <div class="card rounded-lg h-20 flex items-center gap-2">
+                        <div class="card-body rounded-lg flex items-center justify-between w-full">
+                            <div class="flex justify-start">
+                                <h5 id="header">Analytics</h5>
+                            </div>
+                            <div id="div-back" class="hidden flex justify-end">
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -96,7 +94,7 @@
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -106,7 +104,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-green-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-green-100 dark:bg-green-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -116,7 +114,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 dark:bg-orange-950 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -126,7 +124,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-yellow-100 rounded-md p-6">
+                                    <div class="xl:col-span-6 flex flex-col bg-yellow-100 dark:bg-yellow-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-yellow-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -136,7 +134,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-red-100 rounded-md p-6">
+                                    <div class="xl:col-span-6 flex flex-col bg-red-100 dark:bg-red-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-red-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -201,7 +199,7 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <div>
-                                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Document Legal</label>
                                                 <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                                 @error('url_legal')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -280,7 +278,7 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <div>
-                                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Document Legal</label>
                                                 <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                                 <input id="url_legal_edit_prev" name="url_legal_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                                 <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
@@ -335,7 +333,9 @@
                                             <div id="email_view">-</div>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium mt-4">
                                         General Information
                                     </div>
                                     <div class="xl:col-span-3 flex flex-col">
@@ -350,11 +350,13 @@
                                         <div class="text-slate-400 text-xs">Address</div>
                                         <label id="id_card_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-8">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                         Document Information
                                     </div>
                                     <div class="xl:col-span-6 flex flex-col">
-                                        <div class="text-slate-400 text-xs">URL Legal</div>
+                                        <div class="text-slate-400 text-xs">Document Legal</div>
                                         <label id="document_view">-</label>
                                         <div class="flex items-center gap-3" id="document-preview-wrapper-view" style="display: none;">
                                             <a href="#" id="document-preview-link-view" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
