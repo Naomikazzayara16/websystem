@@ -36,7 +36,8 @@ class InsertClientRequest extends FormRequest
     public function attributes():array
     {
         return [
-            'client_name' => 'name'
+            'client_name' => 'name',
+            'url_legal' => 'document legal'
         ];
     }
 
