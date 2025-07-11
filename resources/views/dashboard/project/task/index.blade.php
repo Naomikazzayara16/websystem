@@ -34,6 +34,26 @@
             overflow:visible;
         }
 
+        #listFilterBtnWrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        #listFilterBtnWrapper .dt-buttons {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        #listFilterBtnWrapper .dt-button {
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+
     </style> 
     @endpush
     <!-- Content Start -->
