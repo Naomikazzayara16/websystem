@@ -48,7 +48,7 @@
                                 $access = session('permission_access');
                                 @endphp
                                 @if ($access['human-resource-employee']['is_create'])
-                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                                 @endif
                             </div>
                         </div>
@@ -84,24 +84,21 @@
             </div>
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
-                    <div class="card rounded-lg h-20">
-                        <div class="card-body rounded-lg">
-                            <div class="flex items-center gap-2">
-                                <div class="grow">
-                                    <h5 id="header">Analytics</h5>
-                                </div>
-                                <div id="div-back" class="hidden">
-                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
-                                </div>
+                    <div class="card rounded-lg h-20 flex items-center gap-2">
+                        <div class="card-body rounded-lg flex items-center justify-between w-full">
+                            <div class="flex justify-start">
+                                <h5 id="header">Analytics</h5>
+                            </div>
+                            <div id="div-back" class="hidden flex justify-end">
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
-
                     </div>
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 rounded-md p-6">
+                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="users"></i>
                                         </div>
@@ -115,10 +112,10 @@
                                     @php
                                     $officeName = $item->office->office_name ?? '-';
                                     $colors = [
-                                    'WIT Bandung' => ['bg' => 'bg-custom-100', 'icon' => 'bg-custom-500'],
-                                    'WIT Jakarta' => ['bg' => 'bg-orange-100', 'icon' => 'bg-orange-500'],
-                                    'WIT Surabaya' => ['bg' => 'bg-green-100', 'icon' => 'bg-green-500'],
-                                    'default' => ['bg' => 'bg-gray-100', 'icon' => 'bg-gray-500'],
+                                    'WIT Bandung' => ['bg' => 'bg-custom-100 dark:bg-custom-950', 'icon' => 'bg-custom-500'],
+                                    'WIT Jakarta' => ['bg' => 'bg-orange-100 dark:bg-orange-950', 'icon' => 'bg-orange-500'],
+                                    'WIT Surabaya' => ['bg' => 'bg-green-100 dark:bg-green-500/20', 'icon' => 'bg-green-500'],
+                                    'default' => ['bg' => 'bg-gray-100 dark:bg-slate-500/20', 'icon' => 'bg-gray-500'],
                                     ];
                                     $color = $colors[$officeName] ?? $colors['default'];0
                                     @endphp
@@ -604,54 +601,58 @@
                                             <label id="office_view">-</label>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium mt-4">
                                         Personal Information
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Phone Number:</div>
                                         <label id="phone_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Email:</div>
                                         <label id="email_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Birth Date</div>
                                         <label id="birth_date_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Gender</div>
                                         <label id="gender_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Religion</div>
                                         <label id="religion_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">NPWP</div>
                                         <label id="npwp_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">MAIN ADDRESS</div>
                                         <label id="is_address_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-8 flex flex-col">
+                                    <div class="xl:col-span-8 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Address</div>
                                         <label id="address_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Role</div>
                                         <label id="role_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Type</div>
                                         <label id="type_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Division</div>
                                         <label id="division_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-8">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                         Account Information
                                     </div>
                                     <div class="xl:col-span-6 flex flex-col">
@@ -662,7 +663,9 @@
                                         <div class="text-slate-400 text-xs">Bank</div>
                                         <label id="bank_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-8">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                         Document Information
                                     </div>
                                     <div class="xl:col-span-6 flex flex-col">
@@ -748,7 +751,7 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
                 <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
@@ -873,7 +876,7 @@
                             } else {
                                 let inisialNama = inisial(data['name']);
 
-                                html += data['gender'] == 'Laki-Laki' ? '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>' : '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-950">' + inisialNama + '</div>';
+                                html += data['gender'] == 'Laki-Laki' ? '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>' : data['gender'] == 'Perempuan' ? '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-500/20">' + inisialNama + '</div>' : '<div class="flex items-center justify-center rounded-full size-10 bg-slate-100 text-slate-500 dark:bg-slate-500/20">' + inisialNama + '</div>';
                             }
 
                             html += '<div class="grow">'
@@ -1261,10 +1264,16 @@
                                     $('.user-profile-image-edit').addClass('hidden');
                                     $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
                                     $('#labelInisialEdit').text(inisialName);
-                                } else {
+                                } else if (response.data.gender == "Perempuan") {
                                     $('.profile-user').removeClass('hidden');
                                     $('.user-profile-image-edit').addClass('hidden');
-                                    $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950');
+                                    $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-500/20');
+                                    $('#labelInisialEdit').text(inisialName);
+                                }
+                                else {
+                                    $('.profile-user').removeClass('hidden');
+                                    $('.user-profile-image-edit').addClass('hidden');
+                                    $('.div-inisial-edit').removeClass('hidden').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-slate-100 text-slate-500 dark:bg-slate-500/20');
                                     $('#labelInisialEdit').text(inisialName);
                                 }
                             }
@@ -1321,8 +1330,18 @@
                                 datePicker.value = dateOfBirth;
 
                                 flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
                                     dateFormat: "Y-m-d",
                                     defaultDate: dateOfBirth,
+                                });
+                            }
+                            else{
+                                const datePicker = document.getElementById("birth_date_edit");
+                                flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
+                                    dateFormat: "Y-m-d",
                                 });
                             }
 
@@ -1335,7 +1354,8 @@
                             $('#bank_edit').val(response.data.bank_account);
                             $('#account_number_edit').val(response.data.account_number);
 
-                            renderChoices('is_main_address_edit', 'Select Main Address', false, response.data.is_main_address);
+                            console.log(response.data.is_main_address);
+                            renderChoices('is_main_address_edit', 'Select Main Address', false, response.data.is_main_address.toString());
 
                             $('#address_edit').val(response.data.address);
 
