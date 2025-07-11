@@ -55,7 +55,7 @@
                                 $access = session('permission_access');
                                 @endphp
                                 @if ($access['marketing-company']['is_create'])
-                                <a id="btnAddData" data-action-class="add" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                                <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
                                 @endif
                             </div>
                         </div>
@@ -91,15 +91,13 @@
             </div>
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
-                    <div class="card rounded-lg h-20">
-                        <div class="card-body rounded-lg">
-                            <div class="flex items-center gap-2">
-                                <div class="grow">
-                                    <h5 id="header">Analytics</h5>
-                                </div>
-                                <div id="div-back" class="hidden flex justify-end">
-                                    <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
-                                </div>
+                    <div class="card rounded-lg h-20 flex items-center gap-2">
+                        <div class="card-body rounded-lg flex items-center justify-between w-full">
+                            <div class="flex justify-start">
+                                <h5 id="header">Analytics</h5>
+                            </div>
+                            <div id="div-back" class="hidden flex justify-end">
+                                <button id="btnBack" data-action-class="cancel" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]"><span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span></button>
                             </div>
                         </div>
                     </div>
@@ -107,7 +105,7 @@
                         <div class="card-body rounded-lg w-full">
                             <div id="div-dashboard" class="flex flex-col h-full">
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="building"></i>
                                         </div>
@@ -117,7 +115,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-green-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-green-100 dark:bg-green-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
                                             <i data-lucide="building"></i>
                                         </div>
@@ -127,7 +125,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 rounded-md p-6">
+                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 dark:bg-orange-950 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
                                             <i data-lucide="building"></i>
                                         </div>
@@ -268,7 +266,7 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <div>
-                                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <label for="url_legal" class="inline-block mb-2 text-base font-medium">Document Legal</label>
                                                 <input id="url_legal" name="url_legal" type="file" class="cursor-pointer form-file {{ $errors->has('url_legal') ? ' border-red-400 dark:border-red-400 focus:outline-none focus:border-red-500 ' : ' border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 ' }}" placeholder="Enter your name">
                                             </div>
                                             @error('url_legal')
@@ -406,7 +404,7 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <div>
-                                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Url Legal</label>
+                                                <label for="url_legal_edit" class="inline-block mb-2 text-base font-medium">Document Legal</label>
                                                 <input id="url_legal_edit" name="url_legal_edit" type="file" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                                 <input id="url_legal_edit_prev" name="url_legal_edit_prev" type="hidden" class="cursor-pointer form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Enter your name">
                                                 <div class="flex items-center gap-3" id="document-preview-wrapper" style="display: none;">
@@ -462,30 +460,34 @@
                                             <div id="institute_view">-</div>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium mt-4">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium mt-4">
                                         General Information
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Phone Number</div>
                                         <label id="phone_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3flex flex-col">
                                         <div class="text-slate-400 text-xs">Email</div>
                                         <label id="email_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-4 flex flex-col">
+                                    <div class="xl:col-span-4 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Website</div>
                                         <label id="website_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col">
+                                    <div class="xl:col-span-12 md:col-span-3 flex flex-col">
                                         <div class="text-slate-400 text-xs">Address</div>
                                         <label id="address_view">-</label>
                                     </div>
-                                    <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-8">
+                                    <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                         Document Information
                                     </div>
                                     <div class="xl:col-span-6 flex flex-col">
-                                        <div class="text-slate-400 text-xs">URL Legal</div>
+                                        <div class="text-slate-400 text-xs">Document Legal</div>
                                         <label id="document_view">-</label>
                                         <div class="flex items-center gap-3" id="document-preview-wrapper-view" style="display: none;">
                                             <a href="#" id="document-preview-link-view" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
@@ -548,7 +550,7 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-600 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
                 <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
