@@ -23,7 +23,7 @@ return new class extends Migration
             $table->char('pm_guid')->nullable();
             $table->unsignedInteger('type_project_id')->nullable();
             $table->unsignedInteger('category_project_id')->nullable();
-            $table->unsignedInteger('top_project_id')->nullable();
+            $table->unsignedInteger('top_project_id')->nullableb();
             $table->dateTime('start_date');
             $table->dateTime('due_date');
             $table->dateTime('end_date')->nullable();

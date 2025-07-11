@@ -46,7 +46,6 @@ class File extends Model
         'references_guid',
         'created_by',
         'updated_by'
-
     ];
 
     /**
@@ -75,17 +74,13 @@ class File extends Model
         return $this->belongsToMany(Folder::class, 'file_folder', 'file_id', 'folder_id');
     }
 
-
-    // public function getUrlAttribute(): string
-    // {
-        
-    //     return route('files-stream-data', ['file' => $this->getKey()]);
-    // }
-
     public function getIdAttribute()
     {
         return $this->attributes[$this->getKeyName()];
     }
 
-
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'guid');
+    }
 }

@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Document;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Contracts\Validation\Validator;
 
 class UpdateFileRequest extends FormRequest
 {
@@ -28,6 +30,26 @@ class UpdateFileRequest extends FormRequest
         return [
             // The 'name' field is required, must be a string, and cannot exceed 255 characters.
             'name' => 'required|string|max:255',
+            
         ];
     }
+
+    protected function failedValidation(Validator $validator)
+    {
+    
+        $guid = $this->route('guid');
+        
+        session()->flash('data_failed_upload_file', $this->input());
+
+        $response = redirect()->back()
+            ->withInput()
+            ->withErrors($validator)
+            ->with('data_failed_edit_document', [
+                'guid' => $guid,
+                'type' => 'file',
+            ]);
+
+        throw new ValidationException($validator, $response);
+    }
+
 }

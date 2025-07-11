@@ -7,51 +7,46 @@ use App\Http\Requests\Document\FolderUpdateRequest;
 use App\Models\Folder;
 use App\Models\File;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\Document\StoreFolderRequest;
 use App\Http\Requests\Document\MoveItemRequest;
 use App\Http\Requests\Document\AttachFileRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 
 class FolderController extends Controller
 {
-     /**
-     * Store a newly created folder in storage.
+
+    /**
+     * Store a newly created folder in storage and redirect back.
      *
      * @param StoreFolderRequest $request The validated form request.
-     * @return JsonResponse
+     * @return RedirectResponse
      */
-    public function create(StoreFolderRequest $request): JsonResponse
+    public function create(StoreFolderRequest $request): RedirectResponse
     {
-        try {
-            $folder = Folder::create($request->validated());
+        $validated = $request->validated();
+        $validated['created_by'] = Auth::id();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Folder created successfully.',
-                'folder' => $folder,
-            ], 201); // 201 Created
+        // The folder creation logic remains the same
+        $folder = Folder::create($validated);
 
-        } catch (\Exception $e) {
-            // Log the actual error for debugging purposes.
-            Log::error('Folder creation failed: ' . $e->getMessage());
-
-            // RESPONSE FOR SERVER ERROR
-            return response()->json([
-                'success' => false,
-                'message' => 'An error occurred on the server.'
-            ], 500); // 500 Internal Server Error
-        }
+        // Redirect back to the previous page
+        return redirect()->back()->with([
+            'success' => 'Folder created successfully.',
+            'folder'  => $folder
+        ]);
     }
     /**
      * Update the specified folder's name in storage.
      *
      * @param FolderUpdateRequest $request
      * @param string $folder_guid
-     * @return JsonResponse
+     * @return RedirectResponse
      */
-    public function update(FolderUpdateRequest $request, string $folder_guid): JsonResponse
+    public function update(FolderUpdateRequest $request, string $folder_guid): RedirectResponse
     {
         $folder = Folder::findOrFail($folder_guid);
 
@@ -59,37 +54,25 @@ class FolderController extends Controller
 
         $folder->update($validated);
 
-        return response()->json([
-            'success' => 'Folder renamed successfully.',
-            'folder' => $folder,
+        return redirect()->back()->with([
+            'success' => 'Folder created successfully.',
+            'folder'  => $folder
         ]);
     }
 
-    public function updateIcon(FolderUpdateIconRequest $request, string $folder_guid){
-        $folder = Folder::findOrFail($folder_guid);
-
-        $validated = $request->validated();
-
-        $folder->update($validated);
-
-        return response()->json([
-            'success' => 'Folder renamed successfully.',
-            'folder' => $folder,
-        ]);
-    }
 
     /**
      * Remove the specified folder from storage.
      *
      * @param string $folder_guid
-     * @return JsonResponse
+     * @return RedirectResponse
      */
-    public function destroy(string $folder_guid): JsonResponse
+    public function destroy(string $folder_guid): RedirectResponse
     {
         $folder = Folder::findOrFail($folder_guid);
         $folder->delete();
 
-        return response()->json(['success' => 'Folder deleted successfully.']);
+        return redirect()->back()->with(['success' => 'Folder deleted successfully.']);
     }
 
 
@@ -127,35 +110,35 @@ class FolderController extends Controller
     }
 
 
-    public function move(MoveItemRequest $request): JsonResponse
+      /**
+     * Retrieves a folder's direct subfolders and breadcrumbs for the move modal.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function getFolderTree(Request $request): JsonResponse
     {
-        $validated = $request->validated();
-        $destinationId = $validated['destination_folder_id'];
+        $folderId = $request->input('folder_id', null);
 
-        if ($validated['item_type'] === 'folder') {
-            $folderToMove = Folder::findOrFail($validated['item_id']);
+        // Fetch the direct subfolders for the given folderId (or root if null)
+        $folders = Folder::where('parent_id', $folderId)
+                         ->select('id', 'name', 'icon')
+                         ->orderBy('name', 'asc')
+                         ->get();
 
-            // Prevent moving a folder into itself
-            if ($folderToMove->getKey() === $destinationId) {
-                return response()->json(['message' => 'Cannot move a folder into itself.'], 422);
-            }
-
-            $folderToMove->parent_id = $destinationId;
-            $folderToMove->save();
-
-        } else if ($validated['item_type'] === 'file') {
-            $fileToMove = File::findOrFail($validated['item_id']);
-            
-            // To move a file, we detach it from all folders and then attach it to the new one.
-            $fileToMove->folders()->detach();
-
-            // If the destination is not the root, attach it to the new folder.
-            if ($destinationId) {
-                $destinationFolder = Folder::findOrFail($destinationId);
-                $destinationFolder->files()->attach($fileToMove->getKey());
+        // Generate breadcrumbs for the current view
+        $breadcrumbs = [];
+        if ($folderId) {
+            $currentFolder = Folder::find($folderId);
+            if ($currentFolder) {
+                
+                $breadcrumbs = $currentFolder->breadcrumbs;
             }
         }
 
-        return response()->json(['success' => 'Item moved successfully.']);
+        return response()->json([
+            'folders'     => $folders,
+            'breadcrumbs' => $breadcrumbs,
+        ]);
     }
 }

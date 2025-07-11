@@ -3,7 +3,8 @@
 namespace App\Http\Requests\Document;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Validation\ValidationException;
+use Illuminate\Contracts\Validation\Validator;
 class StoreFolderRequest extends FormRequest
 {
     /**
@@ -26,7 +27,20 @@ class StoreFolderRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
+            'icon' => 'nullable|string|',
             'parent_id' => 'nullable|uuid|exists:folders,id',
+            'created_by' => 'nullable|uuid|exists:users,id',
         ];
+
+    }
+
+    protected function failedValidation($validator)
+    {
+        $exception = new ValidationException($validator);
+        session()->flash('data_failed_create_folder', $this->input());
+        
+        $exception->redirectTo = route('document-view-data');
+
+        throw $exception;
     }
 }

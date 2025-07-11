@@ -27,7 +27,8 @@ class Folder extends Model
         'name',
         'parent_id',
         'icon',
-        'create_at',
+        'created_by',
+        'created_at',
         'updated_by',
     ];  
 
@@ -85,6 +86,24 @@ class Folder extends Model
                 return $breadcrumbs;
             },
         );
+    }
+
+    public function creator()
+    {
+     
+        return $this->belongsTo(User::class, 'created_by', 'guid');
+    }
+
+    public function isDescendantOf(Folder $ancestor): bool
+    {
+        $parent = $this->parent;
+        while ($parent) {
+            if ($parent->id === $ancestor->id) {
+                return true;
+            }
+            $parent = $parent->parent;
+        }
+        return false;
     }
 
     
