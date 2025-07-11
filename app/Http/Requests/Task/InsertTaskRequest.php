@@ -63,7 +63,7 @@ class InsertTaskRequest extends FormRequest
             throw $exception;
         }
 
-        session()->flash('task_validation_failed', request()->input());
+        session()->flash('data_failed', request()->input());
         
         $boardGuid = $this->input('board_guid');
         if ($boardGuid) {

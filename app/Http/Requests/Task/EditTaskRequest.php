@@ -63,7 +63,7 @@ class EditTaskRequest extends FormRequest
         $task = \App\Models\Task::find($taskId);
         
         if ($task) {
-            session()->flash('task_validation_failed', request()->input());
+            session()->flash('data_failed_edit', request()->input());
             $exception->redirectTo = route('task-index', ['id' => $task->board_guid]);
         }
         

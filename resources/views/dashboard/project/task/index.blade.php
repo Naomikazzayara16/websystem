@@ -90,92 +90,131 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="type" class="inline-block mb-2 text-base font-medium">Type</label>
-                            <select name="type" id="type" class="form-input" required>
+                            <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
+                            <select name="type" id="type" class="form-input">
                                 <option value="">Select Type</option>
                                 <option value="In Scope">In Scope</option>
                                 <option value="Revision">Revision</option>
                                 <option value="New Features">New Features</option>
                             </select>
+                            @error('type')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="level" class="inline-block mb-2 text-base font-medium">Level</label>
-                            <select name="level" id="level" class="form-input" required>
+                            <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
+                            <select name="level" id="level" class="form-input">
                                 <option value="">Select Level</option>
                                 <option value="Minor">Minor</option>
                                 <option value="Moderate">Moderate</option>
                                 <option value="Major">Major</option>
                             </select>
+                            @error('level')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div>
-                        <label for="features" class="inline-block mb-2 text-base font-medium">Features</label>
-                        <input type="text" name="features" id="features" class="form-input" required>
+                        <label for="features" class="inline-block mb-2 text-base font-medium">Features <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="features" id="features" class="form-input">
+                        @error('features')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div>
-                        <label for="task" class="inline-block mb-2 text-base font-medium">Task</label>
-                        <input name="task" id="task" rows="3" class="form-input" required></input>
+                        <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
+                        <input name="task" id="task" rows="3" class="form-input"></input>
+                        @error('task')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div>
-                        <label for="category" class="inline-block mb-2 text-base font-medium">Category</label>
-                        <input type="text" name="category" id="category" class="form-input" required>
+                        <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="category" id="category" class="form-input">
+                        @error('category')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
-                            <input type="date" name="start_date" id="start_date" class="form-input" required>
+                            <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="start_date" id="start_date" class="form-input">
+                            @error('start_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
-                            <input type="date" name="due_date" id="due_date" class="form-input" required>
+                            <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="due_date" id="due_date" class="form-input">
+                            @error('due_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
-                            <select name="assignee_guid" id="assignee_guid" class="form-input" required>
+                            <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
+                            <select name="assignee_guid" id="assignee_guid" class="form-input">
                                 @foreach($users as $user)
                                     <option value="{{ $user->guid }}">{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('assignee_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
-                            <select name="requester_guid" id="requester_guid" class="form-input" required>
+                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <select name="requester_guid" id="requester_guid" class="form-input">
                                 @foreach($users as $user)
                                     <option value="{{ $user->guid }}">{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('requester_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="priority" class="inline-block mb-2 text-base font-medium">Priority</label>
-                            <select name="priority" id="priority" class="form-input" required>
+                            <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
+                            <select name="priority" id="priority" class="form-input">
                                 <option value="">Select Priority</option>
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
                             </select>
+                            @error('priority')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="status" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select name="status" id="status" class="form-input" required>
+                            <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
+                            <select name="status" id="status" class="form-input">
                                 <option value="">Select Status</option>
                                 <option value="In progress">In Progress</option>
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
                             </select>
+                            @error('status')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
-                            <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0" required>
+                            <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
+                            <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0">
+                            @error('percentage_progress')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
-                            <input type="date" name="request_date" id="request_date" class="form-input" required>
+                            <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="request_date" id="request_date" class="form-input">
+                            @error('request_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                 </div>
@@ -219,92 +258,131 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type</label>
-                            <select name="type" id="edit_type" class="form-input" required>
+                            <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
+                            <select name="type" id="edit_type" class="form-input">
                                 <option value="">Select Type</option>
                                 <option value="In Scope">In Scope</option>
                                 <option value="Revision">Revision</option>
                                 <option value="New Features">New Features</option>
                             </select>
+                            @error('type')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level</label>
-                            <select name="level" id="edit_level" class="form-input" required>
+                            <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
+                            <select name="level" id="edit_level" class="form-input">
                                 <option value="">Select Level</option>
                                 <option value="Minor">Minor</option>
                                 <option value="Moderate">Moderate</option>
                                 <option value="Major">Major</option>
                             </select>
+                            @error('level')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div>
-                        <label for="edit_features" class="inline-block mb-2 text-base font-medium">Features</label>
-                        <input type="text" name="features" id="edit_features" class="form-input" required>
+                        <label for="edit_features" class="inline-block mb-2 text-base font-medium">Features <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="features" id="edit_features" class="form-input">
+                        @error('features')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div>
-                        <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task</label>
-                        <input name="task" id="edit_task" rows="3" class="form-input" required></input>
+                        <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
+                        <input name="task" id="edit_task" rows="3" class="form-input"></input>
+                        @error('task')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div>
-                        <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category</label>
-                        <input type="text" name="category" id="edit_category" class="form-input" required>
+                        <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="category" id="edit_category" class="form-input">
+                        @error('category')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date</label>
-                            <input type="date" name="start_date" id="edit_start_date" class="form-input" required>
+                            <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="start_date" id="edit_start_date" class="form-input">
+                            @error('start_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date</label>
-                            <input type="date" name="due_date" id="edit_due_date" class="form-input" required>
+                            <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="due_date" id="edit_due_date" class="form-input">
+                            @error('due_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee</label>
-                            <select name="assignee_guid" id="edit_assignee_guid" class="form-input" required>
+                            <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
+                            <select name="assignee_guid" id="edit_assignee_guid" class="form-input">
                                 @foreach($users as $user)
                                     <option value="{{ $user->guid }}">{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('assignee_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester</label>
-                            <select name="requester_guid" id="edit_requester_guid" class="form-input" required>
+                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <select name="requester_guid" id="edit_requester_guid" class="form-input">
                                 @foreach($users as $user)
                                     <option value="{{ $user->guid }}">{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('requester_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority</label>
-                            <select name="priority" id="edit_priority" class="form-input" required>
+                            <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
+                            <select name="priority" id="edit_priority" class="form-input">
                                 <option value="">Select Priority</option>
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
                             </select>
+                            @error('priority')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select name="status" id="edit_status" class="form-input" required>
+                            <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
+                            <select name="status" id="edit_status" class="form-input">
                                 <option value="">Select Status</option>
                                 <option value="In progress">In Progress</option>
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
                             </select>
+                            @error('status')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%)</label>
-                            <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0" required>
+                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
+                            <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0">
+                            @error('percentage_progress')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
-                            <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date</label>
-                            <input type="date" name="request_date" id="edit_request_date" class="form-input" required>
+                            <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
+                            <input type="date" name="request_date" id="edit_request_date" class="form-input">
+                            @error('request_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                 </div>
@@ -418,6 +496,8 @@
     <script src="{{ asset('./assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
     <script>
         var access = @json(session('permission_access'));
+        var failedData = @json(session('data_failed'));
+        var failedDataEdit = @json(session('data_failed_edit'));
         $(document).ready(function() {
             let button = access['project-board'] && access['project-board']['is_create'] == 1 ? (
                 $('#btnAddTask').removeClass('hidden').addClass('flex')
@@ -426,6 +506,8 @@
             );
 
             initialDataTable(false);
+            failedInsert();
+            failedEdit();
 
             window.taskTable = $('#basic_tables').DataTable();
 
@@ -634,6 +716,33 @@
                 const drawerId = element.getAttribute('data-drawer-close');
                 if (drawerId) {
                     element.addEventListener('click', function() {
+                        document.querySelectorAll('.text-red-400').forEach(errorSpan => {
+                            if (errorSpan.classList.contains('text-sm')) {
+                                errorSpan.textContent = '';
+                            }
+                        });
+                        
+                        // RESET FORM
+                        if (drawerId === 'drawer-add') {
+                            $('#addTaskForm')[0].reset();
+                            renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
+                            renderChoices('type', 'Select Type', false, null);
+                            renderChoices('level', 'Select Level', false, null);
+                            renderChoices('assignee_guid', 'Select Assignee', false, null);
+                            renderChoices('priority', 'Select Priority', false, null);
+                            renderChoices('status', 'Select Status', false, null);
+                            renderChoices('requester_guid', 'Select Requester', false, null);
+                        } else if (drawerId === 'drawer-edit') {
+                            $('#editTaskForm')[0].reset();
+                            renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, null);
+                            renderChoices('edit_type', 'Select Type', false, null);
+                            renderChoices('edit_level', 'Select Level', false, null);
+                            renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
+                            renderChoices('edit_priority', 'Select Priority', false, null);
+                            renderChoices('edit_status', 'Select Status', false, null);
+                            renderChoices('edit_requester_guid', 'Select Requester', false, null);
+                        }
+                        
                         toggleElementState(drawerId, false, 0);
                     });
                 }
@@ -734,15 +843,64 @@
         });
 
         function openDrawerAdd() {
-            $('#addTaskForm')[0].reset();
-            renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
-            renderChoices('type', 'Select Type', false, null);
-            renderChoices('level', 'Select Level', false, null);
-            renderChoices('assignee_guid', 'Select Assignee', false, null);
-            renderChoices('priority', 'Select Priority', false, null);
-            renderChoices('status', 'Select Status', false, null);
-            renderChoices('requester_guid', 'Select Requester', false, null);
+            if (!failedData) {
+                $('#addTaskForm')[0].reset();
+                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
+                renderChoices('type', 'Select Type', false, null);
+                renderChoices('level', 'Select Level', false, null);
+                renderChoices('assignee_guid', 'Select Assignee', false, null);
+                renderChoices('priority', 'Select Priority', false, null);
+                renderChoices('status', 'Select Status', false, null);
+                renderChoices('requester_guid', 'Select Requester', false, null);
+            }
             toggleElementState('drawer-add', true, 0);
+        }
+
+        
+        function failedInsert() {
+            if (failedData) {
+                $('#type').val(failedData['type']);
+                $('#level').val(failedData['level']);
+                $('#features').val(failedData['features']);
+                $('#task').val(failedData['task']);
+                $('#category').val(failedData['category']);
+                $('#start_date').val(failedData['start_date']);
+                $('#due_date').val(failedData['due_date']);
+                $('#percentage_progress').val(failedData['percentage_progress']);
+                $('#request_date').val(failedData['request_date']);
+                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid']);
+                renderChoices('type', 'Select Type', false, failedData['type']);
+                renderChoices('level', 'Select Level', false, failedData['level']);
+                renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
+                renderChoices('requester_guid', 'Select Requester', false, failedData['requester_guid']);
+                renderChoices('priority', 'Select Priority', false, failedData['priority']);
+                renderChoices('status', 'Select Status', false, failedData['status']);
+                
+                openDrawerAdd();
+            }
+        }
+
+        function failedEdit() {
+            if (failedDataEdit) {
+                $('#edit_type').val(failedDataEdit['type']);
+                $('#edit_level').val(failedDataEdit['level']);
+                $('#edit_features').val(failedDataEdit['features']);
+                $('#edit_task').val(failedDataEdit['task']);
+                $('#edit_category').val(failedDataEdit['category']);
+                $('#edit_start_date').val(failedDataEdit['start_date']);
+                $('#edit_due_date').val(failedDataEdit['due_date']);
+                $('#edit_percentage_progress').val(failedDataEdit['percentage_progress']);
+                $('#edit_request_date').val(failedDataEdit['request_date']);
+                renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid']);
+                renderChoices('edit_type', 'Select Type', false, failedDataEdit['type']);
+                renderChoices('edit_level', 'Select Level', false, failedDataEdit['level']);
+                renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
+                renderChoices('edit_requester_guid', 'Select Requester', false, failedDataEdit['requester_guid']);
+                renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority']);
+                renderChoices('edit_status', 'Select Status', false, failedDataEdit['status']);
+                
+                toggleElementState('drawer-edit', true, 0);
+            }
         }
 
         window.openDrawerAdd = openDrawerAdd;
