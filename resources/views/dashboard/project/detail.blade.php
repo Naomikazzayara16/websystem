@@ -44,20 +44,20 @@
                         <div class="card-body rounded-lg">
                             <div class="flex items-center gap-3">
                                 @if($data->url_image)
-                                    <div class="shrink-0" style="width:150px;">
-                                        <img src="{{$data->url_image}}" alt="" class="">
-                                    </div>
+                                <div class="shrink-0" style="width:150px;">
+                                    <img src="{{$data->url_image}}" alt="" class="">
+                                </div>
                                 @else
-                                    @php
-                                        $words = explode(' ', trim($data->project_name));
-                                        $initials = '';
-                                        if (count($words) >= 2) {
-                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
-                                        } elseif (count($words) === 1) {
-                                            $initials = strtoupper(substr($words[0], 0, 1));
-                                        }
-                                    @endphp
-                                    <div class="flex items-center justify-center rounded-md size-12 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
+                                @php
+                                $words = explode(' ', trim($data->project_name));
+                                $initials = '';
+                                if (count($words) >= 2) {
+                                $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                } elseif (count($words) === 1) {
+                                $initials = strtoupper(substr($words[0], 0, 1));
+                                }
+                                @endphp
+                                <div class="flex items-center justify-center rounded-md size-12 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
                                 @endif
                                 <div class="grow">
                                     <h6>{{ $data->client->client_name }}</h6>
@@ -102,7 +102,9 @@
                                                     <p>{{ $data->description }}</p>
                                                 </div>
 
+                                                @if(Str::length($data->description) > 200)
                                                 <a href="#" id="toggle-description" class="underline transition-all duration-200 ease-linear text-custom-500 hover:text-custom-700">See More</a>
+                                                @endif
                                             </div>
                                         </div>
                                         @endif
@@ -442,7 +444,7 @@
                                         <a href="javascript:void(0);" data-tab-toggle data-target="integration_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Integration</a>
                                     </li>
                                 </ul>
-                                <a href="{{ route('project-view-data') }}" id="button-cancel" type="button" class="flex items-center text-custom-500 hover:text-custom-800 dark:text-zink-200 text-[16px]">
+                                <a href="{{ route('project-view-data') }}" id="button-cancel" type="button" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px]">
                                     <span><i data-lucide="arrow-left" class="mr-2 fill-custom-500 dark:fill-zink-500"></i></span><span>Back</span>
                                 </a>
                             </div>
@@ -1170,18 +1172,29 @@
             initialDataTableService();
             initialDataTableIntegration();
 
+            //RENDER CALENDAR KETIKA ADA ACTION DI TAB LAIN
+            $('[data-tab-toggle]').on('click', function() {
+                var target = $(this).data('target');
+
+                $('.tab-pane').addClass('hidden');
+                $('#' + target).removeClass('hidden');
+
+                if (target === 'activity_tab') {
+                    calendar.render();
+                }
+            });
+
             //HIDE SHOW DESCRIPTION
             $('#toggle-description').on('click', function(e) {
                 e.preventDefault();
                 if ($('#description').hasClass('max-h-[100px]')) {
                     $('#description').removeClass('max-h-[100px] overflow-hidden');
-                    $('#toggle-description').innerText = 'See Less';
+                    $('#toggle-description').text('Less More')
                 } else {
                     $('#description').addClass('max-h-[100px] overflow-hidden');
-                    $('#toggle-description').innerText = 'See More';
+                    $('#toggle-description').text('See More')
                 }
             });
-
 
             //UPDATE STATUS
             $('.project_status').on('click', function(e) {
@@ -1261,8 +1274,7 @@
                 $('#div-start-date').addClass('hidden');
                 $('#div-input-start-date').removeClass('hidden');
                 flatpickr("#start_date", {
-                    enableTime: true,
-                    altInput: true,  
+                    altInput: true,
                     altFormat: "d M Y",
                     dateFormat: "Y-m-d",
                     defaultDate: new Date("{{ $data->start_date }}")
@@ -1272,8 +1284,7 @@
                 $('#div-end-date').addClass('hidden');
                 $('#div-input-end-date').removeClass('hidden');
                 flatpickr("#due_date", {
-                    enableTime: true,
-                    altInput: true,  
+                    altInput: true,
                     altFormat: "d M Y",
                     dateFormat: "Y-m-d",
                     defaultDate: new Date("{{ $data->due_date }}")
@@ -1342,7 +1353,7 @@
                 flatpickr("#start_date_activity", {
                     enableTime: true,
                     time_24hr: true,
-                    altInput: true,  
+                    altInput: true,
                     altFormat: "d M Y H:i",
                     dateFormat: "Y-m-d H:i"
                 });
@@ -1350,7 +1361,7 @@
                 flatpickr("#end_date_activity", {
                     enableTime: true,
                     time_24hr: true,
-                    altInput: true,  
+                    altInput: true,
                     altFormat: "d M Y H:i",
                     dateFormat: "Y-m-d H:i"
                 });
@@ -1379,19 +1390,18 @@
                         $('#title_edit').val(response.data.title);
                         $('#activity_guid').val(response.data.guid);
 
-                        if(editorInstance){
+                        if (editorInstance) {
                             editorInstance.setData(response.data.description);
-                        }
-                        else{
+                        } else {
                             ClassicEditor
-                            .create(document.querySelector('#description_activity_edit'))
-                            .then(editor => {
-                                editorInstance = editor;
-                                editor.setData(response.data.description);
-                            })
-                            .catch(error => {
-                                console.error(error);
-                            });
+                                .create(document.querySelector('#description_activity_edit'))
+                                .then(editor => {
+                                    editorInstance = editor;
+                                    editor.setData(response.data.description);
+                                })
+                                .catch(error => {
+                                    console.error(error);
+                                });
                         }
 
                         renderChoices("type_activity_edit", 'Select Type', false, response.data.type_activity_id);
@@ -1405,7 +1415,7 @@
                             flatpickr(datePicker, {
                                 enableTime: true,
                                 time_24hr: true,
-                                altInput: true,  
+                                altInput: true,
                                 altFormat: "d M Y H:i",
                                 dateFormat: "Y-m-d H:i",
                                 defaultDate: date,
@@ -1421,7 +1431,7 @@
                             flatpickr(datePicker, {
                                 enableTime: true,
                                 time_24hr: true,
-                                altInput: true,  
+                                altInput: true,
                                 altFormat: "d M Y H:i",
                                 dateFormat: "Y-m-d H:i",
                                 defaultDate: date,
@@ -1677,13 +1687,12 @@
                         renderChoices('project_job_edit', 'Select Job', false, response.data.project_job_id);
                         renderChoices('pic_member_edit', 'Select PIC', false, response.data.pic_guid);
 
-                        if(response.data.is_main_member){
+                        if (response.data.is_main_member) {
                             $('#main_member_edit').prop('checked', true);
-                        }
-                        else{
+                        } else {
                             $('#supporting_member_edit').prop('checked', true);
                         }
-                        
+
                         $('#main-member').addClass('hidden');
                         $('#edit-member').removeClass('hidden');
 
@@ -2265,7 +2274,7 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
-                            altInput: true,  
+                            altInput: true,
                             altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
@@ -2281,7 +2290,7 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
-                            altInput: true,  
+                            altInput: true,
                             altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
@@ -2310,7 +2319,7 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
-                            altInput: true,  
+                            altInput: true,
                             altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,
@@ -2326,7 +2335,7 @@
                         flatpickr(datePicker, {
                             enableTime: true,
                             time_24hr: true,
-                            altInput: true,  
+                            altInput: true,
                             altFormat: "d M Y H:i",
                             dateFormat: "Y-m-d H:i",
                             defaultDate: date,

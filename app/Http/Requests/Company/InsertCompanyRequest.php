@@ -38,6 +38,13 @@ class InsertCompanyRequest extends FormRequest
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'url_legal' => 'document legal'
+        ];
+    }
+
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);

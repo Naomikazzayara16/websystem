@@ -41,7 +41,7 @@ class EditClientRequest extends FormRequest
             'client_name_edit' => 'name',
             'email_edit' => 'email',
             'phone_number_edit' => 'phone number',
-            'url_legal_edit' => 'url legal',
+            'url_legal_edit' => 'document legal',
         ];
     }
 
