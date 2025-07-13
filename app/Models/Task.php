@@ -20,7 +20,7 @@ class Task extends Model
         'parent_task_guid',
         'type',
         'level',
-        'features',
+        'feature',
         'task',
         'category',
         'start_date',
@@ -29,7 +29,7 @@ class Task extends Model
         'priority',
         'percentage_progress',
         'status',
-        'requester_guid',
+        'requester',
         'request_date'
     ];
 
@@ -58,11 +58,6 @@ class Task extends Model
     public function assignee()
     {
         return $this->belongsTo(User::class, 'assignee_guid', 'guid');
-    }
-
-    public function requester()
-    {
-        return $this->belongsTo(User::class, 'requester_guid', 'guid');
     }
 
     public function hasSubtasks()

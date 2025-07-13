@@ -113,7 +113,7 @@
                     <div class="xl:col-span-12">
                         <label for="name" class="inline-block mb-2 text-base font-medium">Board Name <span class="text-red-500">*</span></label>
                         <input type="text" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" 
-                            id="name" name="name" required placeholder="Input Board Name">
+                            id="name" name="name" required placeholder="Input Board">
                     </div>
                     <div class="xl:col-span-12">
                         <label for="project_guid" class="inline-block mb-2 text-base font-medium">Project <span class="text-red-500">*</span></label>

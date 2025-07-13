@@ -54,6 +54,116 @@
             min-width: fit-content;
         }
 
+        #taskProgress {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 100% !important;
+            height: 16px !important;
+            background: linear-gradient(to right, rgb(59 130 246) 0%, rgb(59 130 246) var(--value, 0%), #e2e8f0 var(--value, 0%), #e2e8f0 100%) !important;
+            border-radius: 8px !important;
+            outline: none !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #taskProgress::-webkit-slider-thumb {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 16px !important;
+            height: 16px !important;
+            background: white !important;
+            border: 2px solid rgb(59 130 246) !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 0px !important;
+        }
+
+        #taskProgress::-moz-range-thumb {
+            width: 16px !important;
+            height: 16px !important;
+            background: white !important;
+            border: 2px solid rgb(59 130 246) !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 0px !important;
+        }
+
+        #taskProgress::-webkit-slider-track {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 100% !important;
+            height: 16px !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            border: none !important;
+        }
+
+        #taskProgress::-moz-range-track {
+            width: 100% !important;
+            height: 16px !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            border: none !important;
+        }
+
+        #editTaskProgress {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 100% !important;
+            height: 16px !important;
+            background: linear-gradient(to right, rgb(59 130 246) 0%, rgb(59 130 246) var(--value, 0%), #e2e8f0 var(--value, 0%), #e2e8f0 100%) !important;
+            border-radius: 8px !important;
+            outline: none !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #editTaskProgress::-webkit-slider-thumb {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 16px !important;
+            height: 16px !important;
+            background: white !important;
+            border: 2px solid rgb(59 130 246) !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 0px !important;
+        }
+
+        #editTaskProgress::-moz-range-thumb {
+            width: 16px !important;
+            height: 16px !important;
+            background: white !important;
+            border: 2px solid rgb(59 130 246) !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 0px !important;
+        }
+
+        #editTaskProgress::-webkit-slider-track {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 100% !important;
+            height: 16px !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            border: none !important;
+        }
+
+        #editTaskProgress::-moz-range-track {
+            width: 100% !important;
+            height: 16px !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            border: none !important;
+        }
+
     </style> 
     @endpush
     <!-- Content Start -->
@@ -66,7 +176,7 @@
                             <tr>
                                 <th>TYPE</th>
                                 <th>LEVEL</th>
-                                <th>FEATURES</th>
+                                <th>FEATURE</th>
                                 <th>TASK</th>
                                 <th>CATEGORY</th>
                                 <th>START DATE</th>
@@ -117,9 +227,6 @@
                                 <option value="Revision">Revision</option>
                                 <option value="New Features">New Features</option>
                             </select>
-                            @error('type')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
@@ -129,28 +236,25 @@
                                 <option value="Moderate">Moderate</option>
                                 <option value="Major">Major</option>
                             </select>
-                            @error('level')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div>
-                        <label for="features" class="inline-block mb-2 text-base font-medium">Features <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="features" id="features" class="form-input" placeholder="Input Feature Name">
-                        @error('features')
+                        <label for="feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
+                        <input name="feature" id="feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
+                        @error('feature')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
-                        <input name="task" id="task" rows="3" class="form-input" placeholder="Input Task Name"></input>
+                        <input name="task" id="task" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
                         @error('task')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="category" id="category" class="form-input" placeholder="Input Category">
+                        <input name="category" id="category" class="form-input {{ $errors->has('category') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Category" value="{{ old('category') }}">
                         @error('category')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
@@ -159,16 +263,10 @@
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="date" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                            @error('start_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="date" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                            @error('due_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -179,9 +277,6 @@
                                     <option value="{{ $user->guid }}">{{ $user->name }}</option>
                                 @endforeach
                             </select>
-                            @error('assignee_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
@@ -191,9 +286,6 @@
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
                             </select>
-                            @error('priority')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -205,30 +297,24 @@
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
                             </select>
-                            @error('status')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
-                            <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
-                            <input type="number" name="percentage_progress" id="percentage_progress" class="form-input" min="0" max="100" value="0">
-                            @error('percentage_progress')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
+                            <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
+                            <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
+                                <input type="range" id="taskProgress" min="0" max="100" value="0" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full" style="--value: 0%;">
+                                <small id="progressValue" class="text-muted">0</small><span class="text-muted">%</span>
+                                <input id="percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
+                            </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                            <select name="requester_guid" id="requester_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('requester_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
+                    <div>
+                        <label for="requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                        <input name="requester" id="requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
+                        @error('requester')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="date" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
@@ -303,9 +389,9 @@
                         </div>
                     </div>
                     <div>
-                        <label for="edit_features" class="inline-block mb-2 text-base font-medium">Features <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="features" id="edit_features" class="form-input">
-                        @error('features')
+                        <label for="edit_feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="feature" id="edit_feature" class="form-input">
+                        @error('feature')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
@@ -379,8 +465,12 @@
                             @endError
                         </div>
                         <div>
-                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress (%) <span class="text-red-400 ">*</span></label>
-                            <input type="number" name="percentage_progress" id="edit_percentage_progress" class="form-input" min="0" max="100" value="0">
+                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
+                            <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
+                                <input type="range" id="editTaskProgress" min="0" max="100" value="0" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full" style="--value: 0%;">
+                                <small id="editProgressValue" class="text-muted">0</small><span class="text-muted">%</span>
+                                <input id="edit_percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
+                            </div>
                             @error('percentage_progress')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -389,13 +479,9 @@
                     <div class="grid grid-cols-2 gap-4">
                         
                         <div>
-                            <label for="edit_requester_guid" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                            <select name="requester_guid" id="edit_requester_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('requester_guid')
+                            <label for="edit_requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <input name="requester" id="edit_requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
+                            @error('requester')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
@@ -527,6 +613,8 @@
                 $('#btnAddTask').addClass('hidden')
             );
 
+            initializeProgressBars();
+
             initialDataTable(false);
             failedInsert();
             failedEdit();
@@ -571,7 +659,7 @@
                 const columns = [
                     { data: 'type', name: 'type', searchable:false, orderable:false},
                     { data: 'level', name: 'level', searchable:false, orderable:false},
-                    { data: 'features', name: 'features', searchable:true, orderable:false},
+                    { data: 'feature', name: 'feature', searchable:true, orderable:false},
                     { data: 'task', name: 'task',searchable:true, orderable:false },
                     { data: 'category', name: 'category', searchable:false, orderable:false },
                     { 
@@ -580,7 +668,10 @@
                         searchable: false,
                         orderable: false,
                         render: function(data) {
-                            return data ? data.split('T')[0] : '';
+                            if (!data) return '';
+                            const date = new Date(data);
+                            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
                     { 
@@ -589,7 +680,10 @@
                         searchable: false,
                         orderable: false,
                         render: function(data) {
-                            return data ? data.split('T')[0] : '';
+                            if (!data) return '';
+                            const date = new Date(data);
+                            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
                     { data: 'assignee_name', name: 'assignee.name', searchable:false, orderable:false },
@@ -600,7 +694,25 @@
                         searchable: false,
                         orderable: false,
                         render: function(data) {
-                            return data + '%';
+                            const progress = parseInt(data) || 0;
+                            let colorClass = '';
+                            let bgClass = '';
+                            
+                            if (progress < 25) {
+                                colorClass = 'text-red-500';
+                                bgClass = 'bg-red-100 dark:bg-red-500/20';
+                            } else if (progress < 50) {
+                                colorClass = 'text-orange-500';
+                                bgClass = 'bg-orange-100 dark:bg-orange-500/20';
+                            } else if (progress < 75) {
+                                colorClass = 'text-yellow-500';
+                                bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
+                            } else {
+                                colorClass = 'text-green-500';
+                                bgClass = 'bg-green-100 dark:bg-green-500/20';
+                            }
+                            
+                            return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
                         }
                     },
                     { data: 'status', name: 'status', searchable:false, orderable:false },
@@ -611,7 +723,10 @@
                         searchable: false,
                         orderable: false,
                         render: function(data) {
-                            return data ? data.split('T')[0] : '';
+                             if (!data) return '';
+                            const date = new Date(data);
+                            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
                     { 
@@ -710,20 +825,26 @@
                     const form = $('#editTaskForm');
                     form.attr('action', `/task-management/${row.guid}`);
                     form.find('input[name="guid"]').val(row.guid);
-                    form.find('input[name="features"]').val(row.features);
+                    form.find('input[name="feature"]').val(row.feature);
                     form.find('input[name="task"]').val(row.task);
                     form.find('input[name="category"]').val(row.category);
                     form.find('input[name="start_date"]').val(row.start_date ? row.start_date.split('T')[0] : '');
                     form.find('input[name="due_date"]').val(row.due_date ? row.due_date.split('T')[0] : '');
                     form.find('input[name="percentage_progress"]').val(row.percentage_progress);
                     form.find('input[name="request_date"]').val(row.request_date ? row.request_date.split('T')[0] : '');
+                    form.find('input[name="requester"]').val(row.requester);
+                    
+                    const progressValue = parseInt(row.percentage_progress) || 0;
+                    $('#editTaskProgress').val(progressValue);
+                    $('#edit_percentage_progress').val(progressValue);
+                    $('#editProgressValue').text(progressValue);
+                    $('#editTaskProgress').css('--value', progressValue + '%');
                     renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
                     renderChoices('edit_type', 'Select Type', false, row.type);
                     renderChoices('edit_level', 'Select Level', false, row.level);
                     renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
                     renderChoices('edit_priority', 'Select Priority', false, row.priority);
                     renderChoices('edit_status', 'Select Status', false, row.status);
-                    renderChoices('edit_requester_guid', 'Select Requester', false, row.requester_guid);
 
                     toggleElementState('drawer-edit', true, 0);
                 } else {
@@ -751,22 +872,28 @@
                         // RESET FORM
                         if (drawerId === 'drawer-add') {
                             $('#addTaskForm')[0].reset();
+                            $('#taskProgress').val(0);
+                            $('#percentage_progress').val(0);
+                            $('#progressValue').text('0');
+                            $('#taskProgress').css('--value', '0%');
                             renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
                             renderChoices('type', 'Select Type', false, null);
                             renderChoices('level', 'Select Level', false, null);
                             renderChoices('assignee_guid', 'Select Assignee', false, null);
                             renderChoices('priority', 'Select Priority', false, null);
                             renderChoices('status', 'Select Status', false, null);
-                            renderChoices('requester_guid', 'Select Requester', false, null);
                         } else if (drawerId === 'drawer-edit') {
                             $('#editTaskForm')[0].reset();
+                            $('#editTaskProgress').val(0);
+                            $('#edit_percentage_progress').val(0);
+                            $('#editProgressValue').text('0');
+                            $('#editTaskProgress').css('--value', '0%');
                             renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, null);
                             renderChoices('edit_type', 'Select Type', false, null);
                             renderChoices('edit_level', 'Select Level', false, null);
                             renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
                             renderChoices('edit_priority', 'Select Priority', false, null);
                             renderChoices('edit_status', 'Select Status', false, null);
-                            renderChoices('edit_requester_guid', 'Select Requester', false, null);
                         }
                         
                         toggleElementState(drawerId, false, 0);
@@ -871,13 +998,16 @@
         function openDrawerAdd() {
             if (!failedData) {
                 $('#addTaskForm')[0].reset();
+                $('#taskProgress').val(0);
+                $('#percentage_progress').val(0);
+                $('#progressValue').text('0');
+                $('#taskProgress').css('--value', '0%');
                 renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
                 renderChoices('type', 'Select Type', false, null);
                 renderChoices('level', 'Select Level', false, null);
                 renderChoices('assignee_guid', 'Select Assignee', false, null);
                 renderChoices('priority', 'Select Priority', false, null);
                 renderChoices('status', 'Select Status', false, null);
-                renderChoices('requester_guid', 'Select Requester', false, null);
             }
             toggleElementState('drawer-add', true, 0);
         }
@@ -887,18 +1017,24 @@
             if (failedData) {
                 $('#type').val(failedData['type']);
                 $('#level').val(failedData['level']);
-                $('#features').val(failedData['features']);
+                $('#feature').val(failedData['feature']);
                 $('#task').val(failedData['task']);
                 $('#category').val(failedData['category']);
                 $('#start_date').val(failedData['start_date']);
                 $('#due_date').val(failedData['due_date']);
                 $('#percentage_progress').val(failedData['percentage_progress']);
                 $('#request_date').val(failedData['request_date']);
+                $('#requester').val(failedData['requester']);
+                
+                const progressValue = parseInt(failedData['percentage_progress']) || 0;
+                $('#taskProgress').val(progressValue);
+                $('#progressValue').text(progressValue);
+                $('#taskProgress').css('--value', progressValue + '%');
+                
                 renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid']);
                 renderChoices('type', 'Select Type', false, failedData['type']);
                 renderChoices('level', 'Select Level', false, failedData['level']);
                 renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
-                renderChoices('requester_guid', 'Select Requester', false, failedData['requester_guid']);
                 renderChoices('priority', 'Select Priority', false, failedData['priority']);
                 renderChoices('status', 'Select Status', false, failedData['status']);
                 
@@ -910,18 +1046,24 @@
             if (failedDataEdit) {
                 $('#edit_type').val(failedDataEdit['type']);
                 $('#edit_level').val(failedDataEdit['level']);
-                $('#edit_features').val(failedDataEdit['features']);
+                $('#edit_feature').val(failedDataEdit['feature']);
                 $('#edit_task').val(failedDataEdit['task']);
                 $('#edit_category').val(failedDataEdit['category']);
                 $('#edit_start_date').val(failedDataEdit['start_date']);
                 $('#edit_due_date').val(failedDataEdit['due_date']);
                 $('#edit_percentage_progress').val(failedDataEdit['percentage_progress']);
                 $('#edit_request_date').val(failedDataEdit['request_date']);
+                $('#edit_requester').val(failedDataEdit['requester']);
+                
+                const progressValue = parseInt(failedDataEdit['percentage_progress']) || 0;
+                $('#editTaskProgress').val(progressValue);
+                $('#editProgressValue').text(progressValue);
+                $('#editTaskProgress').css('--value', progressValue + '%');
+                
                 renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid']);
                 renderChoices('edit_type', 'Select Type', false, failedDataEdit['type']);
                 renderChoices('edit_level', 'Select Level', false, failedDataEdit['level']);
                 renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
-                renderChoices('edit_requester_guid', 'Select Requester', false, failedDataEdit['requester_guid']);
                 renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority']);
                 renderChoices('edit_status', 'Select Status', false, failedDataEdit['status']);
                 
@@ -930,6 +1072,30 @@
         }
 
         window.openDrawerAdd = openDrawerAdd;
+
+        function initializeProgressBars() {
+            $('#taskProgress').on('input', function() {
+                const value = $(this).val();
+                $('#percentage_progress').val(value);
+                $('#progressValue').text(value);
+                $(this).css('--value', value + '%');
+            });
+
+            $('#editTaskProgress').on('input', function() {
+                const value = $(this).val();
+                $('#edit_percentage_progress').val(value);
+                $('#editProgressValue').text(value);
+                $(this).css('--value', value + '%');
+            });
+
+            const initialProgress = $('#taskProgress').val() || 0;
+            $('#progressValue').text(initialProgress);
+            $('#taskProgress').css('--value', initialProgress + '%');
+            
+            const initialEditProgress = $('#editTaskProgress').val() || 0;
+            $('#editProgressValue').text(initialEditProgress);
+            $('#editTaskProgress').css('--value', initialEditProgress + '%');
+        }
 
     </script>
     @endpush

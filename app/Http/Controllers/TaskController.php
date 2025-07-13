@@ -24,43 +24,43 @@ class TaskController extends Controller
 
     public function getData(SearchRequest $request)
     {
-        $boardGuid = $request->id;
+        $boardGuid = $request->input('id');
         $search = $request->input('search');
 
-        $query = Task::with(['assignee', 'requester', 'subtasks'])
+        $query = Task::with(['assignee'])
             ->where('board_guid', $boardGuid) 
             ->whereNull('parent_task_guid')
             ->orderBy('created_at', 'desc');
 
         // FILTERING
         if ($request->filled('type')) {
-            $query->where('type', $request->type);
+            $query->where('type', $request->input('type'));
         }
 
         if ($request->filled('level')) {
-            $query->where('level', $request->level);
+            $query->where('level', $request->input('level'));
         }
 
         if ($request->filled('assignee')) {
-            $query->where('assignee_guid', $request->assignee);
+            $query->where('assignee_guid', $request->input('assignee'));
         }
 
         if ($request->filled('priority')) {
-            $query->where('priority', $request->priority);
+            $query->where('priority', $request->input('priority'));
         }
 
         if ($request->filled('status')) {
-            $query->where('status', $request->status);
+            $query->where('status', $request->input('status'));
         }
 
         if ($request->filled('requester')) {
-            $query->where('requester_guid', $request->requester);
+            $query->where('requester', 'LIKE', '%' . $request->input('requester') . '%');
         }
 
-        // sEARCH
+        // SEARCH
         if ($search) {
             $query->where(function($q) use ($search) {
-                $q->whereRaw('LOWER(features) LIKE ?', ['%' . strtolower($search) . '%'])
+                $q->whereRaw('LOWER(feature) LIKE ?', ['%' . strtolower($search) . '%'])
                   ->orWhereRaw('LOWER(task) LIKE ?', ['%' . strtolower($search) . '%'])
                   ->orWhereRaw('LOWER(category) LIKE ?', ['%' . strtolower($search) . '%']);
             });
@@ -77,7 +77,7 @@ class TaskController extends Controller
                 return $task->assignee ? $task->assignee->name : 'N/A';
             })
             ->addColumn('requester_name', function ($task) {
-                return $task->requester ? $task->requester->name : 'N/A';
+                return $task->requester ?: 'N/A';
             })
             ->addColumn('actions', function ($task) {
                 return '
@@ -97,7 +97,7 @@ class TaskController extends Controller
 
     public function getSubtasks($taskId)
     {
-        $subtasks = Task::with(['developer', 'requester'])
+        $subtasks = Task::with(['assignee'])
             ->where('parent_task_guid', $taskId)
             ->get();
 
@@ -124,21 +124,21 @@ class TaskController extends Controller
             // \Log::info('Validation passed', $validated);
 
             $task = new Task();
-            $task->board_guid = $request->board_guid;
-            $task->parent_task_guid = $request->parent_task_guid;
-            $task->type = $request->type;
-            $task->level = $request->level;
-            $task->features = $request->features;
-            $task->task = $request->task;
-            $task->category = $request->category;
-            $task->start_date = $request->start_date;
-            $task->due_date = $request->due_date;
-            $task->assignee_guid = $request->assignee_guid;
-            $task->priority = $request->priority;
-            $task->percentage_progress = $request->percentage_progress ?? 0;
-            $task->status = $request->status ?? 'In progress';
-            $task->requester_guid = $request->requester_guid;
-            $task->request_date = $request->request_date ?? now();
+            $task->board_guid = $validated['board_guid'];
+            $task->parent_task_guid = $validated['parent_task_guid'] ?? null;
+            $task->type = $validated['type'];
+            $task->level = $validated['level'];
+            $task->feature = $validated['feature'];
+            $task->task = $validated['task'];
+            $task->category = $validated['category'];
+            $task->start_date = $validated['start_date'];
+            $task->due_date = $validated['due_date'];
+            $task->assignee_guid = $validated['assignee_guid'];
+            $task->priority = $validated['priority'];
+            $task->percentage_progress = $validated['percentage_progress'] ?? 0;
+            $task->status = $validated['status'] ?? 'In progress';
+            $task->requester = $validated['requester'];
+            $task->request_date = $validated['request_date'];
 
             // \Log::info('Task model created with data:', $task->toArray());
 
@@ -197,7 +197,7 @@ class TaskController extends Controller
             
             $task->type = $validated['type'];
             $task->level = $validated['level'];
-            $task->features = $validated['features'];
+            $task->feature = $validated['feature'];
             $task->task = $validated['task'];
             $task->category = $validated['category'];
             $task->start_date = $validated['start_date'];
@@ -206,7 +206,7 @@ class TaskController extends Controller
             $task->priority = $validated['priority'];
             $task->percentage_progress = $validated['percentage_progress'];
             $task->status = $validated['status'];
-            $task->requester_guid = $validated['requester_guid'];
+            $task->requester = $validated['requester'];
             $task->request_date = $validated['request_date'];
             $task->save();
 
@@ -276,7 +276,7 @@ class TaskController extends Controller
     public function show($id)
     {
         try {
-            $task = Task::with(['assignee', 'requester'])->findOrFail($id);
+            $task = Task::with(['assignee'])->findOrFail($id);
             return response()->json([
                 'success' => true,
                 'data' => $task
@@ -289,20 +289,20 @@ class TaskController extends Controller
         }
     }
 
-    public function getUsers(Request $request)
-    {
-        $search = $request->search;
-        $users = User::where('name', 'like', "%{$search}%")
-            ->select('guid', 'name')
-            ->take(10)
-            ->get()
-            ->map(function($user) {
-                return [
-                    'id' => $user->guid,
-                    'text' => $user->name
-                ];
-            });
+    // public function getUsers(Request $request)
+    // {
+    //     $search = $request->search;
+    //     $users = User::where('name', 'like', "%{$search}%")
+    //         ->select('guid', 'name')
+    //         ->take(10)
+    //         ->get()
+    //         ->map(function($user) {
+    //             return [
+    //                 'id' => $user->guid,
+    //                 'text' => $user->name
+    //             ];
+    //         });
         
-        return response()->json($users);
-    }
+    //     return response()->json($users);
+    // }
 } 

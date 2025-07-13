@@ -18,7 +18,7 @@ class EditTaskRequest extends FormRequest
         return [
             'type' => 'required|in:In Scope,Revision,New Features',
             'level' => 'required|in:Minor,Moderate,Major',
-            'features' => 'required|string',
+            'feature' => 'required|string',
             'task' => 'required|string',
             'category' => 'required|string',
             'start_date' => 'required|date',
@@ -27,7 +27,7 @@ class EditTaskRequest extends FormRequest
             'priority' => 'required|in:low,medium,high',
             'percentage_progress' => 'nullable|integer|min:0|max:100',
             'status' => 'required|in:In progress,Review,Done',
-            'requester_guid' => 'required|uuid|exists:users,guid',
+            'requester' => 'required|string',
             'request_date' => 'nullable|date'
         ];
     }
@@ -37,7 +37,7 @@ class EditTaskRequest extends FormRequest
         return [
             'type' => 'task type',
             'level' => 'task level',
-            'features' => 'features',
+            'feature' => 'feature',
             'task' => 'task description',
             'category' => 'category',
             'start_date' => 'start date',
@@ -46,7 +46,7 @@ class EditTaskRequest extends FormRequest
             'priority' => 'priority',
             'percentage_progress' => 'progress percentage',
             'status' => 'status',
-            'requester_guid' => 'requester',
+            'requester' => 'requester',
             'request_date' => 'request date',
         ];
     }

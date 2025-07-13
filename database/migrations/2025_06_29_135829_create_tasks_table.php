@@ -17,7 +17,7 @@ return new class extends Migration
             $table->uuid('parent_task_guid')->nullable();
             $table->enum('type', ['In Scope', 'Revision', 'New Features']);
             $table->enum('level', ['Moderate', 'Minor', 'Major']);
-            $table->string('features');
+            $table->string('feature');
             $table->text('task');
             $table->string('category');
             $table->date('start_date');
@@ -26,7 +26,7 @@ return new class extends Migration
             $table->enum('priority', ['low', 'medium', 'high']);
             $table->integer('percentage_progress')->default(0);
             $table->enum('status', ['In progress', 'Review', 'Done']);
-            $table->uuid('requester_guid');
+            $table->string('requester');
             $table->date('request_date');
             $table->timestamps();
             $table->softDeletes();
@@ -42,11 +42,6 @@ return new class extends Migration
                   ->onDelete('cascade');
 
             $table->foreign('assignee_guid')
-                  ->references('guid')
-                  ->on('users')
-                  ->onDelete('cascade');
-
-            $table->foreign('requester_guid')
                   ->references('guid')
                   ->on('users')
                   ->onDelete('cascade');
