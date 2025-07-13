@@ -300,9 +300,6 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     //Board
     Route::prefix('board')->middleware('permission:project-board')->group(function () {
         Route::get('/', [BoardController::class, 'index'])->name('board-index')->middleware('permission:project-board,is_read');
-        Route::post('/board', [BoardController::class, 'insert'])->name('board-insert')->middleware('permission:project-board,is_create');
-        Route::put('/board/{board}', [BoardController::class, 'update'])->name('board-update')->middleware('permission:project-board,is_update');
-        Route::delete('/board/{board}', [BoardController::class, 'destroy'])->name('board-destroy')->middleware('permission:project-board,is_delete');
     });
 
     //TASK

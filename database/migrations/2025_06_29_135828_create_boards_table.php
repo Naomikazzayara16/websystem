@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('boards', function (Blueprint $table) {
             $table->uuid('guid')->primary();
             $table->string('name');
-            $table->uuid('project_guid');
+            $table->uuid('project_guid')->unique();
             $table->timestamps();
             $table->softDeletes();
 

@@ -15,6 +15,7 @@ use App\Models\ParameterDetail;
 use App\Models\Project;
 use App\Models\ProjectActivity;
 use App\Models\User;
+use App\Models\Board;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
@@ -150,6 +151,11 @@ class ProjectController extends Controller
                 $data->url_image = $url;
                 $data->save();
             }
+
+            Board::create([
+                'name' => $data->project_name . ' Board',
+                'project_guid' => $data->guid
+            ]);
 
         return redirect()->route('project-view-data')->with('success', 'created data successfully');
     }
