@@ -14,7 +14,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
 
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 dark:border-purple-500/20 rounded-md">
                             </div>
                         `);
 
@@ -68,6 +68,9 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start" <"#filterBtnWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper">>>t<"flex justify-between items-center"ip>>',
         initComplete: function () {
             $(`${tableId} thead th`).removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+
+            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            $('.table-data').wrap(wrapper);
         },
         displayLength: 10,
         lengthChange: false
@@ -416,7 +419,13 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             height: heightChart,
             type: 'pie',
             offsetY: -10,
-            with: widthChart
+            width: widthChart
+        },
+        plotOptions: {
+            pie: {
+                customScale: 1,
+                expandOnClick: false
+            }
         },
         dataLabels: {
             enabled: true,
@@ -461,21 +470,27 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             }
         },
         legend: {
-            position: 'bottom',
-            fontSize: '12px',
-            markers: {
-                width: 10,
-                height: 10
-            },
-            itemMargin: {
-                horizontal: 10,
-                vertical: 2
-            }
+            show: false
         },
     };
 
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
-    chart.render();
+
+    chart.render().then(() => {
+        const legendContainer = document.querySelector(`#${id}Legend`);
+        legendContainer.innerHTML = labels.map((label, i) => `
+        <div class="flex items-center text-sm">
+            <div style="
+            width: 10px;
+            height: 10px;
+            background: ${getColor(seriesData.length)[i]};
+            border-radius: 9999px; /* BULAT */
+            margin-right: 8px;
+            "></div>
+            <span>${label}</span>
+        </div>
+        `).join('');
+    });
 }
 
 function barChart(id, seriesData, labelData, heightChart) {

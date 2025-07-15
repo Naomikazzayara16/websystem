@@ -35,7 +35,7 @@ class EditUserRequest extends FormRequest
             'phone_edit' => 'nullable|string|max:255',
             'bank_account_edit' => 'nullable|string|max:255',
             'account_number_edit' => 'nullable|string|max:15',
-            'signature_url_edit' => 'nullable|string|max:255',
+            'url_signature_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'status_type_id_edit' => 'required|integer',
             'photo_url_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'url_document_edit' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
