@@ -222,7 +222,7 @@
                         <div>
                             <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                             <select name="type" id="type" class="form-input">
-                                <option value="">Select Type</option>
+                                <option value="">- No selected -</option>
                                 <option value="In Scope">In Scope</option>
                                 <option value="Revision">Revision</option>
                                 <option value="New Features">New Features</option>
@@ -231,7 +231,7 @@
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level" id="level" class="form-input">
-                                <option value="">Select Level</option>
+                                <option value="">- No selected -</option>
                                 <option value="Minor">Minor</option>
                                 <option value="Moderate">Moderate</option>
                                 <option value="Major">Major</option>
@@ -254,10 +254,12 @@
                     </div>
                     <div>
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <input name="category" id="category" class="form-input {{ $errors->has('category') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Category" value="{{ old('category') }}">
-                        @error('category')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
+                        <select name="category" id="category" class="form-input choices__input">
+                            <option value="">- No selected -</option>
+                            <option value="Minor">Minor</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Major">Major</option>
+                        </select>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -281,7 +283,7 @@
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="priority" class="form-input">
-                                <option value="">Select Priority</option>
+                                <option value="">- No selected -</option>
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
@@ -292,7 +294,7 @@
                         <div>
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="status" class="form-input">
-                                <option value="">Select Status</option>
+                                <option value="">- No selected -</option>
                                 <option value="In progress">In Progress</option>
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
@@ -366,7 +368,7 @@
                         <div>
                             <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                             <select name="type" id="edit_type" class="form-input">
-                                <option value="">Select Type</option>
+                                <option value="">- No selected -</option>
                                 <option value="In Scope">In Scope</option>
                                 <option value="Revision">Revision</option>
                                 <option value="New Features">New Features</option>
@@ -378,7 +380,7 @@
                         <div>
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level" id="edit_level" class="form-input">
-                                <option value="">Select Level</option>
+                                <option value="">- No selected -</option>
                                 <option value="Minor">Minor</option>
                                 <option value="Moderate">Moderate</option>
                                 <option value="Major">Major</option>
@@ -404,10 +406,15 @@
                     </div>
                     <div>
                         <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="category" id="edit_category" class="form-input">
-                        @error('category')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
+                        <select name="category" id="edit_category" class="form-input choices__input">
+                                <option value="">- No selected -</option>
+                                <option value="Minor">Minor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Major">Major</option>
+                            </select>
+                            @error('category')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -440,7 +447,7 @@
                         <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="edit_priority" class="form-input">
-                                <option value="">Select Priority</option>
+                                <option value="">- No selected -</option>
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
@@ -455,7 +462,7 @@
                         <div>
                             <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="edit_status" class="form-input">
-                                <option value="">Select Status</option>
+                                <option value="">- No selected -</option>
                                 <option value="In progress">In Progress</option>
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
@@ -534,6 +541,17 @@
                         <div>
                             <label for="level_filter" class="inline-block mb-2 text-base font-medium">Level</label>
                             <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
+                                <option value="">- No selected -</option>
+                                <option value="Minor">Minor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="category_filter" class="inline-block mb-2 text-base font-medium">Category</label>
+                            <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
                                 <option value="">- No selected -</option>
                                 <option value="Minor">Minor</option>
                                 <option value="Moderate">Moderate</option>
@@ -633,6 +651,7 @@
                 e.preventDefault();
                 renderChoices("type_filter", 'Select Type', true, null);
                 renderChoices("level_filter", 'Select Level', true, null);
+                renderChoices("category_filter", 'Select Category', true, null);
                 renderChoices("assignee_filter", 'Select Assignee', true, null);
                 renderChoices("priority_filter", 'Select Priority', true, null);
                 renderChoices("status_filter", 'Select Status', true, null);
@@ -640,7 +659,7 @@
             });
 
             $(document).on('click', '#apply-filter', function(e) {
-                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
+                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 } else {
@@ -812,6 +831,7 @@
             function openModalFilter() {
                 renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
                 renderChoices("level_filter", 'Select Level', true, $('#level_filter').val());
+                renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
                 renderChoices("assignee_filter", 'Select Assignee', true, $('#assignee_filter').val());
                 renderChoices("priority_filter", 'Select Priority', true, $('#priority_filter').val());
                 renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
@@ -830,7 +850,7 @@
                 
                 if (row) {
                     const form = $('#editTaskForm');
-                    form.attr('action', `/board/tasks/${row.guid}`);
+                    form.attr('action', `/board/task/${row.guid}`);
                     form.find('input[name="guid"]').val(row.guid);
                     form.find('input[name="feature"]').val(row.feature);
                     form.find('input[name="task"]').val(row.task);
@@ -849,6 +869,7 @@
                     renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
                     renderChoices('edit_type', 'Select Type', false, row.type);
                     renderChoices('edit_level', 'Select Level', false, row.level);
+                    renderChoices('edit_category', 'Select Category', false, row.category);
                     renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
                     renderChoices('edit_priority', 'Select Priority', false, row.priority);
                     renderChoices('edit_status', 'Select Status', false, row.status);
@@ -886,6 +907,7 @@
                             renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
                             renderChoices('type', 'Select Type', false, null);
                             renderChoices('level', 'Select Level', false, null);
+                            renderChoices('category', 'Select Category', false, null);
                             renderChoices('assignee_guid', 'Select Assignee', false, null);
                             renderChoices('priority', 'Select Priority', false, null);
                             renderChoices('status', 'Select Status', false, null);
@@ -898,6 +920,7 @@
                             renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, null);
                             renderChoices('edit_type', 'Select Type', false, null);
                             renderChoices('edit_level', 'Select Level', false, null);
+                            renderChoices('edit_category', 'Select Category', false, null);
                             renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
                             renderChoices('edit_priority', 'Select Priority', false, null);
                             renderChoices('edit_status', 'Select Status', false, null);
@@ -1016,6 +1039,7 @@
                 renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
                 renderChoices('type', 'Select Type', false, null);
                 renderChoices('level', 'Select Level', false, null);
+                renderChoices('category', 'Select Category', false, null);
                 renderChoices('assignee_guid', 'Select Assignee', false, null);
                 renderChoices('priority', 'Select Priority', false, null);
                 renderChoices('status', 'Select Status', false, null);
@@ -1045,6 +1069,7 @@
                 renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid']);
                 renderChoices('type', 'Select Type', false, failedData['type']);
                 renderChoices('level', 'Select Level', false, failedData['level']);
+                renderChoices('category', 'Select Category', false, failedData['category']);
                 renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
                 renderChoices('priority', 'Select Priority', false, failedData['priority']);
                 renderChoices('status', 'Select Status', false, failedData['status']);
@@ -1074,6 +1099,7 @@
                 renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid']);
                 renderChoices('edit_type', 'Select Type', false, failedDataEdit['type']);
                 renderChoices('edit_level', 'Select Level', false, failedDataEdit['level']);
+                renderChoices('edit_category', 'Select Category', false, failedDataEdit['category']);
                 renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
                 renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority']);
                 renderChoices('edit_status', 'Select Status', false, failedDataEdit['status']);

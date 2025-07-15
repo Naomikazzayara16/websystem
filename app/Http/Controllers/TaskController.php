@@ -129,7 +129,7 @@ class TaskController extends Controller
                 'data' => $task
             ]);
         } else {
-            return redirect()->route('task-view-data', ['id' => $task->board_guid])
+            return redirect()->route('task-view-data', ['guid' => $task->board_guid])
                 ->with('success', 'created data successfully');
         }
     }
@@ -165,7 +165,7 @@ class TaskController extends Controller
                 'data' => $task
             ]);
         } else {
-            return redirect()->route('task-view-data', ['id' => $task->board_guid])
+            return redirect()->route('task-view-data', ['guid' => $task->board_guid])
                 ->with('success', 'updated data successfully');
         }
     }
