@@ -29,7 +29,6 @@ class FolderController extends Controller
     {
         $validated = $request->validated();
         $validated['created_by'] = Auth::id();
-
         // The folder creation logic remains the same
         $folder = Folder::create($validated);
 

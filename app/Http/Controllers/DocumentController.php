@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Document\DocumentDatatableRequest;
+use App\Http\Requests\Document\MoveItemRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\Folder;
-use App\Models\ParameterMaster;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 
 use Yajra\DataTables\Facades\DataTables;
 
@@ -21,15 +21,16 @@ class DocumentController extends Controller
     {
         $folders = Folder::whereNull('parent_id')->get();
         $files = File::whereDoesntHave('folders')->get();
+        $users = User::select('guid', 'name')->orderBy('name')->get();
 
         $data = [
             'folders' => $this->mapFolders($folders),
             'files' => $this->mapFiles($files),
-
+            
             'current_folder' => null,
         ];
 
-        return view('dashboard.document.index', ['initialData' => $data, 'breadcrumbs' => []]);
+        return view('dashboard.document.index', ['initialData' => $data, 'breadcrumbs' => [], 'users' => $users]);
     }
 
     /**
@@ -40,24 +41,25 @@ class DocumentController extends Controller
         $current_folder = $folder_guid ? Folder::find($folder_guid) : null;
         $folders = $current_folder ? $current_folder->sub_folders : Folder::whereNull('parent_id')->get();
         $files = $current_folder ? $current_folder->files : File::whereDoesntHave('folders')->get();
+        $users = User::select('guid', 'name')->orderBy('name')->get();
 
         $data = [
             'folders' => $this->mapFolders($folders),
             'files' => $this->mapFiles($files),
-            
             'current_folder' => $current_folder ? [
                 'id' => $current_folder->id,
                 'name' => $current_folder->name,
             ] : null,
         ];
 
-        return view('dashboard.document.index', ['initialData' => $data, 'breadcrumbs' => $current_folder ? $current_folder->breadcrumbs : []]);
+        return view('dashboard.document.index', ['initialData' => $data, 'breadcrumbs' => $current_folder ? $current_folder->breadcrumbs : [], 'users' => $users]);
     }
 
 
 
     public function getDataTable(SearchRequest $request, ?string $folder_guid = null): JsonResponse
     {
+    
         $parentFolderId = null;
         if ($folder_guid) {
             $parentFolder = Folder::where('id', $folder_guid)->first();
@@ -65,6 +67,9 @@ class DocumentController extends Controller
         }
 
         $searchTerm = $request->input('search');
+        $typeFilter = $request->input('type');
+        $ownerFilter = $request->input('created_by');
+
         $foldersQuery = Folder::with('creator:guid,name')
             ->where('parent_id', $parentFolderId)
             ->orderBy('name', 'asc');
@@ -72,15 +77,44 @@ class DocumentController extends Controller
         // Get the base query for files
         $filesQuery = File::with('creator:guid,name');
         
+
+        //Handling Owner Filter
+        if ($ownerFilter) {
+            $foldersQuery->whereHas('creator', function ($query) use ($ownerFilter) {
+                $query->where('guid', $ownerFilter);
+            });
+
+            $filesQuery->whereHas('creator', function ($query) use ($ownerFilter) {
+                $query->where('guid', $ownerFilter);
+            });
+        }
+        
          if ($folder_guid) {
-            $filesQuery->where('references_guid', $folder_guid);
+            // $filesQuery->where('references_guid', $folder_guid);
+            $foldersQuery->where('parent_id', $folder_guid);
+            $filesQuery->whereHas('folders', function($query) use ($folder_guid){
+                $query->where('folders.id', $folder_guid);
+            });
+
         } else {
-            $filesQuery->whereNull('references_guid');
+            // $filesQuery->whereNull('references_guid');
+            $foldersQuery->whereNull('parent_id');
+            $filesQuery->whereDoesntHave('folders');
         }
 
         if ($searchTerm) {
             $foldersQuery->where('name', 'like', '%' . $searchTerm . '%');
             $filesQuery->where('source_name', 'like', '%' . $searchTerm . '%'); 
+        }
+
+        //Handling Type Filtering
+        if ($typeFilter === 'file') {
+            $foldersQuery->whereRaw('1 = 0');
+        }
+
+        // If the type is 'folder', force the files query to return nothing.
+        if ($typeFilter === 'folder') {
+            $filesQuery->whereRaw('1 = 0');
         }
         
         $folders = $foldersQuery->get();
@@ -89,8 +123,11 @@ class DocumentController extends Controller
         $items = $folders->toBase()->merge($files);
 
         $items->map(function ($item) {
+            $isFolder = $item instanceof Folder;
             $item->type = $item instanceof Folder ? 'folder' : 'file';
+            $item->guid = $isFolder ? $item->id : $item->guid;
             $item->owner = $item->creator ? $item->creator->name : 'Unknown';
+            
             $item->display_name = $item->type === 'file' ? $item->source_name : $item->name;
             return $item;
         });
@@ -162,17 +199,13 @@ class DocumentController extends Controller
     /**
      * Moves a file or a folder to a new destination.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
+     * @param \App\Http\Requests\Document\MoveItemRequest $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function move(Request $request): JsonResponse
+    public function move(MoveItemRequest $request): RedirectResponse
     {
         // Use a standard request and validate inside the method
-        $validated = $request->validate([
-            'item_id'   => 'required|uuid',
-            'item_type' => 'required|in:folder,file',
-            'destination_folder_id' => 'nullable|uuid|exists:folders,id',
-        ]);
+        $validated = $request->validated();
 
         $destinationId = $validated['destination_folder_id'];
 
@@ -182,7 +215,7 @@ class DocumentController extends Controller
 
             // Validation: Prevent moving a folder into itself
             if ($folderToMove->id === $destinationId) {
-                return response()->json(['message' => 'Cannot move a folder into itself.'], 422);
+                return redirect()->back()->with(['error', 'Cannot Move Folder inside itself']);
             }
 
             // Validation: Prevent moving a folder into its own descendant
@@ -210,6 +243,6 @@ class DocumentController extends Controller
             }
         }
 
-        return response()->json(['success' => 'Item moved successfully.']);
+        return redirect()->back()->with(['success', 'Successfully Move The Items']);
     }
 }

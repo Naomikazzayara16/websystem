@@ -54,7 +54,7 @@
             flex-shrink: 0;
         }
 
-        /* Adjustments for dark mode for Choices.js elements */
+
         .choices__inner,
         .choices__list.choices__list--dropdown {
             @apply bg-white dark:bg-zink-700 dark:border-zink-600 text-gray-800 dark:text-gray-200;
@@ -68,10 +68,10 @@
             @apply bg-blue-100 dark:bg-blue-800/50 text-blue-800 dark:text-blue-200;
         }
 
-        .choices[data-type*="select-one"] .choices__inner {
-            padding-bottom: 0.5rem; /* Adjust padding for better look with icons */
+        /* .choices[data-type*="select-one"] .choices__inner {
+            padding-bottom: 0.5rem; 
         }
-
+ */
         #warpper-scrollbar {
             overflow: visible;
         }
@@ -114,19 +114,20 @@
 
     
             <!-- Files and Folders List View -->
-
-            <table id="basic_tables" class="table-data display hover group">
-                <thead class="h-auto pt-1 pb-1">
-                    <tr>
-                        <th style="width: 30%">NAME</th>
-                        <th style="width: 20%">OWNER</th>
-                        <th style="width: 20%">DATE MODIFIED</th>
-                        <th style="width: 15%">FILE SIZE</th>
-                        <th style="width: 10%" class="text-right">ACTION</th>
-                    </tr>
+            <div id="warpper-scrollbar" class="overflow-x-auto"></div>
+                <table id="basic_tables" class="table-data display hover group">
+                    <thead class="h-auto pt-1 pb-1">
+                        <tr>
+                            <th style="width: 30%">NAME</th>
+                            <th style="width: 20%">OWNER</th>
+                            <th style="width: 20%">DATE MODIFIED</th>
+                            <th style="width: 15%">FILE SIZE</th>
+                            <th style="width: 10%" class="text-center">ACTION</th>
+                        </tr>
+                    </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
-                </thead>
-            </table>    
+                </table>    
+            </div>
         
         </div>
     </div>
@@ -146,7 +147,7 @@
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                     <div class="xl:col-span-12">
                         <div>
-                            <label for="office_filter" class="inline-block mb-2 text-base font-medium">Upload File</label>
+                            <label for="file-input" class="inline-block mb-2 text-base font-medium">Upload File</label>
                             
                             @csrf
                                 <input type="hidden" name="guid" id="upload-parent-guid">
@@ -225,32 +226,36 @@
         </form>
     </div>
 
-    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                    <h5 class="text-16">Filtering Data</h5>
-                    <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+    <div id="filter-modal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Filter Data</h5>
+                <button data-modal-close="filter-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <!-- Use a grid with two columns for the filter inputs -->
+            <div class="grid grid-cols-1 gap-5 p-4">
+                <div>
+                    <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
+                    <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
+                        <option value="">- No Selected -</option>
+                        <option value="folder">Folder</option>
+                        <option value="file">File</option>
+                    </select>
                 </div>
-                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                        <div class="">
-                            <div>
-                                <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
-                                <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
-                                    <option value="">- No selected -</option>
-                                    
-                                    <option value="files">Files</option>
-                                    <option value="folder">Folder</option>
-                                    
-                                </select>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                    <label for="created_by_filter" class="inline-block mb-2 text-base font-medium">Owner</label>
+                    <select value="{{ old('created_by_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="created_by_filter" id="created_by_filter">
+                        <option value="">- No Selected -</option>
+                    
+                        @foreach ($users as $user)
+                            <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
-                <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
-                    <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
-                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
+                <button type="button" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="button" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
 
@@ -295,57 +300,63 @@
                     </div>
                     <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
                         <button type="button" data-modal-close="edit-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600">Cancel</button>
-                        <button type="submit" class="text-white btn bg-custom-500 border-custom-500">Save Changes</button>
+                        <button type="submit" class="text-white btn bg-custom-500 border-custom-500">Save</button>
                     </div>
                 </div>
             </div>
         </form>
     </div>
 
+    <!-- Move Item Modal -->
     <div id="move-item-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
+        <form id="form-move-item" method="post" action="{{ route('document-move') }}">
+            @csrf
+            
+            <input type="hidden" name="item_id" id="move-item-id">
+            <input type="hidden" name="item_type" id="move-item-type">
+            <input type="hidden" name="destination_folder_id" id="move-destination-folder-id">
 
-        <div class="w-screen md:w-[32rem] bg-white shadow-lg rounded-md dark:bg-zink-600 flex flex-col">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 id="move-modal-title" class="text-16">Move Item</h5>
-                <button data-modal-close="move-item-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500">
-                    <i data-lucide="x" class="size-5"></i>
-                </button>
-            </div>
+            <div class="card w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full ">
+                <div class="card-body">
+                    <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                        <h5 id="move-modal-title" class="text-16">Move Item</h5>
+                        <button type="button" data-modal-close="move-item-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500">
+                            <i data-lucide="x" class="size-5"></i>
+                        </button>
+                    </div>
 
-            <div class="p-4 space-y-4">
-                <p class="text-slate-500 dark:text-zink-200">Move "<span id="move-item-name" class="font-semibold text-slate-800 dark:text-zink-50"></span>" to:</p>
-                
-                <div class="flex items-center p-2 rounded-md bg-slate-50 dark:bg-zink-700">
-                    <button id="btn-move-back" class="p-1.5 rounded-md text-slate-500 hover:bg-slate-200 dark:text-zink-200 dark:hover:bg-zink-500 mr-2">
-                        <i data-lucide="arrow-left" class="size-4"></i>
-                    </button>
-                    <nav id="move-modal-breadcrumbs" class="flex-grow text-sm text-slate-500 dark:text-zink-200"></nav>
-                </div>
-
-                <div class="border rounded-md border-slate-200 dark:border-zink-500 min-h-[250px] max-h-[250px] overflow-y-auto">
-                    <div id="move-modal-content-area" class="p-2">
-                        <div id="move-modal-loading" class="flex items-center justify-center py-10">
-                            <i data-lucide="loader-2" class="animate-spin size-8 text-custom-500"></i>
+                    <div class="p-4 flex flex-col ">
+                        <p class="text-slate-500 pb-2 dark:text-zink-200">Move "<span id="item-to-move-name-modal" class="font-semibold text-slate-800 dark:text-zink-50"></span>" to:</p>
+                        
+                        <div class="flex items-center p-2 rounded-t-md bg-slate-50 dark:bg-zink-700">
+                            <button type="button" id="btn-move-back" class="p-1.5 rounded-md text-slate-500 hover:bg-slate-200 dark:text-zink-200 dark:hover:bg-zink-500 mr-2">
+                                <i data-lucide="arrow-left" class="size-4"></i>
+                            </button>
+                            <nav id="move-modal-breadcrumbs" class="flex-grow text-sm text-slate-500 dark:text-zink-200"></nav>
                         </div>
-                        <ul id="move-modal-folder-list" class="space-y-1"></ul>
-                        <div id="move-modal-empty-state" class="hidden py-10 text-center">
-                            <i data-lucide="folder-search" class="size-12 mx-auto text-slate-300 dark:text-zink-500"></i>
-                            <p class="mt-2 text-sm text-slate-500">No folders here</p>
+
+                        <div class="border rounded-md border-slate-200 dark:border-zink-500 min-h-[250px] max-h-[250px] overflow-y-auto">
+                            <div id="move-modal-content-area" class="p-2">
+                                <div id="move-modal-loading" class="flex items-center justify-center py-10">
+                                    <i data-lucide="loader-2" class="animate-spin size-8 text-custom-500"></i>
+                                </div>
+                                <ul id="move-modal-folder-list" class="space-y-1"></ul>
+                                <div id="move-modal-empty-state" class="hidden py-10 text-center">
+                                    <i data-lucide="folder-search" class="size-12 mx-auto text-slate-300 dark:text-zink-500"></i>
+                                    <p class="mt-2 text-sm text-slate-500">No folders here</p>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
+                        <button type="button" data-modal-close="move-item-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600">Cancel</button>
+                        
+                        <button type="submit" id="confirm-move-btn" class="text-white btn bg-custom-500 border-custom-500 hover:bg-custom-600">Move</button>
                     </div>
                 </div>
             </div>
-
-            <div class="flex items-center justify-between gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
-                <button type="button" id="btn-new-folder-move" class="text-white transition-all duration-200 ease-linear btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600">
-                    <i data-lucide="folder-plus" class="size-4 mr-1"></i> New Folder
-                </button>
-                <div class="flex space-x-2">
-                    <button data-modal-close="move-item-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 ...">Cancel</button>
-                    <button type="button" id="confirm-move-btn" class="text-white btn bg-custom-500 border-custom-500 hover:bg-custom-600">Move Here</button>
-                </div>
-            </div>
-        </div>
+        </form>
     </div>
 
 @push('page-js')
@@ -362,7 +373,10 @@
 
         // Menyimpan current folder saat ini
         let currentFolderId = null;
+        let itemToMove = null;
+        let moveModalCurrentFolderId = null;
         let moveModalBreadcrumbsStack = [];
+
         
         var access = <?php echo json_encode(session('permission_access')); ?>;
         
@@ -377,7 +391,6 @@
         initialDataTable(true);
         failedInsert();
         failedEdit();
-        
         
         if(urlParams.has("add-folder")){
             openCreateFolderModal();
@@ -434,6 +447,18 @@
             }
         });
 
+        $(document).on('click', '#apply-filter', function(e){
+            toggleElementState('filter-modal', false, null);
+            initialDataTable(true);
+        })
+
+        $(document).on('click', '#reset-filter', function(e){
+            e.preventDefault();
+            renderChoices('type_filter', 'Select Type', true, null);
+            renderChoices('created_by_filter', 'Select Owner', true, null);
+        })
+
+        // Click listener for back button on the Move Item Modal (Back to previous place)
         $('#btn-move-back').on('click', function() {
             if (moveModalBreadcrumbsStack.length > 1) {
                 // Get the second to last item, which is the parent folder
@@ -441,69 +466,18 @@
                 loadFoldersForMoveModal(parentFolder.id);
             }
         });
+        
 
-        $('#btn-new-folder-move').on('click', function() {
-            
-            toggleElementState('move-item-modal', false);
-            openCreateFolderModal();
-            
-            $(document).one('folder-created', function() {
-            toggleElementState('move-item-modal', true);
-            
-            loadFoldersForMoveModal(currentFolderId);
-            });
-        });
-
-        $('#confirm-move-btn').on('click', async function() {
-            if (!itemToMove) return;
-
-            // The button for this action
-            const confirmBtn = $(this);
-
-            // Use the single, unified route for moving
-            const moveUrl = "{{ route('document-move') }}";
-
-            // Disable button to prevent double-clicks
-            confirmBtn.prop('disabled', true).text('Moving...');
-
-            try {
-                const response = await fetch(moveUrl, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': CSRF_TOKEN
-                    },
-                    // Send the data in the format the backend expects
-                    body: JSON.stringify({
-                        item_id: itemToMove.guid,
-                        item_type: itemToMove.type,
-                        destination_folder_id: moveModalCurrentFolderId
-                    })
-                });
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    // Throw an error with the message from the server
-                    throw new Error(result.message || 'An unknown error occurred.');
-                }
-
-                showToast('success', 'Item moved successfully!');
-                $('#basic_tables').DataTable().ajax.reload(); // Refresh the table
-
-            } catch (error) {
-                showToast('error', error.message);
-            } finally {
-                // Re-enable the button and close the modal
-                confirmBtn.prop('disabled', false).text('Move Here');
-                toggleElementState('move-item-modal',  false, 0);
-            }
-        });
-
+        // Click Listener for each item rendered inside the Move Item Modal
         $('#move-modal-folder-list').on('click', 'li', function() {
-            const folderId = $(this).data('folder-id');
-            
-            // Reload the modal's content with the subfolders of the clicked folder
+            const folderId = $(this).data('folder-id');                        
+            loadFoldersForMoveModal(folderId);
+        });
+
+        // Click listener for Breadcrumb on the Move Item Modal
+        $('#move-modal-breadcrumbs').on('click', 'a', function(e) {
+            e.preventDefault();
+            const folderId = $(this).data('folder-id') === '' ? null : $(this).data('folder-id');
             loadFoldersForMoveModal(folderId);
         });
         
@@ -511,18 +485,20 @@
 
         // Functions
         function initialDataTable(isFilter) {
+            
 
-            const initialData = @json($initialData);
+            filters = ['type', 'created_by'];
+            // Handle Initial Data from controller
+            let initialData = @json($initialData);
             if (initialData && Object.keys(initialData).length > 0) {                  
                 currentFolderId = initialData.current_folder ? initialData.current_folder.id : null;
             }
-            
+
             let url = currentFolderId 
                 ? "{{ route('document-datatable-data', ['guid' => ':guid']) }}".replace(':guid', currentFolderId)
                 : "{{ route('document-datatable-data') }}";
-
-            let listFilter = ["type_filter"];
-
+            
+            
             const columns = [                
                 {
                     data: 'display_name', name: 'display_name',
@@ -553,7 +529,7 @@
                 { data: 'updated_at', name: 'updated_at', render: data => formatDate(data) },
                 { data: 'size', name: 'size', render: (data, type, row) => row.type === 'file' ? formatBytes(data) : '—' },
                 {
-                data: 'action', name: 'action', orderable: false, searchable: false, className: "text-right",
+                data: 'action', name: 'action', orderable: false, searchable: false, className: "text-center",
                     render: function(data, type, row) {
                         let html = "";
                         html += `
@@ -573,7 +549,13 @@
                         }
                         if (access.document.is_update) {
                             const guid = type === 'folder' ? row.id : row.guid;
-                            html += `<li><a href="#" data-guid="${guid}" data-name="${name}" data-type="${row.type}"  class="move-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="move" class="inline-block size-3 mr-1"></i> Move</a></li>`;
+
+                            if(row.type === 'file'){
+
+                                html += `<li><a href="#" data-guid="${guid}" data-name="${row.source_name}" data-type="${row.type}"  class="move-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="move" class="inline-block size-3 mr-1"></i> Move</a></li>`;
+                            }else{
+                                html += `<li><a href="#" data-guid="${guid}" data-name="${row.name}" data-type="${row.type}"  class="move-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="move" class="inline-block size-3 mr-1"></i> Move</a></li>`;
+                            }
                         }
                         if (row.type === 'file' && access.document.is_read) {
                             const guid = row.guid;
@@ -610,24 +592,28 @@
             },
             ] : [];
 
-            filterButton = {
-                text : '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                className : "transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
-                action: function() {
-                    openModalFilter();  
-                }
+            if (access.document.is_read) {
+                buttons.push();
             }
 
-            access.document.is_read && buttons.push(filterButton);
+            let toolButtons = []
 
-            loadDataTableWithButton({
+            toolButtons.push({
+                    text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                    className: "btn-dt-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                    action: function() {
+                        openFilterModal();
+                    }
+                });
+                
+            loadDocumentDataTable({
                 tableId: '#basic_tables',
                 ajaxUrl: url,
                 columns: columns,
                 button: buttons,
-                guid : null,
-                isFilter : isFilter,
-                filters : listFilter,
+                filters : filters,
+                toolButtons: toolButtons,    
+                isFilter: isFilter,
             });
 
             lucide.createIcons()
@@ -654,6 +640,8 @@
                 }
             }
         }
+
+
 
         function customActionButtonDatatableClick(id, className, type){
             $(`#${id}`).on("click", `.${className}`, function(e){
@@ -683,7 +671,8 @@
 
                 else if(type === 'move'){
                     const name = $(this).data('name')
-                    const itemType=  $(this).data('type');                    
+                    const itemType=  $(this).data('type');     
+                    
                     openMoveModal(guid, name, itemType);
                 }
             })
@@ -698,22 +687,26 @@
         }
 
         function openMoveModal(guid, name, type) {
+
+            
             itemToMove = { guid, name, type };
-            $('#move-item-name').text(truncateText(name, 30));
-               
+
+            $('#move-item-id').val(guid);
+            $('#move-item-type').val(type);
+            $('#item-to-move-name-modal').text(truncateText(name, 30));
+            
             toggleElementState('move-item-modal', true);
-
-            loadFoldersForMoveModal(null); 
+            loadFoldersForMoveModal(currentFolderId);         
         }
 
 
 
-        function openModalFilter(){
+        function openFilterModal(){
             renderChoices('type_filter', 'Select Type', true, $('#type_filter').val());
+            renderChoices('created_by_filter', 'Select Owner', true, $('#created_by_filter').val());
+            
             toggleElementState('filter-modal', true, 0);
-        }
-
-        
+        }        
 
 
         function openCreateFolderModal() {
@@ -738,6 +731,7 @@
                     });
                 }, 10); 
             }
+            
 
             toggleElementState('create-folder-modal', true, 0);
         }
@@ -815,56 +809,235 @@
                 moveModalBreadcrumbsStack.push(crumb);
             });
             
-            
             $('#btn-move-back').prop('disabled', breadcrumbs.length === 0);
         }
 
-        async function loadFoldersForMoveModal(folderId) {
+        function loadFoldersForMoveModal(folderId) {
             moveModalCurrentFolderId = folderId;
+            
+            // Update the hidden destination ID field every time we navigate
+            $('#move-destination-folder-id').val(folderId);
+
             $('#move-modal-loading').show();
-            $('#move-modal-folder-list').hide();
+            $('#move-modal-folder-list').hide().empty();
             $('#move-modal-empty-state').hide();
 
-            // The backend route that returns a folder's subfolders and breadcrumbs
             const url = folderId
                 ? `{{ route('folders-tree-data') }}?folder_id=${folderId}`
                 : `{{ route('folders-tree-data') }}`;
 
-            try {
-                const response = await fetch(url);
-                const data = await response.json();
-
-                console.log("Data: ", data);
-                renderMoveModalBreadcrumbs(data.breadcrumbs);
-
-                // Render Folder List
-                const folderList = $('#move-modal-folder-list');
-                folderList.empty(); // Clear previous list
-
-           if (data.folders.length > 0) {
-                data.folders.forEach(folder => {
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    renderMoveModalBreadcrumbs(data.breadcrumbs);
+                    const folderList = $('#move-modal-folder-list');
                     
-                    if (folder.id !== itemToMove.guid) {
-                        const listItem = `
-                            <li class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-zink-600 cursor-pointer flex items-center" data-folder-id="${folder.id}">
-                                <i data-lucide="${folder.icon || 'folder'}" class="h-5 w-5 mr-3 text-custom-500"></i>
-                                <span class="truncate-name">${escapeHtml(folder.name)}</span>
-                            </li>`;
-                        folderList.append(listItem);
+                    if (data.folders.length > 0) {
+                        data.folders.forEach(folder => {
+                            if (folder.id !== itemToMove.guid) {
+                                const listItem = `
+                                    <li class="p-2 flex gap-2 rounded-md hover:bg-slate-100 dark:hover:bg-zink-600 cursor-pointer flex items-center" data-folder-id="${folder.id}">
+                                        <i data-lucide="${folder.icon || 'folder'}" class="h-5 w-5 mr-3 text-custom-500"></i>
+                                        <span class="truncate-name">${escapeHtml(folder.name)}</span>
+                                    </li>`;
+                                folderList.append(listItem);
+                            }
+                        });
+                    } else {
+                        $('#move-modal-empty-state').show();
                     }
-                });
-            } else {
-                $('#move-modal-empty-state').show();
+                },
+                error: function() {
+                    $('#move-modal-folder-list').html('<p class="text-red-500 text-center">Failed to load folders.</p>');
+                },
+                complete: function() {
+                    $('#move-modal-loading').hide();
+                    $('#move-modal-folder-list').show();
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        function loadDocumentDataTable({
+            tableId = '#basic_tables',
+            ajaxUrl,
+            filters = [],
+            columns = [],
+            toolButtons = [],
+            button = [],
+            guid,
+            isFilter
+        }) {
+            // Destroy previously made Datatable
+            if ($.fn.DataTable.isDataTable(tableId)) {
+                $(tableId).DataTable().destroy();
             }
 
-            } catch (error) {
-                console.error("Failed to load folder tree:", error);
-                $('#move-modal-folder-list').html('<p class="text-red-500 text-center">Failed to load folders.</p>');
-            } finally {
-                $('#move-modal-loading').hide();
-                $('#move-modal-folder-list').show();
-                lucide.createIcons();
+            // Handling Containers for Buttons
+            const controlsContainer = $('#datatable-controls-container');
+            controlsContainer.empty().html(`
+                <div class="dt-controls-wrapper flex flex-col md:flex-row justify-between items-center mb-4">
+                    <div class="dt-left-actions flex items-center gap-2"></div>
+                    <div class="dt-right-actions flex items-center gap-2"></div>
+                </div>
+            `);
+
+          
+            //END
+            $(tableId).DataTable({
+                destroy: true,
+                processing: true,
+                serverSide: true,
+                paging: true,
+                order: [],
+                autoWidth: true,
+                scrollY: 'calc(100vh - 350px)',
+                scrollCollapse: true,
+                paging : false,
+                info : false,
+                sort : false,
+                ajax: {
+                    url: ajaxUrl,
+                    type: 'GET',
+                    data: function (d) {
+                        const filterData = {};
+                        console.log("Value being sent for type_filter:", $('#type_filter').val());
+                        filters.forEach(id => {
+                            filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
+                        });
+                        return Object.assign({}, d, filterData, {
+                            search: d.search.value,
+                            id: guid,
+                            draw: d.draw,
+                            start: d.start,
+                            length: d.length,
+                        });
+                    },
+                    dataSrc: function (json) {
+                        return json.data;
+                    }
+                },
+                columns: columns,
+                drawCallback: function () {
+                    lucide.createIcons();
+                },
+                dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
+                buttons:button,
+                initComplete: function () {
+                    $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+                    
+
+                    const tableWrapper = $(this.api().table().container());
+                    const searchContainer = tableWrapper.find('.dataTables_filter');
+
+                    // Remove the TOol Buttons
+                    searchContainer.find('.dt-tool-btn').remove();
+                    
+                    // Adding Tool Buttons
+                    toolButtons.forEach(btnDef => {
+                        const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
+                        btn.on('click', (e) => {
+                            e.preventDefault();
+                            btnDef.action(e, this, btn, btnDef);
+                        });
+                        // Add the button next to the search bar
+                        searchContainer.addClass('flex items-center gap-2').append(btn);
+                    });
+
+                    // Add filter list
+                    const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
+                    searchContainer.append(filterWrapper);
+
+                    $('.dataTables_filter label').contents().filter(function () {
+                        return this.nodeType === 3;
+                    }).remove();
+
+
+                    $('.dataTables_filter input')
+                        .wrap('<div class="relative xl:w-3/6"></div>')
+                        .attr('placeholder', 'Search')
+                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                        .before(`
+                                        <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <path d="m21 21-4.3-4.3"></path>
+                                            </svg>
+                                        </div>
+                                    `);
+                    function updateOverflow() {
+                        if (window.innerWidth >= 1024) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+                        } else if (window.innerWidth >= 640) {
+                            $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                        }
+                    }
+
+                    updateOverflow();
+
+                    $('#excelWrapper').addClass('relative dropdown')
+                    $(".btn-excel").appendTo("#excelWrapper");
+
+
+                    // Filter is manipulated by DOM, so we put the filtering handler here
+                    handleFilter();
+                
+                },
+                displayLength: 10,
+                lengthChange: false
+            });
+
+            $('.dataTables_filter input').css({
+                'display': 'flex',
+                'align-items': 'center',
+                'margin-left': '0rem',
+                'margin-right': '0rem',
+                'margin-bottom': '1rem',
+                'padding-left': '2.5rem',
+                'padding-right': '2.5rem',
+            });
+
+            function handleFilter(){
+                if (isFilter) {
+                    if (filters.length > 0) {
+                        let listFilter = [];
+
+                        filters.forEach(id => {
+                            if ($(`#${id}_filter`).length) {
+                                console.log("Filt: ", $(`#${id}_filter`).val());
+                            }
+                            if ($(`#${id}_filter`).val()) {
+                                listFilter.push($(`#${id}_filter option:selected`).text());
+                            }
+                        })
+
+                        console.log("List Filter: ", listFilter);
+
+                        if (listFilter.length > 0) {
+                            
+                            $("#listFilterBtnWrapper").html(`
+                                        <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                                        </div>
+                                    `);
+
+                            listFilter.forEach(function (item) {
+                                $("#listFilterContainer").append(`
+                                            <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                                ${item}
+                                            </span>
+                                        `);
+                            });
+                            $('#listFilterBtnWrapper').addClass('mb-4 inline-block');
+                        } else {
+                            $("#listFilterBtnWrapper").html('');
+                            $('#listFilterBtnWrapper').removeClass('mb-4');
+                        }
+                    }
+                }
             }
+
         }
 
         function openEditModal(guid, name, type, icon) { 
@@ -894,8 +1067,9 @@
                 
                 // Set a default icon
                 if (iconSelectElement.choicesInstance) {
-                    iconSelectElement.choicesInstance.setChoiceByValue(icon || 'folder');
+                    iconSelectElement.choicesInstance.setChoiceByValue(icon || 'folder');                
                 }
+
 
                 setTimeout(() => {
                     const iconsInChoice = iconSelectElement.closest('.choices').querySelectorAll('[data-lucide]');

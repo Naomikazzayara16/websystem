@@ -7,6 +7,7 @@ use App\Http\Requests\Document\UploadFileRequest;
 use App\Http\Requests\UploadFile\UploadImageRequest;
 use App\Http\Requests\UploadFile\UploadPdfRequest;
 use App\Models\File;
+use App\Models\Folder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile; 
@@ -17,73 +18,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Document\UpdateFileRequest;
 class FileController extends Controller
 {
-    /**
-     * Handles the upload and local storage of an image file.
-     *
-     * @param \App\Http\Requests\UploadFile\UploadImageRequest $request The validated request for an image upload.
-     * @return JsonResponse
-     */
-    public function uploadImage(UploadImageRequest $request): JsonResponse
-    {
-        $file = $request->file('file');
-        $type = 'drive-image';
-        $guid = $request->input('guid');
-        $path = 'files/drive/images/';
-
-        // Use the private method to generate a unique filename
-        $savedName = $this->generateRandomFilename($file);
-
-        $file->storeAs($path, $savedName, 'public');
-        $url = asset('storage/' . $path . '/' . $savedName);
-        
-
-        $createdFile = File::create([
-            'type'            => $type,
-            'source_name'     => $file->getClientOriginalName(),
-            'save_name'       => $savedName,
-            'path'            => $path,
-            'size'            => $file->getSize(),
-            'extension'       => $file->extension(),
-            'references_guid' => $guid,
-            'url'             => $url,
-            'created_by' => Auth::id(),
-        ]);
-
-        return response()->json(['success' => 'File uploaded successfully.', 'url' => $url, 'file_id' => $createdFile->getKey()]);
-    }
-
-    /**
-     * Handles the upload and storage of a PDF file.
-     *
-     * @param \App\Http\Requests\UploadFile\UploadPdfRequest $request
-     * @return JsonResponse
-     */
-    public function uploadPdf(UploadPdfRequest $request): JsonResponse
-    {
-        $file = $request->file('file');
-        $type = 'drive-pdf';
-        $guid = $request->input('guid');
-        $path = 'files/drive/pdf/';
-
-        $savedName = $this->generateRandomFilename($file);
-
-        $file->storeAs($path, $savedName, 'public');
-        $url = asset('storage/' . $path . '/' . $savedName);
-
-        File::create([
-            'type'            => $type,
-            'source_name'     => $file->getClientOriginalName(),
-            'save_name'       => $savedName,
-            'path'            => $path,
-            'size'            => $file->getSize(),
-            'extension'       => $file->getClientOriginalExtension(),
-            'references_guid' => $guid,
-            'url'             => $url,
-            'created_by'      => Auth::id(),
-        ]);
-
-        return response()->json(['success' => 'File uploaded successfully.', 'url' => $url]);
-    }
+    
 
     /**
      * Generates a unique filename using a UUID.
@@ -117,7 +52,6 @@ class FileController extends Controller
             'source_name' => $validated['name']
         ]);
 
-        echo "test";
 
         return redirect()->back()->with(['success' => 'File renamed successfully.']);
     }
@@ -186,18 +120,18 @@ class FileController extends Controller
         
         if (Str::startsWith($mimeType, 'image/')) {
         
-            $response = $this->uploadImage(UploadImageRequest::createFrom($request));
+            $response = $this->saveFile($file, 'drive-image', 'files/drive/media/', $guid);
 
         } elseif ($mimeType === 'application/pdf') {
-            $response = $this->uploadPdf(UploadPdfRequest::createFrom($request));
+            $response = $this->saveFile($file, 'drive-pdf', 'files/drive/document', $guid);
         
         } 
         elseif (Str::startsWith($mimeType, 'video/')){
-            $response = $this->saveFile($file, 'drive-video', 'files/drive/videos/', $guid);
+            $response = $this->saveFile($file, 'drive-video', 'files/drive/media/', $guid);
         }
 
         elseif(in_array($mimeType, $excelMimes) || in_array($extension, $excelExtensions)) {
-            $response = $this->saveFile($file, 'drive-excel', 'files/drive/excel/', $guid);
+            $response = $this->saveFile($file, 'drive-excel', 'files/drive/document/', $guid);
         }
         
         return redirect()->back()->with([
@@ -206,35 +140,41 @@ class FileController extends Controller
         ]);
     }
 
+
     /**
      * Reusable private method to store a file and create its database record.
      *
      * @param UploadedFile $file
      * @param string $type
      * @param string $path
-     * @param string|null $guid
+     * @param string|null $parentFolderGuid
      * @return JsonResponse
      */
-    private function saveFile(UploadedFile $file, string $type, string $path, ?string $guid): JsonResponse
+    private function saveFile(UploadedFile $file, string $type, string $path, ?string $parentFolderGuid): JsonResponse
     {
         $savedName = $this->generateRandomFilename($file);
-
         $file->storeAs($path, $savedName, 'public');
         $url = asset('storage/' . $path . $savedName);
 
-        File::create([
-            'type'              => $type,
-            'source_name'       => $file->getClientOriginalName(),
-            'save_name'         => $savedName,
-            'path'              => $path,
-            'size'              => $file->getSize(),
-            'extension'         => $file->getClientOriginalExtension(),
-            'references_guid'   => $guid,
-            'url'               => $url,
-            'created_by'        => Auth::id(),
+        $createdFile = File::create([
+            'type'        => $type,
+            'source_name' => $file->getClientOriginalName(),
+            'save_name'   => $savedName,
+            'path'        => $path,
+            'size'        => $file->getSize(),
+            'extension'   => $file->getClientOriginalExtension(),
+            'url'         => $url,
+            'created_by'  => Auth::id(),
         ]);
+
+        if ($parentFolderGuid) {
+            $parentFolder = Folder::find($parentFolderGuid);
+            if ($parentFolder) {
+                
+                $parentFolder->files()->attach($createdFile->guid);
+            }
+        }
 
         return response()->json(['success' => 'File uploaded successfully.', 'url' => $url]);
     }
-
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Document;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 class MoveItemRequest extends FormRequest
 {
@@ -15,5 +16,17 @@ class MoveItemRequest extends FormRequest
             'item_type' => 'required|string|in:folder,file',
             'destination_folder_id' => 'nullable|uuid|exists:folders,id',
         ];
+    }
+
+    protected function failedValidation($validator)
+    {
+        $exception = new ValidationException($validator);
+        session()->flash('data_failed_create_folder', $this->input());
+
+        
+        
+        $exception->redirectTo = route('document-view-data');
+
+        throw $exception;
     }
 }

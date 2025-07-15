@@ -45,7 +45,9 @@ class File extends Model
         'path',
         'references_guid',
         'created_by',
-        'updated_by'
+        'updated_by',
+        'updated_at',
+        'created_at',
     ];
 
     /**
@@ -54,8 +56,8 @@ class File extends Model
      * @var array<int, string>
      */
     protected $hidden = [
-        'created_at',
-        'updated_at'
+        
+        
     ];
 
     /**

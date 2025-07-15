@@ -305,12 +305,13 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::prefix('document')->middleware('permission:document')->group(function(){
         Route::get('/', [DocumentController::class, 'index'])->name('document-view-data')->middleware('permission:document,is_read');
         
-        // Ini GET untuk masuk View
-        Route::get('/view/{guid?}/detail', [DocumentController::class, 'viewFolder'])->name('document-folder-view-data')->middleware('permission:document,is_read');
         
         // Ini GET untuk 
         Route::get('/datatable/{guid?}',[DocumentController::class, 'getDataTable'])->name('document-datatable-data')->middleware('permission:document,is_read');
-
+        
+        // Ini GET untuk masuk View
+        Route::get('/{guid?}', [DocumentController::class, 'viewFolder'])->name('document-folder-view-data')->middleware('permission:document,is_read');
+        
         Route::post('/move', [DocumentController::class, 'move'])->middleware('permission:document,is_update,is_read')->name('document-move');
         
 
