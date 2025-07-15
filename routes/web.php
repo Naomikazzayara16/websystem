@@ -297,21 +297,14 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         
     });
 
-    //Board
+    //Board and Tasks
     Route::prefix('board')->middleware('permission:project-board')->group(function () {
-        Route::get('/', [BoardController::class, 'index'])->name('board-index')->middleware('permission:project-board,is_read');
-    });
-
-    //TASK
-    Route::prefix('task-management')->middleware(['auth', 'permission:project-board,is_read'])->group(function () {
-        Route::get('/', [TaskController::class, 'index'])->name('task-index');
-        Route::get('/get-data', [TaskController::class, 'getData'])->name('task-get-data');
-        Route::get('/get-subtasks/{taskId}', [TaskController::class, 'getSubtasks'])->name('task-get-subtasks');
-        Route::post('/store', [TaskController::class, 'insert'])->name('task-insert')->middleware('permission:project-board,is_create');
-        Route::get('/{id}', [TaskController::class, 'show'])->name('task-show');
-        Route::put('/{id}', [TaskController::class, 'update'])->name('task-update')->middleware('permission:project-board,is_update');
-        Route::delete('/{id}', [TaskController::class, 'destroy'])->name('task-destroy')->middleware('permission:project-board,is_delete');
-        Route::get('/search-users', [TaskController::class, 'searchUsers'])->name('task-search-users');
+        Route::get('/', [BoardController::class, 'index'])->name('board-view-data')->middleware('permission:project-board,is_read');
+        Route::get('/task', [TaskController::class, 'index'])->name('task-view-data')->middleware('permission:project-board,is_read');
+        Route::get('/task/data', [TaskController::class, 'getDataTable'])->name('task-datatable-data')->middleware('permission:project-board,is_read');
+        Route::post('/task/insert', [TaskController::class, 'create'])->name('task-add-data')->middleware('permission:project-board,is_create');
+        Route::put('/task/{guid}', [TaskController::class, 'update'])->name('task-edit-data')->middleware('permission:project-board,is_update');
+        Route::delete('/task/{guid}', [TaskController::class, 'destroy'])->name('task-delete-data')->middleware('permission:project-board,is_delete');
     });
 
     /*****************************

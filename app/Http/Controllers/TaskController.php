@@ -16,13 +16,13 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        $board = Board::findOrFail($request->id);
+        $board = Board::findOrFail($request->guid);
         $users = User::orderBy('name')->get(); 
         $tasks = Task::where('board_guid', $board->guid)->whereNull('parent_task_guid')->get();
         return view('dashboard.project.task.index', compact('board', 'users', 'tasks'));
     }
 
-    public function getData(SearchRequest $request)
+    public function getDataTable(SearchRequest $request)
     {
         $boardGuid = $request->input('id');
         $search = $request->input('search');
@@ -95,214 +95,94 @@ class TaskController extends Controller
             ->make(true);
     }
 
-    public function getSubtasks($taskId)
+    public function create(InsertTaskRequest $request)
     {
-        $subtasks = Task::with(['assignee'])
-            ->where('parent_task_guid', $taskId)
-            ->get();
+        DB::beginTransaction();
+
+        $validated = $request->validated();
+
+        $task = new Task();
+        $task->board_guid = $validated['board_guid'];
+        $task->parent_task_guid = $validated['parent_task_guid'] ?? null;
+        $task->type = $validated['type'];
+        $task->level = $validated['level'];
+        $task->feature = $validated['feature'];
+        $task->task = $validated['task'];
+        $task->category = $validated['category'];
+        $task->start_date = $validated['start_date'];
+        $task->due_date = $validated['due_date'];
+        $task->assignee_guid = $validated['assignee_guid'];
+        $task->priority = $validated['priority'];
+        $task->percentage_progress = $validated['percentage_progress'] ?? 0;
+        $task->status = $validated['status'] ?? 'In progress';
+        $task->requester = $validated['requester'];
+        $task->request_date = $validated['request_date'];
+
+        $task->save();
+
+        DB::commit();
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'created data successfully',
+                'data' => $task
+            ]);
+        } else {
+            return redirect()->route('task-view-data', ['id' => $task->board_guid])
+                ->with('success', 'created data successfully');
+        }
+    }
+
+    public function update(EditTaskRequest $request, $guid)
+    {
+        DB::beginTransaction();
+
+        $task = Task::findOrFail($guid);
+        $validated = $request->validated();
+        
+        $task->type = $validated['type'];
+        $task->level = $validated['level'];
+        $task->feature = $validated['feature'];
+        $task->task = $validated['task'];
+        $task->category = $validated['category'];
+        $task->start_date = $validated['start_date'];
+        $task->due_date = $validated['due_date'];
+        $task->assignee_guid = $validated['assignee_guid'];
+        $task->priority = $validated['priority'];
+        $task->percentage_progress = $validated['percentage_progress'];
+        $task->status = $validated['status'];
+        $task->requester = $validated['requester'];
+        $task->request_date = $validated['request_date'];
+        $task->save();
+
+        DB::commit();
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'updated data successfully',
+                'data' => $task
+            ]);
+        } else {
+            return redirect()->route('task-view-data', ['id' => $task->board_guid])
+                ->with('success', 'updated data successfully');
+        }
+    }
+
+    public function destroy($guid)
+    {
+        DB::beginTransaction();
+
+        $task = Task::findOrFail($guid);
+        $task->delete();
+
+        DB::commit();
 
         return response()->json([
             'success' => true,
-            'data' => $subtasks
+            'message' => 'deleted data successfully'
         ]);
     }
 
-    public function insert(InsertTaskRequest $request)
-    {
-        // \Log::info('=== Task Store Method Started ===');
-        // \Log::info('Request Method: ' . $request->method());
-        // \Log::info('Request URL: ' . $request->url());
-        // \Log::info('Request Headers:', $request->headers->all());
-        // \Log::info('Request Data:', $request->all());
-
-        try {
-            DB::beginTransaction();
-            // \Log::info('Started DB Transaction');
-
-            $validated = $request->validated();
-
-            // \Log::info('Validation passed', $validated);
-
-            $task = new Task();
-            $task->board_guid = $validated['board_guid'];
-            $task->parent_task_guid = $validated['parent_task_guid'] ?? null;
-            $task->type = $validated['type'];
-            $task->level = $validated['level'];
-            $task->feature = $validated['feature'];
-            $task->task = $validated['task'];
-            $task->category = $validated['category'];
-            $task->start_date = $validated['start_date'];
-            $task->due_date = $validated['due_date'];
-            $task->assignee_guid = $validated['assignee_guid'];
-            $task->priority = $validated['priority'];
-            $task->percentage_progress = $validated['percentage_progress'] ?? 0;
-            $task->status = $validated['status'] ?? 'In progress';
-            $task->requester = $validated['requester'];
-            $task->request_date = $validated['request_date'];
-
-            // \Log::info('Task model created with data:', $task->toArray());
-
-            $task->save();
-            // \Log::info('Task saved successfully with GUID: ' . $task->guid);
-
-            DB::commit();
-            // \Log::info('DB Transaction committed');
-
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'created data successfully',
-                    'data' => $task
-                ]);
-            } else {
-                return redirect()->route('task-index', ['id' => $task->board_guid])
-                    ->with('success', 'created data successfully');
-            }
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            DB::rollBack();
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Validation failed',
-                    'errors' => $e->errors()
-                ], 422);
-            } else {
-                return redirect()->back()
-                    ->withErrors($e->errors())
-                    ->withInput();
-            }
-        } catch (\Exception $e) {
-            DB::rollBack();
-            
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to create task: ' . $e->getMessage()
-                ], 500);
-            } else {
-                return redirect()->back()
-                    ->with('error', 'Failed to create task: ' . $e->getMessage())
-                    ->withInput();
-            }
-        }
-    }
-
-    public function update(EditTaskRequest $request, $id)
-    {
-        try {
-            DB::beginTransaction();
-
-            $task = Task::findOrFail($id);
-            $validated = $request->validated();
-            
-            $task->type = $validated['type'];
-            $task->level = $validated['level'];
-            $task->feature = $validated['feature'];
-            $task->task = $validated['task'];
-            $task->category = $validated['category'];
-            $task->start_date = $validated['start_date'];
-            $task->due_date = $validated['due_date'];
-            $task->assignee_guid = $validated['assignee_guid'];
-            $task->priority = $validated['priority'];
-            $task->percentage_progress = $validated['percentage_progress'];
-            $task->status = $validated['status'];
-            $task->requester = $validated['requester'];
-            $task->request_date = $validated['request_date'];
-            $task->save();
-
-            DB::commit();
-
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'updated data successfully',
-                    'data' => $task
-                ]);
-            } else {
-                return redirect()->route('task-index', ['id' => $task->board_guid])
-                    ->with('success', 'updated data successfully');
-            }
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            DB::rollBack();
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Validation failed',
-                    'errors' => $e->errors()
-                ], 422);
-            } else {
-                return redirect()->back()
-                    ->withErrors($e->errors())
-                    ->withInput();
-            }
-        } catch (\Exception $e) {
-            DB::rollBack();
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to update task: ' . $e->getMessage()
-                ], 500);
-            } else {
-                return redirect()->back()
-                    ->with('error', 'Failed to update task: ' . $e->getMessage())
-                    ->withInput();
-            }
-        }
-    }
-
-    public function destroy($id)
-    {
-        try {
-            DB::beginTransaction();
-
-            $task = Task::findOrFail($id);
-            $task->delete();
-
-            DB::commit();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'deleted data successfully'
-            ]);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to delete task: ' . $e->getMessage()
-            ], 500);
-        }
-    }
-
-    public function show($id)
-    {
-        try {
-            $task = Task::with(['assignee'])->findOrFail($id);
-            return response()->json([
-                'success' => true,
-                'data' => $task
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to fetch task: ' . $e->getMessage()
-            ], 404);
-        }
-    }
-
-    // public function getUsers(Request $request)
-    // {
-    //     $search = $request->search;
-    //     $users = User::where('name', 'like', "%{$search}%")
-    //         ->select('guid', 'name')
-    //         ->take(10)
-    //         ->get()
-    //         ->map(function($user) {
-    //             return [
-    //                 'id' => $user->guid,
-    //                 'text' => $user->name
-    //             ];
-    //         });
-        
-    //     return response()->json($users);
-    // }
 } 

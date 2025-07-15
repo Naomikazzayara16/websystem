@@ -67,7 +67,7 @@ class InsertTaskRequest extends FormRequest
         
         $boardGuid = $this->input('board_guid');
         if ($boardGuid) {
-            $exception->redirectTo = route('task-index', ['id' => $boardGuid]);
+            $exception->redirectTo = route('task-view-data', ['id' => $boardGuid]);
         }
         
         throw $exception;

@@ -64,7 +64,7 @@ class EditTaskRequest extends FormRequest
         
         if ($task) {
             session()->flash('data_failed_edit', request()->input());
-            $exception->redirectTo = route('task-index', ['id' => $task->board_guid]);
+            $exception->redirectTo = route('task-view-data', ['id' => $task->board_guid]);
         }
         
         throw $exception;

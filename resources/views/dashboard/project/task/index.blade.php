@@ -204,7 +204,7 @@
                 <i data-lucide="x" class="size-5"></i>
             </button>
         </div>
-        <form id="addTaskForm" action="{{ route('task-insert') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
+        <form id="addTaskForm" action="{{ route('task-add-data') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
                 @csrf
                 <input type="hidden" name="board_guid" value="{{ $board->guid }}">
             <div class="p-4">
@@ -348,7 +348,7 @@
             </button>
         </div>
         <div class="h-full p-4 overflow-y-auto">
-            <form id="editTaskForm" method="POST" data-action-form-class="edit">
+            <form id="editTaskForm" action="{{ route('task-edit-data', ['guid' => ':guid']) }}" method="POST" data-action-form-class="edit">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="guid" id="edit_guid">
@@ -620,6 +620,13 @@
             failedEdit();
 
             window.taskTable = $('#basic_tables').DataTable();
+            
+            // HANDLING URL PARAMETERS
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
 
             //FILTERING
             $(document).on('click', '#reset-filter', function(e) {
@@ -654,7 +661,7 @@
 
             //FUNCTION
             function initialDataTable(isFilter) {
-                let url = "{{ route('task-get-data') }}";
+                let url = "{{ route('task-datatable-data') }}";
                 let listFilter = ['type', 'level', 'assignee', 'priority', 'status', 'requester'];
                 const columns = [
                     { data: 'type', name: 'type', searchable:false, orderable:false},
@@ -748,7 +755,7 @@
                             if (access['project-board']['is_update'] == true) {
                                 html += `
                                     <li>
-                                        <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
+                                        <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
                                         </a>
                                     </li>
@@ -758,7 +765,7 @@
                             if (access['project-board'] && access['project-board']['is_delete'] == 1) {
                                 html += `
                                     <li>
-                                        <a href="#" class="delete-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-task-id="${row.guid}">
+                                        <a href="#" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}">
                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
                                         </a>
                                     </li>
@@ -783,7 +790,7 @@
                         }
                     },
                     {
-                        text: `<a href="{{ route('task-insert', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
+                        text: `<a href="{{ route('task-add-data', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
                         className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
                         action: function(e, dt, node, config) {
                             openDrawerAdd();
@@ -818,12 +825,12 @@
 
             // Edit
             $(document).on('click', '.edit-task', function() {
-                const taskId = $(this).data('task-id');
+                const taskId = $(this).data('guid');
                 const row = window.taskTable.row($(this).closest('tr')).data();
                 
                 if (row) {
                     const form = $('#editTaskForm');
-                    form.attr('action', `/task-management/${row.guid}`);
+                    form.attr('action', `/board/tasks/${row.guid}`);
                     form.find('input[name="guid"]').val(row.guid);
                     form.find('input[name="feature"]').val(row.feature);
                     form.find('input[name="task"]').val(row.task);
@@ -902,9 +909,10 @@
             });
 
             // Delete
-            $(document).on('click', '.delete-task', function(e) {
+            $(document).on('click', '.delete-data', function(e) {
                 e.preventDefault();
-                const taskId = $(this).data('task-id');
+                const guid = $(this).data('guid');
+                const route = "{{ route('task-delete-data', ':id') }}".replace(':id', guid);
                 
                 Swal.fire({
                     title: 'Are you sure?',
@@ -915,48 +923,51 @@
                     cancelButtonText: 'No, cancel!',
                     customClass: {
                         confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20'
+                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
                     },
-                    buttonsStyling: false
+                    buttonsStyling: false,
+                    showCloseButton: true,
+                    willClose: () => {}
                 }).then(function(result) {
                     if (result.value) {
-                        $.ajax({
-                            url: '{{ route("task-destroy", ":id") }}'.replace(':id', taskId),
-                            method: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                                'Accept': 'application/json'
+                        Swal.fire({
+                            title: "Deleting...",
+                            text: "Please wait while we delete the data.",
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
                             },
-                            success: function(response) {
-                                if (response.success) {
-                                    Swal.fire({
-                                        title: 'Deleted!',
-                                        text: response.message,
-                                        icon: 'success'
-                                    }).then(() => {
-                                        initialDataTable(true);
-                                    });
-                                } else {
-                                    Swal.fire({
-                                        title: 'Error!',
-                                        text: response.message || 'Failed to delete task',
-                                        icon: 'error'
-                                    });
+                        });
+
+                        fetch(route, {
+                                method: 'DELETE',
+                                headers: {
+                                    'contentType': 'application/x-www-form-urlencoded',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                                 }
-                            },
-                            error: function(xhr, status, error) {
-                                console.error('Error:', error);
+                            })
+                            .then(response => {
+                                return response.json();
+                            })
+                            .then(data => {
+                                Swal.close();
+                                initialDataTable(true);
+                                showToast('success', 'deleted data successfully');
+                            })
+                            .catch(error => {
                                 Swal.fire({
                                     title: 'Error!',
-                                    text: 'Failed to delete task',
-                                    icon: 'error'
+                                    text: 'There was a problem deleting your task.',
+                                    icon: 'error',
+                                    customClass: {
+                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                    },
                                 });
-                            }
-                        });
+                            });
                     }
                 });
             });
-
+            
             document.addEventListener('DOMContentLoaded', function() {
                 const initializeDrawers = () => {
                     const drawerButtons = document.querySelectorAll('[data-drawer-target]');
