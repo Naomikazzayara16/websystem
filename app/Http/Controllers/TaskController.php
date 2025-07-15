@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use App\Models\Board;
-use App\Models\User;
+use App\Models\ProjectRelationMember;
 use App\Http\Requests\Task\InsertTaskRequest;
 use App\Http\Requests\Task\EditTaskRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
@@ -17,9 +17,17 @@ class TaskController extends Controller
     public function index(Request $request)
     {
         $board = Board::findOrFail($request->guid);
-        $users = User::orderBy('name')->get(); 
+        $projectGuid = $board->project_guid;
+        
+        $projectRelationMembers = ProjectRelationMember::where('project_guid', $projectGuid)
+            ->with(['project_member', 'project_job'])
+            ->whereHas('project_member')
+            ->get();
+        
+        $projectMembers = $projectRelationMembers->pluck('project_member');
+        
         $tasks = Task::where('board_guid', $board->guid)->whereNull('parent_task_guid')->get();
-        return view('dashboard.project.task.index', compact('board', 'users', 'tasks'));
+        return view('dashboard.project.task.index', compact('board', 'projectMembers', 'projectRelationMembers', 'tasks'));
     }
 
     public function getDataTable(SearchRequest $request)
@@ -185,4 +193,4 @@ class TaskController extends Controller
         ]);
     }
 
-} 
+}

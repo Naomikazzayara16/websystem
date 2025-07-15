@@ -275,8 +275,12 @@
                         <div>
                             <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
                             <select name="assignee_guid" id="assignee_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @foreach($projectRelationMembers as $prm)
+                                    @if($prm->project_member)
+                                        <option value="{{ $prm->project_member->guid }}">
+                                            {{ $prm->project_member->name }} 
+                                        </option>
+                                    @endif
                                 @endforeach
                             </select>
                         </div>
@@ -436,8 +440,12 @@
                         <div>
                             <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
                             <select name="assignee_guid" id="edit_assignee_guid" class="form-input">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @foreach($projectRelationMembers as $prm)
+                                    @if($prm->project_member)
+                                        <option value="{{ $prm->project_member->guid }}">
+                                            {{ $prm->project_member->name }} 
+                                        </option>
+                                    @endif
                                 @endforeach
                             </select>
                             @error('assignee_guid')
@@ -564,8 +572,12 @@
                             <label for="assignee_filter" class="inline-block mb-2 text-base font-medium">Assignee</label>
                             <select value="{{ old('assignee_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="assignee_filter" id="assignee_filter">
                                 <option value="">- No selected -</option>
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                @foreach($projectRelationMembers as $prm)
+                                    @if($prm->project_member)
+                                        <option value="{{ $prm->project_member->guid }}">
+                                            {{ $prm->project_member->name }} 
+                                        </option>
+                                    @endif
                                 @endforeach
                             </select>
                         </div>
@@ -589,17 +601,6 @@
                                 <option value="In progress">In Progress</option>
                                 <option value="Review">Review</option>
                                 <option value="Done">Done</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="requester_filter" class="inline-block mb-2 text-base font-medium">Requester</label>
-                            <select value="{{ old('requester_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="requester_filter" id="requester_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($users as $user)
-                                    <option value="{{ $user->guid }}">{{ $user->name }}</option>
-                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -655,11 +656,10 @@
                 renderChoices("assignee_filter", 'Select Assignee', true, null);
                 renderChoices("priority_filter", 'Select Priority', true, null);
                 renderChoices("status_filter", 'Select Status', true, null);
-                renderChoices("requester_filter", 'Select Requester', true, null);
             });
 
             $(document).on('click', '#apply-filter', function(e) {
-                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
+                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '')) {
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 } else {
@@ -835,7 +835,6 @@
                 renderChoices("assignee_filter", 'Select Assignee', true, $('#assignee_filter').val());
                 renderChoices("priority_filter", 'Select Priority', true, $('#priority_filter').val());
                 renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
-                renderChoices("requester_filter", 'Select Requester', true, $('#requester_filter').val());
 
                 toggleElementState('filterModal', true, 0);
             }
