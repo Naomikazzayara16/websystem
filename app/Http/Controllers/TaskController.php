@@ -57,18 +57,22 @@ class TaskController extends Controller
         $boardGuid = $request->input('id');
         $search = $request->input('search');
 
-        $query = Task::with(['assignee'])
+        $query = Task::with(['assignee', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'])
             ->where('board_guid', $boardGuid) 
             ->whereNull('parent_task_guid')
             ->orderBy('created_at', 'desc');
 
         // FILTERING
         if ($request->filled('type')) {
-            $query->where('type', $request->input('type'));
+            $query->where('type_id', $request->input('type'));
         }
 
         if ($request->filled('level')) {
-            $query->where('level', $request->input('level'));
+            $query->where('level_id', $request->input('level'));
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->input('category'));
         }
 
         if ($request->filled('assignee')) {
@@ -76,11 +80,11 @@ class TaskController extends Controller
         }
 
         if ($request->filled('priority')) {
-            $query->where('priority', $request->input('priority'));
+            $query->where('priority_id', $request->input('priority'));
         }
 
         if ($request->filled('status')) {
-            $query->where('status', $request->input('status'));
+            $query->where('status_id', $request->input('status'));
         }
 
         if ($request->filled('requester')) {
@@ -109,6 +113,36 @@ class TaskController extends Controller
             ->addColumn('requester_name', function ($task) {
                 return $task->requester ?: 'N/A';
             })
+            ->addColumn('type', function ($task) {
+                return $task->taskType ? $task->taskType->value1 : 'N/A';
+            })
+            ->addColumn('level', function ($task) {
+                return $task->taskLevel ? $task->taskLevel->value1 : 'N/A';
+            })
+            ->addColumn('priority', function ($task) {
+                return $task->taskPriority ? $task->taskPriority->value1 : 'N/A';
+            })
+            ->addColumn('status', function ($task) {
+                return $task->taskStatus ? $task->taskStatus->value1 : 'N/A';
+            })
+            ->addColumn('category', function ($task) {
+                return $task->taskCategory ? $task->taskCategory->value1 : 'N/A';
+            })
+            ->addColumn('type_id', function ($task) {
+                return $task->type_id;
+            })
+            ->addColumn('level_id', function ($task) {
+                return $task->level_id;
+            })
+            ->addColumn('priority_id', function ($task) {
+                return $task->priority_id;
+            })
+            ->addColumn('status_id', function ($task) {
+                return $task->status_id;
+            })
+            ->addColumn('category_id', function ($task) {
+                return $task->category_id;
+            })
             ->addColumn('actions', function ($task) {
                 return '
                     <div class="flex gap-2">
@@ -134,17 +168,17 @@ class TaskController extends Controller
         $task = new Task();
         $task->board_guid = $validated['board_guid'];
         $task->parent_task_guid = $validated['parent_task_guid'] ?? null;
-        $task->type = $validated['type'];
-        $task->level = $validated['level'];
+        $task->type_id = $validated['type_id'];
+        $task->level_id = $validated['level_id'];
         $task->feature = $validated['feature'];
         $task->task = $validated['task'];
-        $task->category = $validated['category'];
+        $task->category_id = $validated['category_id'];
         $task->start_date = $validated['start_date'];
         $task->due_date = $validated['due_date'];
         $task->assignee_guid = $validated['assignee_guid'];
-        $task->priority = $validated['priority'];
+        $task->priority_id = $validated['priority_id'];
         $task->percentage_progress = $validated['percentage_progress'] ?? 0;
-        $task->status = $validated['status'] ?? 'In progress';
+        $task->status_id = $validated['status_id'];
         $task->requester = $validated['requester'];
         $task->request_date = $validated['request_date'];
 
@@ -171,17 +205,17 @@ class TaskController extends Controller
         $task = Task::findOrFail($guid);
         $validated = $request->validated();
         
-        $task->type = $validated['type'];
-        $task->level = $validated['level'];
+        $task->type_id = $validated['type_id'];
+        $task->level_id = $validated['level_id'];
         $task->feature = $validated['feature'];
         $task->task = $validated['task'];
-        $task->category = $validated['category'];
+        $task->category_id = $validated['category_id'];
         $task->start_date = $validated['start_date'];
         $task->due_date = $validated['due_date'];
         $task->assignee_guid = $validated['assignee_guid'];
-        $task->priority = $validated['priority'];
+        $task->priority_id = $validated['priority_id'];
         $task->percentage_progress = $validated['percentage_progress'];
-        $task->status = $validated['status'];
+        $task->status_id = $validated['status_id'];
         $task->requester = $validated['requester'];
         $task->request_date = $validated['request_date'];
         $task->save();

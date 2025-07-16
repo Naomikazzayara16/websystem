@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Task;
 
+use App\Models\ParameterDetail;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
@@ -15,18 +16,38 @@ class EditTaskRequest extends FormRequest
 
     public function rules(): array
     {
+        $taskTypeIds = ParameterDetail::where('parameter_master_id', config('constant.task_type_master'))
+            ->pluck('id')
+            ->toArray();
+        
+        $taskLevelIds = ParameterDetail::where('parameter_master_id', config('constant.task_level_master'))
+            ->pluck('id')
+            ->toArray();
+        
+        $taskCategoryIds = ParameterDetail::where('parameter_master_id', config('constant.task_category_master'))
+            ->pluck('id')
+            ->toArray();
+        
+        $taskPriorityIds = ParameterDetail::where('parameter_master_id', config('constant.task_priority_master'))
+            ->pluck('id')
+            ->toArray();
+        
+        $taskStatusIds = ParameterDetail::where('parameter_master_id', config('constant.task_status_master'))
+            ->pluck('id')
+            ->toArray();
+
         return [
-            'type' => 'required|in:In Scope,Revision,New Features',
-            'level' => 'required|in:Minor,Moderate,Major',
+            'type_id' => 'required|integer|in:' . implode(',', $taskTypeIds),
+            'level_id' => 'required|integer|in:' . implode(',', $taskLevelIds),
             'feature' => 'required|string',
             'task' => 'required|string',
-            'category' => 'required|string',
+            'category_id' => 'required|in:' . implode(',', $taskCategoryIds),
             'start_date' => 'required|date',
             'due_date' => 'required|date|after_or_equal:start_date',
             'assignee_guid' => 'required|uuid|exists:users,guid',
-            'priority' => 'required|in:low,medium,high',
+            'priority_id' => 'required|integer|in:' . implode(',', $taskPriorityIds),
             'percentage_progress' => 'nullable|integer|min:0|max:100',
-            'status' => 'required|in:In progress,Review,Done',
+            'status_id' => 'required|integer|in:' . implode(',', $taskStatusIds),
             'requester' => 'required|string',
             'request_date' => 'nullable|date'
         ];
@@ -64,7 +85,7 @@ class EditTaskRequest extends FormRequest
         
         if ($task) {
             session()->flash('data_failed_edit', request()->input());
-            $exception->redirectTo = route('task-view-data', ['id' => $task->board_guid]);
+            $exception->redirectTo = route('task-view-data', ['guid' => $task->board_guid]);
         }
         
         throw $exception;

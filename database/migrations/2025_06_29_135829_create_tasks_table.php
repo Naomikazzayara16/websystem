@@ -15,17 +15,17 @@ return new class extends Migration
             $table->uuid('guid')->primary();
             $table->uuid('board_guid');
             $table->uuid('parent_task_guid')->nullable();
-            $table->enum('type', ['In Scope', 'Revision', 'New Features']);
-            $table->enum('level', ['Moderate', 'Minor', 'Major']);
+            $table->unsignedInteger('type_id');
+            $table->unsignedInteger('level_id');
             $table->string('feature');
             $table->text('task');
-            $table->string('category');
+            $table->unsignedInteger('category_id');
             $table->date('start_date');
             $table->date('due_date');
             $table->uuid('assignee_guid');
-            $table->enum('priority', ['low', 'medium', 'high']);
+            $table->unsignedInteger('priority_id');
             $table->integer('percentage_progress')->default(0);
-            $table->enum('status', ['In progress', 'Review', 'Done']);
+            $table->unsignedInteger('status_id');
             $table->string('requester');
             $table->date('request_date');
             $table->timestamps();
@@ -44,6 +44,31 @@ return new class extends Migration
             $table->foreign('assignee_guid')
                   ->references('guid')
                   ->on('users')
+                  ->onDelete('cascade');
+
+            $table->foreign('type_id')
+                  ->references('id')
+                  ->on('parameter_details')
+                  ->onDelete('cascade');
+
+            $table->foreign('level_id')
+                  ->references('id')
+                  ->on('parameter_details')
+                  ->onDelete('cascade');
+
+            $table->foreign('category_id')
+                  ->references('id')
+                  ->on('parameter_details')
+                  ->onDelete('cascade');
+
+            $table->foreign('priority_id')
+                  ->references('id')
+                  ->on('parameter_details')
+                  ->onDelete('cascade');
+
+            $table->foreign('status_id')
+                  ->references('id')
+                  ->on('parameter_details')
                   ->onDelete('cascade');
         });
     }

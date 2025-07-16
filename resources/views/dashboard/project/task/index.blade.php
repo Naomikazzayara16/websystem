@@ -170,29 +170,28 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <div id="listFilterBtnWrapper"></div>
-                    <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
-                        <thead>
-                            <tr>
-                                <th>TYPE</th>
-                                <th>LEVEL</th>
-                                <th>FEATURE</th>
-                                <th>TASK</th>
-                                <th>CATEGORY</th>
-                                <th>START DATE</th>
-                                <th>DUE DATE</th>
-                                <th>ASSIGNEE</th>
-                                <th>PRIORITY</th>
-                                <th>PROGRESS</th>
-                                <th>STATUS</th>
-                                <th>REQUESTED BY</th>
-                                <th>REQUEST DATE</th>
-                                <th style="width: 10%;">ACTIONS</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
-                        </tbody>
-                    </table>
+                <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>TYPE</th>
+                            <th>LEVEL</th>
+                            <th>FEATURE</th>
+                            <th>TASK</th>
+                            <th>CATEGORY</th>
+                            <th>START DATE</th>
+                            <th>DUE DATE</th>
+                            <th>ASSIGNEE</th>
+                            <th>PRIORITY</th>
+                            <th>PROGRESS</th>
+                            <th>STATUS</th>
+                            <th>REQUESTED BY</th>
+                            <th>REQUEST DATE</th>
+                            <th style="width: 10%;">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -221,19 +220,19 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
-                            <select name="type" id="type" class="form-input">
+                            <select name="type_id" id="type" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
-                            <select name="level" id="level" class="form-input">
+                            <select name="level_id" id="level" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -254,10 +253,10 @@
                     </div>
                     <div>
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <select name="category" id="category" class="form-input choices__input">
+                        <select name="category_id" id="category" class="form-input choices__input">
                             <option value="">- No selected -</option>
                             @foreach($taskCategory as $category)
-                                <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -286,10 +285,10 @@
                         </div>
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
-                            <select name="priority" id="priority" class="form-input">
+                            <select name="priority_id" id="priority" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -297,10 +296,10 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
-                            <select name="status" id="status" class="form-input">
+                            <select name="status_id" id="status" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -371,10 +370,9 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
-                            <select name="type" id="edit_type" class="form-input">
-                                <option value="">- No selected -</option>
+                            <select name="type_id" id="edit_type" class="form-input">
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
                             @error('type')
@@ -383,10 +381,9 @@
                         </div>
                         <div>
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
-                            <select name="level" id="edit_level" class="form-input">
-                                <option value="">- No selected -</option>
+                            <select name="level_id" id="edit_level" class="form-input">
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
                             @error('level')
@@ -410,10 +407,9 @@
                     </div>
                     <div>
                         <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <select name="category" id="edit_category" class="form-input choices__input">
-                                <option value="">- No selected -</option>
+                        <select name="category_id" id="edit_category" class="form-input choices__input">
                                 @foreach($taskCategory as $category)
-                                    <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                                    <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
                             @error('category')
@@ -454,10 +450,9 @@
                         </div>
                         <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
-                            <select name="priority" id="edit_priority" class="form-input">
-                                <option value="">- No selected -</option>
+                            <select name="priority_id" id="edit_priority" class="form-input">
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
                             @error('priority')
@@ -469,10 +464,9 @@
                         
                         <div>
                             <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
-                            <select name="status" id="edit_status" class="form-input">
-                                <option value="">- No selected -</option>
+                            <select name="status_id" id="edit_status" class="form-input">
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
                             @error('status')
@@ -681,7 +675,7 @@
             //FUNCTION
             function initialDataTable(isFilter) {
                 let url = "{{ route('task-datatable-data') }}";
-                let listFilter = ['type', 'level', 'assignee', 'priority', 'status', 'requester'];
+                let listFilter = ['type', 'level', 'category', 'assignee', 'priority', 'status', 'requester'];
                 const columns = [
                     { data: 'type', name: 'type', searchable:false, orderable:false},
                     { data: 'level', name: 'level', searchable:false, orderable:false},
@@ -801,15 +795,9 @@
                     }
                 ];
 
-                let button = access['project-board']['is_create'] ? [{
-                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                        className: "mr-2 btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
-                        action: function(e, dt, node, config) {
-                            openModalFilter();
-                        }
-                    },
+                let button = access['project-board']['is_create'] ? [
                     {
-                        text: `<a href="{{ route('task-add-data', ['id' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
+                        text: `<a href="{{ route('task-add-data', ['guid' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
                         className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
                         action: function(e, dt, node, config) {
                             openDrawerAdd();
@@ -817,16 +805,199 @@
                     }
                 ] : [];
 
-                loadDataTableWithButton({
+                let toolButtons = [
+                    {
+                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                        className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
+                        action: function(e, dt, node, config) {
+                            openModalFilter();
+                        }
+                    }
+                ]
+
+                loadDataTableWithFilter({
                     tableId: '#basic_tables',
                     ajaxUrl: url,
                     filters: listFilter,
                     columns: columns,
                     guid: '{{ $board->guid }}',
+                    toolButtons: toolButtons,
                     isFilter: isFilter,
                     button: button
                 });
             }
+
+            function loadDataTableWithFilter({
+            tableId = '#basic_tables',
+            ajaxUrl,
+            filters = [],
+            columns = [],
+            toolButtons = [],
+            button = [],
+            guid,
+            isFilter
+        }) {
+            // Destroy previously made Datatable
+            if ($.fn.DataTable.isDataTable(tableId)) {
+                $(tableId).DataTable().destroy();
+            }
+
+            // Handling Containers for Buttons
+            const controlsContainer = $('#datatable-controls-container');
+            controlsContainer.empty().html(`
+                <div class="dt-controls-wrapper flex flex-col md:flex-row justify-between items-center mb-4">
+                    <div class="dt-left-actions flex items-center gap-2"></div>
+                    <div class="dt-right-actions flex items-center gap-2"></div>
+                </div>
+            `);
+
+          
+            //END
+
+            $(tableId).DataTable({
+                destroy: true,
+                processing: true,
+                serverSide: true,
+                paging: true,
+                order: [],
+                autoWidth: true,
+                scrollY: 'calc(100vh - 350px)',
+                scrollCollapse: true,
+                paging : false,
+                info : false,
+                sort : false,
+                ajax: {
+                    url: ajaxUrl,
+                    type: 'GET',
+                    data: function (d) {
+                        const filterData = {};
+                        filters.forEach(id => {
+                            filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
+                        });
+                        return Object.assign({}, d, filterData, {
+                            search: d.search.value,
+                            id: guid,
+                            draw: d.draw,
+                            start: d.start,
+                            length: d.length,
+                        });
+                    },
+                    dataSrc: function (json) {
+                        return json.data;
+                    }
+                },
+                columns: columns,
+                drawCallback: function () {
+                    lucide.createIcons();
+                },
+                dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
+                buttons:button,
+                initComplete: function () {
+                    $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+                    
+
+                    const tableWrapper = $(this.api().table().container());
+                    const searchContainer = tableWrapper.find('.dataTables_filter');
+
+                    // Remove the Tool Buttons
+                    searchContainer.find('.dt-tool-btn').remove();
+                    
+                    // Adding Tool Buttons
+                    toolButtons.forEach(btnDef => {
+                        const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
+                        btn.on('click', (e) => {
+                            e.preventDefault();
+                            btnDef.action(e, this, btn, btnDef);
+                        });
+                        // Add the button next to the search bar
+                        searchContainer.addClass('flex items-center gap-2').append(btn);
+                    });
+
+                    // Add filter list
+                    const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
+                    searchContainer.append(filterWrapper);
+
+                    $('.dataTables_filter label').contents().filter(function () {
+                        return this.nodeType === 3;
+                    }).remove();
+
+
+                    $('.dataTables_filter input')
+                        .wrap('<div class="relative xl:w-3/6"></div>')
+                        .attr('placeholder', 'Search')
+                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                        .before(`
+                                        <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <path d="m21 21-4.3-4.3"></path>
+                                            </svg>
+                                        </div>
+                                    `);
+                    
+
+                    $('#excelWrapper').addClass('relative dropdown')
+                    $(".btn-excel").appendTo("#excelWrapper");
+
+
+                    // Filter is manipulated by DOM, so we put the filtering handler here
+                    handleFilter();
+                
+                },
+                displayLength: 10,
+                lengthChange: false
+            });
+
+            $('.dataTables_filter input').css({
+                'display': 'flex',
+                'align-items': 'center',
+                'margin-left': '0rem',
+                'margin-right': '0rem',
+                'margin-bottom': '1rem',
+                'padding-left': '2.5rem',
+                'padding-right': '2.5rem',
+            });
+
+            function handleFilter(){
+                if (isFilter) {
+                    if (filters.length > 0) {
+                        let listFilter = [];
+
+                        filters.forEach(id => {
+                            if ($(`#${id}_filter`).length) {
+                                console.log("Filt: ", $(`#${id}_filter`).val());
+                            }
+                            if ($(`#${id}_filter`).val()) {
+                                listFilter.push($(`#${id}_filter option:selected`).text());
+                            }
+                        })
+
+                        console.log("List Filter: ", listFilter);
+
+                        if (listFilter.length > 0) {
+                            
+                            $("#listFilterBtnWrapper").html(`
+                                        <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                                        </div>
+                                    `);
+
+                            listFilter.forEach(function (item) {
+                                $("#listFilterContainer").append(`
+                                            <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                                ${item}
+                                            </span>
+                                        `);
+                            });
+                            $('#listFilterBtnWrapper').addClass('mb-4 inline-block');
+                        } else {
+                            $("#listFilterBtnWrapper").html('');
+                            $('#listFilterBtnWrapper').removeClass('mb-4');
+                        }
+                    }
+                }
+            }
+
+        }
 
             function openModalFilter() {
                 renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
@@ -866,12 +1037,12 @@
                     $('#editProgressValue').text(progressValue);
                     $('#editTaskProgress').css('--value', progressValue + '%');
                     renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
-                    renderChoices('edit_type', 'Select Type', false, row.type);
-                    renderChoices('edit_level', 'Select Level', false, row.level);
+                    renderChoices('edit_type', 'Select Type', false, row.type_id);
+                    renderChoices('edit_level', 'Select Level', false, row.level_id);
                     renderChoices('edit_category', 'Select Category', false, row.category);
                     renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
-                    renderChoices('edit_priority', 'Select Priority', false, row.priority);
-                    renderChoices('edit_status', 'Select Status', false, row.status);
+                    renderChoices('edit_priority', 'Select Priority', false, row.priority_id);
+                    renderChoices('edit_status', 'Select Status', false, row.status_id);
 
                     toggleElementState('drawer-edit', true, 0);
                 } else {
