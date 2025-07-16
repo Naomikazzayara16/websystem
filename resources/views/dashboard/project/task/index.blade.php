@@ -223,18 +223,18 @@
                             <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                             <select name="type" id="type" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="In Scope">In Scope</option>
-                                <option value="Revision">Revision</option>
-                                <option value="New Features">New Features</option>
+                                @foreach($taskType as $type)
+                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level" id="level" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="Minor">Minor</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Major">Major</option>
+                                @foreach($taskLevel as $level)
+                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -256,9 +256,9 @@
                         <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
                         <select name="category" id="category" class="form-input choices__input">
                             <option value="">- No selected -</option>
-                            <option value="Minor">Minor</option>
-                            <option value="Moderate">Moderate</option>
-                            <option value="Major">Major</option>
+                            @foreach($taskCategory as $category)
+                                <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -288,9 +288,9 @@
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="priority" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
+                                @foreach($taskPriority as $priority)
+                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -299,9 +299,9 @@
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="status" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="In progress">In Progress</option>
-                                <option value="Review">Review</option>
-                                <option value="Done">Done</option>
+                                @foreach($taskStatus as $status)
+                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div>
@@ -373,9 +373,9 @@
                             <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                             <select name="type" id="edit_type" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="In Scope">In Scope</option>
-                                <option value="Revision">Revision</option>
-                                <option value="New Features">New Features</option>
+                                @foreach($taskType as $type)
+                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                @endforeach
                             </select>
                             @error('type')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -385,9 +385,9 @@
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level" id="edit_level" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="Minor">Minor</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Major">Major</option>
+                                @foreach($taskLevel as $level)
+                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                @endforeach
                             </select>
                             @error('level')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -412,9 +412,9 @@
                         <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
                         <select name="category" id="edit_category" class="form-input choices__input">
                                 <option value="">- No selected -</option>
-                                <option value="Minor">Minor</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Major">Major</option>
+                                @foreach($taskCategory as $category)
+                                    <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                                @endforeach
                             </select>
                             @error('category')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -456,9 +456,9 @@
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority" id="edit_priority" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
+                                @foreach($taskPriority as $priority)
+                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                @endforeach
                             </select>
                             @error('priority')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -471,9 +471,9 @@
                             <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status" id="edit_status" class="form-input">
                                 <option value="">- No selected -</option>
-                                <option value="In progress">In Progress</option>
-                                <option value="Review">Review</option>
-                                <option value="Done">Done</option>
+                                @foreach($taskStatus as $status)
+                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                @endforeach
                             </select>
                             @error('status')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -539,9 +539,9 @@
                             <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
                             <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
                                 <option value="">- No selected -</option>
-                                <option value="In Scope">In Scope</option>
-                                <option value="Revision">Revision</option>
-                                <option value="New Features">New Features</option>
+                                @foreach($taskType as $type)
+                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -550,9 +550,9 @@
                             <label for="level_filter" class="inline-block mb-2 text-base font-medium">Level</label>
                             <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
                                 <option value="">- No selected -</option>
-                                <option value="Minor">Minor</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Major">Major</option>
+                                @foreach($taskLevel as $level)
+                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -561,9 +561,9 @@
                             <label for="category_filter" class="inline-block mb-2 text-base font-medium">Category</label>
                             <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
                                 <option value="">- No selected -</option>
-                                <option value="Minor">Minor</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Major">Major</option>
+                                @foreach($taskCategory as $category)
+                                    <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -587,9 +587,9 @@
                             <label for="priority_filter" class="inline-block mb-2 text-base font-medium">Priority</label>
                             <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
                                 <option value="">- No selected -</option>
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
+                                @foreach($taskPriority as $priority)
+                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -598,9 +598,9 @@
                             <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
                             <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
                                 <option value="">- No selected -</option>
-                                <option value="In progress">In Progress</option>
-                                <option value="Review">Review</option>
-                                <option value="Done">Done</option>
+                                @foreach($taskStatus as $status)
+                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>

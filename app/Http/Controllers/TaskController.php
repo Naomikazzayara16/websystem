@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Task;
 use App\Models\Board;
 use App\Models\ProjectRelationMember;
+use App\Models\ParameterDetail;
 use App\Http\Requests\Task\InsertTaskRequest;
 use App\Http\Requests\Task\EditTaskRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
@@ -27,7 +28,28 @@ class TaskController extends Controller
         $projectMembers = $projectRelationMembers->pluck('project_member');
         
         $tasks = Task::where('board_guid', $board->guid)->whereNull('parent_task_guid')->get();
-        return view('dashboard.project.task.index', compact('board', 'projectMembers', 'projectRelationMembers', 'tasks'));
+        
+        $taskType = ParameterDetail::where('parameter_master_id', config('constant.task_type_master'))
+            ->orderBy('order_number', 'asc')
+            ->get();
+        
+        $taskLevel = ParameterDetail::where('parameter_master_id', config('constant.task_level_master'))
+            ->orderBy('order_number', 'asc')
+            ->get();
+        
+        $taskCategory = ParameterDetail::where('parameter_master_id', config('constant.task_category_master'))
+            ->orderBy('order_number', 'asc')
+            ->get();
+        
+        $taskPriority = ParameterDetail::where('parameter_master_id', config('constant.task_priority_master'))
+            ->orderBy('order_number', 'asc')
+            ->get();
+        
+        $taskStatus = ParameterDetail::where('parameter_master_id', config('constant.task_status_master'))
+            ->orderBy('order_number', 'asc')
+            ->get();
+        
+        return view('dashboard.project.task.index', compact('board', 'projectMembers', 'projectRelationMembers', 'tasks', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'));
     }
 
     public function getDataTable(SearchRequest $request)
