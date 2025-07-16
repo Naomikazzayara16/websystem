@@ -7,7 +7,7 @@ use Illuminate\Validation\ValidationException;
 
 use Illuminate\Contracts\Validation\Validator;
 
-class FolderUpdateRequest extends FormRequest
+class EditFolderRequest extends FormRequest
 {
     public function authorize(): bool { return true; }
 
@@ -24,6 +24,7 @@ class FolderUpdateRequest extends FormRequest
 
         $guid = $this->route('guid');
         $icon = $this->input('icon');
+        $editAction = $this->input('edit-action');
 
         $response = redirect()->back()
             ->withInput()
@@ -31,7 +32,8 @@ class FolderUpdateRequest extends FormRequest
             ->with('data_failed_edit_document', [
                 'guid' => $guid,
                 'type' => 'folder', 
-                'icon' => $icon
+                'icon' => $icon,
+                'edit-action' => $editAction
             ]);
 
         throw new ValidationException($validator, $response);

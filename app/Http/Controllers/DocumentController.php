@@ -56,29 +56,17 @@ class DocumentController extends Controller
     }
 
 
-
     public function getDataTable(SearchRequest $request, ?string $folder_guid = null): JsonResponse
     {
-    
-        $parentFolderId = null;
-        if ($folder_guid) {
-            $parentFolder = Folder::where('id', $folder_guid)->first();
-            $parentFolderId = $parentFolder ? $parentFolder->id : null;
-        }
-
         $searchTerm = $request->input('search');
         $typeFilter = $request->input('type');
         $ownerFilter = $request->input('created_by');
 
-        $foldersQuery = Folder::with('creator:guid,name')
-            ->where('parent_id', $parentFolderId)
-            ->orderBy('name', 'asc');
-
-        // Get the base query for files
-        $filesQuery = File::with('creator:guid,name');
+        // Handle get all the owner (created_by) of each items
+        $foldersQuery = Folder::query()->with('creator:guid,name');
+        $filesQuery = File::query()->with('creator:guid,name');
         
-
-        //Handling Owner Filter
+        // Apply Filter
         if ($ownerFilter) {
             $foldersQuery->whereHas('creator', function ($query) use ($ownerFilter) {
                 $query->where('guid', $ownerFilter);
@@ -89,66 +77,67 @@ class DocumentController extends Controller
             });
         }
         
-         if ($folder_guid) {
-            // $filesQuery->where('references_guid', $folder_guid);
-            $foldersQuery->where('parent_id', $folder_guid);
-            $filesQuery->whereHas('folders', function($query) use ($folder_guid){
-                $query->where('folders.id', $folder_guid);
-            });
-
-        } else {
-            // $filesQuery->whereNull('references_guid');
-            $foldersQuery->whereNull('parent_id');
-            $filesQuery->whereDoesntHave('folders');
-        }
-
+        // Apply Global Search OR Folder Scope Logic
         if ($searchTerm) {
-            $foldersQuery->where('name', 'like', '%' . $searchTerm . '%');
-            $filesQuery->where('source_name', 'like', '%' . $searchTerm . '%'); 
+            // If a search term exists, apply it globally
+            $searchTermLower = strtolower($searchTerm);
+           if ($folder_guid) {
+                // Get the current folder and all its descendants for the search scope
+                $folder = Folder::findOrFail($folder_guid);
+                // Use the new model function to get all descendants
+                $descendantFolders = $folder->getAllDescendantFolders();
+                $folderScopeIds = $descendantFolders->pluck('id')->toArray();
+                $folderScopeIds[] = $folder_guid;
+
+                // Apply search within the nested scope
+                $foldersQuery->whereIn('id', $folderScopeIds)
+                            ->whereRaw('LOWER(name) LIKE ?', ['%' . $searchTermLower . '%']);
+                
+                $filesQuery->whereHas('folders', function ($q) use ($folderScopeIds) {
+                                $q->whereIn('folders.id', $folderScopeIds);
+                            })
+                        ->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%']);
+            } else {
+                // Search only top-level items when at the root
+                $foldersQuery->whereRaw('LOWER(name) LIKE ?', ['%' . $searchTermLower . '%']);
+                $filesQuery->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%']);
+            }
+        } else {
+            // If NO search term exists, apply folder scoping here
+            $parentFolderId = $folder_guid ? Folder::where('id', $folder_guid)->value('id') : null;
+
+            $foldersQuery->where('parent_id', $parentFolderId);
+
+            if ($parentFolderId) {
+                $filesQuery->whereHas('folders', fn($q) => $q->where('folders.id', $parentFolderId));
+            } else {
+                $filesQuery->whereDoesntHave('folders');
+            }
         }
 
-        //Handling Type Filtering
+        // Apply Type Filter at the end
         if ($typeFilter === 'file') {
             $foldersQuery->whereRaw('1 = 0');
         }
-
-        // If the type is 'folder', force the files query to return nothing.
         if ($typeFilter === 'folder') {
             $filesQuery->whereRaw('1 = 0');
         }
         
-        $folders = $foldersQuery->get();
+        $folders = $foldersQuery->orderBy('name', 'asc')->get();
         $files = $filesQuery->get();
         
         $items = $folders->toBase()->merge($files);
 
         $items->map(function ($item) {
             $isFolder = $item instanceof Folder;
-            $item->type = $item instanceof Folder ? 'folder' : 'file';
+            $item->type = $isFolder ? 'folder' : 'file';
             $item->guid = $isFolder ? $item->id : $item->guid;
             $item->owner = $item->creator ? $item->creator->name : 'Unknown';
-            
             $item->display_name = $item->type === 'file' ? $item->source_name : $item->name;
             return $item;
         });
 
         return DataTables::of($items)->make(true);
-    }
-
-    /**
-     * Get the appropriate Lucide icon name for a file extension.
-     */
-    private function getIconForFile(string $extension): string
-    {
-        $ext = strtolower($extension);
-        $iconMap = [
-            'png' => 'image', 'jpg' => 'image', 'jpeg' => 'image', 'gif' => 'image', 'svg' => 'image',
-            'pdf' => 'file-text', 'doc' => 'file-text', 'docx' => 'file-text',
-            'xls' => 'sheet', 'xlsx' => 'sheet', 'csv' => 'sheet',
-            'zip' => 'file-archive', 'rar' => 'file-archive',
-            'default' => 'file'
-        ];
-        return $iconMap[$ext] ?? $iconMap['default'];
     }
 
     /**

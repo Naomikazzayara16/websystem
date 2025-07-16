@@ -68,14 +68,16 @@
             @apply bg-blue-100 dark:bg-blue-800/50 text-blue-800 dark:text-blue-200;
         }
 
-        /* .choices[data-type*="select-one"] .choices__inner {
-            padding-bottom: 0.5rem; 
-        }
- */
-        #warpper-scrollbar {
-            overflow: visible;
+        table.dataTable thead th.sorting::before,
+        table.dataTable thead th.sorting::after {
+            display: none !important;
         }
 
+        table.dataTable .dataTableScrollBody{
+            overflow-y: visible;
+            overflow: hidden;
+        }
+        
         table.dataTable td:first-child {
             white-space: nowrap;
             overflow: hidden;
@@ -137,7 +139,7 @@
 
     <!-- Upload File Modal -->
     <div id="upload-file-modal" modal-center class="fixed flex  flex-col  transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <form id="form-upload-file" method="post" enctype="multipart/form-data" action="{{ route('files-add-data') }}" data-action-form-class="add-file">
+        <form id="form-upload-file" method="post" enctype="multipart/form-data" action="{{ route('file-add-data') }}" data-action-form-class="add-file">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Upload File</h5>
@@ -163,7 +165,7 @@
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
                 <button type="reset" data-modal-close="upload-file-modal" id="cancel-upload-file" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
                 <button type="submit" id="submit-upload-file" class="flex items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">
-                    <div id="loading-upload-file" class="hidden">
+                    <div id="loading-upload-file" class="hidden mr-2">
                         <svg class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -178,7 +180,7 @@
 
     <!-- Create Folder -->
     <div id="create-folder-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <form id="form-create-folder" method="post" action="{{ route('folders-add-data') }}" data-action-form-class="add-folder">
+        <form id="form-create-folder" method="post" action="{{ route('folder-add-data') }}" data-action-form-class="add-folder">
             @csrf
             <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
                 <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
@@ -211,15 +213,15 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
-                    <button type="button" data-modal-close="create-folder-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 ...">Cancel</button>
-                    <button type="submit" id="submit-create-folder" class="flex items-center text-white btn bg-custom-500 border-custom-500 ...">
+                    <button type="button" data-modal-close="create-folder-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                    <button type="submit" id="submit-create-folder" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20.">
                         <div id="loading-create-folder" class="hidden mr-2">
                             <svg class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         </div>
-                        Create Folder
+                        Create
                     </button>
                 </div>
             </div>
@@ -258,7 +260,7 @@
                 <button type="button" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
-
+</div>
     
     <!-- File Viewer Modal -->
     <div id="file-viewer-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -277,33 +279,40 @@
 
     <!-- Folder and File Edit Modal -->
     <div id="edit-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
-        <form id="form-edit-item" method="post">
+        <form id="form-edit-item" method="post" data-action-form-class="edit-item">
             @csrf
             @method('PUT')
-            <input type="hidden" name="guid" id="edit-item-guid">
-            <div class="card">
-                <div class="card-body">
-                    <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                        <h5 id="edit-modal-title">Edit Item</h5>
-                        <button type="reset" data-modal-close="edit-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+                <input type="hidden" name="guid" id="edit-item-guid">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                    <h5 id="edit-modal-title">Edit Item</h5>
+                    <button type="reset" data-modal-close="edit-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                </div>
+                <div class="p-4">
+                    <div>
+                        <label for="edit-item-name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400">*</span></label>
+                        <input id="edit-item-name" name="name" class="form-input" placeholder="Enter name" value="{{ old('name') }}" type="text">
+                        @error('name')<span id="edit-item-error" class="text-sm text-red-400">{{ $message }}</span>@enderror
                     </div>
-                    <div class="p-4 space-y-5">
-                        <div>
-                            <label for="edit-item-name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400">*</span></label>
-                            <input id="edit-item-name" name="name" class="form-input" placeholder="Enter name" value="{{ old('name') }}" type="text">
-                            @error('name')<span id="edit-item-error" class="text-sm text-red-400">{{ $message }}</span>@enderror
-                        </div>
-                        <div id="edit-icon-section" class="hidden">
-                            <label for="choices-folder-icon-edit" class="inline-block mb-2 text-base font-medium">Folder Icon</label>
-                            <select class="form-input" name="icon" id="choices-folder-icon-edit"></select>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
-                        <button type="button" data-modal-close="edit-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600">Cancel</button>
-                        <button type="submit" class="text-white btn bg-custom-500 border-custom-500">Save</button>
+                    <div id="edit-item-icon" class="hidden">
+                        <label for="choices-folder-icon-edit" class="inline-block mb-2 text-base font-medium">Folder Icon</label>
+                        <select class="form-input" name="icon" id="choices-folder-icon-edit"></select>
                     </div>
                 </div>
+                <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
+                    <button type="button" data-modal-close="edit-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                    <button type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                        <div id="loadingUpdate" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>    
+                        Save
+                    </button>
+                </div>
             </div>
+            
         </form>
     </div>
 
@@ -350,9 +359,9 @@
                     </div>
 
                     <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
-                        <button type="button" data-modal-close="move-item-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600">Cancel</button>
+                        <button type="button" data-modal-close="move-item-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
                         
-                        <button type="submit" id="confirm-move-btn" class="text-white btn bg-custom-500 border-custom-500 hover:bg-custom-600">Move</button>
+                        <button type="submit" id="confirm-move-btn" class="flex items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Move</button>
                     </div>
                 </div>
             </div>
@@ -404,7 +413,7 @@
             console.log("Test UrlParams" ,urlParams);
             const guid = urlParams.get('edit');
             const type = urlParams.get('type') || 'folder';
-            editData(guid, type );
+            editData(guid, type);
         }
         
         customActionButtonDatatableClick('basic_tables', 'edit-data', 'edit');
@@ -502,6 +511,8 @@
             const columns = [                
                 {
                     data: 'display_name', name: 'display_name',
+                    orderable : false,
+                    searchable : false,
                     render: function(data, type, row) {
                         const icon = row.type === 'folder' ? (row.icon || 'folder') : getIconForFile(row.extension);
                         const iconColor = row.type === 'folder' ? 'text-custom-500' : 'text-slate-500';
@@ -525,11 +536,11 @@
                         return `<div class="flex items-center gap-2"><i data-lucide="${icon}" class="size-4 shrink-0 ${iconColor}"></i>${linkElement}</div>`;
                     }
                 },
-                { data: 'owner', name: 'owner' },
-                { data: 'updated_at', name: 'updated_at', render: data => formatDate(data) },
+                { data: 'owner', name: 'owner', orderable : false,},
+                { data: 'updated_at', name: 'updated_at', orderable : false, render: data => formatDate(data) },
                 { data: 'size', name: 'size', render: (data, type, row) => row.type === 'file' ? formatBytes(data) : '—' },
                 {
-                data: 'action', name: 'action', orderable: false, searchable: false, className: "text-center",
+                data: 'action', name: 'action', orderable : false, orderable: false, searchable: false, className: "text-center",
                     render: function(data, type, row) {
                         let html = "";
                         html += `
@@ -543,8 +554,11 @@
                         if (access.document.is_update) {
                             if(row.type === 'file'){
                                 html += `<li><a href="#" data-name="${row.source_name}" data-guid="${row.guid}" data-type="file" class="edit-data flex justify-start items-center block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
-                            }else{
-                                html += `<li><a href="#" data-name="${row.name}" data-icon="${row.icon}" data-guid="${row.id}" data-type="folder" class="edit-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
+                            }else{ 
+                                // Rename 
+                                html += `<li><a href="#" data-name="${row.name}" data-guid="${row.id}" data-edit-action="rename" data-type="folder"  class="edit-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Rename</a></li>`;
+                                // Change Icon
+                                html += `<li><a href="#" data-name="${row.name}" data-icon="${row.icon || 'folder'}" data-guid="${row.id}" data-edit-action="change-icon" data-type="folder" class="edit-data  block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="image" class="inline-block size-3 mr-1"></i> Edit Icon</a></li>`;
                             }
                         }
                         if (access.document.is_update) {
@@ -560,7 +574,7 @@
                         if (row.type === 'file' && access.document.is_read) {
                             const guid = row.guid;
 
-                            const route = "{{ route('files-download', ['guid' => ':guid']) }}".replace(':guid', guid)
+                            const route = "{{ route('file-download', ['guid' => ':guid']) }}".replace(':guid', guid)
                             html += `<li><a href=${route} class="download-data block flex items-center justify-start px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="download" class="inline-block size-3 mr-1"></i> Download</a></li>`;
                         }
                         if (access.document.is_delete) {
@@ -635,8 +649,11 @@
             if(failedEditDocument){
                 const { guid, type, icon } = failedEditDocument;
                 $('#edit-item-name').val(failedEditDocument['edit-item-name'])
+                $('#edit-item-name').val(itemName);
+
                 if(guid){
-                    openEditModal(guid, name, type, icon);
+                    const editAction = failedEditDocument['edit-action'];
+                    openEditModal(guid, name, type, icon, editAction);
                 }
             }
         }
@@ -652,8 +669,9 @@
                     const name = $(this).data('name')
                     const itemType = $(this).data('type')
                     const icon = $(this).data('icon')
+                    const editAction = $(this).data('edit-action'); 
                     
-                    openEditModal(guid, name, itemType, icon);
+                    openEditModal(guid, name, itemType, icon, editAction);
                 }
                 else if(type === "delete"){
                     const itemType = $(this).data('type')
@@ -680,7 +698,7 @@
 
         function deleteData(guid, type){
             
-            const route = type === 'folder' ? "{{ route('folders-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid) : "{{ route('files-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid);
+            const route = type === 'folder' ? "{{ route('folder-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid) : "{{ route('file-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid);
             
             
             customSwal(route);
@@ -823,8 +841,8 @@
             $('#move-modal-empty-state').hide();
 
             const url = folderId
-                ? `{{ route('folders-tree-data') }}?folder_id=${folderId}`
-                : `{{ route('folders-tree-data') }}`;
+                ? `{{ route('folder-tree-data') }}?folder_id=${folderId}`
+                : `{{ route('folder-tree-data') }}`;
 
             $.ajax({
                 url: url,
@@ -897,7 +915,7 @@
                 scrollCollapse: true,
                 paging : false,
                 info : false,
-                sort : false,
+                
                 ajax: {
                     url: ajaxUrl,
                     type: 'GET',
@@ -967,6 +985,7 @@
                                             </svg>
                                         </div>
                                     `);
+                    
                     function updateOverflow() {
                         if (window.innerWidth >= 1024) {
                             $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
@@ -1040,45 +1059,55 @@
 
         }
 
-        function openEditModal(guid, name, type, icon) { 
+        function openEditModal(guid, name, type, icon, editAction) { 
+            
+            // Handle Reset Form
             const form = $('#form-edit-item');
             form[0].reset();
-            
-            const actionRoute = type === 'folder' ? "{{ route('folders-edit-data', ['guid'=> ':guid']) }}".replace(':guid', guid) : "{{ route('files-edit-data', ['guid'=>':guid']) }}".replace(':guid', guid);
-            
+
+
+            // Handle For Action
+            const actionRoute = type === 'folder' ? "{{ route('folder-edit-data', ['guid'=> ':guid']) }}".replace(':guid', guid) : "{{ route('file-edit-data', ['guid'=>':guid']) }}".replace(':guid', guid);            
             form.attr('action', actionRoute);            
 
+
+            // Handle Input Value
             $('#edit-item-guid').val(guid);
             $('#edit-item-name').val(unescape(name));
-            $('#edit-modal-title').text(`Edit ${type.charAt(0).toUpperCase() + type.slice(1)}`);
 
-            const iconSelectElement = document.getElementById('choices-folder-icon-edit');
+            const modalTitle = $('#edit-modal-title');
+            const nameSection = $('#edit-item-name').closest('div');
+            const iconSection = $('#edit-item-icon');
 
-            if(type !== 'folder'){
-                $('#edit-icon-section').hide();
-                toggleElementState('edit-modal', true, 0);
-                return;
+            // Handle setup
+            nameSection.hide();
+            iconSection.hide();
+            
+            // Handle Rename
+            if(type === 'file' || (editAction && editAction === 'rename')){
+                modalTitle.text('Rename');
+                nameSection.show();
+            }
+
+            // Handle Edit Icon
+            if(editAction && editAction === 'change-icon'){
+                modalTitle.text('Edit Folder Icon');
+                iconSection.show();
+    
+                const iconSelectElement = document.getElementById('choices-folder-icon-edit');
+                if (iconSelectElement) {
+                    renderChoicesDefault(iconSelectElement);
+                    if (iconSelectElement.choicesInstance) {
+                        iconSelectElement.choicesInstance.setChoiceByValue(icon || 'folder');
+                    }
+                    setTimeout(() => {
+                        const iconsInChoice = iconSelectElement.closest('.choices').querySelectorAll('[data-lucide]');
+                        lucide.createIcons({ nodes: iconsInChoice });
+                    }, 10);
+                }            
             }
             
-            $('#edit-icon-section').show();
-
-            if(iconSelectElement){
-                renderChoicesDefault(iconSelectElement);
-                
-                // Set a default icon
-                if (iconSelectElement.choicesInstance) {
-                    iconSelectElement.choicesInstance.setChoiceByValue(icon || 'folder');                
-                }
-
-
-                setTimeout(() => {
-                    const iconsInChoice = iconSelectElement.closest('.choices').querySelectorAll('[data-lucide]');
-                    lucide.createIcons({
-                        nodes: iconsInChoice
-                    });
-                }, 10); 
-            }
-            toggleElementState('edit-modal', true);
+            toggleElementState('edit-modal', true, 0);
         }
 
         function openUploadFileModal() {

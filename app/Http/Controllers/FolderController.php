@@ -2,18 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Document\FolderUpdateIconRequest;
-use App\Http\Requests\Document\FolderUpdateRequest;
+use App\Http\Requests\Document\EditFolderRequest;
 use App\Models\Folder;
-use App\Models\File;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\Document\StoreFolderRequest;
-use App\Http\Requests\Document\MoveItemRequest;
 use App\Http\Requests\Document\AttachFileRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 
 
 class FolderController extends Controller
@@ -34,18 +30,19 @@ class FolderController extends Controller
 
         // Redirect back to the previous page
         return redirect()->back()->with([
-            'success' => 'Folder created successfully.',
+            'success' => 'created data successfully',
             'folder'  => $folder
         ]);
     }
+    
     /**
      * Update the specified folder's name in storage.
      *
-     * @param FolderUpdateRequest $request
+     * @param EditFolderRequest $request
      * @param string $folder_guid
      * @return RedirectResponse
      */
-    public function update(FolderUpdateRequest $request, string $folder_guid): RedirectResponse
+    public function update(EditFolderRequest $request, string $folder_guid): RedirectResponse
     {
         $folder = Folder::findOrFail($folder_guid);
 
@@ -53,8 +50,8 @@ class FolderController extends Controller
 
         $folder->update($validated);
 
-        return redirect()->back()->with([
-            'success' => 'Folder created successfully.',
+        return redirect()->back()->with(key: [
+            'success' => 'updated data successfully',
             'folder'  => $folder
         ]);
     }
@@ -64,14 +61,14 @@ class FolderController extends Controller
      * Remove the specified folder from storage.
      *
      * @param string $folder_guid
-     * @return RedirectResponse
+    * @return RedirectResponse
      */
     public function destroy(string $folder_guid): RedirectResponse
     {
         $folder = Folder::findOrFail($folder_guid);
         $folder->delete();
 
-        return redirect()->back()->with(['success' => 'Folder deleted successfully.']);
+        return redirect()->back()->with(['success' => 'deleted data successfully']);
     }
 
 

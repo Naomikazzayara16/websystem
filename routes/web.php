@@ -309,36 +309,33 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         // Ini GET untuk 
         Route::get('/datatable/{guid?}',[DocumentController::class, 'getDataTable'])->name('document-datatable-data')->middleware('permission:document,is_read');
         
-        // Ini GET untuk masuk View
+        // Getter for subfolding mechanism
         Route::get('/{guid?}', [DocumentController::class, 'viewFolder'])->name('document-folder-view-data')->middleware('permission:document,is_read');
         
         Route::post('/move', [DocumentController::class, 'move'])->middleware('permission:document,is_update,is_read')->name('document-move');
-        
 
         //Folders
-        Route::post('/folders/insert', [FolderController::class,'create'])->name('folders-add-data')->middleware('permission:document,is_create');
-        
-        Route::put('/folders/{guid}', [FolderController::class, 'update'])->name('folders-edit-data')->middleware('permission:document,is_update');
-        Route::delete('/folders/{guid}', [FolderController::class,'destroy'])->name('folders-delete-data')->middleware('permission:document,is_delete');
-        
-        Route::get('/folders/tree', [FolderController::class, 'getFolderTree'])->name('folders-tree-data')->middleware('permission:document,is_read');
-        
+        Route::prefix('/folder')->middleware('permission:document')->group(function(){
+            Route::post('/insert', [FolderController::class,'create'])->name('folder-add-data')->middleware('permission:document,is_create');
+            
+            Route::put('/{guid}', [FolderController::class, 'update'])->name('folder-edit-data')->middleware('permission:document,is_update');
 
-        //File Folder Relation
-        Route::post('/folders/{guid}/files', [FolderController::class, 'attachFile'])->name('folders-attach-file')->middleware('permission:document,is_update');
-        Route::delete('/folders/{guid}/files', [FolderController::class, 'detachFile'])->name('folders-detach-file')->middleware('permission:document,is_delete');
+            Route::delete('/{guid}', [FolderController::class,'destroy'])->name('folder-delete-data')->middleware('permission:document,is_delete');
+            
+            Route::get('/tree', [FolderController::class, 'getFolderTree'])->name('folder-tree-data')->middleware('permission:document,is_read');
+        });
         
         //Files
+        Route::prefix('/file')->middleware('permission:document')->group(function(){
+            Route::post('insert', [FileController::class, 'uploadFile'])->name('file-add-data')->middleware('permission:document,is_create');
+
+            Route::put('{guid}', [FileController::class, 'update'])->name('file-edit-data')->middleware('permission:document,is_update');
+
+            Route::delete('{guid}', [FileController::class, 'destroy'])->name('file-delete-data')->middleware('permission:document,is_delete');
+
+            Route::get('download/{guid}', [FileController::class, 'download'])->name('file-download')->middleware('permission:document,is_read');
+        });
     
-        Route::post('/files/insert', [FileController::class, 'uploadFile'])->name('files-add-data')->middleware('permission:document,is_create');
-
-        Route::get('/files/datatable/{guid}', [FileController::class, 'getDataTable'])->name('files-datatable-data')->middleware('permission:document,is_read');
-
-        Route::put('/files/{guid}', [FileController::class, 'update'])->name('files-edit-data')->middleware('permission:document,is_update');
-
-        Route::delete('/files/{guid}', [FileController::class, 'destroy'])->name('files-delete-data')->middleware('permission:document,is_delete');
-
-        Route::get('/files/download/{guid}', [FileController::class, 'download'])->name('files-download')->middleware('permission:document,is_read');
     });
 
     /*****************************

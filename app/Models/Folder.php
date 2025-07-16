@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -104,6 +105,27 @@ class Folder extends Model
             $parent = $parent->parent;
         }
         return false;
+    }
+
+    /**
+     * Get all descendant folders recursively.
+     * This new function will fetch all folders nested under the current one.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getAllDescendantFolders(): Collection
+    {
+        $descendants = new Collection();
+
+        // Eager load sub_folders to prevent N+1 query issues during recursion
+        $subFolders = $this->sub_folders()->with('sub_folders')->get();
+
+        foreach ($subFolders as $subFolder) {
+            $descendants->push($subFolder);
+            $descendants = $descendants->merge($subFolder->getAllDescendantFolders());
+        }
+
+        return $descendants;
     }
 
     
