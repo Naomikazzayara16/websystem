@@ -8,6 +8,8 @@ use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Lead;
+use App\Models\LeadsActivity;
+use App\Models\LeadsNote;
 use App\Models\Network;
 use App\Models\Office;
 use App\Models\ParameterDetail;
@@ -155,6 +157,22 @@ class LeadController extends Controller
         $data = Lead::where('guid', $guid)->with('type', 'status', 'top', 'category', 'pic', 'network', 'company', 'client', 'office', 'sender')->first();
 
         return response()->json(['data' => $data]);
+    }
+
+    public function viewPage($guid){
+        $data = Lead::where('guid', $guid)->with('type', 'status', 'top', 'category', 'pic', 'network', 'company', 'client', 'office', 'sender')->first();
+        $statusActivity = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_status_master'))->orderBy('order_number', 'asc')->get();
+        $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_activity_master'))->orderBy('order_number', 'asc')->get();
+        $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
+        $jobs = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_job_master'))->orderBy('order_number', 'asc')->get();
+        $notes = LeadsNote::where('leads_guid', $guid)->with('creator')->orderBy('created_at', 'desc')->get();
+
+       if(session('section') == null || session('section') == 'activity'){
+         session()->flash('section', 'activity');
+       }
+       
+        return view('dashboard.marketing.leads.detail', compact('data', 'status',  'statusActivity', 'users', 'jobs', 'notes', 'categories'));
     }
 
     public function update(EditLeadsRequest $request)

@@ -818,7 +818,7 @@
 
             //ACTION BUTTON IN DATATABLE
             actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
-            actionButtonDatatableClick('basic_tables', 'view-data', 'view', null, null);
+            // actionButtonDatatableClick('basic_tables', 'view-data', 'view', null, null);
             actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('leads-view-data') }}");
             //END
 
@@ -991,6 +991,7 @@
                         render: function(data, type, full, meta) {
                             let html = '';
 
+                            let route = "{{ route('leads-view-page', ['guid' => 'GUID']) }}".replace('GUID', data['guid']);
                             html += `
                                     <div class="flex justify-center items-center">
                                         <div class="relative dropdown">
@@ -1001,10 +1002,10 @@
 
                             if (access['marketing-leads']['is_read'] == true) {
                                 html += `<li>
-                                               <a href="{{ route('leads-view-data') }}?view=${data['guid']}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                    <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
-                                                </a>
-                                         </li>`;
+                                                        <a href="${route}" data-guid="${data['guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
                             }
 
                             if (access['marketing-leads']['is_update'] == true) {
