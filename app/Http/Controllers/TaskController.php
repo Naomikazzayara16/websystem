@@ -188,6 +188,10 @@ class TaskController extends Controller
                 return $task->taskType ? $task->taskType->value1 : 'N/A';
             case 'level':
                 return $task->taskLevel ? $task->taskLevel->value1 : 'N/A';
+            case 'feature':
+                return $task->feature ?: 'N/A';
+            case 'task':
+                return $task->task ?: 'N/A';
             case 'category':
                 return $task->taskCategory ? $task->taskCategory->value1 : 'N/A';
             case 'priority':
@@ -196,6 +200,8 @@ class TaskController extends Controller
                 return $task->taskStatus ? $task->taskStatus->value1 : 'N/A';
             case 'assignee_name':
                 return $task->assignee ? $task->assignee->name : 'N/A';
+            case 'requester_name':
+                return $task->requester ?: 'N/A';
             case 'start_date':
                 return $task->start_date ? $this->formatDateForGrouping($task->start_date) : 'N/A';
             case 'due_date':
