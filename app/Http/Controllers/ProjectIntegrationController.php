@@ -70,6 +70,9 @@ class ProjectIntegrationController extends Controller
      public function destroy($project_guid, $project_development_id){
          $data = ProjectRelationIntegration::where('project_guid', $project_guid)->where('project_development_id', $project_development_id)->delete();
  
+         session()->flash('section', 'integration');
+         session()->flash('success', 'Deleted data successfully');
+
          return response()->json([
             'success' => true,
             'message' => 'Deleted data successfully'
