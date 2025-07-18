@@ -83,54 +83,153 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
+        .folder-tree-container {
+            max-height: calc(100vh - 200px); /* Adjust height as needed */
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-item:hover, .sidebar-item a:hover {
+            background-color: #f3f4f6; /* light gray */
+            text-decoration: none;
+        }
+        .dark .sidebar-item:hover, .dark .sidebar-item a:hover {
+            background-color: #374151; /* dark gray */
+        }
+
+        .sidebar-item.active {
+            background-color: #eef2ff; /* light indigo */
+            color: #4f46e5; /* indigo */
+            font-weight: 600;
+        }
+        .dark .sidebar-item.active {
+            background-color: #3730a3; /* dark indigo */
+            color: #e0e7ff;
+        }
+
+        .sidebar-item .folder-name {
+            flex-grow: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .accordion-toggle.open {
+            transform: rotate(90deg) translateY(-2px) translateX(-4px);
+        }
+        .accordion-toggle {
+            transition: transform 0.2s ease-in-out;
+            
+        }
+
+        .dataTables_scrollBody{
+            overflow: visible !important; 
+        }
+
+        .truncate-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
     </style>
     @endpush
 
     {{-- Main Content Div --}}
-    <div id="document-viewer-app" class="card">
-        <div class="card-body">
-            <!-- Header -->
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-4">
-                <nav id="breadcrumbs" class="text-slate-500 dark:text-zink-200 text-sm mb-4 md:mb-0">
-                    <a href="{{ route('document-view-data') }}" class="hover:text-custom-500 dark:hover:text-custom-400">
-                        Home
-                    </a>
-
-                    <span class="mx-2"> > </span>
-
-                    @if(isset($breadcrumbs) && !empty($breadcrumbs))
-                        @foreach($breadcrumbs as $breadcrumb)
-
-                            <a href="{{ route('document-folder-view-data', ['guid' => $breadcrumb['id']]) }}" class="hover:text-custom-500 dark:hover:text-custom-400">
-                                {{ $breadcrumb['name'] }}
-                            </a>
-                            @if (!$loop->last)
-                                <span class="mx-2"> > </span>
-                            @endif
-                        @endforeach
-                    
-                    @endif
-                </nav>
+    <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-12 lg:col-span-3 2xl:col-span-2 shrink-0 card">
+            <div class="card-body flex-1 overflow-auto">
+                
+                <!-- Tags Section -->
+                <div>
+                    <div class="text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">Pinned</span>
+                    </div>
+                    <ul>
+                        @if(!empty($initialData['pinned_folders']))
+                            @foreach($initialData['pinned_folders'] as $folder)
+                                <li>
+                                    <a href="{{ route('document-folder-view-data', ['guid' => $folder['id']]) }}" class="relative flex-grow flex items-center ltr:pl-3 rtl:pr-3 py-2.5 text-vertical-menu-item-font-size font-normal  hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover text-slate-500">
+                                        <i data-lucide="{{ $folder['icon'] ?? 'folder' }}" class="size-4 mr-2"></i>
+                                        <span class="folder-name flex-grow">{{ $folder['name'] }}</span>
+                                        <div class="relative z-10 shrink-0 p-2 rtl:ml-1 rounded-md">
+                                            <i data-lucide="pin" class="size-4 ml-2 text-gray-400"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endforeach
+                        @endif
+                        
+                    </ul>
+                </div>
+                
+                <!-- Structure Section -->
+                <div class="mt-6">
+                    <h6 class="text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">Structure</h6>
+                    <ul id="folder-tree" class="folder-tree-container overflow-hidden">
+            
+                    </ul>
+                </div>
                 
             </div>
-
-    
-            <!-- Files and Folders List View -->
-            <div id="warpper-scrollbar" class="overflow-x-auto"></div>
-                <table id="basic_tables" class="table-data display hover group">
-                    <thead class="h-auto pt-1 pb-1">
-                        <tr>
-                            <th style="width: 30%">NAME</th>
-                            <th style="width: 20%">OWNER</th>
-                            <th style="width: 20%">DATE MODIFIED</th>
-                            <th style="width: 15%">FILE SIZE</th>
-                            <th style="width: 10%" class="text-center">ACTION</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
-                </table>    
-            </div>
+        </div>
         
+        <div class="col-span-12 lg:col-span-10">
+            <div id="document-viewer-app" class="card">
+                <div class="card-body">
+                    <!-- Header -->
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-4">
+                        <nav id="breadcrumbs" class="text-slate-500 dark:text-zink-200 text-sm mb-4 md:mb-0">
+                            <a href="{{ route('document-view-data') }}" class="hover:text-custom-500 dark:hover:text-custom-400">
+                                Home
+                            </a>
+
+                            <span class="mx-2"> > </span>
+
+                            @if(isset($breadcrumbs) && !empty($breadcrumbs))
+                                @foreach($breadcrumbs as $breadcrumb)
+
+                                    <a href="{{ route('document-folder-view-data', ['guid' => $breadcrumb['id']]) }}" class="hover:text-custom-500 dark:hover:text-custom-400">
+                                        {{ $breadcrumb['name'] }}
+                                    </a>
+                                    @if (!$loop->last)
+                                        <span class="mx-2"> > </span>
+                                    @endif
+                                @endforeach
+                            
+                            @endif
+                        </nav>
+                        
+                    </div>
+
+            
+                    <!-- Files and Folders List View -->
+                    <div id="warpper-scrollbar" class="overflow-x-auto"></div>
+                        <table id="basic_tables" class="table-data display hover group">
+                            <thead class="h-auto pt-1 pb-1">
+                                <tr>
+                                    <th style="width: 30%">NAME</th>
+                                    <th style="width: 15%">OWNER</th>
+                                    <th style="width: 15%">DATE CREATED</th>
+                                    <th style="width: 15    %">DATE MODIFIED</th>
+                                    <th style="width: 15%">FILE SIZE</th>
+                                    <th style="width: 10%" class="text-center">ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-zink-500"></tbody>
+                        </table>    
+                    </div>
+                
+                </div>
+            </div>
         </div>
     </div>
 
@@ -152,9 +251,11 @@
                             <label for="file-input" class="inline-block mb-2 text-base font-medium">Upload File</label>
                             
                             @csrf
-                                <input type="hidden" name="guid" id="upload-parent-guid">
-                                
-                                <input type="file" name="file" id="file-input" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
+                            <input type="hidden" name="guid" id="upload-parent-guid">
+                            
+                            <input type="file" name="file" id="file-input" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
+
+                            <span class="flex mt-2 mb-1 items-center justify-start text-sm text-slate-400 dark:text-slate-200">*PNG, JPG, JPEG, SVG, PDF, XLSX, CSV, MP4</span>
                             @error('file')
                             <span class=" text-sm text-red-400">{{ $message }}</span>
                             @enderror
@@ -292,6 +393,7 @@
                     <div>
                         <label for="edit-item-name" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400">*</span></label>
                         <input id="edit-item-name" name="name" class="form-input" placeholder="Enter name" value="{{ old('name') }}" type="text">
+                        <input type="hidden" id="edit-item-original-extension">
                         @error('name')<span id="edit-item-error" class="text-sm text-red-400">{{ $message }}</span>@enderror
                     </div>
                     <div id="edit-item-icon" class="hidden">
@@ -318,7 +420,7 @@
 
     <!-- Move Item Modal -->
     <div id="move-item-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
-        <form id="form-move-item" method="post" action="{{ route('document-move') }}">
+        <form id="form-move-item" method="post" action="{{ route('document-move') }}" data-action-form-class="move-item">
             @csrf
             
             <input type="hidden" name="item_id" id="move-item-id">
@@ -361,7 +463,15 @@
                     <div class="flex items-center justify-end gap-2 p-4 mt-auto border-t border-slate-200 dark:border-zink-500">
                         <button type="button" data-modal-close="move-item-modal" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
                         
-                        <button type="submit" id="confirm-move-btn" class="flex items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Move</button>
+                        <button type="submit" id="submit-move-btn" class="flex items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">
+                        <div id="loading-move-item" class="hidden">
+                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>        
+                        Move
+                        </button>
                     </div>
                 </div>
             </div>
@@ -391,13 +501,16 @@
         
         var failedEditDocument = <?php echo json_encode(session('data_failed_edit_document'))?>;
         var failedDataCreateFolder = <?php echo json_encode(session('data_failed_create_folder')); ?>;
-        var failedDataUploadFile = <?php echo json_encode(session('data_failed_update_folder')); ?>;
-        
+        var failedDataUploadFile = <?php echo json_encode(session('data_failed_upload_file')); ?>;
+        var failedDataUploadFileExtension = <?php echo json_encode(session('data_failed_upload_file_extension'));?>
         
         const urlParams = new URLSearchParams(window.location.search);
         const CURRENT_URL = "{{ url()->current() }}";
+        const breadcrumbs = @json($breadcrumbs ?? []);
+        const breadcrumbIds = breadcrumbs.map(b => b.id);
         
         initialDataTable(true);
+        loadAndRenderFolders($('#folder-tree'));
         failedInsert();
         failedEdit();
         
@@ -407,13 +520,6 @@
 
         if(urlParams.has("add-file")){
             openUploadFileModal();
-        }
-
-        if(urlParams.has('edit')){
-            console.log("Test UrlParams" ,urlParams);
-            const guid = urlParams.get('edit');
-            const type = urlParams.get('type') || 'folder';
-            editData(guid, type);
         }
         
         customActionButtonDatatableClick('basic_tables', 'edit-data', 'edit');
@@ -445,6 +551,11 @@
                         showToast('error', 'You do not have permission to upload files.');
                     }
                     break;
+                case 'move-item':
+                    if(access.document.is_update){
+                        loadingSpinner = $('#loading-move-item');
+                        submitBtn = $('#submit-move-item')
+                    }
                 default:
                     console.warn('Unknown form action class:', type);
             }
@@ -467,16 +578,15 @@
             renderChoices('created_by_filter', 'Select Owner', true, null);
         })
 
-        // Click listener for back button on the Move Item Modal (Back to previous place)
-        $('#btn-move-back').on('click', function() {
+        
+        $(document).on('click', '#btn-move-back', function(e){
             if (moveModalBreadcrumbsStack.length > 1) {
-                // Get the second to last item, which is the parent folder
+             
                 const parentFolder = moveModalBreadcrumbsStack[moveModalBreadcrumbsStack.length - 2];
                 loadFoldersForMoveModal(parentFolder.id);
             }
-        });
+        })
         
-
         // Click Listener for each item rendered inside the Move Item Modal
         $('#move-modal-folder-list').on('click', 'li', function() {
             const folderId = $(this).data('folder-id');                        
@@ -489,9 +599,128 @@
             const folderId = $(this).data('folder-id') === '' ? null : $(this).data('folder-id');
             loadFoldersForMoveModal(folderId);
         });
+
+        // Replace your existing accordion click handler with this robust version
+        $('#folder-tree').on('click', '.accordion-toggle', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const button = $(this);
+            
+            // THIS IS THE CORRECTED LINE:
+            // It finds the parent <li> first, then looks for the dropdown within it.
+            // This is much more reliable.
+            const dropdownContainer = button.closest('li').find('.dropdown-content');
+            
+            if (dropdownContainer.length === 0) {
+                console.error("Could not find the dropdown content for this button.");
+                return; // Stop if the element wasn't found
+            }
+
+            const subFoldersList = dropdownContainer.find('ul.sub-folders');
+            
+            button.toggleClass('open');
+            dropdownContainer.toggleClass('hidden');
+
+            if (!dropdownContainer.hasClass('hidden') && !subFoldersList.data('loaded')) {
+                const parentGuid = subFoldersList.data('parent-guid');
+                if (parentGuid) {
+                    loadAndRenderFolders(subFoldersList, parentGuid);
+                    subFoldersList.data('loaded', true);
+                }
+            }
+        });
+
+         $('#form-edit-item').on('submit', function() {
+            const nameInput = $('#edit-item-name');
+            const extension = $('#edit-item-original-extension').val();
+            
+            if (extension) {
+                const currentName = nameInput.val();
+                const newFullName = `${currentName}.${extension}`;
+                nameInput.val(newFullName);
+            }
+           
+        });
+
+        // Initial load of top-level folders
         
+        function loadAndRenderFolders(container, parentGuid = '') {
+            let url = parentGuid 
+                ? '{{ route('folder-tree-data', ['guid' => ':guid']) }}'.replace(':guid', parentGuid)
+                : `{{ route('folder-tree-data') }}`;
 
+            container.html('<li><div class="flex items-center justify-center p-2"><i data-lucide="loader-2" class="animate-spin size-5 text-slate-400"></i></div></li>');
+            lucide.createIcons();
 
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    const {folders} = data;
+                    // Pass the current level to the render function
+                    renderFolderList(folders, container);
+                },
+                error: function() {
+                    container.html('<li><p class="p-2 text-red-500">Failed to load.</p></li>');
+                }
+            });
+        }
+        
+        
+        function renderFolderList(folders, container) {
+            // These class strings are from the previous step and should be correct.
+            const linkClasses = `relative flex-grow flex items-center  py-2.5 text-vertical-menu-item-font-size font-normal  hover:text-vertical-menu-item-hover group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=dark]:hover:text-vertical-menu-item-hover-dark group-data-[sidebar=dark]:dark:hover:text-custom-500 group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=brand]:hover:text-vertical-menu-item-hover-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern group-data-[sidebar=modern]:hover:text-vertical-menu-item-hover-modern group-data-[sidebar=dark]:dark:text-zink-200 [&.active]:text-vertical-menu-item-hover`;
+            const wrapperClasses = `px-3 flex items-center mx-0 my-1 rounded-md transition-all duration-75 ease-linear hover:bg-vertical-menu-item-bg-hover group-data-[sidebar=dark]:hover:bg-vertical-menu-item-bg-hover-dark group-data-[sidebar=dark]:dark:hover:bg-zink-600 group-data-[sidebar=brand]:hover:bg-vertical-menu-item-bg-hover-brand group-data-[sidebar=modern]:hover:bg-vertical-menu-item-bg-hover-modern`;
+            const activeWrapperClasses = `text-slate-500 [&.active]:text-custom-500 transition-all duration-300 ease-linear  dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-1 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active! [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2`;
+
+            let html = '';
+            if (folders.length === 0) { container.empty(); return; }
+
+            folders.forEach(folder => {
+                const hasSubfolders = folder.sub_folders_count > 0;
+                const isCurrentView = folder.id === currentFolderId;
+                const isActiveParent = breadcrumbIds.includes(folder.id);
+
+                html += '<li>';
+                html += `<div class="overflow-hidden ${wrapperClasses} ${activeWrapperClasses} ${isCurrentView ? 'active' : ''}">`;
+
+                // The Link for Navigation (add flex-grow)
+                html += `<a href="{{ route('document-folder-view-data', ['guid' => '']) }}/${folder.id}" class="${linkClasses} w-full  min-w-0 ">
+                            <span class="min-w-[1.75rem] inline-block text-start text-[16px]"><i data-lucide="${folder.icon || 'folder'}" class="h-4 text-[16px]"></i></span>
+                            <span class="align-middle truncate-text">${escapeHtml(folder.name)}</span>
+                        </a>`;
+
+                // The Button for Expanding (add relative z-10)
+                if (hasSubfolders) {
+                    html += `<button type="button" class="accordion-toggle relative z-10 shrink-0 pl-2 items-end flex rtl:ml-1 rounded-md hover:bg-slate-500/10 ${isActiveParent ? 'open' : ''}">
+                                <i data-lucide="chevron-right" class="size-4"></i>
+                             </button>`;
+                }
+                html += '</div>';
+                
+                if (hasSubfolders) {
+                    html += `<div class="dropdown-content ${isActiveParent ? '' : 'hidden'}">
+                                <ul class="sub-folders ml-5 pl-4 " data-parent-guid="${folder.id}">
+                                    ${isActiveParent ? '<li>Loading...</li>' : ''}
+                                </ul>
+                            </div>`;
+                }
+                html += '</li>';
+            });
+            container.html(html);
+            lucide.createIcons();
+
+            container.find('.dropdown-content:not(.hidden) .sub-folders').each(function() {
+                const list = $(this);
+                if (!list.data('loaded')) {
+                    const parentGuid = list.data('parent-guid');
+                    loadAndRenderFolders(list, parentGuid);
+                    list.data('loaded', true);
+                }
+            });
+        }
         // Functions
         function initialDataTable(isFilter) {
             
@@ -529,7 +758,7 @@
                                 data-url="${row.url}"
                                 data-name="${row.display_name}"
                                 data-extension="${row.extension}">
-                                ${nameElement}
+                                ${removeExtension(nameElement)}
                             </button>`;
                         }
                         
@@ -537,6 +766,9 @@
                     }
                 },
                 { data: 'owner', name: 'owner', orderable : false,},
+                {
+                    data: 'created_at', name : 'created_at', orderable : false, render: data => formatDate(data)
+                },
                 { data: 'updated_at', name: 'updated_at', orderable : false, render: data => formatDate(data) },
                 { data: 'size', name: 'size', render: (data, type, row) => row.type === 'file' ? formatBytes(data) : '—' },
                 {
@@ -553,7 +785,7 @@
 
                         if (access.document.is_update) {
                             if(row.type === 'file'){
-                                html += `<li><a href="#" data-name="${row.source_name}" data-guid="${row.guid}" data-type="file" class="edit-data flex justify-start items-center block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
+                                html += `<li><a href="#" data-name="${row.source_name}" data-guid="${row.guid}" data-type="file" class="edit-data flex justify-start items-center block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Rename</a></li>`;
                             }else{ 
                                 // Rename 
                                 html += `<li><a href="#" data-name="${row.name}" data-guid="${row.id}" data-edit-action="rename" data-type="folder"  class="edit-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Rename</a></li>`;
@@ -570,6 +802,32 @@
                             }else{
                                 html += `<li><a href="#" data-guid="${guid}" data-name="${row.name}" data-type="${row.type}"  class="move-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 "><i data-lucide="move" class="inline-block size-3 mr-1"></i> Move</a></li>`;
                             }
+                        }
+                        if(row.type === 'folder' && access.document.is_read){
+                            const guid = row.guid;
+                            const route = "{{ route('folder-pin-data', ['guid'=> ':guid']) }}".replace(':guid', guid);
+
+                            if(!row.is_pinned){
+                                html += `<li>
+                                <form method="POST" action="${route}" class="pin-data-form">
+                                    @csrf
+                                    <button type="submit" class="pin-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 w-full">
+                                        <i data-lucide="pin" class="inline-block size-3 mr-1"></i> Pin
+                                    </button>
+                                </form>
+                                </li>`;
+                            }else{
+                                html += `<li>
+                                <form method="POST" action="${route}" class="pin-data-form">
+                                    @csrf
+                                    <button type="submit" class="pin-data block px-4 flex justify-start items-center py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 w-full">
+                                        <i data-lucide="pin-off" class="inline-block size-3 mr-1"></i> Unpin
+                                    </button>
+                                </form>
+                                </li>`;
+                            }
+
+        
                         }
                         if (row.type === 'file' && access.document.is_read) {
                             const guid = row.guid;
@@ -643,13 +901,17 @@
                 $('#file-input').val(failedDataUploadFile['file-input']);
                 openUploadFileModal();
             }
+            else if(failedDataUploadFileExtension){
+                $('#file-input').val(failedDataUploadFileExtension['file-input']);
+                openUploadFileModal();
+            }
         }
 
         function failedEdit(){
             if(failedEditDocument){
                 const { guid, type, icon } = failedEditDocument;
                 $('#edit-item-name').val(failedEditDocument['edit-item-name'])
-                $('#edit-item-name').val(itemName);
+                
 
                 if(guid){
                     const editAction = failedEditDocument['edit-action'];
@@ -841,7 +1103,7 @@
             $('#move-modal-empty-state').hide();
 
             const url = folderId
-                ? `{{ route('folder-tree-data') }}?folder_id=${folderId}`
+                ? `{{ route('folder-tree-data', ['guid' => ':guid']) }}`.replace(':guid', folderId)
                 : `{{ route('folder-tree-data') }}`;
 
             $.ajax({
@@ -851,19 +1113,27 @@
                 success: function(data) {
                     renderMoveModalBreadcrumbs(data.breadcrumbs);
                     const folderList = $('#move-modal-folder-list');
+
+                     folderList.empty();
                     
                     if (data.folders.length > 0) {
                         data.folders.forEach(folder => {
                             if (folder.id !== itemToMove.guid) {
                                 const listItem = `
                                     <li class="p-2 flex gap-2 rounded-md hover:bg-slate-100 dark:hover:bg-zink-600 cursor-pointer flex items-center" data-folder-id="${folder.id}">
-                                        <i data-lucide="${folder.icon || 'folder'}" class="h-5 w-5 mr-3 text-custom-500"></i>
-                                        <span class="truncate-name">${escapeHtml(folder.name)}</span>
+                                        <i data-lucide="${folder.icon || 'folder'}" class="h-4  mr-3 text-custom-500"></i>
+                                        <span class="truncate-name flex-grow">${escapeHtml(folder.name)}</span>
                                     </li>`;
                                 folderList.append(listItem);
                             }
                         });
-                    } else {
+                    }
+
+                    console.log("Folder list: ",folderList);
+
+                    if(folderList.children().length > 0){
+                        $('#move-modal-empty-state').hide();
+                    }else{
                         $('#move-modal-empty-state').show();
                     }
                 },
@@ -921,7 +1191,7 @@
                     type: 'GET',
                     data: function (d) {
                         const filterData = {};
-                        console.log("Value being sent for type_filter:", $('#type_filter').val());
+                        
                         filters.forEach(id => {
                             filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                         });
@@ -1025,14 +1295,12 @@
 
                         filters.forEach(id => {
                             if ($(`#${id}_filter`).length) {
-                                console.log("Filt: ", $(`#${id}_filter`).val());
                             }
                             if ($(`#${id}_filter`).val()) {
                                 listFilter.push($(`#${id}_filter option:selected`).text());
                             }
                         })
 
-                        console.log("List Filter: ", listFilter);
 
                         if (listFilter.length > 0) {
                             
@@ -1078,19 +1346,33 @@
             const modalTitle = $('#edit-modal-title');
             const nameSection = $('#edit-item-name').closest('div');
             const iconSection = $('#edit-item-icon');
+            const originalExtensionInput = $('#edit-item-original-extension');
 
             // Handle setup
             nameSection.hide();
             iconSection.hide();
             
             // Handle Rename
-            if(type === 'file' || (editAction && editAction === 'rename')){
+            if(type === 'file'){
+                modalTitle.text('Rename');
+                nameSection.show();
+
+                const lastDot = name.lastIndexOf('.');
+                const baseName = (lastDot === -1) ? name : name.substring(0, lastDot);
+
+                console.log("Basename: ",baseName);
+                const extension = (lastDot === -1) ? '' : name.substring(lastDot);
+
+                $('#edit-item-name').val(unescape(baseName));
+                originalExtensionInput.val(extension.substring(1));
+            }
+            if(type === 'folder' && editAction && editAction === 'rename'){
                 modalTitle.text('Rename');
                 nameSection.show();
             }
 
             // Handle Edit Icon
-            if(editAction && editAction === 'change-icon'){
+            if(type === 'folder' && editAction && editAction === 'change-icon'){
                 modalTitle.text('Edit Folder Icon');
                 iconSection.show();
     
@@ -1203,7 +1485,6 @@
                 },
             });
 
-            // This is important for re-initialization
             elementChoices.choicesInstance = choices;
 
             elementChoices.addEventListener('change', function() {
@@ -1215,22 +1496,31 @@
                 }, 0);
             });
         }
+        
         // Utility Function
+
+        // Remove the extension (e.g : hi.png become hi)
+        function removeExtension(filename) {
+            if (!filename) return '';
+            const lastDot = filename.lastIndexOf('.');
+            if (lastDot === -1) return filename;
+            return filename.substring(0, lastDot);
+        }
+
+        // Make any text not executed as an html (e.g: <div> won't be counted as html instead only just text)
          function escapeHtml(str) {
             if (!str) return '';
             return str.toString().replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[m]);
         };
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.toString().replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[m]);
-        };
-
+    
+        // Make text has elipsis after *maxLength* (e.g : hello become he...)
         function truncateText(text, maxLength = 30) {
             if (!text) return '';
             if (text.length <= maxLength) return text;
             return text.slice(0, maxLength - 3) + '...';
         }
         
+        // Used to parse bytes for Image fileType
         function formatBytes(bytes, decimals = 2){
             if (bytes === 0) return '0 Bytes';
             const k = 1024;
@@ -1240,28 +1530,22 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
         }
 
+        // Formatting for Date into (MM DD, YYYY) (e.g: 18 Jul, 2025)
         function formatDate(dateString)  { 
             if (!dateString) return '—';
             const options = { year: 'numeric', month: 'short', day: 'numeric' };
             return new Date(dateString).toLocaleDateString(undefined, options);
         }        
 
+        // Get the icon for certain extension
         function getIconForFile(extension) {
             const ext = extension?.toLowerCase();
             const iconMap = {
                 // Images
                 'png': 'image', 'jpg': 'image', 'jpeg': 'image', 'gif': 'image', 'webp': 'image', 'svg': 'image',
-                // Documents
-                'pdf': 'file-text', 'doc': 'file-text', 'docx': 'file-text', 'txt': 'file-text',
-                // Spreadsheets
+                'pdf': 'file-text',
                 'xls': 'sheet', 'xlsx': 'sheet', 'csv': 'sheet',
-                // Presentations
                 'ppt': 'presentation', 'pptx': 'presentation',
-                // Archives
-                'zip': 'file-archive', 'rar': 'file-archive', '7z': 'file-archive',
-                // Code
-                'html': 'code-2', 'css': 'code-2', 'js': 'code-2', 'php': 'code-2', 'json': 'braces',
-                // t
                 'default': 'file'
             };
             return iconMap[ext] || iconMap['default'];

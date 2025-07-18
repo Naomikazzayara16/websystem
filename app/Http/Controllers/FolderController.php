@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Document\EditFolderRequest;
+use App\Http\Requests\Document\PinFolderRequest;
 use App\Models\Folder;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -109,25 +111,23 @@ class FolderController extends Controller
       /**
      * Retrieves a folder's direct subfolders and breadcrumbs for the move modal.
      *
-     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function getFolderTree(Request $request): JsonResponse
+    public function getFolderTree(?string $folder_guid = null): JsonResponse
     {
-        $folderId = $request->input('folder_id', null);
 
         // Fetch the direct subfolders for the given folderId (or root if null)
-        $folders = Folder::where('parent_id', $folderId)
-                         ->select('id', 'name', 'icon')
+        $folders = Folder::where('parent_id', $folder_guid)
+                        ->select('id', 'name', 'icon')
+                        ->withCount('sub_folders')
                          ->orderBy('name', 'asc')
                          ->get();
 
         // Generate breadcrumbs for the current view
         $breadcrumbs = [];
-        if ($folderId) {
-            $currentFolder = Folder::find($folderId);
+        if ($folder_guid) {
+            $currentFolder = Folder::find($folder_guid);
             if ($currentFolder) {
-                
                 $breadcrumbs = $currentFolder->breadcrumbs;
             }
         }
@@ -136,5 +136,23 @@ class FolderController extends Controller
             'folders'     => $folders,
             'breadcrumbs' => $breadcrumbs,
         ]);
+    }    
+
+
+
+    public function pin(string $folder_guid)
+    {   
+        
+        
+        $folder = Folder::find($folder_guid);
+
+        if (!$folder) {
+            return response()->json(['error' => 'Folder not found.'], 404);
+        }
+
+        $folder->is_pinned = !$folder->is_pinned;
+        $folder->save();
+
+        return redirect()->back()->with(['success' => 'Folder pinned successfully.']);
     }
 }

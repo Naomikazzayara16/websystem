@@ -22,8 +22,6 @@ class MoveItemRequest extends FormRequest
     {
         $exception = new ValidationException($validator);
         session()->flash('data_failed_create_folder', $this->input());
-
-        
         
         $exception->redirectTo = route('document-view-data');
 

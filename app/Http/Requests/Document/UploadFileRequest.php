@@ -25,18 +25,18 @@ class UploadFileRequest extends FormRequest
      */
     public function rules(): array
     {
+        $allowedMimes = 'png,jpg,jpeg,svg,pdf,xlsx,csv,mp4';
         return [
-            'file' => 'required|file|max:20480',
+            'file' => ['required', 'file', 'mimes:' . $allowedMimes],
             'guid' => 'nullable|string|exists:folders,id',
         ];
     }
-
 
     protected function failedValidation($validator)
     {
         $exception = new ValidationException($validator);
         session()->flash('data_failed_upload_file', $this->input());
-
+        
         $exception->redirectTo = route('document-view-data');
 
         throw $exception;

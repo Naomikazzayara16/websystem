@@ -23,6 +23,7 @@ return new class extends Migration
             $table->foreignUuid("parent_id")->nullable()->constrained('folders')->onDelete('cascade'); // Parent GUID 
             $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
+            $table->boolean('is_pinned')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

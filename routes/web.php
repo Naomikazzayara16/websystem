@@ -322,7 +322,9 @@ Route::middleware(['auth', 'user.session'])->group(function () {
 
             Route::delete('/{guid}', [FolderController::class,'destroy'])->name('folder-delete-data')->middleware('permission:document,is_delete');
             
-            Route::get('/tree', [FolderController::class, 'getFolderTree'])->name('folder-tree-data')->middleware('permission:document,is_read');
+            Route::get('/tree/{guid?}', action: [FolderController::class, 'getFolderTree'])->name('folder-tree-data')->middleware('permission:document,is_read');
+
+            Route::post('/pin/{guid}', [FolderController::class, 'pin'])->name('folder-pin-data')->middleware('permission:document,is_read');
         });
         
         //Files

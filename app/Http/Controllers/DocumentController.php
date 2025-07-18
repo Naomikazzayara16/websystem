@@ -7,9 +7,11 @@ use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\Folder;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 
+use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
 
 class DocumentController extends Controller
@@ -23,10 +25,12 @@ class DocumentController extends Controller
         $files = File::whereDoesntHave('folders')->get();
         $users = User::select('guid', 'name')->orderBy('name')->get();
 
+        $pinnedFolders = Folder::where('is_pinned', true)->get();
+
         $data = [
             'folders' => $this->mapFolders($folders),
             'files' => $this->mapFiles($files),
-            
+            'pinned_folders' => $this->mapFolders($pinnedFolders),
             'current_folder' => null,
         ];
 
@@ -43,9 +47,12 @@ class DocumentController extends Controller
         $files = $current_folder ? $current_folder->files : File::whereDoesntHave('folders')->get();
         $users = User::select('guid', 'name')->orderBy('name')->get();
 
+        $pinnedFolders = Folder::where('is_pinned', true)->get();
+        
         $data = [
             'folders' => $this->mapFolders($folders),
             'files' => $this->mapFiles($files),
+            'pinned_folders' => $this->mapFolders($pinnedFolders),
             'current_folder' => $current_folder ? [
                 'id' => $current_folder->id,
                 'name' => $current_folder->name,
@@ -164,6 +171,8 @@ class DocumentController extends Controller
                 'name' => $folder->name,
                 'icon' => $folder->icon,
                 'updated_at' => $folder->updated_at,
+                'created_at' => $folder->created_at,
+                'is_pinned' => $folder->is_pinned
             ];
         });
     }
@@ -181,6 +190,7 @@ class DocumentController extends Controller
                 'size' => $file->size,
                 'url' => $file->url,
                 'updated_at' => $file->updated_at,
+                'created_at' => $file->created_at,
             ];
         });
     }
@@ -190,7 +200,7 @@ class DocumentController extends Controller
      *
      * @param \App\Http\Requests\Document\MoveItemRequest $request
      * @return \Illuminate\Http\RedirectResponse
-     */
+    */
     public function move(MoveItemRequest $request): RedirectResponse
     {
         // Use a standard request and validate inside the method
@@ -234,4 +244,5 @@ class DocumentController extends Controller
 
         return redirect()->back()->with(['success', 'Successfully Move The Items']);
     }
+
 }

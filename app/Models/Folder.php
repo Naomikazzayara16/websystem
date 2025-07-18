@@ -28,6 +28,7 @@ class Folder extends Model
         'name',
         'parent_id',
         'icon',
+        'is_pinned',
         'created_by',
         'created_at',
         'updated_by',
@@ -126,6 +127,19 @@ class Folder extends Model
         }
 
         return $descendants;
+    }
+
+
+    /**
+     * Get all subfolders recursively.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function sub_folders_recursive(): HasMany
+    {
+        // This tells Eloquent to also load the 'sub_folders_recursive' relationship
+        // for all the children, creating the recursive effect.
+        return $this->hasMany(Folder::class, 'parent_id', 'id')->with('sub_folders_recursive');
     }
 
     
