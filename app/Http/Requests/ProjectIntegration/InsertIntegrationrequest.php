@@ -39,7 +39,8 @@ class InsertIntegrationrequest extends FormRequest
     {
         $exception = new ValidationException($validator);
         // Simpan input lama secara manual
-        session()->flash('data_failed', request()->input());
+        session()->flash('data_failed_integration', request()->input());
+        session()->flash('section', 'integration');
 
         $exception->redirectTo = url()->previous();
 

@@ -59,7 +59,7 @@ class ProjectActivityController extends Controller
             }
 
 
-        return redirect()->route('project-view-page', ['guid' => $data->project_guid])->with('success', 'created data successfully');
+        return redirect()->route('project-view-page', ['guid' => $data->project_guid])->with('success', 'Created data successfully');
     }
 
     public function update(EditProjectActivityRequest $request){
@@ -133,6 +133,8 @@ class ProjectActivityController extends Controller
         }
 
         $data->delete();
+
+        session()->flash('success', 'Deleted data successfully');
 
         return response()->json([
             'success' => true,

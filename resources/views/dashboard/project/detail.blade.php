@@ -740,14 +740,14 @@
                                                     <div class="flex gap-2">
                                                         <div class="flex items-center gap-2">
                                                             <input id="main_member" name="is_main_member" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="true" checked>
-                                                            <label for="radioInline1" class="align-middle">
+                                                            <label for="main_member" class="align-middle">
                                                                 Main Member
                                                             </label>
                                                         </div>
 
                                                         <div class="flex items-center gap-2">
                                                             <input id="supporting_member" name="is_main_member" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="false">
-                                                            <label for="radioInline2" class="align-middle">
+                                                            <label for="supporting_member" class="align-middle">
                                                                 Supporting Member
                                                             </label>
                                                         </div>
@@ -809,14 +809,14 @@
                                                     <div class="flex gap-2">
                                                         <div class="flex items-center gap-2">
                                                             <input id="main_member_edit" name="is_main_member_edit" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="true">
-                                                            <label for="radioInline1" class="align-middle">
+                                                            <label for="main_member_edit" class="align-middle">
                                                                 Main Member
                                                             </label>
                                                         </div>
 
                                                         <div class="flex items-center gap-2">
                                                             <input id="supporting_member_edit" name="is_main_member_edit" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="false">
-                                                            <label for="radioInline2" class="align-middle">
+                                                            <label for="supporting_member_edit" class="align-middle">
                                                                 Supporting Member
                                                             </label>
                                                         </div>
@@ -1160,6 +1160,8 @@
             var access = <?php echo json_encode(session('permission_access')); ?>;
             var failedDataActivity = <?php echo json_encode(session('data_failed_activity')); ?>;
             var failedDataEditActivity = <?php echo json_encode(session('data_failed_edit_activity')); ?>;
+            var failedDataMember = <?php echo json_encode(session('data_failed_member')); ?>;
+            var failedDataEditMember = <?php echo json_encode(session('data_failed_edit_member')); ?>;
             var picActivitySelected = null;
             var typeActivitySelected = null;
             var activitiesList = @json($activities);
@@ -1496,60 +1498,10 @@
             $('#button-delete-activity').on('click', function(e) {
                 e.preventDefault();
 
-                var route = "{{  route('activity-delete-data', ['guid' => 'GUID']) }}".replace('GUID', $('#activity_guid').val());
+                var routeDelete = "{{  route('activity-delete-data', ['guid' => 'GUID']) }}".replace('GUID', $('#activity_guid').val());
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                window.location.reload();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** INSERT ACTIVITIES TO CALENDAR */
@@ -1709,58 +1661,10 @@
                 const guid = $(this).data('guid');
                 var route = "{{ route('member-delete-data', ['project_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('member-delete-data', ['project_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableMember();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -1931,58 +1835,10 @@
                 const id = $(this).data('id');
                 var route = "{{ route('service-delete-data', ['project_guid' => $data->guid, 'project_service_id' => 'ID']) }}".replace('ID', id);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('service-delete-data', ['project_guid' => $data->guid, 'project_service_id' => 'ID']) }}".replace('ID', id);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableService();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -2152,58 +2008,10 @@
                 const id = $(this).data('id');
                 var route = "{{ route('integration-delete-data', ['project_guid' => $data->guid, 'project_development_id' => 'ID']) }}".replace('ID', id);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('integration-delete-data', ['project_guid' => $data->guid, 'project_development_id' => 'ID']) }}".replace('ID', id);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableIntegration();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -2301,6 +2109,9 @@
                     picActivitySelected = failedDataActivity['pic_activity'];
 
                     openAddActivity();
+                }
+                if (failedDataMember) {
+
                 }
             }
 
