@@ -49,6 +49,10 @@ class TaskController extends Controller
             ->orderBy('order_number', 'asc')
             ->get();
         
+        // $taskGroupBy = ParameterDetail::where('parameter_master_id', config('constant.task_group_by_master'))
+        //     ->orderBy('order_number', 'asc')
+        //     ->get();
+        
         return view('dashboard.project.task.index', compact('board', 'projectMembers', 'projectRelationMembers', 'tasks', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'));
     }
 
@@ -56,6 +60,7 @@ class TaskController extends Controller
     {
         $boardGuid = $request->input('id');
         $search = $request->input('search');
+        $groupBy = $request->input('groupBy');
 
         $query = Task::with(['assignee', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'])
             ->where('board_guid', $boardGuid) 
@@ -95,9 +100,13 @@ class TaskController extends Controller
         if ($search) {
             $query->where(function($q) use ($search) {
                 $q->whereRaw('LOWER(feature) LIKE ?', ['%' . strtolower($search) . '%'])
-                  ->orWhereRaw('LOWER(task) LIKE ?', ['%' . strtolower($search) . '%'])
-                  ->orWhereRaw('LOWER(category) LIKE ?', ['%' . strtolower($search) . '%']);
+                  ->orWhereRaw('LOWER(task) LIKE ?', ['%' . strtolower($search) . '%']);
             });
+        }
+
+        // GROUPING
+        if ($groupBy) {
+            return $this->getGroupedData($query, $groupBy);
         }
 
         $data = new DataTables;
@@ -144,19 +153,96 @@ class TaskController extends Controller
                 return $task->category_id;
             })
             ->addColumn('actions', function ($task) {
-                return '
-                    <div class="flex gap-2">
-                        <button class="edit-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-yellow-100 text-yellow-500 hover:text-yellow-500 hover:bg-yellow-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-yellow-500/20 dark:hover:text-yellow-500" data-task-id="' . $task->guid . '">
-                            <i data-lucide="pencil" class="size-4"></i>
-                        </button>
-                        <button class="delete-task flex items-center justify-center transition-all duration-200 ease-linear rounded-md size-8 bg-red-100 text-red-500 hover:text-red-500 hover:bg-red-200 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-500" data-task-id="' . $task->guid . '">
-                            <i data-lucide="trash-2" class="size-4"></i>
-                        </button>
-                    </div>
-                ';
+                return ''; 
             })
-            ->rawColumns(['actions'])
             ->make(true);
+    }
+
+    private function getGroupedData($query, $groupBy)
+    {
+        $tasks = $query->get();
+        $grouped = [];
+
+        foreach ($tasks as $task) {
+            $groupValue = $this->getGroupValue($task, $groupBy);
+            $groupKey = $groupValue ?: 'N/A';
+
+            if (!isset($grouped[$groupKey])) {
+                $grouped[$groupKey] = [
+                    'group_name' => $groupKey,
+                    'tasks' => []
+                ];
+            }
+
+            $taskData = $this->formatTaskData($task);
+            $grouped[$groupKey]['tasks'][] = $taskData;
+        }
+
+        return response()->json(['data' => array_values($grouped)]);
+    }
+
+    private function getGroupValue($task, $groupBy)
+    {
+        switch ($groupBy) {
+            case 'type':
+                return $task->taskType ? $task->taskType->value1 : 'N/A';
+            case 'level':
+                return $task->taskLevel ? $task->taskLevel->value1 : 'N/A';
+            case 'category':
+                return $task->taskCategory ? $task->taskCategory->value1 : 'N/A';
+            case 'priority':
+                return $task->taskPriority ? $task->taskPriority->value1 : 'N/A';
+            case 'status':
+                return $task->taskStatus ? $task->taskStatus->value1 : 'N/A';
+            case 'assignee_name':
+                return $task->assignee ? $task->assignee->name : 'N/A';
+            case 'start_date':
+                return $task->start_date ? $this->formatDateForGrouping($task->start_date) : 'N/A';
+            case 'due_date':
+                return $task->due_date ? $this->formatDateForGrouping($task->due_date) : 'N/A';
+            case 'request_date':
+                return $task->request_date ? $this->formatDateForGrouping($task->request_date) : 'N/A';
+            default:
+                return 'N/A';
+        }
+    }
+
+    private function formatDateForGrouping($date)
+    {
+        if (!$date) return 'N/A';
+
+        $dateObj = new \DateTime($date);
+        $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return $dateObj->format('j') . ' ' . $months[$dateObj->format('n') - 1] . ' ' . $dateObj->format('Y');
+
+    }
+
+    private function formatTaskData($task)
+    {
+        return [
+            'guid' => $task->guid,
+            'type' => $task->taskType ? $task->taskType->value1 : 'N/A',
+            'level' => $task->taskLevel ? $task->taskLevel->value1 : 'N/A',
+            'feature' => $task->feature,
+            'task' => $task->task,
+            'category' => $task->taskCategory ? $task->taskCategory->value1 : 'N/A',
+            'start_date' => $task->start_date,
+            'due_date' => $task->due_date,
+            'assignee_name' => $task->assignee ? $task->assignee->name : 'N/A',
+            'assignee_guid' => $task->assignee_guid,
+            'priority' => $task->taskPriority ? $task->taskPriority->value1 : 'N/A',
+            'percentage_progress' => $task->percentage_progress,
+            'status' => $task->taskStatus ? $task->taskStatus->value1 : 'N/A',
+            'requester_name' => $task->requester ?: 'N/A',
+            'requester' => $task->requester,
+            'request_date' => $task->request_date,
+            'type_id' => $task->type_id,
+            'level_id' => $task->level_id,
+            'priority_id' => $task->priority_id,
+            'status_id' => $task->status_id,
+            'category_id' => $task->category_id,
+            'parent_task_guid' => $task->parent_task_guid,
+        ];
     }
 
     public function create(InsertTaskRequest $request)

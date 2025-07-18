@@ -33,5 +33,9 @@ class TaskSeeder extends Seeder
             'id' => 22,
             'parameter_master_name' => 'Task Status'
         ]);
+        // ParameterMaster::create([
+        //     'id' => 23,
+        //     'parameter_master_name' => 'Task Group By'
+        // ]);
     }
 }

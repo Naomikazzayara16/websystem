@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Task Management')
+    @section('title', 'Task')
 
     @push('page-css')
     <style>
@@ -164,6 +164,154 @@
             border: none !important;
         }
 
+        .group-header-row {
+            background-color: #ffffff !important;
+            font-weight: 600 !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            cursor: pointer !important;
+            transition: background-color 0.2s ease !important;
+        }
+
+        .group-header-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .group-header-row td {
+            background-color: inherit !important;
+            border-bottom: inherit !important;
+            vertical-align: middle !important;
+            padding: 8px 12px !important;
+        }
+
+        .group-child-row {
+            background-color: #ffffff !important;
+            transition: background-color 0.2s ease !important;
+        }
+
+        .group-child-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .dark .group-header-row {
+            background-color: #0f172a !important;
+            border-bottom: 1px solid #334155 !important;
+        }
+
+        .dark .group-header-row:hover {
+            background-color: #1e293b !important;
+        }
+
+        .dark .group-header-row td {
+            background-color: inherit !important;
+            border-bottom: inherit !important;
+        }
+
+        .dark .group-child-row {
+            background-color: #0f172a !important;
+        }
+
+        .dark .group-child-row:hover {
+            background-color: #1e293b !important;
+        }
+
+        .group-by-cell {
+            font-weight: 600 !important;
+            color: #1e40af !important;
+            background-color: transparent !important;
+            border-right: none !important;
+            vertical-align: middle !important;
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 8px 12px !important;
+        }
+
+        .dark .group-by-cell {
+            color: #60a5fa !important;
+            background-color: transparent !important;
+        }
+
+        .group-by-empty-cell {
+            border-right: none !important;
+            background-color: transparent !important;
+        }
+
+        .dark .group-by-empty-cell {
+            border-right: none !important;
+            background-color: transparent !important;
+        }
+
+        .group-toggle-btn {
+            background: none !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 4px !important;
+            margin-right: 8px !important;
+            margin-top: 0px !important;
+            border-radius: 4px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 20px !important;
+            height: 20px !important;
+            color: #1e40af !important;
+            transition: all 0.2s ease !important;
+            flex-shrink: 0 !important;
+        }
+
+        .group-toggle-btn:hover {
+            background-color: rgba(30, 64, 175, 0.1) !important;
+        }
+
+        .dark .group-toggle-btn {
+            color: #60a5fa !important;
+        }
+
+        .dark .group-toggle-btn:hover {
+            background-color: rgba(96, 165, 250, 0.1) !important;
+        }
+
+        .group-collapsed {
+            display: none !important;
+        }
+
+        .group-toggle-icon {
+            transition: transform 0.2s ease !important;
+            width: 16px !important;
+            height: 16px !important;
+        }
+
+        .group-toggle-icon.collapsed {
+            transform: rotate(-90deg) !important;
+        }
+
+        .group-header-row td:last-child {
+            display: none !important;
+        }
+
+        .group-header-row td:not(:last-child) {
+            background-color: inherit !important;
+        }
+
+        #group-by-header.sorting,
+        #group-by-header.sorting_asc,
+        #group-by-header.sorting_desc,
+        #group-by-header.no-sort {
+            background-image: none !important;
+        }
+
+        #group-by-header.sorting:after,
+        #group-by-header.sorting_asc:after,
+        #group-by-header.sorting_desc:after,
+        #group-by-header.no-sort:after {
+            display: none !important;
+        }
+
+        #group-by-header,
+        #group-by-header.no-sort {
+            cursor: default !important;
+        }
+
     </style> 
     @endpush
     <!-- Content Start -->
@@ -173,6 +321,7 @@
                 <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
                     <thead>
                         <tr>
+                            <th id="group-by-header" style="display: none;">GROUP BY</th>
                             <th>TYPE</th>
                             <th>LEVEL</th>
                             <th>FEATURE</th>
@@ -263,11 +412,11 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                            <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                            <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -322,7 +471,7 @@
                     </div>
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                            <input type="text" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('request_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -408,25 +557,26 @@
                     <div>
                         <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
                         <select name="category_id" id="edit_category" class="form-input choices__input">
-                                @foreach($taskCategory as $category)
-                                    <option value="{{ $category->id }}">{{ $category->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('category')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
+                            <option value="">- No selected -</option>
+                            @foreach($taskCategory as $category)
+                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                            @endforeach
+                        </select>
+                        @error('category')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="start_date" id="edit_start_date" class="form-input">
+                            <input type="text" name="start_date" id="edit_start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('start_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="due_date" id="edit_due_date" class="form-input">
+                            <input type="text" name="due_date" id="edit_due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('due_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -496,7 +646,7 @@
                         </div>
                         <div>
                             <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
-                            <input type="date" name="request_date" id="edit_request_date" class="form-input">
+                            <input type="text" name="request_date" id="edit_request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('request_date')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
@@ -607,6 +757,38 @@
         </div>
     </div>
 
+    <!-- MODAL GROUP BY -->
+    <div id="groupByModal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Group By</h5>
+                <button data-modal-close="groupByModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <label for="group_by_column" class="inline-block mb-2 text-base font-medium">Group By Column</label>
+                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="group_by_column" id="group_by_column">
+                            <option value="type">Type</option>
+                            <option value="level">Level</option>
+                            <option value="category">Category</option>
+                            <option value="priority">Priority</option>
+                            <option value="status">Status</option>
+                            <option value="assignee_name">Assignee</option>
+                            <option value="start_date">Start Date</option>
+                            <option value="due_date">Due Date</option>
+                            <option value="request_date">Request Date</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-group-by" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="submit" id="apply-group-by" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Content End -->
     </div>
 
@@ -634,7 +816,6 @@
 
             window.taskTable = $('#basic_tables').DataTable();
             
-            // HANDLING URL PARAMETERS
             const urlParams = new URLSearchParams(window.location.search);
             
             if (urlParams.has("add")) {
@@ -672,11 +853,62 @@
                 }
             });
 
+            //GROUPBY HANDLING
+            $(document).on('click', '#reset-group-by', function(e) {
+                e.preventDefault();
+                try {
+                    // Reset the select element
+                    const selectElement = document.getElementById('group_by_column');
+                    if (selectElement) {
+                        selectElement.value = '';
+                    }
+                    
+                    // Reset Choices.js
+                    const choicesInstance = $('#group_by_column').data('choices');
+                    if (choicesInstance) {
+                        choicesInstance.removeActiveItems();
+                        choicesInstance.setChoiceByValue('');
+                    }
+                    
+                    sessionStorage.removeItem('taskGroupBy');
+                    window.currentGroupBy = null;
+                    
+                    // Reset datatable 
+                    initialDataTable(true);
+
+                    toggleElementState('groupByModal', false, 0);
+                } catch (error) {
+                    console.error('Error resetting group by:', error);
+                    // Basic reset
+                    $('#group_by_column').val('');
+                }
+            });
+
+            $(document).on('click', '#apply-group-by', function(e) {
+                e.preventDefault();
+                const selectedColumn = $('#group_by_column').val();
+                if (selectedColumn) {
+                    // Save Selcted Column to sessionStorage
+                    sessionStorage.setItem('taskGroupBy', selectedColumn);
+                    window.currentGroupBy = selectedColumn;
+                    
+                    // Refresh datatable with grouping
+                    initialDataTable(true);
+                    
+                    toggleElementState('groupByModal', false, 0);
+                } else {
+                    alert('Please select a column to group by');
+                }
+            });
+
             //FUNCTION
             function initialDataTable(isFilter) {
                 let url = "{{ route('task-datatable-data') }}";
                 let listFilter = ['type', 'level', 'category', 'assignee', 'priority', 'status', 'requester'];
-                const columns = [
+                
+                const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
+
+                const baseColumns = [
                     { data: 'type', name: 'type', searchable:false, orderable:false},
                     { data: 'level', name: 'level', searchable:false, orderable:false},
                     { data: 'feature', name: 'feature', searchable:true, orderable:false},
@@ -687,7 +919,8 @@
                         name: 'start_date',
                         searchable: false,
                         orderable: false,
-                        render: function(data) {
+                        render: function(data, type, row) {
+                            if (row.is_group_header) return '';
                             if (!data) return '';
                             const date = new Date(data);
                             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -699,7 +932,8 @@
                         name: 'due_date',
                         searchable: false,
                         orderable: false,
-                        render: function(data) {
+                        render: function(data, type, row) {
+                            if (row.is_group_header) return '';
                             if (!data) return '';
                             const date = new Date(data);
                             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -713,7 +947,11 @@
                         name: 'percentage_progress',
                         searchable: false,
                         orderable: false,
-                        render: function(data) {
+                        render: function(data, type, row) {
+                            if (row.is_group_header) {
+                                return '';
+                            }
+                            
                             const progress = parseInt(data) || 0;
                             let colorClass = '';
                             let bgClass = '';
@@ -742,8 +980,9 @@
                         name: 'request_date',
                         searchable: false,
                         orderable: false,
-                        render: function(data) {
-                             if (!data) return '';
+                        render: function(data, type, row) {
+                            if (row.is_group_header) return '';
+                            if (!data) return '';
                             const date = new Date(data);
                             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
@@ -755,6 +994,10 @@
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) { 
+                            if (row.is_group_header) {
+                                return '';
+                            }
+                            
                             let html = '';
                             html += `
                                 <div class="flex justify-center items-center">
@@ -795,16 +1038,68 @@
                     }
                 ];
 
-                let button = access['project-board']['is_create'] ? [
-                    {
+                let columns = [];
+                
+                // Inject Group By Column 
+                columns.push({
+                    data: 'group_by_value',
+                    name: 'group_by_value',
+                    searchable: false,
+                    orderable: false,
+                    visible: !!currentGroupBy,
+                    render: function(data, type, row) {
+                        if (!currentGroupBy) return '';
+                        
+                        if (row.is_group_header) {
+                            return `
+                                <div class="group-by-cell">
+                                    <button class="group-toggle-btn" data-group-id="${row.group_id}">
+                                        <i class="group-toggle-icon" data-lucide="chevron-down"></i>
+                                    </button>
+                                    <span class="font-semibold">${data}</span>
+                                </div>
+                            `;
+                        } else {
+                            return `<div class="group-by-empty-cell">&nbsp;</div>`;
+                        }
+                    }
+                });
+
+                baseColumns.forEach(col => {
+                    columns.push({
+                        ...col,
+                        render: function(data, type, row) {
+                            const originalResult = col.render ? col.render(data, type, row) : data;
+                            return originalResult;
+                        }
+                    });
+                });
+
+                let button = [];
+                
+                // Add New Task Button
+                if (access['project-board']['is_create']) {
+                    button.push({
                         text: `<a href="{{ route('task-add-data', ['guid' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
-                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        className: "mr-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
                         action: function(e, dt, node, config) {
                             openDrawerAdd();
                         }
+                    });
+                }
+                
+                // Group By Button
+                button.push({
+                    text: '<i class="align-bottom ri-group-line me-1"></i> <span class="d-none d-sm-inline-block">Group By</span>',
+                    className: "btn-group-by transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
+                    action: function(e, dt, node, config) {
+                        openModalGroupBy();
                     }
-                ] : [];
+                });
 
+                let groupByButton = [] 
+
+                // Filter Button
                 let toolButtons = [
                     {
                         text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
@@ -823,7 +1118,8 @@
                     guid: '{{ $board->guid }}',
                     toolButtons: toolButtons,
                     isFilter: isFilter,
-                    button: button
+                    button: button,
+                    groupBy: currentGroupBy
                 });
             }
 
@@ -835,14 +1131,15 @@
             toolButtons = [],
             button = [],
             guid,
-            isFilter
+            isFilter,
+            groupBy = null
         }) {
-            // Destroy previously made Datatable
+            // Destroy previous datatable
             if ($.fn.DataTable.isDataTable(tableId)) {
                 $(tableId).DataTable().destroy();
             }
 
-            // Handling Containers for Buttons
+            // Containers for buttons
             const controlsContainer = $('#datatable-controls-container');
             controlsContainer.empty().html(`
                 <div class="dt-controls-wrapper flex flex-col md:flex-row justify-between items-center mb-4">
@@ -880,40 +1177,132 @@
                             draw: d.draw,
                             start: d.start,
                             length: d.length,
+                            groupBy: groupBy
                         });
                     },
                     dataSrc: function (json) {
-                        return json.data;
+                        // Handle grouped data
+                        if (groupBy && json.data) {
+                            let flatData = [];
+                            json.data.forEach((group, groupIndex) => {
+                                if (group.tasks && group.tasks.length > 0) {
+                                    const groupId = `group_${groupIndex}`;
+                                    // Add group header row
+                                    flatData.push({
+                                        group_by_value: group.group_name,
+                                        is_group_header: true,
+                                        is_first_in_group: false,
+                                        group_id: groupId,
+                                        type: '',
+                                        level: '',
+                                        feature: '',
+                                        task: '',
+                                        category: '',
+                                        start_date: '',
+                                        due_date: '',
+                                        assignee_name: '',
+                                        priority: '',
+                                        percentage_progress: '',
+                                        status: '',
+                                        requester_name: '',
+                                        request_date: '',
+                                        guid: null
+                                    });
+                                    
+                                    // Inject all tasks
+                                    group.tasks.forEach((task, index) => {
+                                        flatData.push({
+                                            ...task,
+                                            is_first_in_group: false,
+                                            is_group_header: false,
+                                            group_by_value: '',  
+                                            group_id: groupId  
+                                        });
+                                    });
+                                }
+                            });
+                            return flatData;
+                        }
+
+                        if (json.data) {
+                            return json.data.map(item => ({
+                                ...item,
+                                is_first_in_group: false,
+                                is_group_header: false,
+                                group_by_value: ''
+                            }));
+                        }
+                        return [];
                     }
                 },
                 columns: columns,
+                createdRow: function(row, data, dataIndex) {
+                    // Handle group header rows
+                    if (data.is_group_header) {
+                        $(row).addClass('group-header-row');
+                        $(row).attr('data-group-id', data.group_id);
+                        $(row).find('td:last-child').hide();
+                    } else if (groupBy) {
+                        $(row).addClass('group-child-row');
+                        if (data.group_id) {
+                            $(row).attr('data-group-id', data.group_id);
+                        }
+                    }
+                },
                 drawCallback: function () {
                     lucide.createIcons();
                 },
                 dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
-                buttons:button,
+                buttons:button, 
                 initComplete: function () {
                     $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
                     
+                    // Update table headers based on grouping
+                    const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
+                    if (currentGroupBy) {
+                        const headerMap = {
+                            'type': 'TYPE',
+                            'level': 'LEVEL',
+                            'category': 'CATEGORY',
+                            'priority': 'PRIORITY',
+                            'status': 'STATUS',
+                            'assignee_name': 'ASSIGNEE',
+                            'start_date': 'START DATE',
+                            'due_date': 'DUE DATE',
+                            'request_date': 'REQUEST DATE'
+                        };
+                        
+                        const groupByLabel = headerMap[currentGroupBy] || currentGroupBy.toUpperCase();
+   
+                        $('#group-by-header').show().text('GROUP BY: ' + groupByLabel);
+                        
+                        // Show group by column
+                        this.api().column(0).visible(true);
+                        
+                        $('#group-by-header').removeClass('sorting sorting_asc sorting_desc')
+                            .addClass('no-sort')
+                            .off('click.DT');
+                        
+                    } else {
+                        // Hide group by header and column when reset (no grouping)
+                        $('#group-by-header').hide();
+                        this.api().column(0).visible(false);
+                    }
 
                     const tableWrapper = $(this.api().table().container());
                     const searchContainer = tableWrapper.find('.dataTables_filter');
 
-                    // Remove the Tool Buttons
                     searchContainer.find('.dt-tool-btn').remove();
                     
-                    // Adding Tool Buttons
                     toolButtons.forEach(btnDef => {
                         const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
                         btn.on('click', (e) => {
                             e.preventDefault();
                             btnDef.action(e, this, btn, btnDef);
                         });
-                        // Add the button next to the search bar
                         searchContainer.addClass('flex items-center gap-2').append(btn);
                     });
 
-                    // Add filter list
                     const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
                     searchContainer.append(filterWrapper);
 
@@ -939,8 +1328,6 @@
                     $('#excelWrapper').addClass('relative dropdown')
                     $(".btn-excel").appendTo("#excelWrapper");
 
-
-                    // Filter is manipulated by DOM, so we put the filtering handler here
                     handleFilter();
                 
                 },
@@ -1010,7 +1397,40 @@
                 toggleElementState('filterModal', true, 0);
             }
 
+            function openModalGroupBy() {
+                try {
+                    const previousValue = sessionStorage.getItem('taskGroupBy');
+                    
+                    const selectElement = document.getElementById('group_by_column');
+                    if (selectElement && previousValue) {
+                        selectElement.value = previousValue;
+                    }
+                    
+                    const choicesInstance = $('#group_by_column').data('choices');
+                    if (choicesInstance) {
+                        choicesInstance.destroy();
+                        $('#group_by_column').removeData('choices');
+                    }
+                    
+                    const newChoicesInstance = new Choices(selectElement, {
+                        searchEnabled: true,
+                        placeholderValue: 'Select Column',
+                        removeItemButton: true,
+                        shouldSort: false
+                    });
+                    $('#group_by_column').data('choices', newChoicesInstance);
+                    
+                    if (previousValue) {
+                        newChoicesInstance.setChoiceByValue(previousValue);
+                    }
+                } catch (error) {
+                    console.error('Error opening group by modal:', error);
+                }
+                toggleElementState('groupByModal', true, 0);
+            }
+
             window.openModalFilter = openModalFilter;
+            window.openModalGroupBy = openModalGroupBy;
             window.initialDataTable = initialDataTable;
 
             // Edit
@@ -1025,10 +1445,36 @@
                     form.find('input[name="feature"]').val(row.feature);
                     form.find('input[name="task"]').val(row.task);
                     form.find('input[name="category"]').val(row.category);
-                    form.find('input[name="start_date"]').val(row.start_date ? row.start_date.split('T')[0] : '');
-                    form.find('input[name="due_date"]').val(row.due_date ? row.due_date.split('T')[0] : '');
+
+                    const formatDateForFlatpickr = (dateString) => {
+                        if (!dateString) return '';
+                        const date = new Date(dateString);
+                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                    };
+                    
+                    if (row.start_date) {
+                        const startDatePicker = document.getElementById('edit_start_date')._flatpickr;
+                        if (startDatePicker) {
+                            startDatePicker.setDate(row.start_date);
+                        }
+                    }
+                    
+                    if (row.due_date) {
+                        const dueDatePicker = document.getElementById('edit_due_date')._flatpickr;
+                        if (dueDatePicker) {
+                            dueDatePicker.setDate(row.due_date);
+                        }
+                    }
+                    
+                    if (row.request_date) {
+                        const requestDatePicker = document.getElementById('edit_request_date')._flatpickr;
+                        if (requestDatePicker) {
+                            requestDatePicker.setDate(row.request_date);
+                        }
+                    }
+                    
                     form.find('input[name="percentage_progress"]').val(row.percentage_progress);
-                    form.find('input[name="request_date"]').val(row.request_date ? row.request_date.split('T')[0] : '');
                     form.find('input[name="requester"]').val(row.requester);
                     
                     const progressValue = parseInt(row.percentage_progress) || 0;
@@ -1039,7 +1485,7 @@
                     renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
                     renderChoices('edit_type', 'Select Type', false, row.type_id);
                     renderChoices('edit_level', 'Select Level', false, row.level_id);
-                    renderChoices('edit_category', 'Select Category', false, row.category);
+                    renderChoices('edit_category', 'Select Category', false, row.category_id);
                     renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
                     renderChoices('edit_priority', 'Select Priority', false, row.priority_id);
                     renderChoices('edit_status', 'Select Status', false, row.status_id);
@@ -1228,7 +1674,7 @@
                 $('#start_date').val(failedData['start_date']);
                 $('#due_date').val(failedData['due_date']);
                 $('#percentage_progress').val(failedData['percentage_progress']);
-                $('#request_date').val(failedData['request_date']);
+                $('#request_date').val(failedData['request_date']);                 
                 $('#requester').val(failedData['requester']);
                 
                 const progressValue = parseInt(failedData['percentage_progress']) || 0;
@@ -1302,6 +1748,26 @@
             const initialEditProgress = $('#editTaskProgress').val() || 0;
             $('#editProgressValue').text(initialEditProgress);
             $('#editTaskProgress').css('--value', initialEditProgress + '%');
+
+            // Group toggle functionality
+            $(document).on('click', '.group-toggle-btn', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const groupId = $(this).data('group-id');
+                const icon = $(this).find('.group-toggle-icon');
+                const childRows = $(`.group-child-row[data-group-id="${groupId}"]`);
+                
+                if (childRows.hasClass('group-collapsed')) {
+                    childRows.removeClass('group-collapsed');
+                    icon.removeClass('collapsed');
+                } else {
+                    childRows.addClass('group-collapsed');
+                    icon.addClass('collapsed');
+                }
+   
+                lucide.createIcons();
+            });
         }
 
     </script>
