@@ -607,28 +607,30 @@
                                                 @if(Auth()->user()->url_image)
                                                     <img src="{{ $item->creator->url_image }}" alt="" class="rounded-full h-9">
                                                 @else
-                                                @php
-                                                    $fullName = explode(' ', Auth()->user()->name);
-                                                    $initials = '';
+                                                    @php
+                                                        $fullName = explode(' ', Auth()->user()->name);
+                                                        $initials = '';
 
-                                                    if (isset($fullName[0])) {
-                                                    $initials .= strtoupper(substr($fullName[0], 0, 1));
-                                                    }
+                                                        if (isset($fullName[0])) {
+                                                        $initials .= strtoupper(substr($fullName[0], 0, 1));
+                                                        }
 
-                                                    if (isset($fullName[1])) {
-                                                    $initials .= strtoupper(substr($fullName[1], 0, 1));
-                                                    }
-                                                @endphp
+                                                        if (isset($fullName[1])) {
+                                                        $initials .= strtoupper(substr($fullName[1], 0, 1));
+                                                        }
+                                                    @endphp
 
-                                                @if(Auth()->user()->gender == 'Laki-Laki')
-                                                <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
-                                                @else
-                                                <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
+                                                    @if(Auth()->user()->gender == 'Laki-Laki')
+                                                        <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
+                                                    @else
+                                                        <div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-500/20">{{ $initials }}</div>
+                                                    @endif
                                                 @endif
-                                                @endif
 
-                                                <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                                <textarea class="ckeditor-classic form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="3"></textarea>
+                                                <div class="flex-1">
+                                                    <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                <textarea class="ckeditor-classic w-full form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="3"></textarea>
+                                                </div>
                                             </div>
                                             <div class="col-span-12 flex justify-end">
                                                 <button id="button-save-notes" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
@@ -661,38 +663,41 @@
                                                 <tbody>
                                                     <tr>
                                                         <td class="pr-2">
-                                                            @if($item->creator->url_image)
-                                                            <img src="{{ $item->creator->url_image }}" alt="" class="rounded-full h-9">
+                                                            @if($item->creator->url_photo)
+                                                            <div class="w-10 h-10 rounded-full overflow-hidden">
+                                                                <img src="{{ $item->creator->url_photo }}" alt="" class="object-cover w-full h-full rounded-full ">
+                                                            </div>
                                                             @else
-                                                            @php
-                                                            $fullName = explode(' ', $item->creator->name);
-                                                            $initials = '';
+                                                                @php
+                                                                $fullName = explode(' ', $item->creator->name);
+                                                                $initials = '';
 
-                                                            if (isset($fullName[0])) {
-                                                            $initials .= strtoupper(substr($fullName[0], 0, 1));
-                                                            }
+                                                                if (isset($fullName[0])) {
+                                                                $initials .= strtoupper(substr($fullName[0], 0, 1));
+                                                                }
 
-                                                            if (isset($fullName[1])) {
-                                                            $initials .= strtoupper(substr($fullName[1], 0, 1));
-                                                            }
-                                                            @endphp
+                                                                if (isset($fullName[1])) {
+                                                                $initials .= strtoupper(substr($fullName[1], 0, 1));
+                                                                }
+                                                                @endphp
 
-                                                            @if($item->creator->gender == 'Laki-Laki')
-                                                            <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
-                                                            @else
-                                                            <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
-                                                            @endif
+                                                                @if($item->creator->gender == 'Laki-Laki')
+                                                                <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
+                                                                @else
+                                                                <div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-custom-500/20">{{ $initials }}</div>
+                                                                @endif
                                                             @endif
                                                         </td>
                                                         <td>
-                                                            <div class="text-sm font-medium dark:text-zink-100">
+                                                            <h6 class="flex items-center gap-2">
                                                                 {{ $item->creator->name }}
-                                                            </div>
+                                                                <span class="text-xs text-slate-500 dark:text-zink-300">{{ $item->created_at->diffForHumans() }}</span>
+                                                            </h6>
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td class="pr-2"></td>
-                                                        <td>{!! $item->notes !!}</td>
+                                                        <td class="text-slate-500">{!! $item->notes !!}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
