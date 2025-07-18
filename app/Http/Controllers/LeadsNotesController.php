@@ -24,6 +24,7 @@ class LeadsNotesController extends Controller
                 'created_by' => $request->user()->guid
             ]);
            
+        session()->flash('section', 'notes');
         return redirect()->route('leads-view-page', ['guid' => $data->leads_guid])->with('success', 'Created data successfully');
     }
 
@@ -35,6 +36,7 @@ class LeadsNotesController extends Controller
         $data->updated_by = $request->user()->guid;
         $data->save();
 
+        session()->flash('section', 'notes');
         return redirect()->route('leads-view-page', ['guid' => $data->leads_guid])->with('success', 'Updated data successfully');
     }
 
@@ -47,6 +49,7 @@ class LeadsNotesController extends Controller
 
         $data->delete();
 
+        session()->flash('section', 'notes');
         session()->flash('success', 'Deleted data successfully');
         return response()->json([
             'success' => true,

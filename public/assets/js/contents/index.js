@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null }) {
+function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -69,8 +69,10 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         initComplete: function () {
             $(`${tableId} thead th`).removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            if(overFlow){
+                let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                $('.table-data').wrap(wrapper);
+            }
         },
         displayLength: 10,
         lengthChange: false
