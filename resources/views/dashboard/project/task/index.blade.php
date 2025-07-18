@@ -312,6 +312,14 @@
             cursor: default !important;
         }
 
+        .dataTables_scrollBody {
+            overflow: visible !important;
+        }
+        .dataTables_scrollHead {
+            overflow: visible !important;
+        }
+
+
     </style> 
     @endpush
     <!-- Content Start -->
@@ -1273,15 +1281,15 @@
                         };
                         
                         const groupByLabel = headerMap[currentGroupBy] || currentGroupBy.toUpperCase();
+                         $('#group-by-header').removeClass('sorting sorting_asc sorting_desc')
+                            .addClass('no-sort')
+                            .off('click.DT');
    
                         $('#group-by-header').show().text('GROUP BY: ' + groupByLabel);
                         
                         // Show group by column
                         this.api().column(0).visible(true);
-                        
-                        $('#group-by-header').removeClass('sorting sorting_asc sorting_desc')
-                            .addClass('no-sort')
-                            .off('click.DT');
+                    
                         
                     } else {
                         // Hide group by header and column when reset (no grouping)
