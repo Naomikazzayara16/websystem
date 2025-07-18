@@ -166,7 +166,7 @@
 
         .group-header-row {
             background-color: #ffffff !important;
-            font-weight: 600 !important;
+            font-weight: 300 !important;
             border-bottom: 1px solid #e2e8f0 !important;
             cursor: pointer !important;
             transition: background-color 0.2s ease !important;
@@ -246,7 +246,7 @@
             border: none !important;
             cursor: pointer !important;
             padding: 4px !important;
-            margin-right: 8px !important;
+            margin-right: 6px !important;
             margin-top: 0px !important;
             border-radius: 4px !important;
             display: inline-flex !important;
@@ -312,11 +312,173 @@
             cursor: default !important;
         }
 
-        .dataTables_scrollBody {
+        .dataTables_wrapper table td {
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            word-break: break-word !important;
+            max-width: 200px;
+            overflow-wrap: break-word !important;
+            line-height: 1.4 !important;
+            padding: 8px 12px !important;
+        }
+
+        .dataTables_wrapper table th {
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            word-break: break-word !important;
+            line-height: 1.4 !important;
+            padding: 8px 12px !important;
+        }
+
+        .dataTables_wrapper table {
+            table-layout: auto !important;
+            width: 100% !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(1) { /* GROUP BY column */
+            min-width: 60px;
+            max-width: 60px;
+            white-space: nowrap !important; 
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+
+        .dataTables_wrapper table th:nth-child(1) { /* GROUP BY header */
+            min-width: 120px;
+            max-width: 120px;
+        }
+
+        .dataTables_wrapper table td:nth-child(2) { /* Type column */
+            min-width: 80px;
+            max-width: 100px;
+            white-space: nowrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(3) { /* Level column */
+            min-width: 80px;
+            max-width: 80px;
+        }
+
+        .dataTables_wrapper table td:nth-child(4) { /* Feature column */
+            min-width: 100px;
+            max-width: 100px;
+        }
+
+        .dataTables_wrapper table td:nth-child(5) { /* Task column */
+            min-width: 100px;
+            max-width: 200px;
+        }
+
+        .dataTables_wrapper table td:nth-child(6) { /* Category column */
+            min-width: 100px;
+            max-width: 120px;
+        }
+
+        .dataTables_wrapper table td:nth-child(7), 
+        .dataTables_wrapper table td:nth-child(8) { /* Date columns */
+            min-width: 100px;
+            max-width: 120px;
+        }
+
+        .dataTables_wrapper table td:nth-child(9) { /* Assignee column */
+            min-width: 100px;
+            max-width: 150px;
+        }
+
+        .dataTables_wrapper table th:nth-child(10) { /* Priority column */
+            min-width: 60px;
+            max-width: 120px;
+            white-space: nowrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(10) { /* Priority column */
+            min-width: 60px;
+            max-width: 120px;
+            white-space: nowrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(11) { /* Progress column */
+            min-width: 80px;
+            max-width: 100px;
+        }
+
+        .dataTables_wrapper table th:nth-child(11) { /* Progress th column */
+            min-width: 80px;
+            max-width: 120px;
+            white-space: nowrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(12) { /* Status column */
+            min-width: 100px;
+            max-width: 100px;
+            white-space: wrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(13) { /* Requested By column */
+            min-width: 110px;
+            max-width: 110px;
+            white-space: wrap !important;
+            overflow-wrap: break-word !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(14) { /* Req Date column */
+            min-width: 100px;
+            max-width: 120px;
+        }
+
+         .dataTables_wrapper table th:nth-child(15) { /* Actions th column */
+            min-width: 80px;
+            max-width: 100px;
+            white-space: nowrap !important;
+        }
+
+        .dataTables_wrapper table td:nth-child(15) { /* Actions column */
+            min-width: 80px;
+            max-width: 100px;
+        }
+
+        .dataTables_wrapper table tbody tr {
+            height: auto !important;
+            min-height: 50px;
+        }
+
+        .dataTables_wrapper table tbody td {
+            vertical-align: middle !important;
+            padding: 8px 12px !important;
+        }
+
+        .group-header-row td {
+            padding: 10px !important;
+        }
+
+        .dataTables_wrapper table td {
+            hyphens: auto;
+            word-spacing: normal;
+        }
+
+        .dataTables_wrapper table td br {
+            line-height: 1.2;
+        }
+
+        .dataTables_wrapper {
             overflow: visible !important;
         }
-        .dataTables_scrollHead {
+
+        .dataTables_wrapper .dataTables_scrollHead,
+        .dataTables_wrapper .dataTables_scrollBody,
+        .dataTables_wrapper .dataTables_scroll {
             overflow: visible !important;
+        }
+
+        .dataTables_wrapper table {
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .group-by-cell {
+            white-space: nowrap !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
         }
 
 
@@ -326,7 +488,7 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <table id="basic_tables" class="table-data display hover group w-full nowrap min-w-full" style="width:100%">
+                <table id="basic_tables" class="table-data display hover group w-full min-w-full" style="width:100%">
                     <thead>
                         <tr>
                             <th id="group-by-header" style="display: none;">GROUP BY</th>
@@ -692,7 +854,7 @@
                             <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->value1 }}">{{ $type->value1 }}</option>
+                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -703,7 +865,7 @@
                             <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->value1 }}">{{ $level->value1 }}</option>
+                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -714,7 +876,7 @@
                             <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskCategory as $category)
-                                    <option value="{{ $category->value1 }}">{{ $category->value1 }}</option>
+                                    <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -740,7 +902,7 @@
                             <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->value1 }}">{{ $priority->value1 }}</option>
+                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -751,9 +913,15 @@
                             <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->value1 }}">{{ $status->value1 }}</option>
+                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="requester_filter" class="inline-block mb-2 text-base font-medium">Requester</label>
+                            <input type="text" value="{{ old('requester_filter') }}" class="form-input border-slate-200 dark:border-zink-500" name="requester_filter" id="requester_filter" placeholder="Enter requester name">
                         </div>
                     </div>
                 </div>
@@ -839,10 +1007,11 @@
                 renderChoices("assignee_filter", 'Select Assignee', true, null);
                 renderChoices("priority_filter", 'Select Priority', true, null);
                 renderChoices("status_filter", 'Select Status', true, null);
+                $('#requester_filter').val('');
             });
 
             $(document).on('click', '#apply-filter', function(e) {
-                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '')) {
+                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
                     initialDataTable(true);
                     toggleElementState('filterModal', false, 0);
                 } else {
@@ -964,15 +1133,18 @@
                             let colorClass = '';
                             let bgClass = '';
                             
-                            if (progress < 25) {
+                            if (progress <= 25) {
                                 colorClass = 'text-red-500';
                                 bgClass = 'bg-red-100 dark:bg-red-500/20';
-                            } else if (progress < 50) {
+                            } else if (progress <= 50) {
                                 colorClass = 'text-orange-500';
                                 bgClass = 'bg-orange-100 dark:bg-orange-500/20';
-                            } else if (progress < 75) {
+                            } else if (progress <= 75) {
                                 colorClass = 'text-yellow-500';
                                 bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
+                            } else if (progress <100) {
+                                colorClass = 'text-custom-500';
+                                bgClass = 'bg-custom-100 dark:bg-custom-500/20';
                             } else {
                                 colorClass = 'text-green-500';
                                 bgClass = 'bg-green-100 dark:bg-green-500/20';
@@ -1165,9 +1337,7 @@
                 serverSide: true,
                 paging: true,
                 order: [],
-                autoWidth: true,
-                scrollY: 'calc(100vh - 350px)',
-                scrollCollapse: true,
+                autoWidth: false,
                 paging : false,
                 info : false,
                 sort : false,
@@ -1259,11 +1429,20 @@
                 },
                 drawCallback: function () {
                     lucide.createIcons();
+
+                    const api = this.api();
+                    setTimeout(() => {
+                        api.columns.adjust();
+                    }, 100);
                 },
                 dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
                 buttons:button, 
                 initComplete: function () {
                     $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+                    
+                    // Force column alignment
+                    const api = this.api();
+                    api.columns.adjust();
                     
                     // Update table headers based on grouping
                     const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
@@ -1338,9 +1517,23 @@
 
                     handleFilter();
                 
+                    setTimeout(() => {
+                        api.columns.adjust();
+                    }, 200);
                 },
                 displayLength: 10,
                 lengthChange: false
+            });
+
+            // Store table reference globally
+            window.taskTable = $(tableId).DataTable();
+
+            $(window).off('resize.datatables').on('resize.datatables', function() {
+                if (window.taskTable) {
+                    setTimeout(() => {
+                        window.taskTable.columns.adjust();
+                    }, 100);
+                }
             });
 
             $('.dataTables_filter input').css({
