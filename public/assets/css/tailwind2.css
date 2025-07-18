@@ -23108,6 +23108,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     right: -.75rem
 }
 
+.-right-8 {
+    right: -1.25rem
+}
+
 .-right-12 {
     right: -3rem
 }
