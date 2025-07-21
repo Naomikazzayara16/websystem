@@ -359,6 +359,12 @@
             max-width: 80px;
         }
 
+        .dataTables_wrapper table th:nth-child(4) { /* Feature column */
+            min-width: 100px;
+            max-width: 100px;
+            white-space: nowrap !important;
+        }
+
         .dataTables_wrapper table td:nth-child(4) { /* Feature column */
             min-width: 100px;
             max-width: 100px;
@@ -947,10 +953,13 @@
                         <select class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="group_by_column" id="group_by_column">
                             <option value="type">Type</option>
                             <option value="level">Level</option>
+                            <option value="feature">Feature</option>
+                            <option value="task">Task</option>
                             <option value="category">Category</option>
                             <option value="priority">Priority</option>
                             <option value="status">Status</option>
                             <option value="assignee_name">Assignee</option>
+                            <option value="requester_name">Requested By</option>
                             <option value="start_date">Start Date</option>
                             <option value="due_date">Due Date</option>
                             <option value="request_date">Request Date</option>
@@ -1450,10 +1459,13 @@
                         const headerMap = {
                             'type': 'TYPE',
                             'level': 'LEVEL',
+                            'feature': 'FEATURE',
+                            'task': 'TASK',
                             'category': 'CATEGORY',
                             'priority': 'PRIORITY',
                             'status': 'STATUS',
                             'assignee_name': 'ASSIGNEE',
+                            'requester_name': 'REQUESTED BY',
                             'start_date': 'START DATE',
                             'due_date': 'DUE DATE',
                             'request_date': 'REQUEST DATE'
