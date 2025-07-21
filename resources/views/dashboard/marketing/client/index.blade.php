@@ -93,8 +93,8 @@
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                    <div class="xl:col-span-4 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                    <div class="xl:col-span-4 md:col-span-4 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -104,7 +104,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-green-100 dark:bg-green-500/20 rounded-md p-6">
+                                    <div class="xl:col-span-4 md:col-span-4 flex flex-col bg-green-100 dark:bg-green-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-green-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -114,7 +114,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-4 flex flex-col bg-orange-100 dark:bg-orange-950 rounded-md p-6">
+                                    <div class="xl:col-span-4 md:col-span-4 flex flex-col bg-orange-100 dark:bg-orange-950 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-orange-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -124,7 +124,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-yellow-100 dark:bg-yellow-500/20 rounded-md p-6">
+                                    <div class="xl:col-span-6 md:col-span-6 flex flex-col bg-yellow-100 dark:bg-yellow-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-yellow-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
@@ -134,7 +134,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col bg-red-100 dark:bg-red-500/20 rounded-md p-6">
+                                    <div class="xl:col-span-6 md:col-span-6 flex flex-col bg-red-100 dark:bg-red-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-red-500 text-white rounded-md size-10">
                                             <i data-lucide="user"></i>
                                         </div>
