@@ -659,8 +659,8 @@
                             <!-- TAB MEMBER -->
                             <div id="member_tab" class="{{ session('section') == 'member' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-member">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-member" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -668,9 +668,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -679,8 +679,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="member_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -840,19 +840,19 @@
                                     </form>
                                 </div>
                                 <div id="view-member" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Member</div>
                                             <label id="pic_member_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Job</div>
                                             <label id="job_member_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Status</div>
                                             <label id="is_main_member_view">-</label>
                                         </div>
@@ -866,8 +866,8 @@
                             <!-- TAB PLATFORM -->
                             <div id="service_tab" class="{{ session('section') == 'service' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-service">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-service" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -875,9 +875,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -886,8 +886,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="service_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -911,9 +911,9 @@
                                 <div id="add-service" class="hidden">
                                     <form id="formAddService" class="flex flex-col h-full" action="{{ route('service-add-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_service" type="hidden" name="project_guid_service" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_service') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_service" id="project_service">
@@ -926,7 +926,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Description</label>
                                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_service" name="description_service" rows="3"></textarea>
                                             </div>
@@ -950,9 +950,9 @@
                                     <form id="formEditService" class="flex flex-col h-full" action="{{ route('service-edit-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_service_edit" type="hidden" name="project_guid_service_edit" class="form-input mt-1 mb-1 {{ $errors->has('project_guidservice_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_service_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_service_edit" id="project_service_edit">
@@ -966,7 +966,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Description</label>
                                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_service_edit" name="description_service_edit" rows="3"></textarea>
                                             </div>
@@ -987,15 +987,15 @@
                                     </form>
                                 </div>
                                 <div id="view-service" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Platform</div>
                                             <label id="service_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-8 flex flex-col">
+                                        <div class="xl:col-span-8 md:col-span-8 flex flex-col">
                                             <div class="text-slate-400 text-xs">Description</div>
                                             <label id="description_service_view">-</label>
                                         </div>
@@ -1009,8 +1009,8 @@
                             <!-- TAB INTEGRATION -->
                             <div id="integration_tab" class="{{ session('section') == 'integration' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-integration">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-integration" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -1018,9 +1018,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -1029,8 +1029,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="integration_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -1056,7 +1056,7 @@
                                         @csrf
                                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_integration" type="hidden" name="project_guid_integration" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_integration') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration" id="project_integration">
@@ -1089,9 +1089,9 @@
                                     <form id="formEditIntegration" class="flex flex-col h-full" action="{{ route('integration-edit-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_integration_edit" type="hidden" name="project_guid_integration_edit" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_integration_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration_edit" id="project_integration_edit">
@@ -1122,15 +1122,11 @@
                                     </form>
                                 </div>
                                 <div id="view-integration" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-8">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-6 flex flex-col">
-                                            <div class="text-slate-400 text-xs">Project Name</div>
-                                            <label id="project_name_integration_view">-</label>
-                                        </div>
-                                        <div class="xl:col-span-6 flex flex-col">
+                                        <div class="xl:col-span-6 md:col-span-6 flex flex-col">
                                             <div class="text-slate-400 text-xs">Integration</div>
                                             <label id="integration_view">-</label>
                                         </div>
@@ -1508,17 +1504,29 @@
             function loadActivitiesInCalendar() {
                 if (activitiesList) {
                     activitiesList.forEach(function(item) {
+                        const useCustomColor = item.type.value2 && item.type.value3
                         const newEvent = {
-                            title: '(' + item.type.value1 + ') ' + item.title,
+                            title: `(${item.type.value1}) ${item.title}`,
                             start: item.start_date,
                             end: item.end_date,
-                            className: item.type.order_number == 1 ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3' : 'text-green-500 w-[100%] !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3',
+                            className: useCustomColor
+                                ? 'w-[100%] border-none rounded-md py-1.5 px-3'
+                                : (item.type.order_number == 1
+                                    ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3'
+                                    : 'w-[100%] text-green-500 !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3'
+                                ),
                             extendedProps: {
                                 source: 'activity',
                                 activityId: item.guid,
                                 actionType: 'open-detail'
                             }
                         };
+
+                        if (useCustomColor) {
+                            newEvent.backgroundColor = item.type.value3;
+                            newEvent.textColor = item.type.value2;
+                        }
+
                         calendar.addEvent(newEvent);
                     });
                 }
