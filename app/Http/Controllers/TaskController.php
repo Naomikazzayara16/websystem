@@ -6,6 +6,7 @@ use App\Models\Task;
 use App\Models\Board;
 use App\Models\ProjectRelationMember;
 use App\Models\ParameterDetail;
+use App\Http\Requests\Task\IndexTaskRequest;
 use App\Http\Requests\Task\InsertTaskRequest;
 use App\Http\Requests\Task\EditTaskRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
@@ -15,7 +16,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TaskController extends Controller
 {
-    public function index(Request $request)
+    public function index(IndexTaskRequest $request)
     {
         $board = Board::findOrFail($request->guid);
         $projectGuid = $board->project_guid;
@@ -48,10 +49,6 @@ class TaskController extends Controller
         $taskStatus = ParameterDetail::where('parameter_master_id', config('constant.task_status_master'))
             ->orderBy('order_number', 'asc')
             ->get();
-        
-        // $taskGroupBy = ParameterDetail::where('parameter_master_id', config('constant.task_group_by_master'))
-        //     ->orderBy('order_number', 'asc')
-        //     ->get();
         
         return view('dashboard.project.task.index', compact('board', 'projectMembers', 'projectRelationMembers', 'tasks', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'));
     }

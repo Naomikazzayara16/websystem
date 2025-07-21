@@ -355,8 +355,8 @@
         }
 
         .dataTables_wrapper table td:nth-child(3) { /* Level column */
-            min-width: 80px;
-            max-width: 80px;
+            min-width: 85px;
+            max-width: 85px;
         }
 
         .dataTables_wrapper table th:nth-child(4) { /* Feature column */
