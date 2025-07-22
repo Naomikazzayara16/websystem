@@ -1181,9 +1181,10 @@
                 paging: true,
                 order: [],
                 autoWidth: true,
-                scrollY: 'calc(100vh - 350px)',
+                
                 scrollCollapse: true,
                 paging : false,
+                autoHeight : true,
                 info : false,
                 
                 ajax: {
