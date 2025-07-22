@@ -6,8 +6,11 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\FolderController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadDetailController;
@@ -55,6 +58,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile.change-password.data');
         Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile.profile-picture.data');
     });
+
 
     /********************
      ** NAVBAR ROUTES **
@@ -347,6 +351,48 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/task/insert', [TaskController::class, 'create'])->name('task-add-data')->middleware('permission:project-board,is_create');
         Route::put('/task/{guid}', [TaskController::class, 'update'])->name('task-edit-data')->middleware('permission:project-board,is_update');
         Route::delete('/task/{guid}', [TaskController::class, 'destroy'])->name('task-delete-data')->middleware('permission:project-board,is_delete');
+    });
+
+    /********************
+     ** DOCUMENT ROUTES**
+     ********************/
+
+    Route::prefix('document')->middleware('permission:document')->group(function(){
+        Route::get('/', [DocumentController::class, 'index'])->name('document-view-data')->middleware('permission:document,is_read');
+        
+        
+        // Ini GET untuk 
+        Route::get('/datatable/{guid?}',[DocumentController::class, 'getDataTable'])->name('document-datatable-data')->middleware('permission:document,is_read');
+        
+        // Getter for subfolding mechanism
+        Route::get('/{guid?}', [DocumentController::class, 'viewFolder'])->name('document-folder-view-data')->middleware('permission:document,is_read');
+        
+        Route::post('/move', [DocumentController::class, 'move'])->middleware('permission:document,is_update,is_read')->name('document-move');
+
+        //Folders
+        Route::prefix('/folder')->middleware('permission:document')->group(function(){
+            Route::post('/insert', [FolderController::class,'create'])->name('folder-add-data')->middleware('permission:document,is_create');
+            
+            Route::put('/{guid}', [FolderController::class, 'update'])->name('folder-edit-data')->middleware('permission:document,is_update');
+
+            Route::delete('/{guid}', [FolderController::class,'destroy'])->name('folder-delete-data')->middleware('permission:document,is_delete');
+            
+            Route::get('/tree/{guid?}', action: [FolderController::class, 'getFolderTree'])->name('folder-tree-data')->middleware('permission:document,is_read');
+
+            Route::post('/pin/{guid}', [FolderController::class, 'pin'])->name('folder-pin-data')->middleware('permission:document,is_read');
+        });
+        
+        //Files
+        Route::prefix('/file')->middleware('permission:document')->group(function(){
+            Route::post('insert', [FileController::class, 'uploadFile'])->name('file-add-data')->middleware('permission:document,is_create');
+
+            Route::put('{guid}', [FileController::class, 'update'])->name('file-edit-data')->middleware('permission:document,is_update');
+
+            Route::delete('{guid}', [FileController::class, 'destroy'])->name('file-delete-data')->middleware('permission:document,is_delete');
+
+            Route::get('download/{guid}', [FileController::class, 'download'])->name('file-download')->middleware('permission:document,is_read');
+        });
+    
     });
 
     /*****************************

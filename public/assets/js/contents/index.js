@@ -185,14 +185,14 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
     });
 
     $('.dataTables_filter input').css({
-                    'display': 'flex',
-                    'align-items': 'center',
-                    'margin-left': '0rem',
-                    'margin-right': '0rem',
-                    'margin-bottom': '1rem',
-                    'padding-left': '2.5rem',
-                    'padding-right': '2.5rem',
-                });
+        'display': 'flex',
+        'align-items': 'center',
+        'margin-left': '0rem',
+        'margin-right': '0rem',
+        'margin-bottom': '1rem',
+        'padding-left': '2.5rem',
+        'padding-right': '2.5rem',
+    });
 
 }
 

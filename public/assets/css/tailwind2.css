@@ -24260,6 +24260,11 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: auto
 }
 
+.h-\[600px\] {
+    height: 600px
+}
+
+
 .h-full {
     height: 100%
 }
@@ -24279,6 +24284,12 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 .max-h-\[600px\] {
     max-height: 600px
 }
+
+.max-h-\[700px\] {
+    max-height: 700px
+}
+
+
 
 .max-h-\[calc\(100vh_-_250px\)\] {
     max-height: calc(100vh - 250px)
@@ -24310,6 +24321,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .min-h-\[2\.5rem\] {
     min-height: 2.5rem
+}
+
+.min-h-\[400px\] {
+    min-height: 400px
 }
 
 .w-1 {
@@ -24515,6 +24530,7 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 .min-w-\[300px\] {
     min-width: 300px
 }
+
 
 .min-w-\[9rem\] {
     min-width: 9rem
@@ -28196,6 +28212,15 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .opacity-75 {
     opacity: .75
+}
+
+.bg-opacity-60 {
+    --tw-bg-opacity: 0.6;
+    background-color: rgb(0 0 0 / var(--tw-bg-opacity)) !important;
+}
+
+.bg-black{
+    background-color : black
 }
 
 .bg-blend-normal {

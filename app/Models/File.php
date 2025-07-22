@@ -5,11 +5,16 @@ namespace App\Models;
 use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class File extends Model
 {
-    use HasFactory, Uuid, SoftDeletes;
+    use HasFactory, SoftDeletes, Uuid, HasUuids {
+        Uuid::getKeyType insteadof \Illuminate\Database\Eloquent\Concerns\HasUuids;
+        Uuid::getIncrementing insteadof \Illuminate\Database\Eloquent\Concerns\HasUuids;
+    }
     /**
      * The primary key associated with the table.
      *
@@ -40,8 +45,9 @@ class File extends Model
         'path',
         'references_guid',
         'created_by',
-        'updated_by'
-
+        'updated_by',
+        'updated_at',
+        'created_at',
     ];
 
     /**
@@ -50,8 +56,8 @@ class File extends Model
      * @var array<int, string>
      */
     protected $hidden = [
-        'created_at',
-        'updated_at'
+        
+        
     ];
 
     /**
@@ -64,4 +70,19 @@ class File extends Model
         'updated_at' => 'datetime'
     ];
 
+
+    public function folders() : BelongsToMany
+    {
+        return $this->belongsToMany(Folder::class, 'file_folder', 'file_id', 'folder_id');
+    }
+
+    public function getIdAttribute()
+    {
+        return $this->attributes[$this->getKeyName()];
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'guid');
+    }
 }

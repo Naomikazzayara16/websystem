@@ -146,7 +146,7 @@
     </div>
 
     <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
-        <form id="formAdd" class="flex flex-col h-full" action="{{ route('office-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">
+        <form id="formAdd" class="flex flex-col h-full" action="{{ route('office-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class  ="add">
             @csrf
             <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
                 <h4>Add Office</h4>
@@ -534,8 +534,6 @@
             if (urlParams.has("edit")) {
                 const guid = urlParams.get("edit");
                 editData(guid);
-
-
             }
 
             if (urlParams.has("delete")) {

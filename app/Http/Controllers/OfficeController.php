@@ -91,7 +91,7 @@ class OfficeController extends Controller
             $data->save();
         }
 
-        return redirect()->route('office-view-data')->with('success', 'created data successfully');
+        return redirect()->route(route: 'office-view-data')->with('success', 'created data successfully');
     }
 
     public function viewData($guid)

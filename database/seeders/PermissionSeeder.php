@@ -1171,7 +1171,32 @@ class PermissionSeeder extends Seeder
                 'created_by' => null,
                 'updated_by' => null,
             ],
-            
+            [
+                'name' => 'document',
+                'id' => 47,
+                'code' => 'MENU-047',
+                'text_sidebar' => 'Document',
+                'icon' => 'settings',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/document',
+                'slug' => 'document',
+
+                'level_sidebar' => 2,
+                'order_number' => 1,
+                'parent_id' => 7,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
         ];
 
         $currentTime = Carbon::now();
