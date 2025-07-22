@@ -411,6 +411,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::prefix('marketing-commercial-product')->middleware('permission:marketing-commercial-product')->group(function(){
         Route::get('/', [ReportProductController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/datatable', [ReportProductController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/data/{guid}', [ReportProductController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/view/{guid}', [ReportProductController::class , 'viewData'])->name('commercial-product-detail-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::put('/edit', [ReportProductController::class, 'update'])->name('commercial-product-edit-data')->middleware('permission:marketing-commercial-product,is_update');
         Route::delete('/{guid}', [ReportProductController::class, 'destroy'])->name('commercial-product-delete-data')->middleware('permission:marketing-commercial-product,is_delete');

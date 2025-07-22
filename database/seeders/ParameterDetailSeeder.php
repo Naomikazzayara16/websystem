@@ -179,6 +179,34 @@ class ParameterDetailSeeder extends Seeder
             ['id' => 124, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'In Progress', 'value2' => null, 'description' => null, 'order_number' => 2],
             ['id' => 125, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'Testing', 'value2' => null, 'description' => null, 'order_number' => 3],
             ['id' => 126, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'Done', 'value2' => null, 'description' => null, 'order_number' => 4],
+            ['id' => 81, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'In Progress', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            ['id' => 82, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Review', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            ['id' => 83, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Done', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+
+
+            // Product Category
+            ['id' => 84, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Service', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+
+            ['id' => 85, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Product', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+
+            ['id' => 86, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Maintanance', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+
+
+            ['id' => 87, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'In Progress', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            ['id' => 88, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'Review', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            ['id' => 89, 'parameter_master_id' => 24, 'parent_id' => null, 'value1' => 'Done', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+
+
+            //Task Group By
+            // ['id' => 84, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Type', 'value2' => 'type', 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 85, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Level', 'value2' => 'level', 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 86, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Category', 'value2' => 'category', 'value3' => null, 'description' => null, 'order_number' => 3],
+            // ['id' => 87, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Priority', 'value2' => 'priority', 'value3' => null, 'description' => null, 'order_number' => 4],
+            // ['id' => 88, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Status', 'value2' => 'status', 'value3' => null, 'description' => null, 'order_number' => 5],
+            // ['id' => 89, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Assignee', 'value2' => 'assignee_name', 'value3' => null, 'description' => null, 'order_number' => 6],
+            // ['id' => 90, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Start Date', 'value2' => 'start_date', 'value3' => null, 'description' => null, 'order_number' => 7],
+            // ['id' => 91, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Due Date', 'value2' => 'due_date', 'value3' => null, 'description' => null, 'order_number' => 8],
+            // ['id' => 92, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Request Date', 'value2' => 'request_date', 'value3' => null, 'description' => null, 'order_number' => 9]
         ];
 
         foreach ($parameterDetails as $parameterDetail) {

@@ -99,17 +99,27 @@ class ReportProductController extends Controller
         return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Created Product']);
     }
 
-    public function viewData($guid)
-    {    
-        // CORRECT
-        $product = ReportProduct::where('guid', $guid)->with(['pic', 'category', 'status', 'teamMembers', 'deckFile', 'guidelines'])->firstOrFail();
-        
+   public function viewData($guid)
+    {
+        $product = ReportProduct::where('guid', $guid)
+            ->with(['pic', 'category', 'status', 'teamMembers', 'deckFile', 'guidelines'])
+            ->firstOrFail();
+
         $product->increment('view_count');
 
-        $product->pic_name = $product->pic?->name ?? 'N/A';
-        $product->category_name = $product->category?->value1 ?? 'Uncategorized';
-        $product->status_name = $product->status?->value1 ?? 'No Status';
+        // Fetch data needed for the dropdowns
+        $users = User::all();
+        $allCategories = ParameterDetail::where('parameter_master_id', config('constant.report_product_category_master'))->get();
+        $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.report_product_status_master'))->get();
         
+        return view('dashboard.marketing.commercial.product.detail', compact('product', 'users', 'allCategories', 'allStatuses'));
+    }
+
+    public function getProductData($guid){
+        $product = ReportProduct::where('guid', $guid)->with(['teamMembers', 'deckFile'])->firstOrFail();
+
+        $product->team_member_guid = $product->teamMembers->pluck('guid');
+
         return response()->json($product);
     }
 
@@ -123,7 +133,7 @@ class ReportProductController extends Controller
         if ($request->has('team_members')) {
             $product->teamMembers()->sync($validator['team_members']);
         } else {
-            // If no team members are sent, detach all of them
+        // If no team members are sent, detach all of them
             $product->teamMembers()->sync([]);
         }
         
@@ -152,7 +162,7 @@ class ReportProductController extends Controller
         $product->update($validator);
         $product->save();
 
-        return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Updated Data']);
+        return redirect()->back()->with(['success' => 'Successfully Updated Data']);
     }
 
     public function destroy($guid)
