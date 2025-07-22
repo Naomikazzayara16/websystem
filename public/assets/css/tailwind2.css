@@ -23108,6 +23108,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     right: -.75rem
 }
 
+.-right-8 {
+    right: -1.25rem
+}
+
 .-right-12 {
     right: -3rem
 }
@@ -24304,6 +24308,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     min-height: 100vh
 }
 
+.min-h-\[2\.5rem\] {
+    min-height: 2.5rem
+}
+
 .w-1 {
     width: .25rem
 }
@@ -24486,6 +24494,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .min-w-\[1\.75rem\] {
     min-width: 1.75rem
+}
+
+.min-w-\[2\.5rem\] {
+    min-width: 2.5rem
 }
 
 .min-w-\[10rem\] {
@@ -27427,7 +27439,7 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 }
 
 .pl-12 {
-    padding-left;: 3rem
+    padding-left: 3rem
 }
 
 .pr-12 {
@@ -36085,6 +36097,10 @@ td.gridjs-td:last-child {
 
     .md\:col-span-4 {
         grid-column: span 4 / span 4
+    }
+
+    .md\:col-span-5 {
+        grid-column: span 5 / span 5
     }
 
     .md\:col-span-6 {

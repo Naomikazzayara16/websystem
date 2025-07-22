@@ -54,7 +54,7 @@
                         </div>
                     </div>
 
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body w-full rounded-lg">
                             <div class="flex space-x-2">
                                 <div id="listFilterBtnWrapper"></div>
@@ -64,7 +64,7 @@
                                     <tr class="text-center">
                                         <th style="width: 50px;">NO</th>
                                         <th style="width: 30%;">NAME</th>
-                                        <th style="width: 20%;">DEPARTMENT</th>
+                                        <th style="width: 25%;">DEPARTMENT</th>
                                         <th>STATUS</th>
                                         <th style="width: 10px;">ACTION</th>
                                     </tr>
@@ -137,9 +137,9 @@
                                         <div id="departmentChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
 
-                                    <div class="xl:col-span-6 flex flex-col mr-2">
+                                    <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Gender</label>
-                                        <div id="departmentGenderChart"></div>
+                                        <div id="departmentGenderChart" class="apex-charts w-full"></div>
                                         <div id="departmentGenderChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
@@ -895,7 +895,7 @@
 
                             html += '<div class="grow">'
                             html += '<p>' + (data['department'] != null ? data['department']['department_name'] : "-") + '</p>'
-                            html += '<p class="text-slate-400 dark:text-slate-200">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
+                            html += '<p class="text-slate-400 dark:text-slate-200 whitespace-normal break-words">' + (data['position'] != null ? data['position']['position_name'] : "") + '</p>'
                             html += '</div>'
 
                             return html;
@@ -914,7 +914,9 @@
                         render: function(data, type, full, meta) {
                             let html = '';
 
-                            html += `<div class="relative dropdown">
+                            html += `
+                                <div class="flex justify-center items-center">
+                                    <div class="relative dropdown">
                                             <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <i data-lucide="more-horizontal" class="size-3"></i>
                                             </button>
@@ -947,6 +949,7 @@
 
                             html += `</ul>
                                         </div>
+                                    </div>
                                     </div>`;
 
                             return html;

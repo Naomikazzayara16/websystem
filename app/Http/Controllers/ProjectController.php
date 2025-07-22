@@ -157,7 +157,7 @@ class ProjectController extends Controller
                 'project_guid' => $data->guid
             ]);
 
-        return redirect()->route('project-view-data')->with('success', 'created data successfully');
+        return redirect()->route('project-view-data')->with('success', 'Created data successfully');
     }
 
     public function update(EditProjectRequest $request){
@@ -264,6 +264,6 @@ class ProjectController extends Controller
 
         $data->delete();
 
-        return redirect()->route('project-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('project-view-data')->with('success', 'Deleted data successfully');
     }
 }

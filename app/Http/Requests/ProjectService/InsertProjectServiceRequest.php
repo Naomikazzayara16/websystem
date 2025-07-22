@@ -40,7 +40,8 @@ class InsertProjectServiceRequest extends FormRequest
         $exception = new ValidationException($validator);
 
         // Simpan input lama secara manual
-        session()->flash('data_failed', request()->input());
+        session()->flash('data_failed_service', request()->input());
+        session()->flash('section', 'service');
 
         $exception->redirectTo = url()->previous();
 

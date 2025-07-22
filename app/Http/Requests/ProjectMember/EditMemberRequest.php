@@ -42,7 +42,8 @@ class EditMemberRequest extends FormRequest
         $exception = new ValidationException($validator);
 
         // Simpan input lama secara manual
-        session()->flash('data_failed_edit', request()->input());
+        session()->flash('data_failed_edit_member', request()->input());
+        session()->flash('section', 'member');
 
         $exception->redirectTo = url()->previous();
 
