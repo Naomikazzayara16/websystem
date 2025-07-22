@@ -5,7 +5,7 @@ namespace App\Http\Requests\Document;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 
-class MoveItemRequest extends FormRequest
+class MoveDocumentRequest extends FormRequest
 {
     public function authorize(): bool { return true; }
 

@@ -9,7 +9,7 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\Document\StoreFolderRequest;
+use App\Http\Requests\Document\InsertFolderRequest;
 use App\Http\Requests\Document\AttachFileRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,17 +20,15 @@ class FolderController extends Controller
     /**
      * Store a newly created folder in storage and redirect back.
      *
-     * @param StoreFolderRequest $request The validated form request.
+     * @param InsertFolderRequest $request The validated form request.
      * @return RedirectResponse
      */
-    public function create(StoreFolderRequest $request): RedirectResponse
+    public function create(InsertFolderRequest $request): RedirectResponse
     {
         $validated = $request->validated();
         $validated['created_by'] = Auth::id();
-        // The folder creation logic remains the same
         $folder = Folder::create($validated);
 
-        // Redirect back to the previous page
         return redirect()->back()->with([
             'success' => 'Created data successfully',
             'folder'  => $folder
@@ -73,41 +71,6 @@ class FolderController extends Controller
         return redirect()->back()->with(['success' => 'deleted data successfully']);
     }
 
-
-    /**
-     * Attach a file to a folder (add a file to a folder).
-     *
-     * @param AttachFileRequest $request
-     * @param string $folder_guid
-     * @return JsonResponse
-     */
-    public function attachFile(AttachFileRequest $request, string $folder_guid): JsonResponse
-    {
-        $folder = Folder::findOrFail($folder_guid);
-
-        $validated = $request->validated();
-
-        $folder->files()->attach($validated['file_id'], [], false);
-
-        return response()->json(['success' => 'File added to folder.']);
-    }
-
-    /**
-     * Detach a file from a folder (remove a file from a folder).
-     *
-     * @param string $folder_guid
-     * @param string $file_guid
-     * @return JsonResponse
-     */
-    public function detachFile(string $folder_guid, string $file_guid): JsonResponse
-    {
-        $folder = Folder::findOrFail($folder_guid);
-        $folder->files()->detach($file_guid);
-
-        return response()->json(['success' => 'File removed from folder.']);
-    }
-
-
       /**
      * Retrieves a folder's direct subfolders and breadcrumbs for the move modal.
      *
@@ -138,16 +101,17 @@ class FolderController extends Controller
         ]);
     }    
 
-
-
+    /**
+     * Pin a Folder
+     * @param string $folder_guid
+     * @return RedirectResponse
+     */
     public function pin(string $folder_guid)
-    {   
-        
-        
+    {           
         $folder = Folder::find($folder_guid);
 
         if (!$folder) {
-            return response()->json(['error' => 'Folder not found.'], 404);
+            return redirect()->back()->with(['error' => 'Folder not found.'], 404);
         }
 
         $folder->is_pinned = !$folder->is_pinned;

@@ -24,6 +24,14 @@ class Folder extends Model
     protected $table = 'folders';
 
 
+    /**
+     * The primary key associated with the table
+     * x
+     * @var string
+     */
+
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'name',
         'parent_id',

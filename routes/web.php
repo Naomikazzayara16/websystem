@@ -384,7 +384,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         
         //Files
         Route::prefix('/file')->middleware('permission:document')->group(function(){
-            Route::post('insert', [FileController::class, 'uploadFile'])->name('file-add-data')->middleware('permission:document,is_create');
+            Route::post('insert', [FileController::class, 'create'])->name('file-add-data')->middleware('permission:document,is_create');
 
             Route::put('{guid}', [FileController::class, 'update'])->name('file-edit-data')->middleware('permission:document,is_update');
 
