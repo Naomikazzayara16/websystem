@@ -364,6 +364,13 @@
             max-width: 85px;
         }
 
+        .dataTables_wrapper table th:nth-child(3) {
+            /* Level column */
+            min-width: 85px;
+            max-width: 85px;
+            white-space: nowrap !important;
+        }
+
         .dataTables_wrapper table th:nth-child(4) {
             /* Feature column */
             min-width: 100px;
@@ -389,6 +396,13 @@
             max-width: 120px;
         }
 
+        .dataTables_wrapper table th:nth-child(6) {
+            /* Category column */
+            min-width: 100px;
+            max-width: 120px;
+            white-space: nowrap !important;
+        }
+
         .dataTables_wrapper table td:nth-child(7),
         .dataTables_wrapper table td:nth-child(8) {
             /* Date columns */
@@ -400,6 +414,13 @@
             /* Assignee column */
             min-width: 100px;
             max-width: 150px;
+        }
+
+        .dataTables_wrapper table th:nth-child(9) {
+            /* Assignee column */
+            min-width: 100px;
+            max-width: 150px;
+            white-space: nowrap !important;
         }
 
         .dataTables_wrapper table th:nth-child(10) {
@@ -569,9 +590,6 @@
                                 <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('type_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
@@ -581,9 +599,6 @@
                                 <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('level_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div>
@@ -608,24 +623,15 @@
                             <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
-                        @error('category_id')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('start_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('due_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -640,9 +646,6 @@
                                 @endif
                                 @endforeach
                             </select>
-                            @error('assignee_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
@@ -652,9 +655,6 @@
                                 <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('priority_id')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -666,9 +666,6 @@
                                 <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('status_id')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
@@ -690,9 +687,6 @@
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('request_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                 </div>
@@ -742,9 +736,6 @@
                                 <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('type_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
@@ -753,9 +744,6 @@
                                 <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('level_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div>
@@ -780,24 +768,15 @@
                             <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
-                        @error('category_id')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="edit_start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('start_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="edit_due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('due_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -812,9 +791,6 @@
                                 @endif
                                 @endforeach
                             </select>
-                            @error('assignee_guid')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
@@ -823,9 +799,6 @@
                                 <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('priority_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -837,9 +810,6 @@
                                 <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('status_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                         <div>
                             <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
@@ -848,9 +818,6 @@
                                 <small id="editProgressValue" class="text-muted">0</small><span class="text-muted">%</span>
                                 <input id="edit_percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
                             </div>
-                            @error('percentage_progress')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -865,9 +832,6 @@
                         <div>
                             <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="edit_request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('request_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
                         </div>
                     </div>
                 </div>
@@ -1038,8 +1002,11 @@
             initializeProgressBars();
 
             initialDataTable(false);
-            failedInsert();
-            failedEdit();
+            
+            setTimeout(() => {
+                failedInsert();
+                failedEdit();
+            }, 100);
 
             window.taskTable = $('#basic_tables').DataTable();
 
@@ -1961,31 +1928,77 @@
         }
 
 
+        function setDateFieldValue(fieldId, dateValue, retryCount = 0) {
+            const maxRetries = 5;
+            const retryDelay = 200;
+            
+            const datePicker = document.getElementById(fieldId)?._flatpickr;
+            
+            if (datePicker) {
+                datePicker.setDate(dateValue);
+            } else if (retryCount < maxRetries) {
+                // If Flatpickr not ready, retry after a short delay
+                setTimeout(() => {
+                    setDateFieldValue(fieldId, dateValue, retryCount + 1);
+                }, retryDelay);
+            } else {
+                // Final fallback - set value directly on input
+                $(`#${fieldId}`).val(dateValue);
+            }
+        }
+
         function failedInsert() {
             if (failedData) {
-                $('#type').val(failedData['type']);
-                $('#level').val(failedData['level']);
-                $('#feature').val(failedData['feature']);
-                $('#task').val(failedData['task']);
-                $('#category').val(failedData['category']);
-                $('#start_date').val(failedData['start_date']);
-                $('#due_date').val(failedData['due_date']);
-                $('#percentage_progress').val(failedData['percentage_progress']);
-                $('#request_date').val(failedData['request_date']);
-                $('#requester').val(failedData['requester']);
+                $('#feature').val(failedData['feature'] || '');
+                $('#task').val(failedData['task'] || '');
+                $('#percentage_progress').val(failedData['percentage_progress'] || '');
+                $('#requester').val(failedData['requester'] || '');
+                if (failedData['start_date']) {
+                    setDateFieldValue('start_date', failedData['start_date']);
+                }
+                if (failedData['due_date']) {
+                    setDateFieldValue('due_date', failedData['due_date']);
+                }
+                if (failedData['request_date']) {
+                    setDateFieldValue('request_date', failedData['request_date']);
+                }
 
                 const progressValue = parseInt(failedData['percentage_progress']) || 0;
                 $('#taskProgress').val(progressValue);
                 $('#progressValue').text(progressValue);
                 $('#taskProgress').css('--value', progressValue + '%');
 
-                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid']);
-                renderChoices('type', 'Select Type', false, failedData['type']);
-                renderChoices('level', 'Select Level', false, failedData['level']);
-                renderChoices('category', 'Select Category', false, failedData['category']);
-                renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
-                renderChoices('priority', 'Select Priority', false, failedData['priority']);
-                renderChoices('status', 'Select Status', false, failedData['status']);
+                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid'] || null);
+                if (failedData['type_id']) {
+                    renderChoices('type', 'Select Type', false, failedData['type_id']);
+                } else {
+                    renderChoices('type', 'Select Type', false, null);
+                }               
+                if (failedData['level_id']) {
+                    renderChoices('level', 'Select Level', false, failedData['level_id']);
+                } else {
+                    renderChoices('level', 'Select Level', false, null);
+                }                
+                if (failedData['category_id']) {
+                    renderChoices('category', 'Select Category', false, failedData['category_id']);
+                } else {
+                    renderChoices('category', 'Select Category', false, null);
+                }                
+                if (failedData['assignee_guid']) {
+                    renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
+                } else {
+                    renderChoices('assignee_guid', 'Select Assignee', false, null);
+                }                
+                if (failedData['priority_id']) {
+                    renderChoices('priority', 'Select Priority', false, failedData['priority_id']);
+                } else {
+                    renderChoices('priority', 'Select Priority', false, null);
+                }               
+                if (failedData['status_id']) {
+                    renderChoices('status', 'Select Status', false, failedData['status_id']);
+                } else {
+                    renderChoices('status', 'Select Status', false, null);
+                }
 
                 openDrawerAdd();
             }
@@ -1993,29 +2006,56 @@
 
         function failedEdit() {
             if (failedDataEdit) {
-                $('#edit_type').val(failedDataEdit['type']);
-                $('#edit_level').val(failedDataEdit['level']);
-                $('#edit_feature').val(failedDataEdit['feature']);
-                $('#edit_task').val(failedDataEdit['task']);
-                $('#edit_category').val(failedDataEdit['category']);
-                $('#edit_start_date').val(failedDataEdit['start_date']);
-                $('#edit_due_date').val(failedDataEdit['due_date']);
-                $('#edit_percentage_progress').val(failedDataEdit['percentage_progress']);
-                $('#edit_request_date').val(failedDataEdit['request_date']);
-                $('#edit_requester').val(failedDataEdit['requester']);
+                $('#edit_feature').val(failedDataEdit['feature'] || '');
+                $('#edit_task').val(failedDataEdit['task'] || '');
+                $('#edit_percentage_progress').val(failedDataEdit['percentage_progress'] || '');
+                $('#edit_requester').val(failedDataEdit['requester'] || '');
+                if (failedDataEdit['start_date']) {
+                    setDateFieldValue('edit_start_date', failedDataEdit['start_date']);
+                }              
+                if (failedDataEdit['due_date']) {
+                    setDateFieldValue('edit_due_date', failedDataEdit['due_date']);
+                }   
+                if (failedDataEdit['request_date']) {
+                    setDateFieldValue('edit_request_date', failedDataEdit['request_date']);
+                }
 
                 const progressValue = parseInt(failedDataEdit['percentage_progress']) || 0;
                 $('#editTaskProgress').val(progressValue);
                 $('#editProgressValue').text(progressValue);
                 $('#editTaskProgress').css('--value', progressValue + '%');
 
-                renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid']);
-                renderChoices('edit_type', 'Select Type', false, failedDataEdit['type']);
-                renderChoices('edit_level', 'Select Level', false, failedDataEdit['level']);
-                renderChoices('edit_category', 'Select Category', false, failedDataEdit['category']);
-                renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
-                renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority']);
-                renderChoices('edit_status', 'Select Status', false, failedDataEdit['status']);
+                renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid'] || null);
+                if (failedDataEdit['type_id']) {
+                    renderChoices('edit_type', 'Select Type', false, failedDataEdit['type_id']);
+                } else {
+                    renderChoices('edit_type', 'Select Type', false, null);
+                }
+                if (failedDataEdit['level_id']) {
+                    renderChoices('edit_level', 'Select Level', false, failedDataEdit['level_id']);
+                } else {
+                    renderChoices('edit_level', 'Select Level', false, null);
+                }
+                if (failedDataEdit['category_id']) {
+                    renderChoices('edit_category', 'Select Category', false, failedDataEdit['category_id']);
+                } else {
+                    renderChoices('edit_category', 'Select Category', false, null);
+                }
+                if (failedDataEdit['assignee_guid']) {
+                    renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
+                } else {
+                    renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
+                }   
+                if (failedDataEdit['priority_id']) {
+                    renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority_id']);
+                } else {
+                    renderChoices('edit_priority', 'Select Priority', false, null);
+                }
+                if (failedDataEdit['status_id']) {
+                    renderChoices('edit_status', 'Select Status', false, failedDataEdit['status_id']);
+                } else {
+                    renderChoices('edit_status', 'Select Status', false, null);
+                }
 
                 toggleElementState('drawer-edit', true, 0);
             }
