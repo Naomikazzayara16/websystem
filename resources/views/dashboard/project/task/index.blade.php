@@ -590,6 +590,9 @@
                                 <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('type_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
@@ -599,6 +602,9 @@
                                 <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('level_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div>
@@ -623,15 +629,24 @@
                             <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
+                        @error('category_id')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('start_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('due_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -646,6 +661,9 @@
                                 @endif
                                 @endforeach
                             </select>
+                            @error('assignee_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
@@ -655,6 +673,9 @@
                                 <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('priority_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -666,6 +687,9 @@
                                 <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('status_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
@@ -687,6 +711,9 @@
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('request_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                 </div>
@@ -736,6 +763,9 @@
                                 <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('type_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
@@ -744,6 +774,9 @@
                                 <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('level_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div>
@@ -768,15 +801,24 @@
                             <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
+                        @error('category_id')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="edit_start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('start_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="edit_due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('due_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -791,6 +833,9 @@
                                 @endif
                                 @endforeach
                             </select>
+                            @error('assignee_guid')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
@@ -799,6 +844,9 @@
                                 <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('priority_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -810,6 +858,9 @@
                                 <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('status_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
@@ -818,6 +869,9 @@
                                 <small id="editProgressValue" class="text-muted">0</small><span class="text-muted">%</span>
                                 <input id="edit_percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
                             </div>
+                            @error('percentage_progress')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -832,6 +886,9 @@
                         <div>
                             <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="edit_request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('request_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                 </div>
