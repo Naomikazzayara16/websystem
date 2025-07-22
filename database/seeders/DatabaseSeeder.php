@@ -13,18 +13,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        //MASTER DATA HR
         $this->call(RegionSeeder::class);
         $this->call(OfficeSeeder::class);
-        $this->call(RoleSeeder::class);
-        $this->call(PermissionSeeder::class);
-        
-        $this->call(ParameterMasterSeeder::class);
-        $this->call(TaskSeeder::class);
-        $this->call(ParameterDetailSeeder::class);
         $this->call(DepartmentSeeder::class);
         $this->call(DivisionSeeder::class);
         $this->call(PositionSeeder::class);
+
+        //IAM
+        $this->call(RoleSeeder::class);
+        $this->call(PermissionSeeder::class);
+
+        //EMPLOYEE
         $this->call(UserSeeder::class);
+        
+        //PARAMETER
+        $this->call(ParameterMasterSeeder::class);
+        $this->call(ParameterDetailSeeder::class);
+        $this->call(TaskSeeder::class);
         $this->call(ProjectActivitySeeder::class);
         $this->call(LeadsParameterSeeder::class);
     }

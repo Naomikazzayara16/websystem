@@ -15,7 +15,7 @@ class LeadsParameterSeeder extends Seeder
     {
         ParameterMaster::create([
             'id' => 18,
-            'parameter_master_name' => 'Leads Activity Job'
+            'parameter_master_name' => 'Leads Activity Type'
         ]);
 
         ParameterMaster::create([

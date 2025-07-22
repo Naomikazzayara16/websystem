@@ -108,12 +108,11 @@ return [
     | TASK 
     |--------------------------------------------------------------------------
     */
-    'task_type_master' => 18,
-    'task_level_master' => 19,
-    'task_category_master' => 20,
-    'task_priority_master' => 21,
-    'task_status_master' => 22,
-    // 'task_group_by_master' => 23,
+    'task_type_master' => 20,
+    'task_level_master' => 21,
+    'task_category_master' => 22,
+    'task_priority_master' => 23,
+    'task_status_master' => 24,
 
     /*
     |--------------------------------------------------------------------------

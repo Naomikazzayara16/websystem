@@ -14,28 +14,24 @@ class TaskSeeder extends Seeder
     public function run(): void
     {
         ParameterMaster::create([
-            'id' => 18,
+            'id' => 20,
             'parameter_master_name' => 'Task Type'
         ]);
         ParameterMaster::create([
-            'id' => 19,
+            'id' => 21,
             'parameter_master_name' => 'Task Level'
         ]);
         ParameterMaster::create([
-            'id' => 20,
+            'id' => 22,
             'parameter_master_name' => 'Task Category'
         ]);
         ParameterMaster::create([
-            'id' => 21,
+            'id' => 23,
             'parameter_master_name' => 'Task Priority'
         ]);
         ParameterMaster::create([
-            'id' => 22,
+            'id' => 24,
             'parameter_master_name' => 'Task Status'
         ]);
-        // ParameterMaster::create([
-        //     'id' => 23,
-        //     'parameter_master_name' => 'Task Group By'
-        // ]);
     }
 }
