@@ -139,6 +139,8 @@ class UserSessionMiddleware
         // Set sidebar menu in session
         session()->put('sidebar_menu', $sidebarMenu->toArray());
 
+        // dd(session('permission_access'));
+
         return $next($request);
     }
 

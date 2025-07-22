@@ -1170,7 +1170,8 @@ class PermissionSeeder extends Seeder
                 'has_custom5' => false,
                 'created_by' => null,
                 'updated_by' => null,
-            ]
+            ],
+            
         ];
 
         $currentTime = Carbon::now();

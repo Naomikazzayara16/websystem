@@ -33,6 +33,8 @@ use App\Http\Controllers\ProjectProgressController;
 use App\Http\Controllers\ProjectServiceController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
+use App\Http\Controllers\BoardController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -335,6 +337,16 @@ Route::middleware(['auth', 'user.session'])->group(function () {
             Route::get('/view/{guid}', [ProjectActivityController::class, 'viewData'])->name('activity-detail-data')->middleware('permission:project-project,is_read');
             Route::delete('/{guid}', [ProjectActivityController::class, 'destroy'])->name('activity-delete-data')->middleware('permission:project-project,is_delete');
         });
+    });
+
+    //Board and Tasks
+    Route::prefix('board')->middleware('permission:project-board')->group(function () {
+        Route::get('/', [BoardController::class, 'index'])->name('board-view-data')->middleware('permission:project-board,is_read');
+        Route::get('/task', [TaskController::class, 'index'])->name('task-view-data')->middleware('permission:project-board,is_read');
+        Route::get('/task/data', [TaskController::class, 'getDataTable'])->name('task-datatable-data')->middleware('permission:project-board,is_read');
+        Route::post('/task/insert', [TaskController::class, 'create'])->name('task-add-data')->middleware('permission:project-board,is_create');
+        Route::put('/task/{guid}', [TaskController::class, 'update'])->name('task-edit-data')->middleware('permission:project-board,is_update');
+        Route::delete('/task/{guid}', [TaskController::class, 'destroy'])->name('task-delete-data')->middleware('permission:project-board,is_delete');
     });
 
     /*****************************
