@@ -5,7 +5,7 @@ namespace App\Http\Requests\Document;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Contracts\Validation\Validator;
-class StoreFolderRequest extends FormRequest
+class InsertFolderRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
