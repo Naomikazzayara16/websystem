@@ -283,7 +283,7 @@ class TaskController extends Controller
             ]);
         } else {
             return redirect()->route('task-view-data', ['guid' => $task->board_guid])
-                ->with('success', 'created data successfully');
+                ->with('success', 'Created data successfully');
         }
     }
 
@@ -314,12 +314,12 @@ class TaskController extends Controller
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => 'updated data successfully',
+                'message' => 'Updated data successfully',
                 'data' => $task
             ]);
         } else {
             return redirect()->route('task-view-data', ['guid' => $task->board_guid])
-                ->with('success', 'updated data successfully');
+                ->with('success', 'Updated data successfully');
         }
     }
 
@@ -334,7 +334,7 @@ class TaskController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'deleted data successfully'
+            'message' => 'Deleted data successfully'
         ]);
     }
 

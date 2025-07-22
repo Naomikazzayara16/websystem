@@ -26,12 +26,13 @@
             width: 100%;
         }
 
-        #drawer-add, #drawer-edit {
+        #drawer-add,
+        #drawer-edit {
             width: 35%;
         }
 
         #warpper-scrollbar {
-            overflow:visible;
+            overflow: visible;
         }
 
         #listFilterBtnWrapper {
@@ -335,110 +336,129 @@
             width: 100% !important;
         }
 
-        .dataTables_wrapper table td:nth-child(1) { /* GROUP BY column */
+        .dataTables_wrapper table td:nth-child(1) {
+            /* GROUP BY column */
             min-width: 60px;
             max-width: 60px;
-            white-space: nowrap !important; 
+            white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
         }
 
-        .dataTables_wrapper table th:nth-child(1) { /* GROUP BY header */
+        .dataTables_wrapper table th:nth-child(1) {
+            /* GROUP BY header */
             min-width: 120px;
             max-width: 120px;
         }
 
-        .dataTables_wrapper table td:nth-child(2) { /* Type column */
+        .dataTables_wrapper table td:nth-child(2) {
+            /* Type column */
             min-width: 80px;
             max-width: 100px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(3) { /* Level column */
+        .dataTables_wrapper table td:nth-child(3) {
+            /* Level column */
             min-width: 85px;
             max-width: 85px;
         }
 
-        .dataTables_wrapper table th:nth-child(4) { /* Feature column */
+        .dataTables_wrapper table th:nth-child(4) {
+            /* Feature column */
             min-width: 100px;
             max-width: 100px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(4) { /* Feature column */
+        .dataTables_wrapper table td:nth-child(4) {
+            /* Feature column */
             min-width: 100px;
             max-width: 100px;
         }
 
-        .dataTables_wrapper table td:nth-child(5) { /* Task column */
+        .dataTables_wrapper table td:nth-child(5) {
+            /* Task column */
             min-width: 100px;
             max-width: 200px;
         }
 
-        .dataTables_wrapper table td:nth-child(6) { /* Category column */
+        .dataTables_wrapper table td:nth-child(6) {
+            /* Category column */
             min-width: 100px;
             max-width: 120px;
         }
 
-        .dataTables_wrapper table td:nth-child(7), 
-        .dataTables_wrapper table td:nth-child(8) { /* Date columns */
+        .dataTables_wrapper table td:nth-child(7),
+        .dataTables_wrapper table td:nth-child(8) {
+            /* Date columns */
             min-width: 100px;
             max-width: 120px;
         }
 
-        .dataTables_wrapper table td:nth-child(9) { /* Assignee column */
+        .dataTables_wrapper table td:nth-child(9) {
+            /* Assignee column */
             min-width: 100px;
             max-width: 150px;
         }
 
-        .dataTables_wrapper table th:nth-child(10) { /* Priority column */
+        .dataTables_wrapper table th:nth-child(10) {
+            /* Priority column */
             min-width: 60px;
             max-width: 120px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(10) { /* Priority column */
+        .dataTables_wrapper table td:nth-child(10) {
+            /* Priority column */
             min-width: 60px;
             max-width: 120px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(11) { /* Progress column */
+        .dataTables_wrapper table td:nth-child(11) {
+            /* Progress column */
             min-width: 80px;
             max-width: 100px;
         }
 
-        .dataTables_wrapper table th:nth-child(11) { /* Progress th column */
+        .dataTables_wrapper table th:nth-child(11) {
+            /* Progress th column */
             min-width: 80px;
             max-width: 120px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(12) { /* Status column */
+        .dataTables_wrapper table td:nth-child(12) {
+            /* Status column */
             min-width: 100px;
             max-width: 100px;
             white-space: wrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(13) { /* Requested By column */
+        .dataTables_wrapper table td:nth-child(13) {
+            /* Requested By column */
             min-width: 110px;
             max-width: 110px;
             white-space: wrap !important;
             overflow-wrap: break-word !important;
         }
 
-        .dataTables_wrapper table td:nth-child(14) { /* Req Date column */
+        .dataTables_wrapper table td:nth-child(14) {
+            /* Req Date column */
             min-width: 100px;
             max-width: 120px;
         }
 
-         .dataTables_wrapper table th:nth-child(15) { /* Actions th column */
+        .dataTables_wrapper table th:nth-child(15) {
+            /* Actions th column */
             min-width: 80px;
             max-width: 100px;
             white-space: nowrap !important;
         }
 
-        .dataTables_wrapper table td:nth-child(15) { /* Actions column */
+        .dataTables_wrapper table td:nth-child(15) {
+            /* Actions column */
             min-width: 80px;
             max-width: 100px;
         }
@@ -486,9 +506,7 @@
             overflow: visible !important;
             text-overflow: unset !important;
         }
-
-
-    </style> 
+    </style>
     @endpush
     <!-- Content Start -->
     <div>
@@ -529,8 +547,8 @@
             </button>
         </div>
         <form id="addTaskForm" action="{{ route('task-add-data') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
-                @csrf
-                <input type="hidden" name="board_guid" value="{{ $board->guid }}">
+            @csrf
+            <input type="hidden" name="board_guid" value="{{ $board->guid }}">
             <div class="p-4">
                 <div class="grid grid-cols-1 gap-4">
                     <div class="hidden">
@@ -538,7 +556,7 @@
                         <select name="parent_task_guid" id="parent_task_guid" class="form-input">
                             <option value="">None (Main Task)</option>
                             @foreach($tasks as $task)
-                                <option value="{{ $task->guid }}">{{ $task->task }}</option>
+                            <option value="{{ $task->guid }}">{{ $task->task }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -548,32 +566,38 @@
                             <select name="type_id" id="type" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
+                                <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('type_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level_id" id="level" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
+                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('level_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div>
                         <label for="feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
                         <input name="feature" id="feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
                         @error('feature')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
                         <input name="task" id="task" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
                         @error('task')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
@@ -581,18 +605,27 @@
                         <select name="category_id" id="category" class="form-input choices__input">
                             <option value="">- No selected -</option>
                             @foreach($taskCategory as $category)
-                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                            <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
+                        @error('category_id')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('start_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                            @error('due_date')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -600,22 +633,28 @@
                             <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
                             <select name="assignee_guid" id="assignee_guid" class="form-input">
                                 @foreach($projectRelationMembers as $prm)
-                                    @if($prm->project_member)
-                                        <option value="{{ $prm->project_member->guid }}">
-                                            {{ $prm->project_member->name }} 
-                                        </option>
-                                    @endif
+                                @if($prm->project_member)
+                                <option value="{{ $prm->project_member->guid }}">
+                                    {{ $prm->project_member->name }}
+                                </option>
+                                @endif
                                 @endforeach
                             </select>
+                            @error('assignee_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority_id" id="priority" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('priority_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -624,9 +663,12 @@
                             <select name="status_id" id="status" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('status_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
                         </div>
                         <div>
                             <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
@@ -638,18 +680,18 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                        <input name="requester" id="requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
-                        @error('requester')
+                        <div>
+                            <label for="requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                            <input name="requester" id="requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
+                            @error('requester')
                             <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
-                    </div>
+                            @endError
+                        </div>
                         <div>
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('request_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
@@ -688,7 +730,7 @@
                         <select name="parent_task_guid" id="edit_parent_task_guid" class="form-input">
                             <option value="">None (Main Task)</option>
                             @foreach($tasks as $task)
-                                <option value="{{ $task->guid }}">{{ $task->task }}</option>
+                            <option value="{{ $task->guid }}">{{ $task->task }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -697,22 +739,22 @@
                             <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                             <select name="type_id" id="edit_type" class="form-input">
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
+                                <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('type')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @error('type_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level_id" id="edit_level" class="form-input">
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
+                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('level')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @error('level_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
@@ -720,14 +762,14 @@
                         <label for="edit_feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
                         <input type="text" name="feature" id="edit_feature" class="form-input">
                         @error('feature')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
                         <input name="task" id="edit_task" rows="3" class="form-input"></input>
                         @error('task')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
@@ -735,11 +777,11 @@
                         <select name="category_id" id="edit_category" class="form-input choices__input">
                             <option value="">- No selected -</option>
                             @foreach($taskCategory as $category)
-                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                            <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
-                        @error('category')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @error('category_id')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -747,14 +789,14 @@
                             <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="edit_start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('start_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="edit_due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('due_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
@@ -763,40 +805,40 @@
                             <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
                             <select name="assignee_guid" id="edit_assignee_guid" class="form-input">
                                 @foreach($projectRelationMembers as $prm)
-                                    @if($prm->project_member)
-                                        <option value="{{ $prm->project_member->guid }}">
-                                            {{ $prm->project_member->name }} 
-                                        </option>
-                                    @endif
+                                @if($prm->project_member)
+                                <option value="{{ $prm->project_member->guid }}">
+                                    {{ $prm->project_member->name }}
+                                </option>
+                                @endif
                                 @endforeach
                             </select>
                             @error('assignee_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
                             <select name="priority_id" id="edit_priority" class="form-input">
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('priority')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @error('priority_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        
+
                         <div>
                             <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status_id" id="edit_status" class="form-input">
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('status')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @error('status_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
@@ -807,24 +849,24 @@
                                 <input id="edit_percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
                             </div>
                             @error('percentage_progress')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        
+
                         <div>
                             <label for="edit_requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
                             <input name="requester" id="edit_requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
                             @error('requester')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                         <div>
                             <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="edit_request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('request_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
                     </div>
@@ -860,7 +902,7 @@
                             <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskType as $type)
-                                    <option value="{{ $type->id }}">{{ $type->value1 }}</option>
+                                <option value="{{ $type->id }}">{{ $type->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -871,7 +913,7 @@
                             <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskLevel as $level)
-                                    <option value="{{ $level->id }}">{{ $level->value1 }}</option>
+                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -882,7 +924,7 @@
                             <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskCategory as $category)
-                                    <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -893,11 +935,11 @@
                             <select value="{{ old('assignee_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="assignee_filter" id="assignee_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($projectRelationMembers as $prm)
-                                    @if($prm->project_member)
-                                        <option value="{{ $prm->project_member->guid }}">
-                                            {{ $prm->project_member->name }} 
-                                        </option>
-                                    @endif
+                                @if($prm->project_member)
+                                <option value="{{ $prm->project_member->guid }}">
+                                    {{ $prm->project_member->name }}
+                                </option>
+                                @endif
                                 @endforeach
                             </select>
                         </div>
@@ -908,7 +950,7 @@
                             <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskPriority as $priority)
-                                    <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -919,7 +961,7 @@
                             <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($taskStatus as $status)
-                                    <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -1000,9 +1042,9 @@
             failedEdit();
 
             window.taskTable = $('#basic_tables').DataTable();
-            
+
             const urlParams = new URLSearchParams(window.location.search);
-            
+
             if (urlParams.has("add")) {
                 openDrawerAdd();
             }
@@ -1048,17 +1090,17 @@
                     if (selectElement) {
                         selectElement.value = '';
                     }
-                    
+
                     // Reset Choices.js
                     const choicesInstance = $('#group_by_column').data('choices');
                     if (choicesInstance) {
                         choicesInstance.removeActiveItems();
                         choicesInstance.setChoiceByValue('');
                     }
-                    
+
                     sessionStorage.removeItem('taskGroupBy');
                     window.currentGroupBy = null;
-                    
+
                     // Reset datatable 
                     initialDataTable(true);
 
@@ -1077,10 +1119,10 @@
                     // Save Selcted Column to sessionStorage
                     sessionStorage.setItem('taskGroupBy', selectedColumn);
                     window.currentGroupBy = selectedColumn;
-                    
+
                     // Refresh datatable with grouping
                     initialDataTable(true);
-                    
+
                     toggleElementState('groupByModal', false, 0);
                 } else {
                     alert('Please select a column to group by');
@@ -1091,16 +1133,40 @@
             function initialDataTable(isFilter) {
                 let url = "{{ route('task-datatable-data') }}";
                 let listFilter = ['type', 'level', 'category', 'assignee', 'priority', 'status', 'requester'];
-                
+
                 const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
 
-                const baseColumns = [
-                    { data: 'type', name: 'type', searchable:false, orderable:false},
-                    { data: 'level', name: 'level', searchable:false, orderable:false},
-                    { data: 'feature', name: 'feature', searchable:true, orderable:false},
-                    { data: 'task', name: 'task',searchable:true, orderable:false },
-                    { data: 'category', name: 'category', searchable:false, orderable:false },
-                    { 
+                const baseColumns = [{
+                        data: 'type',
+                        name: 'type',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'level',
+                        name: 'level',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'feature',
+                        name: 'feature',
+                        searchable: true,
+                        orderable: false
+                    },
+                    {
+                        data: 'task',
+                        name: 'task',
+                        searchable: true,
+                        orderable: false
+                    },
+                    {
+                        data: 'category',
+                        name: 'category',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
                         data: 'start_date',
                         name: 'start_date',
                         searchable: false,
@@ -1113,7 +1179,7 @@
                             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
-                    { 
+                    {
                         data: 'due_date',
                         name: 'due_date',
                         searchable: false,
@@ -1126,9 +1192,19 @@
                             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
-                    { data: 'assignee_name', name: 'assignee.name', searchable:false, orderable:false },
-                    { data: 'priority', name: 'priority', searchable:false, orderable:false },
-                    { 
+                    {
+                        data: 'assignee_name',
+                        name: 'assignee.name',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'priority',
+                        name: 'priority',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
                         data: 'percentage_progress',
                         name: 'percentage_progress',
                         searchable: false,
@@ -1137,11 +1213,11 @@
                             if (row.is_group_header) {
                                 return '';
                             }
-                            
+
                             const progress = parseInt(data) || 0;
                             let colorClass = '';
                             let bgClass = '';
-                            
+
                             if (progress <= 25) {
                                 colorClass = 'text-red-500';
                                 bgClass = 'bg-red-100 dark:bg-red-500/20';
@@ -1151,20 +1227,30 @@
                             } else if (progress <= 75) {
                                 colorClass = 'text-yellow-500';
                                 bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
-                            } else if (progress <100) {
+                            } else if (progress < 100) {
                                 colorClass = 'text-custom-500';
                                 bgClass = 'bg-custom-100 dark:bg-custom-500/20';
                             } else {
                                 colorClass = 'text-green-500';
                                 bgClass = 'bg-green-100 dark:bg-green-500/20';
                             }
-                            
+
                             return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
                         }
                     },
-                    { data: 'status', name: 'status', searchable:false, orderable:false },
-                    { data: 'requester_name', name: 'requester.name', searchable:false, orderable:false },
-                    { 
+                    {
+                        data: 'status',
+                        name: 'status',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'requester_name',
+                        name: 'requester.name',
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
                         data: 'request_date',
                         name: 'request_date',
                         searchable: false,
@@ -1177,16 +1263,16 @@
                             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                         }
                     },
-                    { 
-                        data: null, 
+                    {
+                        data: null,
                         name: 'actions',
                         orderable: false,
                         searchable: false,
-                        render: function(data, type, row) { 
+                        render: function(data, type, row) {
                             if (row.is_group_header) {
                                 return '';
                             }
-                            
+
                             let html = '';
                             html += `
                                 <div class="flex justify-center items-center">
@@ -1228,7 +1314,7 @@
                 ];
 
                 let columns = [];
-                
+
                 // Inject Group By Column 
                 columns.push({
                     data: 'group_by_value',
@@ -1238,7 +1324,7 @@
                     visible: !!currentGroupBy,
                     render: function(data, type, row) {
                         if (!currentGroupBy) return '';
-                        
+
                         if (row.is_group_header) {
                             return `
                                 <div class="group-by-cell">
@@ -1265,7 +1351,7 @@
                 });
 
                 let button = [];
-                
+
                 // Add New Task Button
                 if (access['project-board']['is_create']) {
                     button.push({
@@ -1276,7 +1362,7 @@
                         }
                     });
                 }
-                
+
                 // Group By Button
                 button.push({
                     text: '<i class="align-bottom ri-group-line me-1"></i> <span class="d-none d-sm-inline-block">Group By</span>',
@@ -1286,18 +1372,16 @@
                     }
                 });
 
-                let groupByButton = [] 
+                let groupByButton = []
 
                 // Filter Button
-                let toolButtons = [
-                    {
-                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                        className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
-                        action: function(e, dt, node, config) {
-                            openModalFilter();
-                        }
+                let toolButtons = [{
+                    text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                    className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
+                    action: function(e, dt, node, config) {
+                        openModalFilter();
                     }
-                ]
+                }]
 
                 loadDataTableWithFilter({
                     tableId: '#basic_tables',
@@ -1313,208 +1397,208 @@
             }
 
             function loadDataTableWithFilter({
-            tableId = '#basic_tables',
-            ajaxUrl,
-            filters = [],
-            columns = [],
-            toolButtons = [],
-            button = [],
-            guid,
-            isFilter,
-            groupBy = null
-        }) {
-            // Destroy previous datatable
-            if ($.fn.DataTable.isDataTable(tableId)) {
-                $(tableId).DataTable().destroy();
-            }
+                tableId = '#basic_tables',
+                ajaxUrl,
+                filters = [],
+                columns = [],
+                toolButtons = [],
+                button = [],
+                guid,
+                isFilter,
+                groupBy = null
+            }) {
+                // Destroy previous datatable
+                if ($.fn.DataTable.isDataTable(tableId)) {
+                    $(tableId).DataTable().destroy();
+                }
 
-            // Containers for buttons
-            const controlsContainer = $('#datatable-controls-container');
-            controlsContainer.empty().html(`
+                // Containers for buttons
+                const controlsContainer = $('#datatable-controls-container');
+                controlsContainer.empty().html(`
                 <div class="dt-controls-wrapper flex flex-col md:flex-row justify-between items-center mb-4">
                     <div class="dt-left-actions flex items-center gap-2"></div>
                     <div class="dt-right-actions flex items-center gap-2"></div>
                 </div>
             `);
 
-          
-            //END
 
-            $(tableId).DataTable({
-                destroy: true,
-                processing: true,
-                serverSide: true,
-                paging: true,
-                order: [],
-                autoWidth: false,
-                paging : false,
-                info : false,
-                sort : false,
-                ajax: {
-                    url: ajaxUrl,
-                    type: 'GET',
-                    data: function (d) {
-                        const filterData = {};
-                        filters.forEach(id => {
-                            filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
-                        });
-                        return Object.assign({}, d, filterData, {
-                            search: d.search.value,
-                            id: guid,
-                            draw: d.draw,
-                            start: d.start,
-                            length: d.length,
-                            groupBy: groupBy
-                        });
-                    },
-                    dataSrc: function (json) {
-                        // Handle grouped data
-                        if (groupBy && json.data) {
-                            let flatData = [];
-                            json.data.forEach((group, groupIndex) => {
-                                if (group.tasks && group.tasks.length > 0) {
-                                    const groupId = `group_${groupIndex}`;
-                                    // Add group header row
-                                    flatData.push({
-                                        group_by_value: group.group_name,
-                                        is_group_header: true,
-                                        is_first_in_group: false,
-                                        group_id: groupId,
-                                        type: '',
-                                        level: '',
-                                        feature: '',
-                                        task: '',
-                                        category: '',
-                                        start_date: '',
-                                        due_date: '',
-                                        assignee_name: '',
-                                        priority: '',
-                                        percentage_progress: '',
-                                        status: '',
-                                        requester_name: '',
-                                        request_date: '',
-                                        guid: null
-                                    });
-                                    
-                                    // Inject all tasks
-                                    group.tasks.forEach((task, index) => {
-                                        flatData.push({
-                                            ...task,
-                                            is_first_in_group: false,
-                                            is_group_header: false,
-                                            group_by_value: '',  
-                                            group_id: groupId  
-                                        });
-                                    });
-                                }
+                //END
+
+                $(tableId).DataTable({
+                    destroy: true,
+                    processing: true,
+                    serverSide: true,
+                    paging: true,
+                    order: [],
+                    autoWidth: false,
+                    paging: false,
+                    info: false,
+                    sort: false,
+                    ajax: {
+                        url: ajaxUrl,
+                        type: 'GET',
+                        data: function(d) {
+                            const filterData = {};
+                            filters.forEach(id => {
+                                filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                             });
-                            return flatData;
-                        }
+                            return Object.assign({}, d, filterData, {
+                                search: d.search.value,
+                                id: guid,
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length,
+                                groupBy: groupBy
+                            });
+                        },
+                        dataSrc: function(json) {
+                            // Handle grouped data
+                            if (groupBy && json.data) {
+                                let flatData = [];
+                                json.data.forEach((group, groupIndex) => {
+                                    if (group.tasks && group.tasks.length > 0) {
+                                        const groupId = `group_${groupIndex}`;
+                                        // Add group header row
+                                        flatData.push({
+                                            group_by_value: group.group_name,
+                                            is_group_header: true,
+                                            is_first_in_group: false,
+                                            group_id: groupId,
+                                            type: '',
+                                            level: '',
+                                            feature: '',
+                                            task: '',
+                                            category: '',
+                                            start_date: '',
+                                            due_date: '',
+                                            assignee_name: '',
+                                            priority: '',
+                                            percentage_progress: '',
+                                            status: '',
+                                            requester_name: '',
+                                            request_date: '',
+                                            guid: null
+                                        });
 
-                        if (json.data) {
-                            return json.data.map(item => ({
-                                ...item,
-                                is_first_in_group: false,
-                                is_group_header: false,
-                                group_by_value: ''
-                            }));
+                                        // Inject all tasks
+                                        group.tasks.forEach((task, index) => {
+                                            flatData.push({
+                                                ...task,
+                                                is_first_in_group: false,
+                                                is_group_header: false,
+                                                group_by_value: '',
+                                                group_id: groupId
+                                            });
+                                        });
+                                    }
+                                });
+                                return flatData;
+                            }
+
+                            if (json.data) {
+                                return json.data.map(item => ({
+                                    ...item,
+                                    is_first_in_group: false,
+                                    is_group_header: false,
+                                    group_by_value: ''
+                                }));
+                            }
+                            return [];
                         }
-                        return [];
-                    }
-                },
-                columns: columns,
-                createdRow: function(row, data, dataIndex) {
-                    // Handle group header rows
-                    if (data.is_group_header) {
-                        $(row).addClass('group-header-row');
-                        $(row).attr('data-group-id', data.group_id);
-                        $(row).find('td:last-child').hide();
-                    } else if (groupBy) {
-                        $(row).addClass('group-child-row');
-                        if (data.group_id) {
+                    },
+                    columns: columns,
+                    createdRow: function(row, data, dataIndex) {
+                        // Handle group header rows
+                        if (data.is_group_header) {
+                            $(row).addClass('group-header-row');
                             $(row).attr('data-group-id', data.group_id);
+                            $(row).find('td:last-child').hide();
+                        } else if (groupBy) {
+                            $(row).addClass('group-child-row');
+                            if (data.group_id) {
+                                $(row).attr('data-group-id', data.group_id);
+                            }
                         }
-                    }
-                },
-                drawCallback: function () {
-                    lucide.createIcons();
+                    },
+                    drawCallback: function() {
+                        lucide.createIcons();
 
-                    const api = this.api();
-                    setTimeout(() => {
+                        const api = this.api();
+                        setTimeout(() => {
+                            api.columns.adjust();
+                        }, 100);
+                    },
+                    dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
+                    buttons: button,
+                    initComplete: function() {
+                        $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+
+                        // Force column alignment
+                        const api = this.api();
                         api.columns.adjust();
-                    }, 100);
-                },
-                dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
-                buttons:button, 
-                initComplete: function () {
-                    $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
-                    
-                    // Force column alignment
-                    const api = this.api();
-                    api.columns.adjust();
-                    
-                    // Update table headers based on grouping
-                    const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
-                    if (currentGroupBy) {
-                        const headerMap = {
-                            'type': 'TYPE',
-                            'level': 'LEVEL',
-                            'feature': 'FEATURE',
-                            'task': 'TASK',
-                            'category': 'CATEGORY',
-                            'priority': 'PRIORITY',
-                            'status': 'STATUS',
-                            'assignee_name': 'ASSIGNEE',
-                            'requester_name': 'REQUESTED BY',
-                            'start_date': 'START DATE',
-                            'due_date': 'DUE DATE',
-                            'request_date': 'REQUEST DATE'
-                        };
-                        
-                        const groupByLabel = headerMap[currentGroupBy] || currentGroupBy.toUpperCase();
-                         $('#group-by-header').removeClass('sorting sorting_asc sorting_desc')
-                            .addClass('no-sort')
-                            .off('click.DT');
-   
-                        $('#group-by-header').show().text('GROUP BY: ' + groupByLabel);
-                        
-                        // Show group by column
-                        this.api().column(0).visible(true);
-                    
-                        
-                    } else {
-                        // Hide group by header and column when reset (no grouping)
-                        $('#group-by-header').hide();
-                        this.api().column(0).visible(false);
-                    }
 
-                    const tableWrapper = $(this.api().table().container());
-                    const searchContainer = tableWrapper.find('.dataTables_filter');
+                        // Update table headers based on grouping
+                        const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
+                        if (currentGroupBy) {
+                            const headerMap = {
+                                'type': 'TYPE',
+                                'level': 'LEVEL',
+                                'feature': 'FEATURE',
+                                'task': 'TASK',
+                                'category': 'CATEGORY',
+                                'priority': 'PRIORITY',
+                                'status': 'STATUS',
+                                'assignee_name': 'ASSIGNEE',
+                                'requester_name': 'REQUESTED BY',
+                                'start_date': 'START DATE',
+                                'due_date': 'DUE DATE',
+                                'request_date': 'REQUEST DATE'
+                            };
 
-                    searchContainer.find('.dt-tool-btn').remove();
-                    
-                    toolButtons.forEach(btnDef => {
-                        const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
-                        btn.on('click', (e) => {
-                            e.preventDefault();
-                            btnDef.action(e, this, btn, btnDef);
+                            const groupByLabel = headerMap[currentGroupBy] || currentGroupBy.toUpperCase();
+                            $('#group-by-header').removeClass('sorting sorting_asc sorting_desc')
+                                .addClass('no-sort')
+                                .off('click.DT');
+
+                            $('#group-by-header').show().text('GROUP BY: ' + groupByLabel);
+
+                            // Show group by column
+                            this.api().column(0).visible(true);
+
+
+                        } else {
+                            // Hide group by header and column when reset (no grouping)
+                            $('#group-by-header').hide();
+                            this.api().column(0).visible(false);
+                        }
+
+                        const tableWrapper = $(this.api().table().container());
+                        const searchContainer = tableWrapper.find('.dataTables_filter');
+
+                        searchContainer.find('.dt-tool-btn').remove();
+
+                        toolButtons.forEach(btnDef => {
+                            const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
+                            btn.on('click', (e) => {
+                                e.preventDefault();
+                                btnDef.action(e, this, btn, btnDef);
+                            });
+                            searchContainer.addClass('flex items-center gap-2').append(btn);
                         });
-                        searchContainer.addClass('flex items-center gap-2').append(btn);
-                    });
 
-                    const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
-                    searchContainer.append(filterWrapper);
+                        const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
+                        searchContainer.append(filterWrapper);
 
-                    $('.dataTables_filter label').contents().filter(function () {
-                        return this.nodeType === 3;
-                    }).remove();
+                        $('.dataTables_filter label').contents().filter(function() {
+                            return this.nodeType === 3;
+                        }).remove();
 
 
-                    $('.dataTables_filter input')
-                        .wrap('<div class="relative xl:w-3/6"></div>')
-                        .attr('placeholder', 'Search')
-                        .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
-                        .before(`
+                        $('.dataTables_filter input')
+                            .wrap('<div class="relative xl:w-3/6"></div>')
+                            .attr('placeholder', 'Search')
+                            .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
+                            .before(`
                                         <div class="absolute inset-y-0 left-0 flex items-center pl-4">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
                                                 <circle cx="11" cy="11" r="8"></circle>
@@ -1522,82 +1606,82 @@
                                             </svg>
                                         </div>
                                     `);
-                    
 
-                    $('#excelWrapper').addClass('relative dropdown')
-                    $(".btn-excel").appendTo("#excelWrapper");
 
-                    handleFilter();
-                
-                    setTimeout(() => {
-                        api.columns.adjust();
-                    }, 200);
-                },
-                displayLength: 10,
-                lengthChange: false
-            });
+                        $('#excelWrapper').addClass('relative dropdown')
+                        $(".btn-excel").appendTo("#excelWrapper");
 
-            // Store table reference globally
-            window.taskTable = $(tableId).DataTable();
+                        handleFilter();
 
-            $(window).off('resize.datatables').on('resize.datatables', function() {
-                if (window.taskTable) {
-                    setTimeout(() => {
-                        window.taskTable.columns.adjust();
-                    }, 100);
-                }
-            });
+                        setTimeout(() => {
+                            api.columns.adjust();
+                        }, 200);
+                    },
+                    displayLength: 10,
+                    lengthChange: false
+                });
 
-            $('.dataTables_filter input').css({
-                'display': 'flex',
-                'align-items': 'center',
-                'margin-left': '0rem',
-                'margin-right': '0rem',
-                'margin-bottom': '1rem',
-                'padding-left': '2.5rem',
-                'padding-right': '2.5rem',
-            });
+                // Store table reference globally
+                window.taskTable = $(tableId).DataTable();
 
-            function handleFilter(){
-                if (isFilter) {
-                    if (filters.length > 0) {
-                        let listFilter = [];
+                $(window).off('resize.datatables').on('resize.datatables', function() {
+                    if (window.taskTable) {
+                        setTimeout(() => {
+                            window.taskTable.columns.adjust();
+                        }, 100);
+                    }
+                });
 
-                        filters.forEach(id => {
-                            if ($(`#${id}_filter`).length) {
-                                console.log("Filt: ", $(`#${id}_filter`).val());
-                            }
-                            if ($(`#${id}_filter`).val()) {
-                                listFilter.push($(`#${id}_filter option:selected`).text());
-                            }
-                        })
+                $('.dataTables_filter input').css({
+                    'display': 'flex',
+                    'align-items': 'center',
+                    'margin-left': '0rem',
+                    'margin-right': '0rem',
+                    'margin-bottom': '1rem',
+                    'padding-left': '2.5rem',
+                    'padding-right': '2.5rem',
+                });
 
-                        console.log("List Filter: ", listFilter);
+                function handleFilter() {
+                    if (isFilter) {
+                        if (filters.length > 0) {
+                            let listFilter = [];
 
-                        if (listFilter.length > 0) {
-                            
-                            $("#listFilterBtnWrapper").html(`
+                            filters.forEach(id => {
+                                if ($(`#${id}_filter`).length) {
+                                    console.log("Filt: ", $(`#${id}_filter`).val());
+                                }
+                                if ($(`#${id}_filter`).val()) {
+                                    listFilter.push($(`#${id}_filter option:selected`).text());
+                                }
+                            })
+
+                            console.log("List Filter: ", listFilter);
+
+                            if (listFilter.length > 0) {
+
+                                $("#listFilterBtnWrapper").html(`
                                         <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
                                         </div>
                                     `);
 
-                            listFilter.forEach(function (item) {
-                                $("#listFilterContainer").append(`
+                                listFilter.forEach(function(item) {
+                                    $("#listFilterContainer").append(`
                                             <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
                                                 ${item}
                                             </span>
                                         `);
-                            });
-                            $('#listFilterBtnWrapper').addClass('mb-4 inline-block');
-                        } else {
-                            $("#listFilterBtnWrapper").html('');
-                            $('#listFilterBtnWrapper').removeClass('mb-4');
+                                });
+                                $('#listFilterBtnWrapper').addClass('mb-4 inline-block');
+                            } else {
+                                $("#listFilterBtnWrapper").html('');
+                                $('#listFilterBtnWrapper').removeClass('mb-4');
+                            }
                         }
                     }
                 }
-            }
 
-        }
+            }
 
             function openModalFilter() {
                 renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
@@ -1613,18 +1697,18 @@
             function openModalGroupBy() {
                 try {
                     const previousValue = sessionStorage.getItem('taskGroupBy');
-                    
+
                     const selectElement = document.getElementById('group_by_column');
                     if (selectElement && previousValue) {
                         selectElement.value = previousValue;
                     }
-                    
+
                     const choicesInstance = $('#group_by_column').data('choices');
                     if (choicesInstance) {
                         choicesInstance.destroy();
                         $('#group_by_column').removeData('choices');
                     }
-                    
+
                     const newChoicesInstance = new Choices(selectElement, {
                         searchEnabled: true,
                         placeholderValue: 'Select Column',
@@ -1632,7 +1716,7 @@
                         shouldSort: false
                     });
                     $('#group_by_column').data('choices', newChoicesInstance);
-                    
+
                     if (previousValue) {
                         newChoicesInstance.setChoiceByValue(previousValue);
                     }
@@ -1650,7 +1734,7 @@
             $(document).on('click', '.edit-task', function() {
                 const taskId = $(this).data('guid');
                 const row = window.taskTable.row($(this).closest('tr')).data();
-                
+
                 if (row) {
                     const form = $('#editTaskForm');
                     form.attr('action', `/board/task/${row.guid}`);
@@ -1665,31 +1749,31 @@
                         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                         return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                     };
-                    
+
                     if (row.start_date) {
                         const startDatePicker = document.getElementById('edit_start_date')._flatpickr;
                         if (startDatePicker) {
                             startDatePicker.setDate(row.start_date);
                         }
                     }
-                    
+
                     if (row.due_date) {
                         const dueDatePicker = document.getElementById('edit_due_date')._flatpickr;
                         if (dueDatePicker) {
                             dueDatePicker.setDate(row.due_date);
                         }
                     }
-                    
+
                     if (row.request_date) {
                         const requestDatePicker = document.getElementById('edit_request_date')._flatpickr;
                         if (requestDatePicker) {
                             requestDatePicker.setDate(row.request_date);
                         }
                     }
-                    
+
                     form.find('input[name="percentage_progress"]').val(row.percentage_progress);
                     form.find('input[name="requester"]').val(row.requester);
-                    
+
                     const progressValue = parseInt(row.percentage_progress) || 0;
                     $('#editTaskProgress').val(progressValue);
                     $('#edit_percentage_progress').val(progressValue);
@@ -1725,7 +1809,7 @@
                                 errorSpan.textContent = '';
                             }
                         });
-                        
+
                         // RESET FORM
                         if (drawerId === 'drawer-add') {
                             $('#addTaskForm')[0].reset();
@@ -1754,7 +1838,7 @@
                             renderChoices('edit_priority', 'Select Priority', false, null);
                             renderChoices('edit_status', 'Select Status', false, null);
                         }
-                        
+
                         toggleElementState(drawerId, false, 0);
                     });
                 }
@@ -1765,7 +1849,7 @@
                 e.preventDefault();
                 const guid = $(this).data('guid');
                 const route = "{{ route('task-delete-data', ':id') }}".replace(':id', guid);
-                
+
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "You won't be able to revert this!",
@@ -1804,7 +1888,7 @@
                             .then(data => {
                                 Swal.close();
                                 initialDataTable(true);
-                                showToast('success', 'deleted data successfully');
+                                showToast('success', 'Deleted data successfully');
                             })
                             .catch(error => {
                                 Swal.fire({
@@ -1819,7 +1903,7 @@
                     }
                 });
             });
-            
+
             document.addEventListener('DOMContentLoaded', function() {
                 const initializeDrawers = () => {
                     const drawerButtons = document.querySelectorAll('[data-drawer-target]');
@@ -1876,7 +1960,7 @@
             toggleElementState('drawer-add', true, 0);
         }
 
-        
+
         function failedInsert() {
             if (failedData) {
                 $('#type').val(failedData['type']);
@@ -1887,14 +1971,14 @@
                 $('#start_date').val(failedData['start_date']);
                 $('#due_date').val(failedData['due_date']);
                 $('#percentage_progress').val(failedData['percentage_progress']);
-                $('#request_date').val(failedData['request_date']);                 
+                $('#request_date').val(failedData['request_date']);
                 $('#requester').val(failedData['requester']);
-                
+
                 const progressValue = parseInt(failedData['percentage_progress']) || 0;
                 $('#taskProgress').val(progressValue);
                 $('#progressValue').text(progressValue);
                 $('#taskProgress').css('--value', progressValue + '%');
-                
+
                 renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid']);
                 renderChoices('type', 'Select Type', false, failedData['type']);
                 renderChoices('level', 'Select Level', false, failedData['level']);
@@ -1902,7 +1986,7 @@
                 renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
                 renderChoices('priority', 'Select Priority', false, failedData['priority']);
                 renderChoices('status', 'Select Status', false, failedData['status']);
-                
+
                 openDrawerAdd();
             }
         }
@@ -1919,12 +2003,12 @@
                 $('#edit_percentage_progress').val(failedDataEdit['percentage_progress']);
                 $('#edit_request_date').val(failedDataEdit['request_date']);
                 $('#edit_requester').val(failedDataEdit['requester']);
-                
+
                 const progressValue = parseInt(failedDataEdit['percentage_progress']) || 0;
                 $('#editTaskProgress').val(progressValue);
                 $('#editProgressValue').text(progressValue);
                 $('#editTaskProgress').css('--value', progressValue + '%');
-                
+
                 renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid']);
                 renderChoices('edit_type', 'Select Type', false, failedDataEdit['type']);
                 renderChoices('edit_level', 'Select Level', false, failedDataEdit['level']);
@@ -1932,7 +2016,7 @@
                 renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
                 renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority']);
                 renderChoices('edit_status', 'Select Status', false, failedDataEdit['status']);
-                
+
                 toggleElementState('drawer-edit', true, 0);
             }
         }
@@ -1957,7 +2041,7 @@
             const initialProgress = $('#taskProgress').val() || 0;
             $('#progressValue').text(initialProgress);
             $('#taskProgress').css('--value', initialProgress + '%');
-            
+
             const initialEditProgress = $('#editTaskProgress').val() || 0;
             $('#editProgressValue').text(initialEditProgress);
             $('#editTaskProgress').css('--value', initialEditProgress + '%');
@@ -1966,11 +2050,11 @@
             $(document).on('click', '.group-toggle-btn', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                
+
                 const groupId = $(this).data('group-id');
                 const icon = $(this).find('.group-toggle-icon');
                 const childRows = $(`.group-child-row[data-group-id="${groupId}"]`);
-                
+
                 if (childRows.hasClass('group-collapsed')) {
                     childRows.removeClass('group-collapsed');
                     icon.removeClass('collapsed');
@@ -1978,11 +2062,10 @@
                     childRows.addClass('group-collapsed');
                     icon.addClass('collapsed');
                 }
-   
+
                 lucide.createIcons();
             });
         }
-
     </script>
     @endpush
 </x-app-layout>
