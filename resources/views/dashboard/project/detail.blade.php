@@ -659,8 +659,8 @@
                             <!-- TAB MEMBER -->
                             <div id="member_tab" class="{{ session('section') == 'member' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-member">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-member" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -668,9 +668,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -679,8 +679,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="member_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -740,14 +740,14 @@
                                                     <div class="flex gap-2">
                                                         <div class="flex items-center gap-2">
                                                             <input id="main_member" name="is_main_member" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="true" checked>
-                                                            <label for="radioInline1" class="align-middle">
+                                                            <label for="main_member" class="align-middle">
                                                                 Main Member
                                                             </label>
                                                         </div>
 
                                                         <div class="flex items-center gap-2">
                                                             <input id="supporting_member" name="is_main_member" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="false">
-                                                            <label for="radioInline2" class="align-middle">
+                                                            <label for="supporting_member" class="align-middle">
                                                                 Supporting Member
                                                             </label>
                                                         </div>
@@ -809,14 +809,14 @@
                                                     <div class="flex gap-2">
                                                         <div class="flex items-center gap-2">
                                                             <input id="main_member_edit" name="is_main_member_edit" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="true">
-                                                            <label for="radioInline1" class="align-middle">
+                                                            <label for="main_member_edit" class="align-middle">
                                                                 Main Member
                                                             </label>
                                                         </div>
 
                                                         <div class="flex items-center gap-2">
                                                             <input id="supporting_member_edit" name="is_main_member_edit" class="border rounded-full appearance-none cursor-pointer size-4 bg-slate-100 border-slate-200 dark:bg-zink-600 dark:border-zink-500 checked:bg-green-500 checked:border-green-500 dark:checked:bg-green-500 dark:checked:border-green-500" type="radio" value="false">
-                                                            <label for="radioInline2" class="align-middle">
+                                                            <label for="supporting_member_edit" class="align-middle">
                                                                 Supporting Member
                                                             </label>
                                                         </div>
@@ -840,19 +840,19 @@
                                     </form>
                                 </div>
                                 <div id="view-member" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Member</div>
                                             <label id="pic_member_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Job</div>
                                             <label id="job_member_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Status</div>
                                             <label id="is_main_member_view">-</label>
                                         </div>
@@ -866,8 +866,8 @@
                             <!-- TAB PLATFORM -->
                             <div id="service_tab" class="{{ session('section') == 'service' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-service">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-service" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -875,9 +875,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -886,8 +886,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="service_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -911,9 +911,9 @@
                                 <div id="add-service" class="hidden">
                                     <form id="formAddService" class="flex flex-col h-full" action="{{ route('service-add-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_service" type="hidden" name="project_guid_service" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_service') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_service" id="project_service">
@@ -926,7 +926,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Description</label>
                                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_service" name="description_service" rows="3"></textarea>
                                             </div>
@@ -950,9 +950,9 @@
                                     <form id="formEditService" class="flex flex-col h-full" action="{{ route('service-edit-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_service_edit" type="hidden" name="project_guid_service_edit" class="form-input mt-1 mb-1 {{ $errors->has('project_guidservice_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Platform<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_service_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_service_edit" id="project_service_edit">
@@ -966,7 +966,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Description</label>
                                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_service_edit" name="description_service_edit" rows="3"></textarea>
                                             </div>
@@ -987,15 +987,15 @@
                                     </form>
                                 </div>
                                 <div id="view-service" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-4 flex flex-col">
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
                                             <div class="text-slate-400 text-xs">Platform</div>
                                             <label id="service_view">-</label>
                                         </div>
-                                        <div class="xl:col-span-8 flex flex-col">
+                                        <div class="xl:col-span-8 md:col-span-8 flex flex-col">
                                             <div class="text-slate-400 text-xs">Description</div>
                                             <label id="description_service_view">-</label>
                                         </div>
@@ -1009,8 +1009,8 @@
                             <!-- TAB INTEGRATION -->
                             <div id="integration_tab" class="{{ session('section') == 'integration' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-integration">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-2">
-                                        <div class="xl:col-span-4">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
                                             <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
                                                 <input id="search-integration" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
                                                     placeholder="Search" autocomplete="off">
@@ -1018,9 +1018,9 @@
                                                     class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
                                             </div>
                                         </div>
-                                        <div class="xl:col-span-5">
+                                        <div class="xl:col-span-5 md:col-span-5">
                                         </div>
-                                        <div class="xl:col-span-3 flex justify-end">
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
                                             @php
                                             $access = session('permission_access');
                                             @endphp
@@ -1029,8 +1029,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                                        <div class="xl:col-span-12">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
                                             <table id="integration_tables" class="table-data w-full display hover group">
                                                 <thead>
                                                     <tr class="text-center">
@@ -1056,7 +1056,7 @@
                                         @csrf
                                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_integration" type="hidden" name="project_guid_integration" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_service_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_integration') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration" id="project_integration">
@@ -1089,9 +1089,9 @@
                                     <form id="formEditIntegration" class="flex flex-col h-full" action="{{ route('integration-edit-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
-                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
                                             <input value="{{ $data->guid }}" id="project_guid_integration_edit" type="hidden" name="project_guid_integration_edit" class="form-input mt-1 mb-1 {{ $errors->has('project_guid_service') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-12">
                                                 <div>
                                                     <label for="project_job_id" class="inline-block mb-2 text-base font-medium">Integration<span class="text-red-400 ">*</span></label>
                                                     <select value="{{ old('project_integration_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="project_integration_edit" id="project_integration_edit">
@@ -1122,15 +1122,11 @@
                                     </form>
                                 </div>
                                 <div id="view-integration" class="hidden">
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                        <div class="xl:col-span-12 flex flex-col bg-slate-50 p-2 rounded-md font-medium">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-8">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
                                             General Information
                                         </div>
-                                        <div class="xl:col-span-6 flex flex-col">
-                                            <div class="text-slate-400 text-xs">Project Name</div>
-                                            <label id="project_name_integration_view">-</label>
-                                        </div>
-                                        <div class="xl:col-span-6 flex flex-col">
+                                        <div class="xl:col-span-6 md:col-span-6 flex flex-col">
                                             <div class="text-slate-400 text-xs">Integration</div>
                                             <label id="integration_view">-</label>
                                         </div>
@@ -1160,6 +1156,8 @@
             var access = <?php echo json_encode(session('permission_access')); ?>;
             var failedDataActivity = <?php echo json_encode(session('data_failed_activity')); ?>;
             var failedDataEditActivity = <?php echo json_encode(session('data_failed_edit_activity')); ?>;
+            var failedDataMember = <?php echo json_encode(session('data_failed_member')); ?>;
+            var failedDataEditMember = <?php echo json_encode(session('data_failed_edit_member')); ?>;
             var picActivitySelected = null;
             var typeActivitySelected = null;
             var activitiesList = @json($activities);
@@ -1496,77 +1494,39 @@
             $('#button-delete-activity').on('click', function(e) {
                 e.preventDefault();
 
-                var route = "{{  route('activity-delete-data', ['guid' => 'GUID']) }}".replace('GUID', $('#activity_guid').val());
+                var routeDelete = "{{  route('activity-delete-data', ['guid' => 'GUID']) }}".replace('GUID', $('#activity_guid').val());
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                window.location.reload();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** INSERT ACTIVITIES TO CALENDAR */
             function loadActivitiesInCalendar() {
                 if (activitiesList) {
                     activitiesList.forEach(function(item) {
+                        const useCustomColor = item.type.value2 && item.type.value3
                         const newEvent = {
-                            title: '(' + item.type.value1 + ') ' + item.title,
+                            title: `(${item.type.value1}) ${item.title}`,
                             start: item.start_date,
                             end: item.end_date,
-                            className: item.type.order_number == 1 ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3' : 'text-green-500 w-[100%] !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3',
+                            className: useCustomColor
+                                ? 'w-[100%] border-none rounded-md py-1.5 px-3'
+                                : (item.type.order_number == 1
+                                    ? 'w-[100%] text-purple-500 !bg-purple-100 dark:!bg-purple-500/20 border-none rounded-md py-1.5 px-3'
+                                    : 'w-[100%] text-green-500 !bg-green-100 dark:!bg-green-500/20 border-none rounded-md py-1.5 px-3'
+                                ),
                             extendedProps: {
                                 source: 'activity',
                                 activityId: item.guid,
                                 actionType: 'open-detail'
                             }
                         };
+
+                        if (useCustomColor) {
+                            newEvent.backgroundColor = item.type.value3;
+                            newEvent.textColor = item.type.value2;
+                        }
+
                         calendar.addEvent(newEvent);
                     });
                 }
@@ -1709,58 +1669,10 @@
                 const guid = $(this).data('guid');
                 var route = "{{ route('member-delete-data', ['project_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('member-delete-data', ['project_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableMember();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -1931,58 +1843,10 @@
                 const id = $(this).data('id');
                 var route = "{{ route('service-delete-data', ['project_guid' => $data->guid, 'project_service_id' => 'ID']) }}".replace('ID', id);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('service-delete-data', ['project_guid' => $data->guid, 'project_service_id' => 'ID']) }}".replace('ID', id);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableService();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -2152,58 +2016,10 @@
                 const id = $(this).data('id');
                 var route = "{{ route('integration-delete-data', ['project_guid' => $data->guid, 'project_development_id' => 'ID']) }}".replace('ID', id);
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    customClass: {
-                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                        cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                    },
-                    buttonsStyling: false,
-                    showCloseButton: true,
-                    willClose: () => {}
-                }).then(function(result) {
-                    if (result.value) {
-                        Swal.fire({
-                            title: "Deleting...",
-                            text: "Please wait while we delete the data.",
-                            allowOutsideClick: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
+                var routeDelete = "{{ route('integration-delete-data', ['project_guid' => $data->guid, 'project_development_id' => 'ID']) }}".replace('ID', id);
+                var redirectRoute = "{{  route('project-view-page', ['guid' => $data->guid]) }}";
 
-                        fetch(route, {
-                                method: 'DELETE',
-                                headers: {
-                                    'contentType': 'application/x-www-form-urlencoded',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                }
-                            })
-                            .then(response => {
-                                console.log(response.json());
-                            })
-                            .then(data => {
-                                Swal.close();
-                                initialDataTableIntegration();
-                                showToast('success', 'Deleted data successfully');
-                            })
-                            .catch(error => {
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'There was a problem deleting your file.',
-                                    icon: 'error',
-                                    customClass: {
-                                        confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                    },
-                                });
-                            });
-                    }
-                });
+                swalV2(routeDelete, redirectRoute);
             });
 
             /** LOAD VIEW DATA */
@@ -2301,6 +2117,9 @@
                     picActivitySelected = failedDataActivity['pic_activity'];
 
                     openAddActivity();
+                }
+                if (failedDataMember) {
+
                 }
             }
 

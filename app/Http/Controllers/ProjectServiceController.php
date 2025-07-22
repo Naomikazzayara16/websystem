@@ -72,6 +72,9 @@ class ProjectServiceController extends Controller
  
      public function destroy($project_guid, $project_service_id){
          $data = ProjectRelationService::where('project_guid', $project_guid)->where('project_service_id', $project_service_id)->delete();
+
+         session()->flash('section', 'service');
+         session()->flash('success', 'Deleted data successfully');
  
          return response()->json([
             'success' => true,

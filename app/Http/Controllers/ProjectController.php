@@ -15,6 +15,7 @@ use App\Models\ParameterDetail;
 use App\Models\Project;
 use App\Models\ProjectActivity;
 use App\Models\User;
+use App\Models\Board;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
@@ -151,7 +152,12 @@ class ProjectController extends Controller
                 $data->save();
             }
 
-        return redirect()->route('project-view-data')->with('success', 'created data successfully');
+            Board::create([
+                'name' => $data->project_name . ' Board',
+                'project_guid' => $data->guid
+            ]);
+
+        return redirect()->route('project-view-data')->with('success', 'Created data successfully');
     }
 
     public function update(EditProjectRequest $request){
@@ -258,6 +264,6 @@ class ProjectController extends Controller
 
         $data->delete();
 
-        return redirect()->route('project-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('project-view-data')->with('success', 'Deleted data successfully');
     }
 }

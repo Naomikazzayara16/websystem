@@ -194,4 +194,12 @@ class Project extends Model
     {
         return $this->hasMany(ProjectRelationMember::class, 'project_guid');
     }
+
+    /**
+     * BOARD OBJECT 
+     */
+    public function board()
+    {
+        return $this->hasOne(Board::class, 'project_guid', 'guid');
+    }
 }

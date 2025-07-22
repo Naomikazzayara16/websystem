@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null }) {
+function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -69,8 +69,10 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         initComplete: function () {
             $(`${tableId} thead th`).removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            if(overFlow){
+                let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+                $('.table-data').wrap(wrapper);
+            }
         },
         displayLength: 10,
         lengthChange: false
@@ -739,13 +741,67 @@ function swal(route, guid) {
     });
 }
 
+function swalV2(routeDelete, redirectRoute) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'No, cancel!',
+        customClass: {
+            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+            cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+        },
+        buttonsStyling: false,
+        showCloseButton: true,
+        willClose: () => { }
+    }).then(function (result) {
+        if (result.value) {
+            Swal.fire({
+                title: "Deleting...",
+                text: "Please wait while we delete the data.",
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+            });
+
+            fetch(routeDelete, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                }
+            })
+                .then(response => {
+                    console.log(response.json());
+                })
+                .then(data => {
+                    Swal.close();
+                    window.location.href = redirectRoute;
+                })
+                .catch(error => {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'There was a problem deleting your file.',
+                        icon: 'error',
+                        customClass: {
+                            confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                        },
+                    });
+                });
+        }
+    });
+}
+
 //INISIAL NAME
 function inisial(name) {
-    let namaPanjang = name.trim().split(/\s+/);
+    let fullName = name.trim().split(/\s+/);
     var inisial = "";
 
-    for (i = 0; i < Math.min(2, namaPanjang.length); i++) {
-        inisial += namaPanjang[i][0].toUpperCase();
+    for (i = 0; i < Math.min(2, fullName.length); i++) {
+        inisial += fullName[i][0].toUpperCase();
     }
 
     return inisial;

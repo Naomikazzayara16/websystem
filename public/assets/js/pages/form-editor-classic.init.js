@@ -7,11 +7,24 @@ File: Form editor Classic Js File
 */
 
 // ckeditor Classic
-var ckClassicEditor = document.querySelectorAll(".ckeditor-classic")
-if (ckClassicEditor) {
-    Array.from(ckClassicEditor).forEach(function () {
+// var ckClassicEditor = document.querySelectorAll(".ckeditor-classic")
+// if (ckClassicEditor) {
+//     Array.from(ckClassicEditor).forEach(function () {
+//         ClassicEditor
+//             .create(document.querySelector('.ckeditor-classic'))
+//             .catch(function (error) {
+//                 console.error(error);
+//             });
+//     });
+// }
+
+//UPDATE
+var ckClassicEditor = document.querySelectorAll(".ckeditor-classic");
+
+if (ckClassicEditor.length) {
+    Array.from(ckClassicEditor).forEach(function (editorElement) {
         ClassicEditor
-            .create(document.querySelector('.ckeditor-classic'))
+            .create(editorElement)
             .catch(function (error) {
                 console.error(error);
             });

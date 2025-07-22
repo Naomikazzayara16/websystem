@@ -1171,11 +1171,10 @@ class PermissionSeeder extends Seeder
                 'created_by' => null,
                 'updated_by' => null,
             ],
-          
             [
                 'name' => 'document',
-                'id' => 51,
-                'code' => 'MENU-051',
+                'id' => 47,
+                'code' => 'MENU-047',
                 'text_sidebar' => 'Document',
                 'icon' => 'settings',
                 'has_page' => true,

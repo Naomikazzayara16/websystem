@@ -58,7 +58,7 @@ class ProjectMemberController extends Controller
          ]);
  
         session()->flash('section', 'member');
-        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_member')])->with('success', 'created data successfully');
+        return redirect()->route('project-view-page', ['guid' => $request->input('project_guid_member')])->with('success', 'Created data successfully');
      }
  
      public function update(EditMemberRequest $request)
@@ -76,10 +76,13 @@ class ProjectMemberController extends Controller
      }
  
      public function destroy($project_guid, $pic_guid){
-         $data = ProjectRelationMember::where('project_guid', $project_guid)
+        $data = ProjectRelationMember::where('project_guid', $project_guid)
                 ->where('pic_guid', $pic_guid)
                 ->delete();
  
+        session()->flash('section', 'member');
+        session()->flash('success', 'Deleted data successfully');
+
          return response()->json([
             'success' => true,
             'message' => 'Deleted data successfully'
