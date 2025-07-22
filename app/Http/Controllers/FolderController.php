@@ -32,7 +32,7 @@ class FolderController extends Controller
 
         // Redirect back to the previous page
         return redirect()->back()->with([
-            'success' => 'created data successfully',
+            'success' => 'Created data successfully',
             'folder'  => $folder
         ]);
     }
@@ -53,7 +53,7 @@ class FolderController extends Controller
         $folder->update($validated);
 
         return redirect()->back()->with(key: [
-            'success' => 'updated data successfully',
+            'success' => 'Updated data successfully',
             'folder'  => $folder
         ]);
     }
