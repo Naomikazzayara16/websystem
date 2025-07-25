@@ -32,7 +32,10 @@ class LeadsDocument extends Model
      */
     protected $fillable = [
         'leads_guid',
-        'document_name',
+        'title',
+        'sender_guid',
+        'send_date',
+        'type_document_id',
         'url_document',
         'created_by',
         'updated_by'
@@ -66,4 +69,19 @@ class LeadsDocument extends Model
         return $this->belongsTo(Lead::class, 'leads_guid');
     }
 
+    /**
+     * SENDER OBJECT
+     */
+    public function sender()
+    {
+        return $this->belongsTo(User::class, 'sender_guid');
+    }
+
+    /**
+     * DOCUMENT TYPE OBJECT
+     */
+    public function type()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'type_document_id');
+    }
 }

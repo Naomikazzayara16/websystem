@@ -10,27 +10,15 @@ use Illuminate\Http\Request;
 
 class LeadsActivityController extends Controller
 {
-    public function dropDownData(SearchRequest $request){
-        $data = LeadsActivity::where('leads_guid', $request->input('guid'))->with('leads', 'status', 'job', 'pic');
+    public function dropDownData($guid){
+        $data = LeadsActivity::where('leads_guid', $guid)->with('leads', 'status', 'type', 'pic')->orderBy('start_date', 'desc')->orderBy('end_date', 'desc')->get();
 
-        if ($request->input('pic')) {
-            $data = $data->where('pic_guid', $request->input('pic'));
-        }
-
-        if ($request->input('job')) {
-            $data = $data->where('job_activity_id', $request->input('job'));
-        }
-
-        if ($request->input('status')) {
-            $data = $data->where('status_activity_id', $request->input('status'));
-        }
-
-        return response()->json(['data' => $data->get()]);
+        return response()->json(['data' => $data]);
     }
 
     public function viewData($guid){
 
-        $data = LeadsActivity::where('guid', $guid)->with('leads', 'status', 'job', 'pic')->first();
+        $data = LeadsActivity::where('guid', $guid)->with('leads', 'status', 'type', 'pic')->first();
         return response()->json(['data' => $data]);
     }
 
@@ -41,7 +29,7 @@ class LeadsActivityController extends Controller
                 'title' => $request->input('title'),
                 'start_date' => $request->input('start_date_activity'),
                 'end_date' => $request->input('end_date_activity'),
-                'job_activity_id' => $request->input('job_activity'),
+                'type_activity_id' => $request->input('type_activity'),
                 'status_activity_id' => $request->input('status_activity'),
                 'description' => $request->input('description_activity'),
                 'pic_guid' => $request->input('pic_activity'),
@@ -55,7 +43,7 @@ class LeadsActivityController extends Controller
         $data = LeadsActivity::where('guid', $request->input('activity_guid'))->first();
 
         $data->title = $request->input('title_edit');
-        $data->job_activity_id = $request->input('job_activity_edit');
+        $data->type_activity_id = $request->input('type_activity_edit');
         $data->status_activity_id = $request->input('status_activity_edit');
         $data->pic_guid = $request->input('pic_activity_edit');
         $data->start_date = $request->input('start_date_activity_edit');

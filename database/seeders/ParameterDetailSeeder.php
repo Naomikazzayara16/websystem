@@ -101,41 +101,41 @@ class ParameterDetailSeeder extends Seeder
             ['id' => 67, 'parameter_master_id' => 16, 'parent_id' => null, 'value1' => 'Document', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
             ['id' => 68, 'parameter_master_id' => 16, 'parent_id' => null, 'value1' => 'Fee Marketing', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 4],
 
-            //Task Type
-            ['id' => 69, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'In Scope', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 70, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'Revision', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 71, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'New Features', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            // //Task Type
+            // ['id' => 69, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'In Scope', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 70, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'Revision', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 71, 'parameter_master_id' => 18, 'parent_id' => null, 'value1' => 'New Features', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
 
-            //Task Level
-            ['id' => 72, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Minor', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 73, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Moderate', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 74, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Major', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            // //Task Level
+            // ['id' => 72, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Minor', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 73, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Moderate', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 74, 'parameter_master_id' => 19, 'parent_id' => null, 'value1' => 'Major', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
 
-            //Task Category
-            ['id' => 75, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Bug', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 76, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Task', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 77, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Feature', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            // //Task Category
+            // ['id' => 75, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Bug', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 76, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Task', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 77, 'parameter_master_id' => 20, 'parent_id' => null, 'value1' => 'Feature', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
 
-            //Task Priority
-            ['id' => 78, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'Low', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 79, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'Medium', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 80, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'High', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            // //Task Priority
+            // ['id' => 78, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'Low', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 79, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'Medium', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 80, 'parameter_master_id' => 21, 'parent_id' => null, 'value1' => 'High', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
 
-            //Task Status
-            ['id' => 81, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'In Progress', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
-            ['id' => 82, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Review', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
-            ['id' => 83, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Done', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
+            // //Task Status
+            // ['id' => 81, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'In Progress', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 1],
+            // ['id' => 82, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Review', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 2],
+            // ['id' => 83, 'parameter_master_id' => 22, 'parent_id' => null, 'value1' => 'Done', 'value2' => null, 'value3' => null, 'description' => null, 'order_number' => 3],
 
-            //Task Group By
-            // ['id' => 84, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Type', 'value2' => 'type', 'value3' => null, 'description' => null, 'order_number' => 1],
-            // ['id' => 85, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Level', 'value2' => 'level', 'value3' => null, 'description' => null, 'order_number' => 2],
-            // ['id' => 86, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Category', 'value2' => 'category', 'value3' => null, 'description' => null, 'order_number' => 3],
-            // ['id' => 87, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Priority', 'value2' => 'priority', 'value3' => null, 'description' => null, 'order_number' => 4],
-            // ['id' => 88, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Status', 'value2' => 'status', 'value3' => null, 'description' => null, 'order_number' => 5],
-            // ['id' => 89, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Assignee', 'value2' => 'assignee_name', 'value3' => null, 'description' => null, 'order_number' => 6],
-            // ['id' => 90, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Start Date', 'value2' => 'start_date', 'value3' => null, 'description' => null, 'order_number' => 7],
-            // ['id' => 91, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Due Date', 'value2' => 'due_date', 'value3' => null, 'description' => null, 'order_number' => 8],
-            // ['id' => 92, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Request Date', 'value2' => 'request_date', 'value3' => null, 'description' => null, 'order_number' => 9]
+            // //Task Group By
+            // // ['id' => 84, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Type', 'value2' => 'type', 'value3' => null, 'description' => null, 'order_number' => 1],
+            // // ['id' => 85, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Level', 'value2' => 'level', 'value3' => null, 'description' => null, 'order_number' => 2],
+            // // ['id' => 86, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Category', 'value2' => 'category', 'value3' => null, 'description' => null, 'order_number' => 3],
+            // // ['id' => 87, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Priority', 'value2' => 'priority', 'value3' => null, 'description' => null, 'order_number' => 4],
+            // // ['id' => 88, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Status', 'value2' => 'status', 'value3' => null, 'description' => null, 'order_number' => 5],
+            // // ['id' => 89, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Assignee', 'value2' => 'assignee_name', 'value3' => null, 'description' => null, 'order_number' => 6],
+            // // ['id' => 90, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Start Date', 'value2' => 'start_date', 'value3' => null, 'description' => null, 'order_number' => 7],
+            // // ['id' => 91, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Due Date', 'value2' => 'due_date', 'value3' => null, 'description' => null, 'order_number' => 8],
+            // // ['id' => 92, 'parameter_master_id' => 23, 'parent_id' => null, 'value1' => 'Request Date', 'value2' => 'request_date', 'value3' => null, 'description' => null, 'order_number' => 9]
         ];
 
         foreach ($parameterDetails as $parameterDetail) {

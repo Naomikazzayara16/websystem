@@ -24558,6 +24558,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-width: 300px
 }
 
+.max-w-\[400px\] {
+    max-width: 400px
+}
+
 .max-w-\[550px\] {
     max-width: 550px
 }
@@ -37262,6 +37266,10 @@ td.gridjs-td:last-child {
 
 .ltr\:pl-3:where([dir=ltr], [dir=ltr] *) {
     padding-left: .75rem
+}
+
+.ltr\:pl-4:where([dir=ltr], [dir=ltr] *) {
+    padding-left: 1rem
 }
 
 .ltr\:pl-6:where([dir=ltr], [dir=ltr] *) {

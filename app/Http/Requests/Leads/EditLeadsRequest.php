@@ -32,13 +32,10 @@ class EditLeadsRequest extends FormRequest
             'network_guid_edit' => 'required | exists:networks,guid',
             'pic_guid_edit' => 'required | exists:users,guid',
             'leads_category_edit' => 'required | exists:parameter_details,id',
-            'leads_type_edit' => 'required | exists:parameter_details,id',
             'leads_status_edit' => 'required | exists:parameter_details,id',
-            'leads_top_edit' => 'required | exists:parameter_details,id',
-            'quotation_publish_edit' => 'required_with:sender_guid',
             'price_edit' => 'required',
-            'client_email_edit' => 'nullable | email',
-            'description_edit' => 'required'
+            'start_date_edit' => 'required',
+            'end_date_edit' => 'required'
         ];
     }
 
@@ -53,12 +50,8 @@ class EditLeadsRequest extends FormRequest
             'network_guid_edit' => 'network',
             'pic_guid_edit' => 'pic',
             'leads_category_edit' => 'category',
-            'leads_type_edit' => 'type',
             'leads_status_edit' => 'status',
-            'leads_top_edit' => 'top',
-            'quotation_publish_edit' => 'quotation publish',
             'price_edit' => 'price',
-            'client_email_edit' => 'client email',
             'description_edit' => 'description'
         ];
     }
