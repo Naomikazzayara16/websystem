@@ -33,6 +33,7 @@ class LeadsNote extends Model
     protected $fillable = [
         'leads_guid',
         'notes',
+        'status_notes_id',
         'created_by',
         'updated_by'
     ];
@@ -72,4 +73,13 @@ class LeadsNote extends Model
     {
         return $this->belongsTo(User::class, 'created_by', 'guid');
     }
+
+     /**
+     * STATUS OBJECT
+     */
+    public function status()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'status_notes_id');
+    }
+
 }

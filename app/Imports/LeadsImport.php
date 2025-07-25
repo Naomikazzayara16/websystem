@@ -25,21 +25,6 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
      */
     public function model(array $row)
     {
-        //START TYPE
-        $type = ParameterDetail::where('value1', $row['type'])->first();
-
-        if ($type == null) {
-
-            $paramMaster = ParameterMaster::where('parameter_master_name', 'Project Type')->first();
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
-
-            $type = ParameterDetail::create([
-                'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMaster->id,
-                'value1' => $row['type']
-            ]);
-        }
-
         //CATEGORY
         $category = ParameterDetail::where('value1', $row['category'])->first();
         if ($category == null) {
@@ -51,21 +36,6 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
                 'order_number' => $order_number->order_number + 1,
                 'parameter_master_id' => $paramMaster->id,
                 'value1' => $row['category']
-            ]);
-        }
-
-
-        //TOP
-        $top = ParameterDetail::where('value1', $row['top'])->first();
-        if ($top == null) {
-
-            $paramMaster = ParameterMaster::where('parameter_master_name', 'Project TOP')->first();
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
-
-            $top = ParameterDetail::create([
-                'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMaster->id,
-                'value1' => $row['top']
             ]);
         }
 
@@ -98,37 +68,39 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
         //NETWORK
         $network = Network::where('network_name', $row['network'])->first();
 
-        //SENDER
-        $sender = User::where('name', $row['sender'])->first();
+        //START DATE
+        $start_date = $row['start_date'];
 
-        //QUOTATION PUBLISH
-        $quotation_publish = $row['quotation_publish'];
-
-        if (is_numeric($quotation_publish) && $quotation_publish != null) {
-            $quotation_publish = Date::excelToDateTimeObject($quotation_publish)->format('Y-m-d');
+        if (is_numeric($start_date) && $start_date != null) {
+            $start_date = Date::excelToDateTimeObject($start_date)->format('Y-m-d');
         }
-        else if($quotation_publish == null){
-            $quotation_publish = null;
+        else if($start_date == null){
+            $start_date = null;
+        }
+
+        //END DATE
+        $end_date = $row['end_date'];
+
+        if (is_numeric($end_date) && $end_date != null) {
+            $end_date = Date::excelToDateTimeObject($end_date)->format('Y-m-d');
+        }
+        else if($end_date == null){
+            $end_date = null;
         }
 
         return new Lead([
             'leads_number' => $row['leads_number'],
             'leads_name' => $row['leads_name'],
-            'type_leads_id' => $type->id,
             'category_leads_id' => $category->id,
-            'top_leads_id' => $top->id,
             'status_leads_id' => $status->id,
             'company_guid' => $company->guid,
             'office_guid' => $office->guid,
             'pic_guid' => $pic->guid,
             'network_guid' => $network->guid,
             'client_guid' => $client->guid,
-            'client_email' => $row['client_email'],
             'price' => $row['price'],
-            'quotation_number' => $row['quotation_number'],
-            'sender_guid' => $sender->guid,
-            'quotation_publish' => $quotation_publish,
-            'portofolio_publish' => $row['portofolio_publish'],
+            'end_date' => $end_date,
+            'start_date' => $start_date,
             'description' => $row['description'],
         ]);
     }
@@ -144,11 +116,9 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             'network' => 'required | exists:networks,network_name',
             'pic' => 'required | exists:users,name',
             'category' => 'required',
-            'type' => 'required',
             'status' => 'required',
-            'top' => 'required',
-            'description' => 'required',
-            'sender' => 'nullable | exists:users,name',
+            'start_date' => 'required',
+            'end_date' => 'required',
             'price' => 'required'
         ];
     }

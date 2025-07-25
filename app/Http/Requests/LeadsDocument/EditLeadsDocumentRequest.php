@@ -24,14 +24,21 @@ class EditLeadsDocumentRequest extends FormRequest
      public function rules(): array
     {
         return [
+            'title_document_edit' => 'required',
             'url_document_edit' => 'required',
+            'type_document_edit' => 'required',
+            'send_date_edit' => 'nullable | required_with:sender_guid_edit',
         ];
     }
 
     public function attributes(): array
     {
         return [
+            'title_document_edit' => 'title',
             'url_document_edit' => 'url document',
+            'type_document_edit' => 'type',
+            'sender_guid_edit' => 'sender',
+            'send_date_edit' => 'send date'
         ];
     }
 

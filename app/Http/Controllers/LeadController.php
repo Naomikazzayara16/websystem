@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Leads\EditDetailLeadsRequest;
 use App\Http\Requests\Leads\EditLeadsRequest;
 use App\Http\Requests\Leads\InsertLeadsRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
@@ -37,13 +38,6 @@ class LeadController extends Controller
         });
         //END
 
-        //DATA CHART TYPE
-        $leads_type = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->withCount('leads_type')->get();
-
-        $typeLabels = $leads_type->pluck('value1');
-        $typeData = $leads_type->pluck('leads_type_count');
-        //END
-
         //DATA CHART CATEGORY
         $leads_category = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->withCount('leads_category')->get();
 
@@ -59,10 +53,8 @@ class LeadController extends Controller
         //END
 
         //DATA FOR DROPDOWN
-        $types = ParameterDetail::where('parameter_master_id', config('constant.project_type_master'))->orderBy('order_number', 'asc')->get();
         $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
         $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
-        $tops = ParameterDetail::where('parameter_master_id', config('constant.project_top_master'))->orderBy('order_number', 'asc')->get();
         $leads = Lead::select('leads_name', 'guid')->get();
         $offices = Office::select('office_name', 'guid')->get();
         $companies = Company::select('company_name', 'guid')->get();
@@ -71,12 +63,12 @@ class LeadController extends Controller
         $networks = Network::select('network_name', 'guid')->orderBy('network_name', 'asc')->get();
         //END
 
-        return view('dashboard.marketing.leads.index', compact('total', 'summaryOffices', 'typeLabels', 'typeData', 'categoryLabels', 'categoryData', 'statusLabels', 'statusData', 'types', 'categories', 'status', 'offices', 'companies', 'clients', 'users', 'tops', 'networks'));
+        return view('dashboard.marketing.leads.index', compact('total', 'summaryOffices', 'categoryLabels', 'categoryData', 'statusLabels', 'statusData', 'categories', 'status', 'offices', 'companies', 'clients', 'users', 'networks'));
     }
 
     public function getDataTable(SearchRequest $request)
     {
-        $leads = Lead::with('type', 'status', 'top', 'category', 'pic', 'pic.position', 'network', 'company', 'client', 'office', 'sender')->orderBy('created_at', 'desc');
+        $leads = Lead::with('status','category', 'pic', 'pic.position', 'network', 'company', 'client', 'office')->orderBy('created_at', 'desc');
 
         if ($request->input('search')) {
             $leads = $leads->whereRaw('LOWER(leads_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
@@ -98,10 +90,6 @@ class LeadController extends Controller
             $leads = $leads->where('status_leads_id', $request->input('status'));
         }
 
-        if ($request->input('type')) {
-            $leads = $leads->where('type_leads_id', $request->input('type'));
-        }
-
         if ($request->input('category')) {
             $leads = $leads->where('category_leads_id', $request->input('category'));
         }
@@ -121,26 +109,21 @@ class LeadController extends Controller
         $data = Lead::create([
             'leads_number' => $request->input('leads_number'),
             'leads_name' => $request->input('leads_name'),
-            'type_leads_id' => $request->input('leads_type'),
             'category_leads_id' => $request->input('leads_category'),
             'status_leads_id' => $request->input('leads_status'),
-            'top_leads_id' => $request->input('leads_top'),
             'office_guid' => $request->input('office_guid'),
             'company_guid' => $request->input('company_guid'),
             'client_guid' => $request->input('client_guid'),
             'description' => $request->input('description'),
             'network_guid' => $request->input('network_guid'),
             'pic_guid' => $request->input('pic_guid'),
-            'client_email' => $request->input('client_email'),
             'price' => $price,
-            'quotation_number' => $request->input('quotation_number'),
-            'sender_guid' => $request->input('sender_guid'),
-            'quotation_publish' => $request->input('quotation_publish'),
-            'portofolio_publish' => $request->input('portofolio_publish'),
+            'start_date' => $request->input('start_date'),
+            'end_date' => $request->input('end_date'),
             'created_by' => $request->user()->guid
         ]);
 
-        return redirect()->route('leads-view-data')->with('success', 'created data successfully');
+        return redirect()->route('leads-view-data')->with('success', 'Created data successfully');
     }
 
     public function dropDownData()
@@ -154,25 +137,31 @@ class LeadController extends Controller
     public function viewData($guid)
     {
 
-        $data = Lead::where('guid', $guid)->with('type', 'status', 'top', 'category', 'pic', 'network', 'company', 'client', 'office', 'sender')->first();
+        $data = Lead::where('guid', $guid)->with('status', 'category', 'pic', 'network', 'company', 'client', 'office')->first();
 
         return response()->json(['data' => $data]);
     }
 
     public function viewPage($guid){
-        $data = Lead::where('guid', $guid)->with('type', 'status', 'top', 'category', 'pic', 'network', 'company', 'client', 'office', 'sender')->first();
+        $data = Lead::where('guid', $guid)->with('status', 'category', 'pic', 'network', 'company', 'client', 'office')->first();
+        $clients = Client::with('company')->select('client_name', 'guid', 'company_guid')->get();
+        $offices = Office::select('office_name', 'guid')->get();
+        $companies = Company::select('company_name', 'guid')->get();
+        $networks = Network::select('network_name', 'guid')->get();
         $statusActivity = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_status_master'))->orderBy('order_number', 'asc')->get();
         $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
-        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_activity_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
         $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
-        $jobs = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_job_master'))->orderBy('order_number', 'asc')->get();
-        $notes = LeadsNote::where('leads_guid', $guid)->with('creator')->orderBy('created_at', 'desc')->get();
+        $types = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_type_master'))->orderBy('order_number', 'asc')->get();
+        $notes = LeadsNote::where('leads_guid', $guid)->with('creator', 'status')->orderBy('created_at', 'desc')->get();
+        $typeDocument = ParameterDetail::where('parameter_master_id', config('constant.leads_document_type_master'))->orderBy('order_number', 'asc')->get();
+        $statusNotes = ParameterDetail::where('parameter_master_id', config('constant.leads_notes_status_master'))->orderBy('order_number', 'asc')->get();
 
        if(session('section') == null || session('section') == 'activity'){
          session()->flash('section', 'activity');
        }
        
-        return view('dashboard.marketing.leads.detail', compact('data', 'status',  'statusActivity', 'users', 'jobs', 'notes', 'categories'));
+        return view('dashboard.marketing.leads.detail', compact('data', 'status',  'statusActivity', 'users', 'types', 'notes', 'categories', 'typeDocument', 'statusNotes', 'clients', 'networks', 'companies', 'offices'));
     }
 
     public function update(EditLeadsRequest $request)
@@ -189,22 +178,38 @@ class LeadController extends Controller
         $data->client_guid = $request->input('client_guid_edit');
         $data->network_guid = $request->input('network_guid_edit');
         $data->pic_guid = $request->input('pic_guid_edit');
-        $data->type_leads_id = $request->input('leads_type_edit');
         $data->category_leads_id = $request->input('leads_category_edit');
         $data->status_leads_id = $request->input('leads_status_edit');
-        $data->top_leads_id = $request->input('leads_top_edit');
         $data->description = $request->input('description_edit');
-        $data->client_email = $request->input('client_email_edit');
         $data->price = $price;
-        $data->quotation_number = $request->input('quotation_number_edit');
-        $data->sender_guid = $request->input('sender_guid_edit');
-        $data->quotation_publish = $request->input('quotation_publish_edit');
-        $data->portofolio_publish = $request->input('portofolio_publish_edit');
+        $data->start_date = $request->input('start_date_edit');
+        $data->end_date = $request->input('end_date_edit');
         $data->updated_by = $request->user()->guid;
 
         $data->save();
 
         return redirect()->route('leads-view-data')->with('success', 'Updated data successfully');
+    }
+
+    public function updateDetail(EditDetailLeadsRequest $request){
+
+        $data = Lead::where('guid', $request->input('guid'))->first();
+
+        $data->status_leads_id = $request->input('leads_status') ?? $data->status_leads_id;
+        $data->category_leads_id = $request->input('leads_category') ?? $data->category_leads_id;
+        $data->client_guid = $request->input('client_guid') ?? $data->client_guid;
+        $data->pic_guid = $request->input('pic_guid') ?? $data->pic_guid;
+        $data->network_guid = $request->input('network_guid') ?? $data->network_guid;
+        $data->office_guid = $request->input('office_guid') ?? $data->office_guid;
+        $data->company_guid = $request->input('company_guid') ?? $data->company_guid;
+        $data->start_date = $request->input('start_date') ?? $data->start_date;
+        $data->end_date = $request->input('end_date') ?? $data->end_date;
+
+
+        $data->updated_by = $request->user()->guid;
+        $data->save();
+
+        return redirect()->route('leads-view-page', ['guid' => $data->guid])->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -217,6 +222,6 @@ class LeadController extends Controller
 
         $data->delete();
 
-        return redirect()->route('leads-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('leads-view-data')->with('success', 'Deleted data successfully');
     }
 }

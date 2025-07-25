@@ -25,7 +25,10 @@ class InsertLeadsDocumentRequest extends FormRequest
     {
         return [
             'leads_guid_document' => 'required | exists:leads,guid',
+            'title_document' => 'required',
+            'type_document' => 'required',
             'url_document' => 'required',
+            'send_date' => 'nullable | required_with:sender_guid',
         ];
     }
 
