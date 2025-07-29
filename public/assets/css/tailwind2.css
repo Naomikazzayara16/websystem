@@ -24277,6 +24277,18 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-height: 350px
 }
 
+.max-h-\[20px\] {
+    max-height: 20px
+}
+
+.max-h-\[30px\] {
+    max-height: 20px
+}
+
+.max-h-\[50px\] {
+    max-height: 50px
+}
+
 .max-h-\[100px\] {
     max-height: 100px
 }
@@ -24560,6 +24572,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .max-w-\[400px\] {
     max-width: 400px
+}
+
+.max-w-\[500px\] {
+    max-width: 500px
 }
 
 .max-w-\[550px\] {
@@ -27155,6 +27171,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .p-2 {
     padding: .5rem
+}
+
+.p-2\.5 {
+    padding: .625rem
 }
 
 .p-3 {
@@ -36116,6 +36136,10 @@ td.gridjs-td:last-child {
         grid-column: span 12 / span 12
     }
 
+    .md\:col-span-10 {
+        grid-column: span 10 / span 10
+    }
+
     .md\:col-span-2 {
         grid-column: span 2 / span 2
     }
@@ -36238,6 +36262,10 @@ td.gridjs-td:last-child {
     .md\:max-w-\[32rem\],
     .md\:max-w-lg {
         max-width: 32rem
+    }
+
+    .md\:w-\[60rem\] {
+        max-width: 60rem
     }
 
     .md\:max-w-md {
@@ -36626,6 +36654,10 @@ td.gridjs-td:last-child {
 
     .xl\:col-span-12 {
         grid-column: span 12 / span 12
+    }
+
+    .xl\:col-span-10 {
+        grid-column: span 10 / span 10
     }
 
     .xl\:col-span-2 {

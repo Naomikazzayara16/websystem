@@ -52,6 +52,7 @@ class EditLeadsRequest extends FormRequest
             'leads_category_edit' => 'category',
             'leads_status_edit' => 'status',
             'price_edit' => 'price',
+            'deal_date_edit' => 'deal date',
             'description_edit' => 'description'
         ];
     }

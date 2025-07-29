@@ -89,44 +89,55 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
-                                    <div class="xl:col-span-6">
+                                    <div class="xl:col-span-12">
                                         <input value="{{ $data->guid }}" id="guid" type="hidden" name="guid" class="form-input mt-1 mb-1 {{ $errors->has('guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                        <div id="LeadsClient">
+                                        <h6 id="label-description" class="hidden text-15 grow mb-2">Description</h6>
+                                        @if($data->description)
+                                        <div id="ProjectDescription">
+                                            <h6 class="text-15 grow mb-2">Description</h6>
+                                            <div id="div-description">
+                                                <div class="max-h-[100px] overflow-hidden mb-2" id="description">
+                                                    <p>{{ $data->description }}</p>
+                                                </div>
+
+                                                @if(Str::length($data->description) > 400)
+                                                <button id="toggle-description" class="text-blue-500 items-left font-medium hover:underline">Show More</button>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        @endif
+                                        <textarea class="hidden form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description" rows="3">{{ $data->description }}</textarea>
+                                    </div>
+                                    <div class="xl:col-span-6">
+                                        <div id="LeadsPIC">
                                             <table class="w-full whitespace-normal break-words">
                                                 <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
                                                     <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Client</th>
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Office</th>
                                                         <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="list">
                                                     <tr>
-                                                        <td id="column-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-client">{{ $data->client->client_name }}</div>
-                                                            <select value="{{ old('client_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
-                                                                @foreach($clients as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->client_guid == $item->guid ? 'selected' : '' }}>{{ $item->client_name }} ( {{ $item->company->company_name }} )</option>
+                                                        <td id="column-office" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div id="div-office" class="p-1">{{ $data->office->office_name }}</div>
+                                                            <select value="{{ old('office_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                                                @foreach($offices as $item)
+                                                                <option value="{{ $item->guid }}" {{ $data->office_guid == $item->guid ? 'selected' : '' }}>{{ $item->office_name }}</option>
                                                                 @endforeach
                                                             </select>
                                                         </td>
-                                                        <td id="div-detail-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                        <td id="div-detail-office" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
                                                             <div>
-                                                                <a href="#" class="items-center gap-2">
-                                                                    <a href="#!" class="transition-all duration-150 ease-linear product_code text-custom-500 hover:text-custom-600">{{ $data->client->phone_number }}</a><br>
-                                                                    <a href="#!" class="transition-all duration-150 ease-linear product_code text-custom-500 hover:text-custom-600">{{ $data->client->email }}</a>
-                                                                </a>
-                                                            </div>
-                                                            <div id="div-input-detail-client" class="hidden">
-                                                                <input type="text" name="phone_client" value="{{ $data->client->phone_number }}" id="phone_client" class="form-input mb-1 {{ $errors->has('phone_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
-                                                                <input type="email" name="email_client" value="{{ $data->client->email }}" id="email_client" class="form-input mb-1 {{ $errors->has('email_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                                                                @if($data->office->phone != null)
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->office->phone != null ? $data->office->phone : '-' }}</p>
+                                                                @else
+                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                                @endif
                                                             </div>
                                                         </td>
                                                     </tr>
                                                 </tbody>
-                                            </table>
-                                        </div>
-                                        <div id="LeadsPIC">
-                                            <table class="w-full whitespace-normal break-words">
                                                 <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
                                                     <tr class="bg-slate-100 dark:bg-zink-600">
                                                         <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">PIC</th>
@@ -145,10 +156,12 @@
                                                         </td>
                                                         <td id="div-detail-pic" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
                                                             <div>
-                                                                <a href="#" class="items-center gap-2">
-                                                                    <a href="#!" class="transition-all duration-150 ease-linear product_code text-custom-500 hover:text-custom-600">{{ $data->pic->phone_number }}</a><br>
-                                                                    <a href="#!" class="transition-all duration-150 ease-linear product_code text-custom-500 hover:text-custom-600">{{ $data->pic->email }}</a>
-                                                                </a>
+                                                                @if($data->pic->phone_number != null || $data->network->email != null)
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->pic->phone_number != null ? $data->pic->phone_number : '-' }}</p>
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->pic->email ? $data->pic->email : '-' }}</p>
+                                                                @else
+                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                                @endif
                                                             </div>
                                                             <div id="div-input-detail-pic" class="hidden">
                                                                 <input type="text" name="phone_pic" value="{{ $data->pic->phone_number }}" id="phone_pic" class="form-input mb-1 {{ $errors->has('phone_pic') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
@@ -165,7 +178,7 @@
                                                 </thead>
                                                 <tbody class="list">
                                                     <tr>
-                                                        <td colspan="2" id="column-network" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                        <td id="column-network" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
                                                             <div id="div-network">{{ $data->network->network_name }}</div>
                                                             <select value="{{ old('network_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="network_guid" id="network_guid">
                                                                 @foreach($networks as $item)
@@ -173,26 +186,22 @@
                                                                 @endforeach
                                                             </select>
                                                         </td>
-                                                    </tr>
-                                                </tbody>
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Office</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td colspan="2" id="column-office" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-office">{{ $data->office->office_name }}</div>
-                                                            <select value="{{ old('office_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
-                                                                @foreach($offices as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->office_guid == $item->guid ? 'selected' : '' }}>{{ $item->office_name }}</option>
-                                                                @endforeach
-                                                            </select>
+                                                        <td id="div-detail-network" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div>
+                                                                @if($data->network->phone_number != null || $data->network->email != null)
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->network->phone_number != null ? $data->network->phone_number : '-' }}</p>
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->network->email ? $data->network->email : '-' }}</p>
+                                                                @else
+                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                                @endif
+                                                            </div>
                                                         </td>
                                                     </tr>
                                                 </tbody>
+                                            </table>
+                                        </div>
+                                        <div id="LeadsClient">
+                                            <table class="w-full whitespace-normal break-words">
                                                 <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
                                                     <tr class="bg-slate-100 dark:bg-zink-600">
                                                         <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Company</th>
@@ -201,13 +210,55 @@
                                                 </thead>
                                                 <tbody class="list">
                                                     <tr>
-                                                        <td colspan="2" id="column-company" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                        <td id="column-company" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
                                                             <div id="div-company">{{ $data->company->company_name }}</div>
                                                             <select value="{{ old('company_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
                                                                 @foreach($companies as $item)
                                                                 <option value="{{ $item->guid }}" {{ $data->company_guid == $item->guid ? 'selected' : '' }}>{{ $item->company_name }}</option>
                                                                 @endforeach
                                                             </select>
+                                                        </td>
+                                                        <td id="div-detail-company" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div>
+                                                                @if($data->company->phone_number != null || $data->company->email != null)
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->company->phone_number != null ? $data->company->phone_number : '-' }}</p>
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->company->email ? $data->company->email : '-' }}</p>
+                                                                @else
+                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                                @endif
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
+                                                    <tr class="bg-slate-100 dark:bg-zink-600">
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Client</th>
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="list">
+                                                    <tr>
+                                                        <td id="column-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div id="div-client">{{ $data->client->client_name }}</div>
+                                                            <select value="{{ old('client_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                                                @foreach($clients as $item)
+                                                                <option value="{{ $item->guid }}" {{ $data->client_guid == $item->guid ? 'selected' : '' }}>{{ $item->client_name }} ( {{ $item->company->company_name }} )</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+                                                        <td id="div-detail-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div>
+                                                                @if($data->client->phone_number != null || $data->client->email != null)
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->client->phone_number != null ? $data->client->phone_number : '-' }}</p>
+                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->client->email ? $data->client->email : '-' }}</p>
+                                                                @else
+                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                                @endif
+                                                            </div>
+                                                            <div id="div-input-detail-client" class="hidden">
+                                                                <input type="text" name="phone_client" value="{{ $data->client->phone_number }}" id="phone_client" class="form-input mb-1 {{ $errors->has('phone_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
+                                                                <input type="email" name="email_client" value="{{ $data->client->email }}" id="email_client" class="form-input mb-1 {{ $errors->has('email_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
+                                                            </div>
                                                         </td>
                                                     </tr>
                                                 </tbody>
@@ -226,7 +277,7 @@
                                                 <tbody class="list">
                                                     <tr>
                                                         <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-dropdown-category" class="relative dropdown">
+                                                            <div id="div-dropdown-category" class="relative dropdown p-0.5">
                                                                 <button type="button" class="py-1 text-xs relative px-1.5 text-white dropdown-toggle btn bg-orange-500 border-orange-500 hover:text-white hover:bg-orange-600 hover:border-orange-600 focus:text-white focus:bg-orange-600 focus:border-orange-600 focus:ring focus:ring-orange-100 active:text-white active:bg-orange-600 active:border-orange-600 active:ring active:ring-orange-100 dark:ring-orange-400/20" id="type" data-bs-toggle="type">{{ $data->category->value1 }} <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
                                                                 <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="category">
                                                                     @foreach($categories as $item)
@@ -281,7 +332,7 @@
                                                 <tbody class="list">
                                                     <tr>
                                                         <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-start-date">
+                                                            <div id="div-start-date" class="p-2.5">
                                                                 {{ \Carbon\Carbon::parse($data->start_date)->format('d M Y') }}
                                                             </div>
                                                             <div id="div-input-start-date" class="hidden">
@@ -289,11 +340,31 @@
                                                             </div>
                                                         </td>
                                                         <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-end-date">
+                                                            <div id="div-end-date" class="p-2.5">
                                                                 {{ $data->end_date != null ? \Carbon\Carbon::parse($data->end_date)->format('d M Y') : '-' }}
                                                             </div>
                                                             <div id="div-input-end-date" class="hidden">
                                                                 <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+
+                                                <!-- DEAL DATE-->
+                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
+                                                    <tr>
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Deal Date</th>
+                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="list">
+                                                    <tr>
+                                                        <td colspan="2" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                            <div id="div-deal-date" class="p-2.5">
+                                                                {{ $data->deal_date != null ? \Carbon\Carbon::parse($data->deal_date)->format('d M Y') : '-' }}
+                                                            </div>
+                                                            <div id="div-input-deal-date" class="hidden">
+                                                                <input type="text" name="deal_date" id="deal_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" {{ $data->deal_date != null ? '' : 'disabled' }}>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -336,7 +407,7 @@
                                 <div id="main-activity" class="relative">
                                     <div class="flex justify-between items-center">
                                         <div>
-                                            <h4>Timeline Activity</h4>
+                                            <h4>Activity Records</h4>
                                         </div>
                                         <div class="flex justify-end">
                                             @php
@@ -418,7 +489,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-2">
                                                 <div>
                                                     <label for="description_activity" class="inline-block mb-2 text-base font-medium">Description</label>
                                                     <textarea class="ckeditor-classic form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_activity" name="description_activity" rows="3"></textarea>
@@ -510,7 +581,7 @@
                                                     @endError
                                                 </div>
                                             </div>
-                                            <div class="xl:col-span-12">
+                                            <div class="xl:col-span-12 md:col-span-2">
                                                 <div>
                                                     <label for="description_activity_edit" class="inline-block mb-2 text-base font-medium">Description</label>
                                                     <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_activity_edit" name="description_activity_edit" rows="3"></textarea>
@@ -730,12 +801,9 @@
                             <!-- TAB NOTES -->
                             <div id="notes_tab" class="{{ session('section') == 'notes' ? 'block' : 'hidden'}} tab-pane">
                                 <div id="main-notes">
-                                    <div class="flex justify-between items-center mb-4">
+                                    <div class="flex justify-between items-center mb-8">
                                         <div class="text-lg font-medium relative">
                                             <h4>Notes</h4>
-                                            <span class="absolute flex items-center justify-center w-[16px] h-[16px] text-xs text-white bg-red-400 border-white rounded-full -top-1.5 -right-8">
-                                                {{ $notes->count() }}
-                                            </span>
                                         </div>
 
                                         @php $access = session('permission_access'); @endphp
@@ -749,217 +817,196 @@
                                     </div>
 
                                     @if($notes->count() > 0)
-                                    @foreach($notes as $item)
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
-                                        <div class="xl:col-span-12 md:col-span-12 mb-6">
-                                            <div class="w-full mb-2 border border-custom-200 rounded-lg flex flex-col">
-                                                <div class="flex justify-between p-2">
-                                                    <div class="flex justify-start">
-                                                        @if($item->creator->url_photo)
-                                                        <div class="w-10 h-10 rounded-full overflow-hidden">
-                                                            <img src="{{ $item->creator->url_photo }}" alt="" class="object-cover w-full h-full rounded-full ">
-                                                        </div>
-                                                        @else
-                                                        @php
-                                                        $fullName = explode(' ', $item->creator->name);
-                                                        $initials = '';
-
-                                                        if (isset($fullName[0])) {
-                                                        $initials .= strtoupper(substr($fullName[0], 0, 1));
-                                                        }
-
-                                                        if (isset($fullName[1])) {
-                                                        $initials .= strtoupper(substr($fullName[1], 0, 1));
-                                                        }
-                                                        @endphp
-
-                                                        @if($item->creator->gender == 'Laki-Laki')
-                                                        <div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
-                                                        @else
-                                                        <div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-custom-500/20">{{ $initials }}</div>
-                                                        @endif
-                                                        @endif
-
-                                                        <h6 class="text-sm flex items-center ml-2 items-center font-medium text-slate-800 dark:text-white">{{ $item->creator->name }}
-                                                            <p class="ml-2 text-xs text-slate-500">{{ $item->created_at->format('j M Y') }}</p>
-                                                        </h6>
-                                                    </div>
-                                                    <div class="flex justify-end items-center">
-                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
-                                                                {{ $item->status->value3 == null ? 'bg-slate-100  dark:bg-slate-500/20' : '' }}
-                                                                {{ $item->status->value2 == null ? 'text-slate-500' : '' }}"
-                                                            @if($item->status->value3 && $item->status->value2) style="background-color: {{ $item->status->value3 }}; color: {{ $item->status->value2 }};"
-                                                            @endif
-                                                            >
-                                                            @if($item->status->icon)
-                                                            <i data-lucide="{{ $item->status->icon }}" class="size-3 mr-1.5"></i>
-                                                            @endif
-                                                            {{ $item->status->value1 }}
-                                                        </span>
-                                                    </div>
-                                                </div>
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mt-8">
+                                        @foreach($notes as $item)
+                                        <div class="xl:col-span-12 md:col-span-12">
+                                            <div class="w-full mb-2 border rounded-md border-slate-200 dark:border-zink-500 flex flex-col">
                                                 <div class="rich-text-content p-2">
                                                     {!! $item->notes !!}
                                                 </div>
-                                                <button class="button-edit-notes w-full bg-custom-100 text-custom-500 hover:bg-custom-200 py-2 text-sm font-medium rounded-b-md dark:bg-custom-500/20 dark:text-custom-500 dark:hover:bg-custom-400/30 dark:hover:text-custom-500 dark:focus:bg-custom-200 dark:focus:text-white dark:active:bg-custom-200 dark:active:text-white dark:ring-custom-400/20" data-guid="{{ $item->guid }}">
-                                                    Edit
-                                                </button>
+                                                <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                    <div class="flex justify-between items-center">
+                                                        <div class="flex justify-start space-x-2">
+                                                            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
+                                                                {{ $item->status->value3 == null ? 'bg-slate-100  dark:bg-slate-500/20' : '' }}
+                                                                {{ $item->status->value2 == null ? 'text-slate-500' : '' }}"
+                                                                @if($item->status->value3 && $item->status->value2) style="background-color: {{ $item->status->value3 }}; color: {{ $item->status->value2 }};"
+                                                                @endif
+                                                                >
+                                                                @if($item->status->icon)
+                                                                <i data-lucide="{{ $item->status->icon }}" class="size-3 mr-1.5"></i>
+                                                                @endif
+                                                                {{ $item->status->value1 }}
+                                                            </span>
+                                                            <div class="flex text-slate-400 text-sm">
+                                                                <i data-lucide="user2" class="size-4 mr-1.5"></i>
+                                                                <span>{{ $item->creator->name }}</span>
+                                                            </div>
+                                                            <div class="flex text-slate-400 text-sm">
+                                                                <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
+                                                                <span>{{ $item->created_at->format('j M Y') }}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex justify-end">
+                                                            <button type="button" data-guid="{{ $item->guid }}" class="button-edit-notes text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
+                                        @endforeach
+                                        @else
+                                        <div class="xl:col-span-12 md:col-span-12 text-lg text-center mt-4 mb-6">
+                                            <label class="text-slate-400">No notes available</label>
+                                        </div>
+                                        @endif
                                     </div>
-                                    @endforeach
-                                    @else
-                                    <div class="text-center text-lg mt-2 mb-4">
-                                        <label class="text-slate-400">No notes available</label>
-                                    </div>
-                                    @endif
+                                </div>
+                                <div id="add-notes" class="hidden">
+                                    <form id="formAddNotes" class="flex flex-col h-full" action="{{ route('leads-note-add-data') }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-4">
+                                            <div class="xl:col-span-12 md:col-span-12">
+                                                <label for="status_notes" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
+                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_notes" id="status_notes">
+                                                    @foreach($statusNotes as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('status_notes')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                            <div class="xl:col-span-12 md:col-span-12">
+                                                <div>
+                                                    <label for="title_document_edit" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
+                                                    <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                    <textarea class="ckeditor-classic w-full form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="3"></textarea>
+                                                    @error('notes')
+                                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @endError
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" id="button-cancel-notes" data-cancel-tab-class="notes" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+
+                                            <button id="button-save-notes" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                <div id="loading-save-notes" class="hidden">
+                                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                    </svg>
+                                                </div>
+                                                Save
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div id="edit-notes" class="hidden">
+                                    <form id="formEditNotes" class="flex flex-col h-full" action="{{ route('leads-note-edit-data') }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-4">
+                                            <div class="xl:col-span-12 md:col-span-12">
+                                                <label for="status_notes_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
+                                                <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_notes_edit" id="status_notes_edit">
+                                                    @foreach($statusNotes as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('status_notes_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                            <div class="xl:col-span-12 md:col-span-12">
+                                                <div>
+                                                    <label for="title_document_edit" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
+                                                    <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                    <input id="notes_guid" type="hidden" name="notes_guid" class="form-input mt-1 mb-1 {{ $errors->has('notes_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                                    <textarea class="w-full form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes_edit" name="notes_edit" rows="3"></textarea>
+                                                    @error('notes_edit')
+                                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @endError
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" id="button-cancel-edit-notes" data-cancel-tab-class="notes" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+                                            <button type="button" id="button-delete-notes" class="text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">Delete</button>
+                                            <button id="button-edit-notes" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                <div id="loading-edit-notes" class="hidden">
+                                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                    </svg>
+                                                </div>
+                                                Save
+                                            </button>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
-                            <div id="add-notes" class="hidden">
-                                <form id="formAddNotes" class="flex flex-col h-full" action="{{ route('leads-note-add-data') }}" method="POST" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-4">
-                                        <div class="xl:col-span-12 md:col-span-12">
-                                            <label for="status_notes" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
-                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_notes" id="status_notes">
-                                                @foreach($statusNotes as $item)
-                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('status_notes')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                        <div class="xl:col-span-12 md:col-span-12">
-                                            <div>
-                                                <label for="title_document_edit" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
-                                                <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                                <textarea class="ckeditor-classic w-full form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes" name="notes" rows="3"></textarea>
-                                                @error('notes')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-right justify-end gap-2 mt-4">
-                                        <button type="reset" id="button-cancel-notes" data-cancel-tab-class="notes" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-
-                                        <button id="button-save-notes" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                            <div id="loading-save-notes" class="hidden">
-                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                </svg>
-                                            </div>
-                                            Save
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                            <div id="edit-notes" class="hidden">
-                                <form id="formEditNotes" class="flex flex-col h-full" action="{{ route('leads-note-edit-data') }}" method="POST" enctype="multipart/form-data">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-4">
-                                        <div class="xl:col-span-12 md:col-span-12">
-                                            <label for="status_notes_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
-                                            <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="status_notes_edit" id="status_notes_edit">
-                                                @foreach($statusNotes as $item)
-                                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('status_notes_edit')
-                                            <span class="text-sm text-red-400">{{ $message }}</span>
-                                            @endError
-                                        </div>
-                                        <div class="xl:col-span-12 md:col-span-12">
-                                            <div>
-                                                <label for="title_document_edit" class="inline-block mb-2 text-base font-medium">Notes<span class="text-red-400 ">*</span></label>
-                                                <input value="{{ $data->guid }}" id="leads_guid_notes" type="hidden" name="leads_guid_notes" class="form-input mt-1 mb-1 {{ $errors->has('document_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                                <input id="notes_guid" type="hidden" name="notes_guid" class="form-input mt-1 mb-1 {{ $errors->has('notes_guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
-                                                <textarea class="w-full form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="notes_edit" name="notes_edit" rows="3"></textarea>
-                                                @error('notes_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-right justify-end gap-2 mt-4">
-                                        <button type="reset" id="button-cancel-edit-notes" data-cancel-tab-class="notes" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-                                        <button type="button" id="button-delete-notes" class="text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">Delete</button>
-                                        <button id="button-edit-notes" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                            <div id="loading-edit-notes" class="hidden">
-                                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                </svg>
-                                            </div>
-                                            Save
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- MODAL FILTER -->
-    <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Filtering Data</h5>
-                <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
-                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="pic_filter" class="inline-block mb-2 text-base font-medium">PIC</label>
-                            <select value="{{ old('pic_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="pic_filter" id="pic_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($users as $item)
-                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
-                                @endforeach
-                            </select>
+        <!-- MODAL FILTER -->
+        <div id="filterModal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
+            <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                    <h5 class="text-16">Filtering Data</h5>
+                    <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+                </div>
+                <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="pic_filter" class="inline-block mb-2 text-base font-medium">PIC</label>
+                                <select value="{{ old('pic_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="pic_filter" id="pic_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($users as $item)
+                                    <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="type_guid" class="inline-block mb-2 text-base font-medium">Type</label>
-                            <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($types as $item)
-                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                @endforeach
-                            </select>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="type_guid" class="inline-block mb-2 text-base font-medium">Type</label>
+                                <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($types as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($statusActivity as $item)
-                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                @endforeach
-                            </select>
+                        <div class="xl:col-span-12">
+                            <div>
+                                <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
+                                <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
+                                    <option value="">- No selected -</option>
+                                    @foreach($statusActivity as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
-                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+                <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                    <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                    <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div id="copy-toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg text-sm hidden z-50">
-        Link copied!
-    </div>
+        <div id="copy-toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg text-sm hidden z-50">
+            Link copied!
+        </div>
     </div>
 
     @push('page-js')
@@ -1069,6 +1116,16 @@
                     defaultDate: new Date("{{ $data->end_date }}")
                 });
 
+                //END DATE
+                $('#div-deal-date').addClass('hidden');
+                $('#div-input-deal-date').removeClass('hidden');
+                flatpickr("#deal_date", {
+                    altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d",
+                    defaultDate: new Date("{{ $data->deal_date }}")
+                });
+
                 $('#button-save').removeClass('hidden');
                 $('#button-edit').addClass('hidden');
                 $('#button-cancel-edit').removeClass('hidden');
@@ -1107,6 +1164,41 @@
                 }, 500);
             });
 
+            // ENABLE DEAL DATE 
+            $('#leads_status').on('change', function() {
+                if($(this).val() == 64){
+                    $('#deal_date').prop('disabled', false);
+
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#deal_date').prop('disabled', true);
+
+                    $('#deal_date').val('');
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+            });
+
+            //HIDE SHOW DESCRIPTION
+            $('#toggle-description').on('click', function(e) {
+                e.preventDefault();
+                if ($('#description').hasClass('max-h-[100px]')) {
+                    $('#description').removeClass('max-h-[100px] overflow-hidden');
+                    $('#toggle-description').text('Less More')
+                } else {
+                    $('#description').addClass('max-h-[100px] overflow-hidden');
+                    $('#toggle-description').text('See More')
+                }
+            });
+
             //PROJECT ACTIVITY
             /** SHOW LIST DATA */
             function initialDataActivity(picSelected = null, statusSelected = null, jobSelected = null) {
@@ -1117,11 +1209,20 @@
                     success: function(response) {
                         if (response.data.length > 0) {
 
-                            response.data.forEach(item => {
+                            response.data.forEach((item, index) => {
                                 let html = '';
                                 let initial = inisial(item.pic.name);
                                 let startDate = new Date(item.start_date.replace(' ', 'T'));
                                 let endDate = new Date(item.end_date);
+                                let startDateTumline = startDate.toLocaleString('en-GB', {
+                                    day: '2-digit',
+                                    month: 'short',
+                                }).replace(',', '');
+
+                                let yearTimeline = startDate.toLocaleString('en-GB', {
+                                    year: 'numeric',
+                                }).replace(',', '');
+
                                 startDate = startDate.toLocaleString('en-GB', {
                                     day: '2-digit',
                                     month: 'short',
@@ -1137,51 +1238,142 @@
                                     minute: '2-digit'
                                 }).replace(',', '');
 
-                                html = `
-                                    <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
-                                        <div class="xl:col-span-3 md:col-span-3 flex">
-                                            <div class="flex text-slate-400 text-sm">
-                                                <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
-                                                <span>${startDate + ' - ' + endDate}</span>
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-9 md:col-span-9 flex">
-                                            <div class="relative ltr:pl-4 rtl:pr-6 before:absolute ltr:before:border-l rtl:before:border-r ltr:before:left-[0.1875rem] rtl:before:right-[0.1875rem] before:border-slate-200 [&.done]:before:border-custom-500 before:top-1.5 before:-bottom-1.5 after:absolute after:size-2 after:bg-white after:border after:border-slate-200 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 last:before:hidden [&.done]:after:bg-custom-500 [&.done]:after:border-custom-500 done">
-                                            </div>
-                                            <div class="flex-1">
-                                                <div class="w-full mb-2 border border-custom-200 rounded-lg flex flex-col">
-                                                            <div class="p-2 flex justify-between mb-4">
+                                if (index == response.data.length - 1) {
+                                    html = `
+                                            <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                                <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                                        <div class="text-slate-400 font-medium text-lg">${startDateTumline}</div>
+                                                        <div class="text-slate-400 text-sm">${yearTimeline}</div>
+                                                </div>
+                                                <div class="xl:col-span-10 md:col-span-10 flex">
+                                                    <div class="relative ltr:pl-6 rtl:pr-6 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5">
+                                                    </div>
+                                                    <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                                        <div class="p-2">
+                                                            <div class="flex justify-between">
                                                                 <div class="flex flex-col justify-start">
-                                                                    <h6 class="max-w-[300px] truncate" title="${item.title}">${item.title}</h6>
-                                                                    <p class="text-slate-400 text-sm"><b>Assigned to: </b>${item.pic.name}<p>
+                                                                    <h6 title="${item.title}">${item.title}</h6>
                                                                 </div>
                                                                 <div class="flex flex-col items-end">
-                                                                    <div class="flex space-x-2 mb-1">
-                                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status 
-                                                                            ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '} 
-                                                                            ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
-                                                                            ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
-                                                                            ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
-                                                                            ${item.type.value1}
-                                                                        </span>
-                                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status 
-                                                                            ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '} 
-                                                                            ${item.status.value2 != null ? item.status.value2 : 'text-slate-500'}"
-                                                                            ${item.status.value2 != null ? 'style="background-color:' + item.status.value3 + '; border-color:' + item.status.value3 + '; color:' + item.status.value2 + ';"' : ''}>
-                                                                            ${item.status.icon != null ? `<i data-lucide="${item.status.icon}" class="size-3 mr-1.5"></i>` : ''}
-                                                                            ${item.status.value1}
-                                                                        </span>
-                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                                    
-                                                            <button class="button-edit-activity w-full bg-custom-100 text-custom-500 hover:bg-custom-200 py-2 text-sm font-medium rounded-b-md dark:bg-custom-500/20 dark:text-custom-500 dark:hover:bg-custom-400/30 dark:hover:text-custom-500 dark:focus:bg-custom-200 dark:focus:text-white dark:active:bg-custom-200 dark:active:text-white dark:ring-custom-400/20" data-guid="${item.guid}">
-                                                                Edit
-                                                            </button>
+                                                            ${item.description != null ? `
+                                                                <div class="text-sm text-slate-500 overflow-hidden mt-2">
+                                                                    <div id="description${index}" class="truncate max-h-[30px] max-w-[500px]">
+                                                                        ${item.description}
+                                                                    </div>
+                                                                </div>
+                                                                ${item.description.replace(/<[^>]*>/g, '').trim().length > 50 ? `
+                                                                    <div><button id="toggle-description${index}" type="button" class="toggle-description text-blue-500 items-left text-xs font-medium hover:underline" data-index="${index}">Show More</button></div>
+                                                                ` : ''}
+                                                            ` : ''}
+                                                            <div class="flex justify-between mt-2">
+                                                                <div class="flex justify-start space-x-2">
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status 
+                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '} 
+                                                                        ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
+                                                                        ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
+                                                                        ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
+                                                                        ${item.type.value1}
+                                                                    </span>
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status 
+                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '} 
+                                                                        ${item.status.value2 != null ? item.status.value2 : 'text-slate-500'}"
+                                                                        ${item.status.value2 != null ? 'style="background-color:' + item.status.value3 + '; border-color:' + item.status.value3 + '; color:' + item.status.value2 + ';"' : ''}>
+                                                                        ${item.status.icon != null ? `<i data-lucide="${item.status.icon}" class="size-3 mr-1.5"></i>` : ''}
+                                                                        ${item.status.value1}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                            <div class="flex justify-between items-center">
+                                                                <div class="flex justify-start space-x-2">
+                                                                    <div class="flex text-slate-400 text-sm">
+                                                                        <i data-lucide="user2" class="size-4 mr-1.5"></i>
+                                                                        <span>${item.pic.name}</span>
+                                                                    </div>
+                                                                    <div class="flex text-slate-400 text-sm">
+                                                                        <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
+                                                                        <span>${startDate + ' - ' + endDate}</span>
+                                                                    </div>
+                                                                </div>
+                                                            <div class="flex justify-end">
+                                                                <button type="button" data-guid="${item.guid}" class="button-edit-activity text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    </div>`;
+                                            </div>`;
+                                } else {
+
+                                    html = `
+                                            <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                                <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                                        <div class="text-slate-400 font-medium text-lg">${startDateTumline}</div>
+                                                        <div class="text-slate-400 text-sm">${yearTimeline}</div>
+                                                </div>
+                                                <div class="xl:col-span-10 md:col-span-10 flex">
+                                                    <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
+                                                    </div>
+                                                    <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                                        <div class="p-2">
+                                                            <div class="flex justify-between">
+                                                                <div class="flex flex-col justify-start">
+                                                                    <h6 title="${item.title}">${item.title}</h6>
+                                                                </div>
+                                                                <div class="flex flex-col items-end">
+                                                                </div>
+                                                            </div>
+                                                            ${item.description != null ? `
+                                                                <div class="text-sm text-slate-500 overflow-hidden mt-2">
+                                                                    <div id="description${index}" class="truncate max-h-[30px] max-w-[500px]">
+                                                                        ${item.description}
+                                                                    </div>
+                                                                </div>
+                                                                ${item.description.replace(/<[^>]*>/g, '').trim().length > 50 ? `
+                                                                    <div><button id="toggle-description${index}" type="button" class="toggle-description text-blue-500 items-left text-xs font-medium hover:underline" data-index="${index}">Show More</button></div>
+                                                                ` : ''}
+                                                            ` : ''}
+                                                            <div class="flex justify-between mt-2">
+                                                                <div class="flex justify-start space-x-2">
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status 
+                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '} 
+                                                                        ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
+                                                                        ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
+                                                                        ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
+                                                                        ${item.type.value1}
+                                                                    </span>
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status 
+                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '} 
+                                                                        ${item.status.value2 != null ? item.status.value2 : 'text-slate-500'}"
+                                                                        ${item.status.value2 != null ? 'style="background-color:' + item.status.value3 + '; border-color:' + item.status.value3 + '; color:' + item.status.value2 + ';"' : ''}>
+                                                                        ${item.status.icon != null ? `<i data-lucide="${item.status.icon}" class="size-3 mr-1.5"></i>` : ''}
+                                                                        ${item.status.value1}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                            <div class="flex justify-between items-center">
+                                                                <div class="flex justify-start space-x-2">
+                                                                    <div class="flex text-slate-400 text-sm">
+                                                                        <i data-lucide="user2" class="size-4 mr-1.5"></i>
+                                                                        <span>${item.pic.name}</span>
+                                                                    </div>
+                                                                    <div class="flex text-slate-400 text-sm">
+                                                                        <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
+                                                                        <span>${startDate + ' - ' + endDate}</span>
+                                                                    </div>
+                                                                </div>
+                                                            <div class="flex justify-end">
+                                                                <button type="button" data-guid="${item.guid}" class="button-edit-activity text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>`;
+                                }
 
                                 $('#list-activity').append(html);
                                 lucide.createIcons();
@@ -1192,7 +1384,7 @@
                                 });
                             });
                         } else {
-                            $('#list-activity').append('<div class="xl:col-span-12 text-lg text-center mt-2 mb-4"> <label class="text-slate-400">No activity available</label> </div>');
+                            $('#list-activity').append('<div class="xl:col-span-12 md:col-span-12 text-lg text-center mt-2 mb-4"> <label class="text-slate-400">No activity available</label> </div>');
                         }
                     },
                     error: function(xhr) {
@@ -1201,6 +1393,18 @@
                 });
             }
 
+            /** HIDE SHOW DESCRIPTION */
+            $(document).on('click', '.toggle-description', function(e) {
+                e.preventDefault();
+                const index = $(this).data('index');
+                if ($('#description' + index).hasClass('max-h-[30px]')) {
+                    $('#description' + index).removeClass('truncate max-h-[30px]');
+                    $('#toggle-description' + index).text('Less More')
+                } else {
+                    $('#description' + index).addClass('truncate max-h-[30px]');
+                    $('#toggle-description' + index).text('Show More')
+                }
+            });
             /** SHOW DIV ADD */
             function openAddActivity() {
                 flatpickr("#start_date_activity", {
@@ -1397,23 +1601,36 @@
 
                                 html = `
                                     <div class="xl:col-span-12 md:col-span-12">
-                                        <div class="w-full mb-2 border border-custom-200 rounded-lg flex flex-col">
+                                        <div class="w-full mb-2 border rounded-md border-slate-200 dark:border-zink-500 flex flex-col">
                                             <div class="p-2 flex justify-between mb-4">
                                                 <div class="flex flex-col justify-start">
                                                     <h6 class="max-w-[300px] truncate" title="${item.title}">${item.title}</h6>
-                                                    <p class="text-slate-400 text-xs"><b>Sent by: </b>${item.sender != null ? item.sender.name : '-'}<p>
-                                                    <p class="text-slate-400 text-xs"><b>Sent date: </b>${sendDate ?? '-'}<p>
-                                                </div>
-                                                <div class="flex flex-col items-end">
-                                                    <div class="flex space-x-2 mb-1">
-                                                        <i data-tooltip="default" data-tooltip-content="copy link" data-lucide="link" data-url="${item.url_document}" class="copy-link size-4 mr-1.5 outline-none cursor-pointer"></i>
-                                                        <a href="${item.url_document}" target="_blank" class="text-blue"><i data-lucide="external-link" class="size-4 mr-1.5"></i></a>
+                                                    <div class="flex space-x-2 items-center">
+                                                        <a href="${item.url_document}" target="_blank" class="truncate max-w-[300px] max-h-[30px] text-blue-500 text-xs underline break-words mt-1">
+                                                            ${item.url_document}
+                                                        </a>
+                                                        <i data-tooltip="default" data-tooltip-content="copy link" data-lucide="link2" data-url="${item.url_document}" class="copy-link size-4 mr-1.5 outline-none cursor-pointer"></i>
                                                     </div>
                                                 </div>
+                                                <div class="flex flex-col items-end">
+                                                </div>
                                             </div>
-                                            <button class="button-edit-document w-full bg-custom-100 text-custom-500 hover:bg-custom-200 py-2 text-sm font-medium rounded-b-md dark:bg-custom-500/20 dark:text-custom-500 dark:hover:bg-custom-400/30 dark:hover:text-custom-500 dark:focus:bg-custom-200 dark:focus:text-white dark:active:bg-custom-200 dark:active:text-white dark:ring-custom-400/20" data-guid="${item.guid}">
-                                                Edit
-                                            </button>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-sm">
+                                                            <i data-lucide="user2" class="size-4 mr-1.5"></i>
+                                                            <span>${item.sender != null ? item.sender.name : '-'}</span>
+                                                        </div>
+                                                    <div class="flex text-slate-400 text-sm">
+                                                        <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
+                                                        <span>${sendDate ?? '-'}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex justify-end">
+                                                    <button type="button" data-guid="${item.guid}" class="button-edit-document text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>`;
 
@@ -1426,7 +1643,7 @@
                                 });
                             });
                         } else {
-                            $('#list-document').append('<div class="xl:col-span-12 text-lg text-center mt-2 mb-4"> <label class="text-slate-400">No document available</label> </div>');
+                            $('#list-document').append('<div class="xl:col-span-12 md:col-span-12 text-lg text-center mt-2 mb-4"> <label class="text-slate-400">No document available</label> </div>');
                         }
                     },
                     error: function(xhr) {
@@ -1641,7 +1858,7 @@
             });
 
             /** SHOW DIV EDIT */
-            $('.button-edit-notes').on('click', function(e){
+            $('.button-edit-notes').on('click', function(e) {
                 e.preventDefault();
                 const guid = $(this).data('guid');
                 console.log(guid);
@@ -1787,8 +2004,7 @@
                     senderSelected = failedDataDocument['sender_guid'];
 
                     openAddDocument();
-                }
-                else if (failedDataNotes) {
+                } else if (failedDataNotes) {
                     $('#notes').val(failedDataNotes['notes']);
 
                     statusNotesSelected = failedDataNotes['status_notes'];
@@ -1871,34 +2087,33 @@
 
                     $('#main-document').addClass('hidden');
                     $('#edit-document').removeClass('hidden');
-                }
-                else if (failedDataEditNotes) {
+                } else if (failedDataEditNotes) {
                     $('#notes_guid').val(failedDataEditNotes['notes_guid']);
 
                     renderChoices('status_notes', 'Select Status', false, failedDataEditNotes['status_notes_edit']);
 
                     if (editorInstanceNotes) {
-                            if (response.data.notes) {
-                                editorInstanceNotes.setData(failedDataEditNotes['notes_edit']);
-                            } else {
-                                editorInstanceNotes.setData('');
-                            }
+                        if (response.data.notes) {
+                            editorInstanceNotes.setData(failedDataEditNotes['notes_edit']);
                         } else {
-                            ClassicEditor
-                                .create(document.querySelector('#notes_edit'))
-                                .then(editor => {
-                                    editorInstanceNotes = editor;
-
-                                    if (response.data.notes) {
-                                        editor.setData(failedDataEditNotes['notes_edit']);
-                                    } else {
-                                        editor.setData('');
-                                    }
-                                })
-                                .catch(error => {
-                                    console.error(error);
-                                });
+                            editorInstanceNotes.setData('');
                         }
+                    } else {
+                        ClassicEditor
+                            .create(document.querySelector('#notes_edit'))
+                            .then(editor => {
+                                editorInstanceNotes = editor;
+
+                                if (response.data.notes) {
+                                    editor.setData(failedDataEditNotes['notes_edit']);
+                                } else {
+                                    editor.setData('');
+                                }
+                            })
+                            .catch(error => {
+                                console.error(error);
+                            });
+                    }
 
                     $('#main-notes').addClass('hidden');
                     $('#edit-notes').removeClass('hidden');

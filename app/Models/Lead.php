@@ -44,6 +44,7 @@ class Lead extends Model
         'price',
         'start_date',
         'end_date',
+        'deal_date',
         'created_by',
         'updated_by'
     ];
