@@ -39,7 +39,7 @@ class LeadController extends Controller
         //END
 
         //DATA CHART CATEGORY
-        $leads_category = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->withCount('leads_category')->get();
+        $leads_category = ParameterDetail::where('parameter_master_id', config('constant.leads_category_master'))->withCount('leads_category')->get();
 
         $categoryLabels = $leads_category->pluck('value1');
         $categoryData = $leads_category->pluck('leads_category_count');
@@ -53,7 +53,7 @@ class LeadController extends Controller
         //END
 
         //DATA FOR DROPDOWN
-        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.leads_category_master'))->orderBy('order_number', 'asc')->get();
         $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
         $leads = Lead::select('leads_name', 'guid')->get();
         $offices = Office::select('office_name', 'guid')->get();
@@ -120,6 +120,7 @@ class LeadController extends Controller
             'price' => $price,
             'start_date' => $request->input('start_date'),
             'end_date' => $request->input('end_date'),
+            'deal_date' => $request->input('deal_date'),
             'created_by' => $request->user()->guid
         ]);
 
@@ -150,7 +151,7 @@ class LeadController extends Controller
         $networks = Network::select('network_name', 'guid')->get();
         $statusActivity = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_status_master'))->orderBy('order_number', 'asc')->get();
         $status = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderBy('order_number', 'asc')->get();
-        $categories = ParameterDetail::where('parameter_master_id', config('constant.project_category_master'))->orderBy('order_number', 'asc')->get();
+        $categories = ParameterDetail::where('parameter_master_id', config('constant.leads_category_master'))->orderBy('order_number', 'asc')->get();
         $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
         $types = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_type_master'))->orderBy('order_number', 'asc')->get();
         $notes = LeadsNote::where('leads_guid', $guid)->with('creator', 'status')->orderBy('created_at', 'desc')->get();
@@ -184,6 +185,7 @@ class LeadController extends Controller
         $data->price = $price;
         $data->start_date = $request->input('start_date_edit');
         $data->end_date = $request->input('end_date_edit');
+        $data->deal_date = $request->input('deal_date_edit');
         $data->updated_by = $request->user()->guid;
 
         $data->save();
@@ -204,6 +206,8 @@ class LeadController extends Controller
         $data->company_guid = $request->input('company_guid') ?? $data->company_guid;
         $data->start_date = $request->input('start_date') ?? $data->start_date;
         $data->end_date = $request->input('end_date') ?? $data->end_date;
+        $data->deal_date = $request->input('deal_date') ?? $data->deal_date;
+        $data->description = $request->input('description') ?? $data->description;
 
 
         $data->updated_by = $request->user()->guid;

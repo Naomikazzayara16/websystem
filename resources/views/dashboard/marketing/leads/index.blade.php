@@ -53,7 +53,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div class="flex space-x-2">
                                 <div id="listFilterBtnWrapper"></div>
@@ -96,8 +96,8 @@
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div id="div-dashboard" class="flex flex-col h-full">
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-8">
+                                    <div class="xl:col-span-3 md:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="file-edit"></i>
                                         </div>
@@ -119,7 +119,7 @@
                                     $color = $colors[$officeName] ?? $colors['default'];
                                     @endphp
 
-                                    <div class="xl:col-span-3 flex flex-col {{ $color['bg'] }} rounded-md p-6">
+                                    <div class="xl:col-span-3 md:col-span-3 flex flex-col {{ $color['bg'] }} rounded-md p-6">
                                         <div class="flex justify-center items-center {{ $color['icon'] }} text-white rounded-md size-10">
                                             <i data-lucide="file-edit"></i>
                                         </div>
@@ -130,14 +130,14 @@
                                     </div>
                                     @endforeach
 
-                                    <div class="xl:col-span-12 flex flex-col mr-2">
+                                    <div class="xl:col-span-12 md:col-span-12 flex flex-col mr-2">
                                         <label class="mb-4">Category</label>
                                         <div id="categoryChart" class="apex-charts w-full h-full"></div>
                                         <div id="categoryChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-12 mb-9">
-                                    <div class="col-span-12 flex flex-col">
+                                <div class="grid grid-cols-12 md:col-span-12 mb-9">
+                                    <div class="col-span-12 md:col-span-12 flex flex-col">
                                         Status
                                         <div id="statusChart" class="apex-charts w-full h-full" data-chart-colors='["bg-orange-500"]' dir="ltr"></div>
                                     </div>
@@ -163,33 +163,7 @@
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
                                         </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
-                                                    @foreach($categories as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_category')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
-                                                    @foreach($status as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_status')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
@@ -198,32 +172,6 @@
                                                     @endforeach
                                                 </select>
                                                 @error('office_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
-                                                    @foreach($companies as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('company_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
-                                                    @foreach($clients as $item)
-                                                    <option value="{{ $item->guid }}" data-email="{{ $item->email }}">{{ $item->client_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('client_guid')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
@@ -255,6 +203,67 @@
                                             </div>
                                         </div>
                                         <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
+                                                    @foreach($companies as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('company_guid')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                                    @foreach($clients as $item)
+                                                    <option value="{{ $item->guid }}" data-email="{{ $item->email }}">{{ $item->client_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('client_guid')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
+                                                    @foreach($categories as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_category')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
+                                                    @foreach($status as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_status')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="deal_date" class="inline-block mb-2 text-base font-medium">Deal Date</label>
+                                                <input type="text" name="deal_date" id="deal_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
+                                                @error('deal_date')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">Price<span class="text-red-400 ">*</span></label>
                                                 <div class="flex items-center">
@@ -331,33 +340,7 @@
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
                                         </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_category_edit" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_category_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category_edit" id="leads_category_edit">
-                                                    @foreach($categories as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_category_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_status_edit" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_status_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status_edit" id="leads_status_edit">
-                                                    @foreach($status as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_status_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="office_guid_edit" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                                 <select value="{{ old('office_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid_edit" id="office_guid_edit">
@@ -366,32 +349,6 @@
                                                     @endforeach
                                                 </select>
                                                 @error('office_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="company_guid_edit" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('company_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid_edit" id="company_guid_edit">
-                                                    @foreach($companies as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('company_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="client_guid_edit" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('client_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid_edit" id="client_guid_edit">
-                                                    @foreach($clients as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->client_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('client_guid_edit')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
@@ -423,6 +380,68 @@
                                             </div>
                                         </div>
                                         <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="company_guid_edit" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('company_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid_edit" id="company_guid_edit">
+                                                    @foreach($companies as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('company_guid_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="client_guid_edit" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('client_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid_edit" id="client_guid_edit">
+                                                    @foreach($clients as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->client_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('client_guid_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="leads_category_edit" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_category_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category_edit" id="leads_category_edit">
+                                                    @foreach($categories as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_category_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="leads_status_edit" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_status_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status_edit" id="leads_status_edit">
+                                                    @foreach($status as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_status_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="deal_date_edit" class="inline-block mb-2 text-base font-medium">Deal Date</label>
+                                                <input type="text" name="deal_date_edit" id="deal_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
+                                                @error('deal_date_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">Price<span class="text-red-400 ">*</span></label>
                                                 <div class="flex items-center">
@@ -762,6 +781,51 @@
             });
             //END
 
+            // ENABLE DEAL DATE 
+            $('#leads_status').on('change', function() {
+                if($(this).val() == 64){
+                    $('#deal_date').prop('disabled', false);
+
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#deal_date').prop('disabled', true);
+
+                    $('#deal_date').val('');
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+            });
+
+            $('#leads_status_edit').on('change', function() {
+                if($(this).val() == 64){
+                    $('#deal_date_edit').prop('disabled', false);
+
+                    flatpickr(document.getElementById("deal_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#deal_date_edit').prop('disabled', true);
+
+                    $('#deal_date_edit').val('');
+                    flatpickr(document.getElementById("deal_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+            });
+
             //FUNCTION
             function initialDataTable(isFilter) {
 
@@ -782,7 +846,7 @@
 
                             html += '<div class="grow">';
                             html += '<h6>' + data['leads_name'] + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200">' + (data['office'] != null ? data['office']['office_name'] : '-') + '</p>';
+                            html += '<p class="text-slate-400 dark:text-slate-200">' + data['leads_number'] + '</p>';
                             html += '</div>';
 
                             return html;
@@ -930,6 +994,21 @@
                                 });
                             }
 
+                            if(response.data.deal_date){
+                                let date = response.data.deal_date;
+
+                                $('#deal_date_edit').prop('disabled', false);
+                                const datePicker = document.getElementById("deal_date_edit");
+                                datePicker.value = date;
+
+                                flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
                             hideShowCard('Edit Data', 'edit');
                         },
                         error: function(xhr) {
@@ -1047,7 +1126,6 @@
             window.openModalFilter = openModalFilter;
             window.initialDataTable = initialDataTable;
             window.editData = editData;
-            window.viewData = viewData;
         });
     </script>
     @endpush

@@ -27,10 +27,6 @@ class DatabaseSeeder extends Seeder
         //PARAMETER
         $this->call(ParameterMasterSeeder::class);
         $this->call(ParameterDetailSeeder::class);
-        $this->call(TaskSeeder::class);
-        $this->call(ProjectActivitySeeder::class);
-        $this->call(LeadsParameterSeeder::class);
-        $this->call(LeadsMasterSeeder::class);
 
         //EMPLOYEE
         $this->call(UserSeeder::class);

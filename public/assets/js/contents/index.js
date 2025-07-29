@@ -58,6 +58,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                 });
             },
             dataSrc: function (json) {
+                console.log(json.data);
                 return json.data;
             }
         },
