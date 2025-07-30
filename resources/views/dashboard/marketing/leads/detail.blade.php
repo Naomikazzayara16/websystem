@@ -89,9 +89,9 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
-                                    <div class="xl:col-span-12">
+                                    <div id="div-main-description" class="{{ $data->description != null ? '' : 'hidden' }} xl:col-span-12">
                                         <input value="{{ $data->guid }}" id="guid" type="hidden" name="guid" class="form-input mt-1 mb-1 {{ $errors->has('guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
-                                        <h6 id="label-description" class="hidden text-15 grow mb-2">Description</h6>
+                                        <h6 id="label-description" class="hidden text-15 grow">Description</h6>
                                         @if($data->description)
                                         <div id="ProjectDescription">
                                             <h6 class="text-15 grow mb-2">Description</h6>
@@ -1048,6 +1048,7 @@
                 if ($('#description_edit').val() == '') {
                     $('#label-description').removeClass('hidden');
                 }
+                $('#div-main-description').removeClass('hidden');
                 $('#div-description').addClass('hidden');
                 $('#description_edit').removeClass('hidden');
 
@@ -1195,7 +1196,7 @@
                     $('#toggle-description').text('Less More')
                 } else {
                     $('#description').addClass('max-h-[100px] overflow-hidden');
-                    $('#toggle-description').text('See More')
+                    $('#toggle-description').text('Show More')
                 }
             });
 
@@ -1327,7 +1328,7 @@
                                                             </div>
                                                             ${item.description != null ? `
                                                                 <div class="text-sm text-slate-500 overflow-hidden mt-2">
-                                                                    <div id="description${index}" class="truncate max-h-[30px] max-w-[500px]">
+                                                                    <div id="description${index}" class="rich-text-content truncate max-h-[30px] max-w-[500px]">
                                                                         ${item.description}
                                                                     </div>
                                                                 </div>
