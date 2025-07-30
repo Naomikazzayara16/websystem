@@ -274,7 +274,12 @@ Route::middleware(['auth', 'user.session'])->group(function () {
             Route::get('/view/{guid}', [LeadsNotesController::class, 'viewData'])->name('leads-note-detail-data')->middleware('permission:marketing-leads,is_read');
             Route::delete('/{guid}', [LeadsNotesController::class, 'destroy'])->name('leads-note-delete-data')->middleware('permission:marketing-leads,is_delete');
         });
-    });   
+    }); 
+    
+    //ACTIVITY
+    Route::prefix('activity')->middleware('permission:marketing-activity')->group(function () {
+        Route::get('/', [LeadsActivityController::class, 'index'])->name('activity-view-data')->middleware('permission:marketing-activity,is_read');
+    });
 
     /*****************************
      ** PROJECT ROUTES **
