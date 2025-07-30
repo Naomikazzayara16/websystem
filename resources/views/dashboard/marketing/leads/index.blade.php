@@ -637,7 +637,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-12 md:col-span-2">
                             <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
                                 <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
@@ -763,7 +763,6 @@
                 renderChoices("office_filter", 'Select Office', true, null);
                 renderChoices("client_filter", 'Select Client', true, null);
                 renderChoices("pic_filter", 'Select PIC', true, null);
-                renderChoices("type_filter", 'Select Type', true, null);
                 renderChoices("category_filter", 'Select Category', true, null);
                 renderChoices("status_filter", 'Select Status', true, null);
             });
@@ -1115,7 +1114,6 @@
                 renderChoices("office_filter", 'Select Office', true, $('#office_filter').val());
                 renderChoices("client_filter", 'Select Client', true, $('#client_filter').val());
                 renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
-                renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
                 renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
                 renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
                 toggleElementState('filterModal', true, 0);

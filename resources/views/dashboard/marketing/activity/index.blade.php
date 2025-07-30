@@ -205,7 +205,7 @@
             <form id="formGroupBy" class="flex flex-col h-full" action="{{ route('activity-view-data') }}" method="GET">
                 <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-12 md:col-span-2">
                             <div>
                                 <label for="group_by" class="inline-block mb-2 text-base font-medium">Column</label>
                                 <select value="{{ old('group_by') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="group_by" id="group_by">
