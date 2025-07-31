@@ -126,10 +126,26 @@ class Lead extends Model
     }
 
      /**
-     * PIC OBJECT
+     * ACTIVITY OBJECT
      */
-    public function pic()
+    public function activity()
     {
-        return $this->belongsTo(User::class, 'pic_guid');
+        return $this->hasMany(LeadsActivity::class, 'leads_guid');
+    }
+
+     /**
+     * DOCUMENT OBJECT
+     */
+    public function document()
+    {
+        return $this->hasMany(LeadsDocument::class, 'leads_guid');
+    }
+
+     /**
+     * NOTES OBJECT
+     */
+    public function notes()
+    {
+        return $this->hasMany(LeadsNote::class, 'leads_guid');
     }
 }

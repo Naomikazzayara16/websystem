@@ -35,7 +35,7 @@ class EditLeadsRequest extends FormRequest
             'leads_status_edit' => 'required | exists:parameter_details,id',
             'price_edit' => 'required',
             'start_date_edit' => 'required',
-            'end_date_edit' => 'required'
+            'end_date_edit' => 'required |after_or_equal:start_date_edit'
         ];
     }
 

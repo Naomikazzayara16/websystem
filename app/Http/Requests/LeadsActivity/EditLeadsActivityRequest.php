@@ -27,7 +27,7 @@ class EditLeadsActivityRequest extends FormRequest
             'leads_guid_activity_edit' => 'required | exists:leads,guid',
             'title_edit' => 'required',
             'start_date_activity_edit' => 'required',
-            'end_date_activity_edit' => 'required',
+            'end_date_activity_edit' => 'required |after_or_equal:start_date_activity_edit',
             'pic_activity_edit' => 'required | exists:users,guid',
             'type_activity_edit' => 'required | exists:parameter_details,id',
             'status_activity_edit' => 'required | exists:parameter_details,id',
