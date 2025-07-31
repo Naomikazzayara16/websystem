@@ -1334,7 +1334,7 @@
                         data: null,
                         orderable: false,
                         render: function(data) {
-                            return `<div class="grow">
+                            return `<div class="grow whitespace-normal break-words">
                                                     <p>${data['client']['client_name']}</p>
                                                     <p class="text-slate-400 dark:text-slate-200">${data['company']['company_name']}</p>
                                                 </div>`;
@@ -1344,7 +1344,7 @@
                         data: null,
                         orderable: false,
                         render: function(data) {
-                            return `<div class="grow">
+                            return `<div class="grow whitespace-normal break-words">
                                                     <p>${data['project_pm']['name']}</p>
                                                     <p class="text-slate-400 dark:text-slate-200">${data['project_pm']['position']['position_name']}</p>
                                                 </div>`;
