@@ -63,7 +63,7 @@ class LeadsActivityController extends Controller
                     return $item->leads_guid; 
                 })->map(function($group) {
                         return [
-                            'title-group' => $group->first()->leads->leads_number,
+                            'title-group' => $group->first()->leads->leads_name,
                             'text-color' => null,
                             'activity_list' => $group->values()
                         ];

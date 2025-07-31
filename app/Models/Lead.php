@@ -124,4 +124,12 @@ class Lead extends Model
     {
         return $this->belongsTo(User::class, 'pic_guid');
     }
+
+     /**
+     * PIC OBJECT
+     */
+    public function pic()
+    {
+        return $this->belongsTo(User::class, 'pic_guid');
+    }
 }
