@@ -36,7 +36,7 @@ class InsertLeadsRequest extends FormRequest
             'quotation_publish' => 'required_with:sender_guid',
             'price' => 'required',
             'start_date' => 'required',
-            'end_date' => 'required'
+            'end_date' => 'required |after_or_equal:start_date'
         ];
     }
 

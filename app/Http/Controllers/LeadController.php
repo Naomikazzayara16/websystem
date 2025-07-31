@@ -224,6 +224,18 @@ class LeadController extends Controller
             return redirect()->route('leads-view-data')->with('errors', 'data not found');
         }
 
+        if($data->activity){
+            $data->activity()->delete();
+        }
+
+        if($data->document){
+            $data->document()->delete();
+        }
+        
+        if($data->notes){
+            $data->notes()->delete();
+        }
+        
         $data->delete();
 
         return redirect()->route('leads-view-data')->with('success', 'Deleted data successfully');

@@ -46,6 +46,12 @@
         .rich-text-content li {
             margin-bottom: 0.25rem;
         }
+
+        .ck-editor__editable_inline {
+            min-height: 200px !important;
+            height: auto !important;
+            overflow-y: auto;
+        }
     </style>
     @endpush
 
@@ -88,8 +94,8 @@
                             <form id="formEdit" action="{{ route('leads-edit-detail-data') }}" method="POST">
                                 @csrf
                                 @method('PUT')
-                                <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
-                                    <div id="div-main-description" class="{{ $data->description != null ? '' : 'hidden' }} xl:col-span-12">
+                                <div class="grid grid-cols-1 gap-5 xl:grid-cols-12 md:grid-cols-12">
+                                    <div id="div-main-description" class="{{ $data->description != null ? '' : 'hidden' }} xl:col-span-12 md:col-span-12">
                                         <input value="{{ $data->guid }}" id="guid" type="hidden" name="guid" class="form-input mt-1 mb-1 {{ $errors->has('guid') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
                                         <h6 id="label-description" class="hidden text-15 grow">Description</h6>
                                         @if($data->description)
@@ -108,268 +114,215 @@
                                         @endif
                                         <textarea class="hidden form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description" rows="3">{{ $data->description }}</textarea>
                                     </div>
-                                    <div class="xl:col-span-6">
-                                        <div id="LeadsPIC">
-                                            <table class="w-full whitespace-normal break-words">
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Office</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td id="column-office" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-office" class="p-1">{{ $data->office->office_name }}</div>
-                                                            <select value="{{ old('office_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
-                                                                @foreach($offices as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->office_guid == $item->guid ? 'selected' : '' }}>{{ $item->office_name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                        <td id="div-detail-office" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div>
-                                                                @if($data->office->phone != null)
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->office->phone != null ? $data->office->phone : '-' }}</p>
-                                                                @else
-                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">PIC</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td id="column-pic" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-pic">{{ $data->pic->name }}</div>
-                                                            <select value="{{ old('pic_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
-                                                                @foreach($users as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->pic_guid == $item->guid ? 'selected' : '' }}>{{ $item->name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                        <td id="div-detail-pic" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div>
-                                                                @if($data->pic->phone_number != null || $data->network->email != null)
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->pic->phone_number != null ? $data->pic->phone_number : '-' }}</p>
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->pic->email ? $data->pic->email : '-' }}</p>
-                                                                @else
-                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
-                                                                @endif
-                                                            </div>
-                                                            <div id="div-input-detail-pic" class="hidden">
-                                                                <input type="text" name="phone_pic" value="{{ $data->pic->phone_number }}" id="phone_pic" class="form-input mb-1 {{ $errors->has('phone_pic') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
-                                                                <input type="email" name="email_pic" value="{{ $data->pic->email }}" id="email_pic" class="form-input mb-1 {{ $errors->has('email_pic') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Network</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td id="column-network" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-network">{{ $data->network->network_name }}</div>
-                                                            <select value="{{ old('network_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="network_guid" id="network_guid">
-                                                                @foreach($networks as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->network_guid == $item->guid ? 'selected' : '' }}>{{ $item->network_name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                        <td id="div-detail-network" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div>
-                                                                @if($data->network->phone_number != null || $data->network->email != null)
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->network->phone_number != null ? $data->network->phone_number : '-' }}</p>
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->network->email ? $data->network->email : '-' }}</p>
-                                                                @else
-                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                    <div class="xl:col-span-6 md:col-span-6">
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                Office
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div id="column-office" class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-office" class="p-1">{{ $data->office->office_name }}</div>
+                                                    <select value="{{ old('office_guid') }}" class="hidden w-full form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
+                                                        @foreach($offices as $item)
+                                                        <option value="{{ $item->guid }}" {{ $data->office_guid == $item->guid ? 'selected' : '' }}>{{ $item->office_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div id="div-detail-office" class="xl:col-span-1 md:col-span-1">
+                                                    @if($data->office->phone != null)
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->office->phone != null ? $data->office->phone : '-' }}</p>
+                                                    @else
+                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div id="LeadsClient">
-                                            <table class="w-full whitespace-normal break-words">
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Company</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td id="column-company" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-company">{{ $data->company->company_name }}</div>
-                                                            <select value="{{ old('company_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
-                                                                @foreach($companies as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->company_guid == $item->guid ? 'selected' : '' }}>{{ $item->company_name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                        <td id="div-detail-company" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div>
-                                                                @if($data->company->phone_number != null || $data->company->email != null)
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->company->phone_number != null ? $data->company->phone_number : '-' }}</p>
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->company->email ? $data->company->email : '-' }}</p>
-                                                                @else
-                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr class="bg-slate-100 dark:bg-zink-600">
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Client</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"> </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td id="column-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-client">{{ $data->client->client_name }}</div>
-                                                            <select value="{{ old('client_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
-                                                                @foreach($clients as $item)
-                                                                <option value="{{ $item->guid }}" {{ $data->client_guid == $item->guid ? 'selected' : '' }}>{{ $item->client_name }} ( {{ $item->company->company_name }} )</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                        <td id="div-detail-client" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div>
-                                                                @if($data->client->phone_number != null || $data->client->email != null)
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->client->phone_number != null ? $data->client->phone_number : '-' }}</p>
-                                                                    <p class="text-custom-500 hover:text-custom-600">{{ $data->client->email ? $data->client->email : '-' }}</p>
-                                                                @else
-                                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
-                                                                @endif
-                                                            </div>
-                                                            <div id="div-input-detail-client" class="hidden">
-                                                                <input type="text" name="phone_client" value="{{ $data->client->phone_number }}" id="phone_client" class="form-input mb-1 {{ $errors->has('phone_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Phone">
-                                                                <input type="email" name="email_client" value="{{ $data->client->email }}" id="email_client" class="form-input mb-1 {{ $errors->has('email_client') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Email">
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                PIC
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div id="column-pic" class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-pic">{{ $data->pic->name }}</div>
+                                                    <select class="hidden w-full form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_guid" id="pic_guid">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}" {{ $data->pic_guid == $item->guid ? 'selected' : '' }}>{{ $item->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div id="div-detail-pic" class="xl:col-span-1 md:col-span-1">
+                                                    @if($data->pic->phone_number != null || $data->pic->email != null)
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->pic->phone_number != null ? $data->pic->phone_number : '-' }}</p>
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->pic->email ? $data->pic->email : '-' }}</p>
+                                                    @else
+                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                Network
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div id="column-network" class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-network">{{ $data->network->network_name }}</div>
+                                                    <select value="{{ old('network_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="network_guid" id="network_guid">
+                                                        @foreach($networks as $item)
+                                                        <option value="{{ $item->guid }}" {{ $data->network_guid == $item->guid ? 'selected' : '' }}>{{ $item->network_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div id="div-detail-network" class="xl:col-span-1 md:col-span-1">
+                                                    @if($data->network->phone_number != null || $data->network->email != null)
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->network->phone_number != null ? $data->network->phone_number : '-' }}</p>
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->network->email ? $data->network->email : '-' }}</p>
+                                                    @else
+                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                Company
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div id="column-company" class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-company">{{ $data->company->company_name }}</div>
+                                                    <select value="{{ old('company_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
+                                                        @foreach($companies as $item)
+                                                        <option value="{{ $item->guid }}" {{ $data->company_guid == $item->guid ? 'selected' : '' }}>{{ $item->company_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div id="div-detail-company" class="xl:col-span-1 md:col-span-1">
+                                                    @if($data->company->phone_number != null || $data->company->email != null)
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->company->phone_number != null ? $data->company->phone_number : '-' }}</p>
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->company->email ? $data->company->email : '-' }}</p>
+                                                    @else
+                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                Client
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div id="column-client" class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-client">{{ $data->client->client_name }}</div>
+                                                    <select value="{{ old('client_guid') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                                        @foreach($clients as $item)
+                                                        <option value="{{ $item->guid }}" {{ $data->client_guid == $item->guid ? 'selected' : '' }}>{{ $item->client_name }} ( {{ $item->company->company_name }} )</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div id="div-detail-client" class="xl:col-span-1 md:col-span-1">
+                                                    @if($data->client->phone_number != null || $data->client->email != null)
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->client->phone_number != null ? $data->client->phone_number : '-' }}</p>
+                                                    <p class="text-custom-500 hover:text-custom-600 break-all">{{ $data->client->email ? $data->client->email : '-' }}</p>
+                                                    @else
+                                                    <p class="text-custom-500 hover:text-custom-600">-</p>
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="xl:col-span-6">
-                                        <div id="LeadsStatusJob">
-                                            <table class="w-full whitespace-normal break-words">
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Category</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Status</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-dropdown-category" class="relative dropdown p-0.5">
-                                                                <button type="button" class="py-1 text-xs relative px-1.5 text-white dropdown-toggle btn bg-orange-500 border-orange-500 hover:text-white hover:bg-orange-600 hover:border-orange-600 focus:text-white focus:bg-orange-600 focus:border-orange-600 focus:ring focus:ring-orange-100 active:text-white active:bg-orange-600 active:border-orange-600 active:ring active:ring-orange-100 dark:ring-orange-400/20" id="type" data-bs-toggle="type">{{ $data->category->value1 }} <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
-                                                                <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="category">
-                                                                    @foreach($categories as $item)
-                                                                    <li class="px-2 py-1 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                                                        <button type="button" name="category" value="{{ $item->id }}" class="leads_category w-full text-left text-sm truncate text-slate-500 dark:text-zink-200  cursor-pointer">
-                                                                            {{ $item->value1 }}
-                                                                        </button>
-                                                                    </li>
-                                                                    @endforeach
-                                                                </ul>
-                                                            </div>
-                                                            <select value="{{ old('leads_category') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
-                                                                @foreach($categories as $item)
-                                                                <option value="{{ $item->id }}" {{ $data->category_leads_id == $item->id ? 'selected' : ''}}>{{ $item->value1 }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-
-                                                        <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-dropdown-status" class="relative dropdown">
-                                                                <button type="button" class="py-1 text-xs relative px-1.5 text-white dropdown-toggle btn bg-yellow-500 border-yellow-500 hover:text-white hover:bg-yellow-600 hover:border-yellow-600 focus:text-white focus:bg-yellow-600 focus:border-yellow-600 focus:ring focus:ring-yellow-100 active:text-white active:bg-yellow-600 active:border-yellow-600 active:ring active:ring-yellow-100 dark:ring-yellow-400/20" id="dropdownMenuForm" data-bs-toggle="dropdown">{{ $data->status->value1 }} <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
-                                                                <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="dropdownMenuForm">
-                                                                    @foreach($status as $item)
-                                                                    <li class="px-2 py-1 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                                                        <button type="button" name="status" value="{{ $item->id }}" class="leads_status w-full text-left text-sm truncate text-slate-500 dark:text-zink-200  cursor-pointer">
-                                                                            {{ $item->value1 }}
-                                                                        </button>
-                                                                    </li>
-                                                                    @endforeach
-                                                                </ul>
-                                                            </div>
-                                                            <select value="{{ old('leads_status') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
-                                                                @foreach($status as $item)
-                                                                <option value="{{ $item->id }}" {{ $data->status_leads_id == $item->id ? 'selected' : ''}}>{{ $item->value1 }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                    <div class="xl:col-span-6 md:col-span-6">
+                                        <div class="grid grid-cols-1">
+                                            <div class="grid grid-cols-2">
+                                                <div class="xl:col-span-1 md:col-span-1 bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                    Category
+                                                </div>
+                                                <div class="xl:col-span-1 md:col-span-1 bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                    Status
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-dropdown-category" class="relative dropdown p-0.5">
+                                                        <button type="button" class="w-full flex justify-between items-center text-start py-1 text-xs px-1.5 text-white dropdown-toggle btn bg-orange-500 border-orange-500 hover:text-white hover:bg-orange-600 hover:border-orange-600 focus:text-white focus:bg-orange-600 focus:border-orange-600 focus:ring focus:ring-orange-100 active:text-white active:bg-orange-600 active:border-orange-600 active:ring active:ring-orange-100 dark:ring-orange-400/20" id="type" data-bs-toggle="type">{{ $data->category->value1 }} <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
+                                                        <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="category">
+                                                            @foreach($categories as $item)
+                                                            <li class="px-2 py-1 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                                                <button type="button" name="category" value="{{ $item->id }}" class="leads_category w-full text-left text-sm truncate text-slate-500 dark:text-zink-200  cursor-pointer">
+                                                                    {{ $item->value1 }}
+                                                                </button>
+                                                            </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
+                                                    <select value="{{ old('leads_category') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
+                                                        @foreach($categories as $item)
+                                                        <option value="{{ $item->id }}" {{ $data->category_leads_id == $item->id ? 'selected' : ''}}>{{ $item->value1 }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-dropdown-status" class="relative dropdown">
+                                                        <button type="button" class="w-full flex justify-between items-center text-start py-1 text-xs px-1.5 text-white dropdown-toggle btn bg-yellow-500 border-yellow-500 hover:text-white hover:bg-yellow-600 hover:border-yellow-600 focus:text-white focus:bg-yellow-600 focus:border-yellow-600 focus:ring focus:ring-yellow-100 active:text-white active:bg-yellow-600 active:border-yellow-600 active:ring active:ring-yellow-100 dark:ring-yellow-400/20" id="dropdownMenuForm" data-bs-toggle="dropdown">{{ $data->status->value1 }} <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
+                                                        <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="dropdownMenuForm">
+                                                            @foreach($status as $item)
+                                                            <li class="px-2 py-1 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                                                <button type="button" name="status" value="{{ $item->id }}" class="leads_status w-full text-left text-sm truncate text-slate-500 dark:text-zink-200  cursor-pointer">
+                                                                    {{ $item->value1 }}
+                                                                </button>
+                                                            </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
+                                                    <select value="{{ old('leads_status') }}" class="hidden form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
+                                                        @foreach($status as $item)
+                                                        <option value="{{ $item->id }}" {{ $data->status_leads_id == $item->id ? 'selected' : ''}}>{{ $item->value1 }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div id="LeadsDate">
-                                            <table class="w-full whitespace-normal break-words">
-
-                                                <!-- KICK OFF-->
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Start Date</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">End Date</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-start-date" class="p-2.5">
-                                                                {{ \Carbon\Carbon::parse($data->start_date)->format('d M Y') }}
-                                                            </div>
-                                                            <div id="div-input-start-date" class="hidden">
-                                                                <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                                                            </div>
-                                                        </td>
-                                                        <td class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-end-date" class="p-2.5">
-                                                                {{ $data->end_date != null ? \Carbon\Carbon::parse($data->end_date)->format('d M Y') : '-' }}
-                                                            </div>
-                                                            <div id="div-input-end-date" class="hidden">
-                                                                <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-
-                                                <!-- DEAL DATE-->
-                                                <thead class="ltr:text-left rtl:text-right bg-slate-100 dark:bg-zink-600">
-                                                    <tr>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Deal Date</th>
-                                                        <th class="px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500"></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody class="list">
-                                                    <tr>
-                                                        <td colspan="2" class="px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
-                                                            <div id="div-deal-date" class="p-2.5">
-                                                                {{ $data->deal_date != null ? \Carbon\Carbon::parse($data->deal_date)->format('d M Y') : '-' }}
-                                                            </div>
-                                                            <div id="div-input-deal-date" class="hidden">
-                                                                <input type="text" name="deal_date" id="deal_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" {{ $data->deal_date != null ? '' : 'disabled' }}>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                        <div class="grid grid-cols-1">
+                                            <div class="grid grid-cols-2">
+                                                <div class="xl:col-span-1 md:col-span-1 bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                    Start Date
+                                                </div>
+                                                <div class="xl:col-span-1 md:col-span-1 bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                    End Date
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-start-date" class="p-2.5">
+                                                        {{ \Carbon\Carbon::parse($data->start_date)->format('d M Y') }}
+                                                    </div>
+                                                    <div id="div-input-start-date" class="hidden">
+                                                        <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                    </div>
+                                                </div>
+                                                <div class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-end-date" class="p-2.5">
+                                                        {{ $data->end_date != null ? \Carbon\Carbon::parse($data->end_date)->format('d M Y') : '-' }}
+                                                    </div>
+                                                    <div id="div-input-end-date" class="hidden">
+                                                        <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1">
+                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                                Deal Date
+                                            </div>
+                                            <div class="grid grid-cols-1 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">
+                                                <div class="xl:col-span-1 md:col-span-1">
+                                                    <div id="div-deal-date" class="p-2.5">
+                                                        {{ $data->deal_date != null ? \Carbon\Carbon::parse($data->deal_date)->format('d M Y') : '-' }}
+                                                    </div>
+                                                    <div id="div-input-deal-date" class="hidden">
+                                                        <input type="text" name="deal_date" id="deal_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" {{ $data->deal_date != null ? '' : 'disabled' }}>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -492,7 +445,7 @@
                                             <div class="xl:col-span-12 md:col-span-2">
                                                 <div>
                                                     <label for="description_activity" class="inline-block mb-2 text-base font-medium">Description</label>
-                                                    <textarea class="ckeditor-classic form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_activity" name="description_activity" rows="3"></textarea>
+                                                    <textarea class="ckeditor-classic form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_activity" name="description_activity" rows="5"></textarea>
                                                     @error('description_activity')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                                     @endError
@@ -819,37 +772,35 @@
                                     @if($notes->count() > 0)
                                     <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mt-8">
                                         @foreach($notes as $item)
-                                        <div class="xl:col-span-12 md:col-span-12">
-                                            <div class="w-full mb-2 border rounded-md border-slate-200 dark:border-zink-500 flex flex-col">
-                                                <div class="rich-text-content p-2">
+                                        <div class="xl:col-span-6 md:col-span-6">
+                                            <div class="w-full p-4 border rounded-md border-slate-200 dark:border-zink-500 flex flex-col">
+                                                <div class="flex text-slate-600 text-sm mb-4">
+                                                    <i data-lucide="user2" class="size-4 mr-1.5"></i>
+                                                    <span>{{ $item->creator->name }}</span>
+                                                </div>
+                                                <div class="rich-text-content mb-4">
                                                     {!! $item->notes !!}
                                                 </div>
-                                                <div class="p-2 border-t border-slate-200 dark:border-zink-500">
-                                                    <div class="flex justify-between items-center">
-                                                        <div class="flex justify-start space-x-2">
-                                                            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
                                                                 {{ $item->status->value3 == null ? 'bg-slate-100  dark:bg-slate-500/20' : '' }}
                                                                 {{ $item->status->value2 == null ? 'text-slate-500' : '' }}"
-                                                                @if($item->status->value3 && $item->status->value2) style="background-color: {{ $item->status->value3 }}; color: {{ $item->status->value2 }};"
-                                                                @endif
-                                                                >
-                                                                @if($item->status->icon)
-                                                                <i data-lucide="{{ $item->status->icon }}" class="size-3 mr-1.5"></i>
-                                                                @endif
-                                                                {{ $item->status->value1 }}
-                                                            </span>
-                                                            <div class="flex text-slate-400 text-sm">
-                                                                <i data-lucide="user2" class="size-4 mr-1.5"></i>
-                                                                <span>{{ $item->creator->name }}</span>
-                                                            </div>
-                                                            <div class="flex text-slate-400 text-sm">
-                                                                <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
-                                                                <span>{{ $item->created_at->format('j M Y') }}</span>
-                                                            </div>
+                                                            @if($item->status->value3 && $item->status->value2) style="background-color: {{ $item->status->value3 }}; color: {{ $item->status->value2 }};"
+                                                            @endif
+                                                            >
+                                                            @if($item->status->icon)
+                                                            <i data-lucide="{{ $item->status->icon }}" class="size-3 mr-1.5"></i>
+                                                            @endif
+                                                            {{ $item->status->value1 }}
+                                                        </span>
+                                                        <div class="flex text-slate-400 text-sm">
+                                                            <i data-lucide="calendar-clock" class="size-4 mr-1.5"></i>
+                                                            <span>{{ $item->created_at->format('j M Y') }}</span>
                                                         </div>
-                                                        <div class="flex justify-end">
-                                                            <button type="button" data-guid="{{ $item->guid }}" class="button-edit-notes text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
-                                                        </div>
+                                                    </div>
+                                                    <div class="flex justify-end">
+                                                        <button type="button" data-guid="{{ $item->guid }}" class="button-edit-notes text-slate-500 btn text-xs bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20">Edit</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1052,12 +1003,40 @@
                 $('#div-description').addClass('hidden');
                 $('#description_edit').removeClass('hidden');
 
+                //office
+                renderChoices('office_guid', 'Select Office', false, $('#office_guid').val());
+                $('#div-office').addClass('hidden');
+                $('#office_guid').removeClass('hidden');
+                $('#div-detail-office').addClass('hidden');
+                $('#column-office').removeClass('xl:col-span-1 md:col-span-1').addClass('xl:col-span-2 md:col-span-2');
+
+                //PIC
+                renderChoices('pic_guid', 'Select PIC', false, $('#pic_guid').val());
+                $('#div-pic').addClass('hidden');
+                $('#pic_guid').removeClass('hidden');
+                $('#div-detail-pic').addClass('hidden');
+                $('#column-pic').removeClass('xl:col-span-1 md:col-span-1').addClass('xl:col-span-2 md:col-span-2');
+
+                //NETWORK
+                renderChoices('network_guid', 'Select Network', false, $('#network_guid').val());
+                $('#div-network').addClass('hidden');
+                $('#network_guid').removeClass('hidden');
+                $('#div-detail-network').addClass('hidden');
+                $('#column-network').removeClass('xl:col-span-1 md:col-span-1').addClass('xl:col-span-2 md:col-span-2');
+
                 //CLIENT
                 renderChoices('client_guid', 'Select Client', false, $('#client_guid').val());
                 $('#div-client').addClass('hidden');
                 $('#client_guid').removeClass('hidden');
-                $('#column-client').attr('colspan', 2);
                 $('#div-detail-client').addClass('hidden');
+                $('#column-client').removeClass('xl:col-span-1 md:col-span-1').addClass('xl:col-span-2 md:col-span-2');
+
+                //COMPANY
+                renderChoices('company_guid', 'Select Company', false, $('#company_guid').val());
+                $('#div-company').addClass('hidden');
+                $('#company_guid').removeClass('hidden');
+                $('#div-detail-company').addClass('hidden');
+                $('#column-company').removeClass('xl:col-span-1 md:col-span-1').addClass('xl:col-span-2 md:col-span-2');
 
                 //STATUS
                 renderChoices('leads_status', 'Select Status', false, $('#leads_status').val());
@@ -1068,34 +1047,6 @@
                 renderChoices('leads_category', 'Select Category', false, $('#leads_category').val());
                 $('#div-dropdown-category').addClass('hidden');
                 $('#leads_category').removeClass('hidden');
-
-                //PIC
-                renderChoices('pic_guid', 'Select PIC', false, $('#pic_guid').val());
-                $('#div-pic').addClass('hidden');
-                $('#pic_guid').removeClass('hidden');
-                $('#div-detail-pic').addClass('hidden');
-                $('#column-pic').attr('colspan', 2);
-
-                //COMMERCIAL
-                renderChoices('network_guid', 'Select Network', false, $('#network_guid').val());
-                $('#div-network').addClass('hidden');
-                $('#network_guid').removeClass('hidden');
-                $('#div-detail-network').addClass('hidden');
-                $('#column-network').attr('colspan', 2);
-
-                //office
-                renderChoices('office_guid', 'Select Office', false, $('#office_guid').val());
-                $('#div-office').addClass('hidden');
-                $('#office_guid').removeClass('hidden');
-                $('#div-detail-office').addClass('hidden');
-                $('#column-office').attr('colspan', 2);
-
-                //company
-                renderChoices('company_guid', 'Select Company', false, $('#company_guid').val());
-                $('#div-company').addClass('hidden');
-                $('#company_guid').removeClass('hidden');
-                $('#div-detail-company').addClass('hidden');
-                $('#column-company').attr('colspan', 2);
 
                 //START DATE
                 $('#div-start-date').addClass('hidden');
@@ -1165,9 +1116,9 @@
                 }, 500);
             });
 
-            // ENABLE DEAL DATE 
+            // ENABLE DEAL DATE
             $('#leads_status').on('change', function() {
-                if($(this).val() == 64){
+                if ($(this).val() == 64) {
                     $('#deal_date').prop('disabled', false);
 
                     flatpickr(document.getElementById("deal_date"), {
@@ -1175,8 +1126,7 @@
                         altFormat: "d M Y",
                         dateFormat: "Y-m-d"
                     });
-                }
-                else{
+                } else {
                     $('#deal_date').prop('disabled', true);
 
                     $('#deal_date').val('');
@@ -1260,7 +1210,7 @@
                                                             </div>
                                                             ${item.description != null ? `
                                                                 <div class="text-sm text-slate-500 overflow-hidden mt-2">
-                                                                    <div id="description${index}" class="truncate max-h-[30px] max-w-[500px]">
+                                                                    <div id="description${index}" class="rich-text-content truncate max-h-[18px] max-w-[500px]">
                                                                         ${item.description}
                                                                     </div>
                                                                 </div>
@@ -1270,15 +1220,15 @@
                                                             ` : ''}
                                                             <div class="flex justify-between mt-2">
                                                                 <div class="flex justify-start space-x-2">
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status 
-                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '} 
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status
+                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '}
                                                                         ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
                                                                         ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
                                                                         ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
                                                                         ${item.type.value1}
                                                                     </span>
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status 
-                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '} 
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
+                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '}
                                                                         ${item.status.value2 != null ? item.status.value2 : 'text-slate-500'}"
                                                                         ${item.status.value2 != null ? 'style="background-color:' + item.status.value3 + '; border-color:' + item.status.value3 + '; color:' + item.status.value2 + ';"' : ''}>
                                                                         ${item.status.icon != null ? `<i data-lucide="${item.status.icon}" class="size-3 mr-1.5"></i>` : ''}
@@ -1328,7 +1278,7 @@
                                                             </div>
                                                             ${item.description != null ? `
                                                                 <div class="text-sm text-slate-500 overflow-hidden mt-2">
-                                                                    <div id="description${index}" class="rich-text-content truncate max-h-[30px] max-w-[500px]">
+                                                                    <div id="description${index}" class="rich-text-content truncate max-h-[18px] max-w-[500px]">
                                                                         ${item.description}
                                                                     </div>
                                                                 </div>
@@ -1338,15 +1288,15 @@
                                                             ` : ''}
                                                             <div class="flex justify-between mt-2">
                                                                 <div class="flex justify-start space-x-2">
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status 
-                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '} 
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status
+                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '}
                                                                         ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
                                                                         ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
                                                                         ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
                                                                         ${item.type.value1}
                                                                     </span>
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status 
-                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '} 
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
+                                                                        ${item.status.value3 != null ? '' : 'bg-slate-100 dark:bg-green-500/20 '}
                                                                         ${item.status.value2 != null ? item.status.value2 : 'text-slate-500'}"
                                                                         ${item.status.value2 != null ? 'style="background-color:' + item.status.value3 + '; border-color:' + item.status.value3 + '; color:' + item.status.value2 + ';"' : ''}>
                                                                         ${item.status.icon != null ? `<i data-lucide="${item.status.icon}" class="size-3 mr-1.5"></i>` : ''}
@@ -1398,11 +1348,11 @@
             $(document).on('click', '.toggle-description', function(e) {
                 e.preventDefault();
                 const index = $(this).data('index');
-                if ($('#description' + index).hasClass('max-h-[30px]')) {
-                    $('#description' + index).removeClass('truncate max-h-[30px]');
+                if ($('#description' + index).hasClass('max-h-[18px]')) {
+                    $('#description' + index).removeClass('truncate max-h-[18px]');
                     $('#toggle-description' + index).text('Less More')
                 } else {
-                    $('#description' + index).addClass('truncate max-h-[30px]');
+                    $('#description' + index).addClass('truncate max-h-[18px]');
                     $('#toggle-description' + index).text('Show More')
                 }
             });
@@ -1610,7 +1560,7 @@
                                                         <a href="${item.url_document}" target="_blank" class="truncate max-w-[300px] max-h-[30px] text-blue-500 text-xs underline break-words mt-1">
                                                             ${item.url_document}
                                                         </a>
-                                                        <i data-tooltip="default" data-tooltip-content="copy link" data-lucide="link2" data-url="${item.url_document}" class="copy-link size-4 mr-1.5 outline-none cursor-pointer"></i>
+                                                        <i data-tooltip="default" data-tooltip-content="copy link"  data-url="${item.url_document}" class="copy-link ri ri-attachment-2 size-6 cursor-pointer"></i>
                                                     </div>
                                                 </div>
                                                 <div class="flex flex-col items-end">

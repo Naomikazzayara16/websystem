@@ -27,7 +27,7 @@ class InsertLeadsActivityRequest extends FormRequest
             'leads_guid_activity' => 'required | exists:leads,guid',
             'title' => 'required',
             'start_date_activity' => 'required',
-            'end_date_activity' => 'required',
+            'end_date_activity' => 'required |after_or_equal:start_date_activity',
             'pic_activity' => 'required | exists:users,guid',
             'type_activity' => 'required | exists:parameter_details,id',
             'status_activity' => 'required | exists:parameter_details,id',

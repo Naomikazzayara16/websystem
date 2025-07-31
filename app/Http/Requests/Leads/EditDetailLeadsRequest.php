@@ -29,7 +29,7 @@ class EditDetailLeadsRequest extends FormRequest
             'compamny_guid' => 'nullable',
             'client_guid' => 'nullable',
             'pic_guid' => 'nullable',
-            'network_guid' => 'nullable',
+            'network_guid' => 'nullable'
         ];
     }
 }
