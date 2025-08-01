@@ -13,10 +13,14 @@ class ParameterMasterNewSeeder extends Seeder
      */
     public function run(): void
     {
-        ParameterMaster::create([
-            'id' => 17,
-            'parameter_master_name' => 'Project Activity Type'
+        ParameterMaster::where('id', 9)->update([
+            'parameter_master_name' => 'Project Service',
         ]);
+
+        ParameterMaster::where('id', 16)->update([
+            'parameter_master_name' => 'Leads Category',
+        ]);
+
         ParameterMaster::create([
             'id' => 18,
             'parameter_master_name' => 'Leads Activity Type'
