@@ -165,18 +165,18 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                                 </div>
                             `);
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            // let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            // $('.table-data').wrap(wrapper);
 
-            function updateOverflow() {
-                if (window.innerWidth >= 1024) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                } else if (window.innerWidth >= 640) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                }
-            }
+            // function updateOverflow() {
+            //     if (window.innerWidth >= 1024) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+            //     } else if (window.innerWidth >= 640) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+            //     }
+            // }
 
-            updateOverflow();
+            // updateOverflow();
 
             $('#excelWrapper').addClass('relative dropdown')
             $(".btn-excel").appendTo("#excelWrapper");
