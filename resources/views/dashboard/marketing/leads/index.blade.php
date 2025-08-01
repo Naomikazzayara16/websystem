@@ -682,8 +682,10 @@
             var categorySelected = null;
             var categoryLabels = @json($categoryLabels);
             var categoryData = @json($categoryData);
+            var categoryColors = @json($categoryColors);
             var statusLabels = @json($statusLabels);
             var statusData = @json($statusData);
+            var statusColors = @json($statusColors);
 
             failedInsert();
             failedEdit();
@@ -697,8 +699,8 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads');
-            barChart('statusChart', statusData, statusLabels, 350);
+            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads', categoryColors);
+            barChart('statusChart', statusData, statusLabels, 350, statusColors);
             //END
 
             //FORMAT PRICE
