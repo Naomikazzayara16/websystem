@@ -33,10 +33,6 @@ class UserController extends Controller
                     ->select('offices.guid as office_guid', 'offices.office_name', DB::raw('COUNT(users.guid) as total'))
                     ->groupBy('offices.guid', 'offices.office_name')
                     ->get();
-        // $user = User::with('office')
-        //                 ->select('office_guid', DB::raw('count(*) as total'))
-        //                 ->groupBy('office_guid')
-        //                 ->get();
 
        $departments = User::with('department')
                         ->select('department_guid', DB::raw('count(*) as total'))
