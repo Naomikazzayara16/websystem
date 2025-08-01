@@ -270,7 +270,7 @@
                                 <select value="{{ old('leads') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="leads" id="leads">
                                     <option value="">- No selected -</option>
                                     @foreach($leads as $item)
-                                    <option value="{{ $item->guid }}">{{ $item->leads_number }}</option>
+                                    <option value="{{ $item->guid }}">{{ $item->leads_name }}</option>
                                     @endforeach
                                 </select>
                             </div>

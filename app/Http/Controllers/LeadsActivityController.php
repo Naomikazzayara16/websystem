@@ -118,7 +118,7 @@ class LeadsActivityController extends Controller
 
         $status = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_status_master'))->orderBy('order_number', 'asc')->get();
         $types = ParameterDetail::where('parameter_master_id', config('constant.leads_activity_type_master'))->orderBy('order_number', 'asc')->get();
-        $leads = Lead::select('leads_number', 'guid')->get();
+        $leads = Lead::select('leads_name', 'guid')->get();
         $users = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
 
         return view('dashboard.marketing.activity.index', compact('data', 'dataGroup', 'status', 'types', 'leads', 'users', 'type_filter', 'status_filter', 'leads_filter', 'pic_filter', 'is_filter'));
