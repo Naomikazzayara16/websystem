@@ -29,10 +29,14 @@ class UserController extends Controller
         $total = User::count();
 
         $summaryUser = DB::table('offices')
-                    ->leftJoin('users', 'users.office_guid', '=', 'offices.guid')
-                    ->select('offices.guid as office_guid', 'offices.office_name', DB::raw('COUNT(users.guid) as total'))
-                    ->groupBy('offices.guid', 'offices.office_name')
-                    ->get();
+                        ->leftJoin('users', function ($join) {
+                            $join->on('users.office_guid', '=', 'offices.guid')
+                                ->whereNull('users.deleted_at');
+                        })
+                        ->whereNull('offices.deleted_at')
+                        ->select('offices.guid as office_guid', 'offices.office_name', DB::raw('COUNT(users.guid) as total'))
+                        ->groupBy('offices.guid', 'offices.office_name')
+                        ->get();
 
        $departments = User::with('department')
                         ->select('department_guid', DB::raw('count(*) as total'))
