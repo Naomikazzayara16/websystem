@@ -38,6 +38,8 @@ use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\DashboardMarketingController;
+use App\Http\Controllers\DashboardProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -47,6 +49,16 @@ Route::get('/', function () {
 Route::middleware(['auth', 'user.session'])->group(function () {
 
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Dashboard Marketing
+    Route::prefix('dashboard-marketing')->middleware('permission:dashboard-marketing')->group(function () {
+        Route::get('/', [DashboardMarketingController::class, 'index'])->name('dashboard-marketing');
+    });
+
+    // Dashboard Project
+    Route::prefix('dashboard-project')->middleware('permission:dashboard-project')->group(function () {
+        Route::get('/', [DashboardProjectController::class, 'index'])->name('dashboard-project');
+    });
 
     /********************
      ** PROFILE ROUTES **

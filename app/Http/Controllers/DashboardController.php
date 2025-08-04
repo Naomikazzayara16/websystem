@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lead;
 use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -14,7 +15,11 @@ use function Laravel\Prompts\select;
 class DashboardController extends Controller
 {
     public function index(){
+        $totalLeads = Lead::count();
+        $totalDeals = Lead::whereHas('status', function($query) {
+            $query->where('value1', 'Deal');
+        })->count();
 
-        return view('dashboard.index');
+        return view('dashboard.index', compact('totalLeads', 'totalDeals'));
     }
 }
