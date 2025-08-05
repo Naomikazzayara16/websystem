@@ -49,7 +49,7 @@ class ProfileController extends Controller
         $user->save();
 
         // Redirect with a success message
-        return Redirect::route('profile.edit.view')->with('success', 'Profile updated successfully!');
+        return Redirect::route('profile-view-data')->with('success', 'Updated data successfully!');
     }
 
     public function changePasswordData(ChangePasswordRequest $request): RedirectResponse
@@ -62,7 +62,7 @@ class ProfileController extends Controller
         $user->save();
 
         // Redirect with success message
-        return redirect()->route('profile.change-password.view')->with('success', 'Password updated successfully!');
+        return redirect()->route('profile-change-password-view')->with('success', 'Updated data successfully!');
     }
 
     public function changeProfilePictureData(ChangeProfilePictureRequest $request): RedirectResponse
@@ -71,7 +71,7 @@ class ProfileController extends Controller
         $user = $request->user();
 
         // Get the old photo URL and file name
-        $oldPhotoUrl = $user->photo_url;
+        $oldPhotoUrl = $user->url_photo;
 
         // If there is an old photo, delete it from storage
         if ($oldPhotoUrl) {
@@ -86,10 +86,10 @@ class ProfileController extends Controller
         $urlImage = env('APP_URL') . Storage::url($path);
 
         // Update the photo url
-        $user->photo_url = $urlImage;
+        $user->url_photo = $urlImage;
         $user->save();
 
         // Redirect with success message
-        return redirect()->route('profile.edit.view')->with('success', 'Profile picture updated successfully!');
+        return redirect()->route('profile-view-data')->with('success', 'Updated data successfully!');
     }
 }
