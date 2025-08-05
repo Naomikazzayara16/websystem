@@ -52,11 +52,11 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      ** PROFILE ROUTES **
      ********************/
     Route::group(['prefix' => 'profile'], function () {
-        Route::get('/', [ProfileController::class, 'editView'])->name('profile.edit.view');
-        Route::get('/change-password', [ProfileController::class, 'changePasswordView'])->name('profile.change-password.view');
-        Route::post('/', [ProfileController::class, 'editData'])->name('profile.edit.data');
-        Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile.change-password.data');
-        Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile.profile-picture.data');
+        Route::get('/', [ProfileController::class, 'editView'])->name('profile-view-data');
+        Route::get('/change-password', [ProfileController::class, 'changePasswordView'])->name('profile-change-password-view');
+        Route::post('/', [ProfileController::class, 'editData'])->name('profile-edit-data');
+        Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile-change-password-data');
+        Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile-profile-picture-data');
     });
 
 
