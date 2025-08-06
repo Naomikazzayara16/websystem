@@ -413,7 +413,7 @@ function hideShowCard(header, type) {
 }
 
 //PIE CHART
-function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
+function pieChart(id, seriesData, labels, heightChart, widthChart, satuan, colors = null) {
     var options = {
         series: seriesData,
         labels: labels,
@@ -440,7 +440,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
                 fontWeight: 'bold',
             }
         },
-        colors: getColor(seriesData.length),
+        colors: colors ?? getColor(seriesData.length),
         fill: {
             opacity: 1
         },
@@ -480,12 +480,13 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
 
     chart.render().then(() => {
         const legendContainer = document.querySelector(`#${id}Legend`);
+        const chartColors = Array.isArray(colors) && colors.length === seriesData.length ? colors : getColor(seriesData.length);;
         legendContainer.innerHTML = labels.map((label, i) => `
         <div class="flex items-center text-sm">
             <div style="
             width: 10px;
             height: 10px;
-            background: ${getColor(seriesData.length)[i]};
+            background: ${chartColors[i]};
             border-radius: 9999px; /* BULAT */
             margin-right: 8px;
             "></div>
@@ -495,7 +496,8 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
     });
 }
 
-function barChart(id, seriesData, labelData, heightChart) {
+function barChart(id, seriesData, labelData, heightChart, statusColors) {
+    console.log(statusColors);
     var options = {
         series: [{
             data: seriesData
@@ -508,9 +510,10 @@ function barChart(id, seriesData, labelData, heightChart) {
             bar: {
                 borderRadius: 4,
                 horizontal: true,
+                distributed: true
             }
         },
-        colors: '#eab308',
+        colors: statusColors,
         dataLabels: {
             enabled: false
         },
@@ -527,6 +530,309 @@ function barChart(id, seriesData, labelData, heightChart) {
 
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
     chart.render();
+}
+
+function barChartDashboard(id, seriesData, labelData, heightChart, statusColors) {
+    console.log(statusColors);
+    var options = {
+        series: [{
+            data: seriesData
+        }],
+        chart: {
+            type: 'bar',
+            height: heightChart
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: true,
+                distributed: true
+            }
+        },
+        fill: {
+            type: 'gradient',
+        },
+        colors: statusColors,
+        dataLabels: {
+            enabled: false
+        },
+        
+        xaxis: {
+            categories: labelData,
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function (val) {
+                    return parseInt(val);
+                }
+            }
+        }
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+// DONUT CHART FUNCTION
+function donutChart(id, seriesData, labelData, heightChart, statusColors) {
+    const colors = statusColors || getColor(seriesData.length);
+    
+    var options = {
+        series: seriesData,
+        labels: labelData,
+        chart: {
+            height: heightChart,
+            type: 'donut',
+        },
+        plotOptions: {
+            pie: {
+                startAngle: -90,
+                donut: {
+                    size: '75%'
+                }
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        fill: {
+            type: 'gradient',
+        },
+        colors: colors,
+        legend: {
+            formatter: function (val, opts) {
+                return val;
+            },
+            position: 'bottom'
+        },
+        tooltip: {
+            theme: 'dark',
+            y: {
+                formatter: function (val) {
+                    return val + ' items';
+                }
+            }
+        },
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        console.warn(`Donut chart container #${id} not found`);
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+
+    chartElement._chart = chart;
+}
+
+// TREEMAP CHART FUNCTION
+function treemapChart(id, seriesData, labelData, heightChart, statusColors) {
+    console.log('TreemapChart - Input data:', { seriesData, labelData, statusColors });
+    
+    const colors = statusColors || getColor(seriesData.length);
+    
+    // Treemap expects data in a specific format: [{x: 'label', y: value}]
+    let formattedData = [];
+    if (Array.isArray(seriesData) && Array.isArray(labelData)) {
+        formattedData = seriesData.map((value, index) => ({
+            x: labelData[index] || `Item ${index + 1}`,
+            y: value
+        }));
+    } else if (Array.isArray(seriesData)) {
+        // If seriesData is already in correct format
+        formattedData = seriesData;
+    }
+    
+    // Sort data by value (descending) to ensure larger items appear first/left
+    formattedData.sort((a, b) => b.y - a.y);
+    
+    console.log('TreemapChart - Formatted and sorted data:', formattedData);
+    
+    var options = {
+        series: [{
+            data: formattedData
+        }],
+        legend: {
+            show: false
+        },
+        chart: {
+            height: heightChart,
+            type: 'treemap',
+            toolbar: {
+                show: false,
+            }
+        },
+        grid: {
+            show: false,
+            padding: {
+                top: -15,
+                bottom: 0,
+                right: -20
+            },
+        },
+        colors: colors,
+        dataLabels: {
+            enabled: true,
+            style: {
+                fontSize: '12px',
+                fontWeight: 'bold',
+                colors: ['#fff']
+            }
+        },
+        plotOptions: {
+            treemap: {
+                enableShades: true,
+                shadeIntensity: 0.5,
+                distributed: true,
+                reverseNegativeShade: true,
+                colorScale: {
+                    ranges: []
+                }
+            }
+        },
+        tooltip: {
+            theme: 'dark',
+            y: {
+                formatter: function (val) {
+                    return val + ' items';
+                }
+            }
+        }
+    };
+
+    // Clean up any existing chart
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        console.warn(`Treemap chart container #${id} not found`);
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    console.log('TreemapChart - Creating chart with options:', options);
+    
+    var chart = new ApexCharts(chartElement, options);
+    chart.render().then(() => {
+        console.log('TreemapChart - Chart rendered successfully');
+    }).catch((error) => {
+        console.error('TreemapChart - Error rendering chart:', error);
+    });
+    
+    // Store chart reference for cleanup
+    chartElement._chart = chart;
+    
+    return chart;
+}
+
+// DOUBLE LINE CHART FUNCTION
+function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, statusColors, series1Name = 'Series 1', series2Name = 'Series 2') {
+    const colors = statusColors || getColor(2);
+    
+    var options = {
+        series: [{
+            name: series1Name,
+            data: seriesData1
+        }, {
+            name: series2Name,
+            data: seriesData2
+        }],
+        chart: {
+            height: heightChart,
+            type: 'line',
+            dropShadow: {
+                enabled: true,
+                color: '#000',
+                top: 18,
+                left: 7,
+                blur: 10,
+                opacity: 0.2
+            },
+            toolbar: {
+                show: false
+            }
+        },
+        colors: colors,
+        dataLabels: {
+            enabled: true,
+        },
+        stroke: {
+            curve: 'smooth',
+            width: 2
+        },
+        grid: {
+            xaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            yaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            padding: {
+                top: -25,
+            }
+        },
+        xaxis: {
+            categories: labelData,
+            title: {
+                text: 'Month'
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Count'
+            }
+        },
+        legend: {
+            position: 'bottom'
+        },
+    };
+
+    // Clean up any existing chart
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        console.warn(`Double line chart container #${id} not found`);
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render().then(() => {
+        console.log('DoubleLineChart - Chart rendered successfully');
+    }).catch((error) => {
+        console.error('DoubleLineChart - Error rendering chart:', error);
+    });
+    
+    // Store chart reference for cleanup
+    chartElement._chart = chart;
+    
+    return chart;
 }
 
 //FORMAT RUPIAH
