@@ -105,7 +105,7 @@
             <div class="card" style="height: 850px;">
                 <div class="card-body flex flex-col h-full">
                     <h6 class="text-15 font-semibold mb-4 flex-shrink-0">Attendance Summary</h6>
-                    <h7 class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">This Month</h7>
+                    <h7 class="text-sm font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">This Month</h7>
                     <div class="mb-4 flex-shrink-0">
                         <div class="grid grid-cols-2 gap-4">
                             <div class="text-center p-3 bg-green-50 dark:bg-green-500/10 rounded">
@@ -120,7 +120,7 @@
                     </div>
 
                     <div class="flex-1 overflow-y-auto min-h-0">
-                        <h7 class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">Daily Attendance Log</h7>
+                        <h7 class="text-sm font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">Daily Attendance Log</h7>
                         <div class="pr-2">
                             <div class="relative timeline-container">
                                 <div class="space-y-5">
