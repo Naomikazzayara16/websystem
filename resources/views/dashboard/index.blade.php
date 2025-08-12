@@ -74,6 +74,18 @@
             .dataTables_filter {
                 display: none !important;
             }
+            
+            .dataTables_info {
+                display: none;
+            }
+
+            #tasks-table_paginate {
+                display: none !important;
+            }
+
+            #task-table_info {
+                display: none !important;
+            }
         </style>
     @endpush
 
@@ -135,7 +147,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -156,7 +168,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -172,12 +184,12 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">29 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-purple-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-full">WFH</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 09:15 AM</div>
@@ -198,7 +210,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -219,7 +231,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -240,7 +252,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -261,7 +273,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -277,12 +289,12 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">24 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-purple-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-full">WFH</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -303,7 +315,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -319,12 +331,12 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">22 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-purple-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-full">WFH</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:28 AM</div>
@@ -345,7 +357,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -361,12 +373,12 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">10 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-purple-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-full">WFH</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:26 AM</div>
@@ -387,7 +399,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
@@ -408,7 +420,7 @@
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 rounded-full">WFO</span>
+                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
                                                 </div>
                                                 <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                                     <div>Check In: 08:30 AM</div>
