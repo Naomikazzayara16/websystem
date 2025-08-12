@@ -48,7 +48,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder" class="lucide lucide-folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
                 </div>
                 <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="142">142</h5>
+                                <h5><span class="counter-value" data-target="{{ $activeProjects }}">{{ number_format($activeProjects) }}</h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -57,7 +57,7 @@
                                     71%
                                 </span>
                             </div>
-                <p class="text-slate-500 dark:text-slate-200"> Your running projects out of 200 projects</p>
+                <p class="text-slate-500 dark:text-slate-200"> Your running projects out of {{ number_format($totalProjects) }} projects</p>
             </div>
         </div><!--end col-->
         
@@ -69,7 +69,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play-circle" class="lucide lucide-play-circle"><circle cx="12" cy="12" r="10"></circle><polygon points="10,8 16,12 10,16 10,8"></polygon></svg>
                 </div>
                 <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="87">87</h5>
+                                <h5><span class="counter-value" data-target="{{ $finishedProjects }}">{{ number_format($finishedProjects) }}</h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -78,7 +78,7 @@
                                     8.5%
                                 </span>
                             </div>
-                <p class="text-slate-500 dark:text-slate-200">Your finished projects out of 200 projects</p>
+                <p class="text-slate-500 dark:text-slate-200">Your finished projects out of {{ number_format($totalProjects) }} projects</p>
             </div>
         </div><!--end col-->
         
@@ -90,7 +90,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="percent" class="lucide lucide-percent"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
                 </div>
                 <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="67">67</h5>
+                                <h5><span class="counter-value" data-target="{{ $activeTasks }}">{{ number_format($activeTasks) }}</h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -99,7 +99,7 @@
                                     8.5%
                                 </span>
                             </div>
-                <p class="text-slate-500 dark:text-slate-200">Your active tasks out of 100 tasks</p>
+                <p class="text-slate-500 dark:text-slate-200">Your active tasks out of {{ number_format($totalTasks) }} tasks</p>
             </div>
         </div><!--end col-->
         
@@ -111,7 +111,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list-checks" class="lucide lucide-list-checks"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
                 </div>
                 <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="90">90</h5>
+                                <h5><span class="counter-value" data-target="{{ $finishedTasks }}">{{ number_format($finishedTasks) }}</h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -120,7 +120,7 @@
                                     8.5%
                                 </span>
                             </div>
-                <p class="text-slate-500 dark:text-slate-200">Your finished tasks out of 200 tasks</p>
+                <p class="text-slate-500 dark:text-slate-200">Your finished tasks out of {{ number_format($totalTasks) }} tasks</p>
             </div>
         </div><!--end col-->
 
@@ -128,7 +128,7 @@
         <div class="order-2 col-span-12 md:col-span-12 lg:col-span-6 card">
             <div class="card-body">
                 <div class="flex items-center gap-2 mb-3">
-                    <h6 class="text-15 grow">Project by Type</h6>
+                    <h6 class="text-15 grow">Project Type</h6>
                 </div>
                 <div id="projectTypeChart" class="apex-charts" data-chart-colors="[&quot;bg-custom-500&quot;]" dir="ltr"></div>
             </div>
@@ -139,7 +139,7 @@
                 <div class="flex items-center gap-2 mb-3">
                     <h6 class="text-15 grow">Project Category</h6>
                 </div>
-                <div id="platformPerspective" class="apex-charts" data-chart-colors="[&quot;bg-custom-500&quot;]" dir="ltr"></div>
+                <div id="projectCategoryChart" class="apex-charts" data-chart-colors="[&quot;bg-custom-500&quot;]" dir="ltr"></div>
             </div>
         </div><!--end col-->
 
@@ -173,13 +173,9 @@
     <!-- Content End -->
 
     @push('page-js')
-        <!-- Load core libraries first -->
-        <script src="assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
-        
-        <!-- Load ApexCharts -->
         <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+        <script src="assets/js/contents/index.js"></script>
         
-        <!-- Project Dashboard Charts Initialization -->
         <script>
             // Project by Status Chart
             function initProjectStatusChart() {
@@ -189,39 +185,18 @@
                     return;
                 }
 
-                var options = {
-                    series: [87, 24, 31],
-                    labels: ['On Going', 'Not Started', 'Finished'],
-                    chart: {
-                        height: 270,
-                        type: 'donut',
-                    },
-                    plotOptions: {
-                        pie: {
-                            startAngle: -90,
-                            donut: {
-                                size: '75%'
-                            }
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    fill: {
-                        type: 'gradient',
-                    },
-                    colors: ['#10b981', '#ef4444', '#f97316'], // Green, Red, Orange
-                    legend: {
-                        formatter: function (val, opts) {
-                            return val 
-                        },
-                        position: 'bottom'
-                    }
-                };
+                // Use Real Database Data
+                var projectStatusLabels = {!! $projectStatusLabelsJson !!};
+                var projectStatusSeries = {!! $projectStatusSeriesJson !!};
+                var projectStatusColors = {!! $projectStatusColorsJson !!};
 
-                var chart = new ApexCharts(chartElement, options);
-                chart.render();
-                chartElement._chart = chart;
+                donutChart(
+                    'projectStatusChart',
+                    projectStatusSeries,
+                    projectStatusLabels,
+                    270,
+                    projectStatusColors
+                );
             }
 
             // Project by Type Chart 
@@ -232,80 +207,39 @@
                     return;
                 }
 
-                var options = {
-                    series: [
-                        {
-                            data: [
-                                {
-                                    x: 'Project',
-                                    y: 58
-                                },
-                                {
-                                    x: 'Product',
-                                    y: 34
-                                },
-                                {
-                                    x: 'Infrastructure',
-                                    y: 28
-                                },
-                                {
-                                    x: 'MaaS',
-                                    y: 15
-                                },
-                                {
-                                    x: 'Procurement',
-                                    y: 7
-                                }
-                            ]
-                        }
-                    ],
-                    legend: {
-                        show: false
-                    },
-                    chart: {
-                        height: 270,
-                        type: 'treemap',
-                        toolbar: {
-                            show: false
-                        }
-                    },
-                    colors: [
-                        '#4285f4', // Blue (primary)
-                        '#5a9fd4', // Blue (lighter)
-                        '#6bb6ff', // Blue (lighter)
-                        '#87ceeb', // Blue (lightest)
-                        '#a4d4f4'  // Blue (very light)
-                    ],
-                    plotOptions: {
-                        treemap: {
-                            distributed: true,
-                            enableShades: false
-                        }
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        style: {
-                            fontSize: '12px',
-                            fontWeight: 'bold',
-                            colors: ['#fff']
-                        },
-                        formatter: function(text, op) {
-                            return [text, op.value]
-                        },
-                        offsetY: -4
-                    },
-                    tooltip: {
-                        y: {
-                            formatter: function (val) {
-                                return val + " projects"
-                            }
-                        }
-                    }
-                };
+                // Use Real Database Data
+                var projectTypeData = {!! $projectTypeDataJson !!};
+                var projectTypeColors = {!! $projectTypeColorsJson !!};
 
-                var chart = new ApexCharts(chartElement, options);
-                chart.render();
-                chartElement._chart = chart;
+                treemapChart(
+                    'projectTypeChart', 
+                    projectTypeData,  
+                    null,          
+                    270, 
+                    projectTypeColors
+                );
+            }
+
+            // Project by Category Chart 
+            function initProjectCategoryChart() {
+                const chartElement = document.querySelector("#projectCategoryChart");
+                if (!chartElement) {
+                    console.warn('Project Category chart container not found');
+                    return;
+                }
+
+                // Use Real Database Data
+                var projectCategoryData = {!! $projectCategoryDataJson !!};
+                var projectCategoryColors = {!! $projectCategoryColorsJson !!};
+                console.log('category colors', projectCategoryColors);
+
+                treemapChart(
+                    'projectCategoryChart', 
+                    projectCategoryData,  
+                    null,          
+                    270, 
+                    projectCategoryColors
+                );
             }
 
             // Task by Status Chart
@@ -316,39 +250,18 @@
                     return;
                 }
 
-                var options = {
-                    series: [60, 25, 15],
-                    labels: ['In Progress', 'Review', 'Done'],
-                    chart: {
-                        height: 270,
-                        type: 'donut',
-                    },
-                    plotOptions: {
-                        pie: {
-                            startAngle: -90,
-                            donut: {
-                                size: '75%'
-                            }
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    fill: {
-                        type: 'gradient',
-                    },
-                    colors: ['#10b981', '#3b82f6', '#f97316'], // Green, Blue, Orange
-                    legend: {
-                        formatter: function (val, opts) {
-                            return val 
-                        },
-                        position: 'bottom'
-                    }
-                };
+                // Use Real Database Data
+                var taskStatusLabels = {!! $taskStatusLabelsJson !!};
+                var taskStatusSeries = {!! $taskStatusSeriesJson !!};
+                var taskStatusColors = {!! $taskStatusColorsJson !!};
 
-                var chart = new ApexCharts(chartElement, options);
-                chart.render();
-                chartElement._chart = chart;
+                donutChart(
+                    'taskStatusChart',
+                    taskStatusSeries,
+                    taskStatusLabels,
+                    270,
+                    taskStatusColors
+                );
             }
 
             // Tasks by Assignee Chart (Bar Chart)
@@ -359,71 +272,18 @@
                     return;
                 }
 
-                var options = {
-                    series: [{
-                        name: 'Tasks Assigned',
-                        data: [45, 38, 35, 28, 25, 22, 18, 15]
-                    }],
-                    chart: {
-                        type: 'bar',
-                        height: 270,
-                        toolbar: {
-                            show: false
-                        }
-                    },
-                    plotOptions: {
-                        bar: {
-                            borderRadius: 4,
-                            horizontal: false,
-                            columnWidth: '60%',
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    colors: ['#3b82f6'],
-                    xaxis: {
-                        categories: ['John Doe', 'Sarah Wilson', 'Mike Johnson', 'Emily Davis', 'Alex Brown', 'Lisa Chen', 'David Lee', 'Anna Smith'],
-                        labels: {
-                            style: {
-                                fontSize: '12px'
-                            },
-                            rotate: -45
-                        }
-                    },
-                    yaxis: {
-                        title: {
-                            text: 'Number of Tasks'
-                        }
-                    },
-                    grid: {
-                        show: true,
-                        borderColor: '#e2e8f0',
-                        strokeDashArray: 0,
-                        position: 'back',
-                        xaxis: {
-                            lines: {
-                                show: false
-                            }
-                        },
-                        yaxis: {
-                            lines: {
-                                show: true
-                            }
-                        }
-                    },
-                    tooltip: {
-                        y: {
-                            formatter: function (val) {
-                                return val + " tasks"
-                            }
-                        }
-                    }
-                };
+                // Use Real Database Data
+                var taskAssigneeLabels = {!! $taskAssigneeLabelsJson !!};
+                var taskAssigneeSeries = {!! $taskAssigneeSeriesJson !!};
+                var taskAssigneeColors = {!! $taskAssigneeColorsJson !!};
 
-                var chart = new ApexCharts(chartElement, options);
-                chart.render();
-                chartElement._chart = chart;
+                verticalBarChart(
+                    'tasksByAssigneeChart',
+                    taskAssigneeSeries,
+                    taskAssigneeLabels,
+                    270,
+                    taskAssigneeColors
+                );
             }
 
             function initializeProjectCharts() {
@@ -431,6 +291,7 @@
                     // Project Charts
                     initProjectStatusChart();
                     initProjectTypeChart();
+                    initProjectCategoryChart();
                     
                     // Task Charts
                     initTaskStatusChart();
@@ -452,36 +313,6 @@
                     }, 1000);
                 }
             });
-        </script>
-        
-        <!-- Load analytics initialization last -->
-        <script src="assets/js/pages/dashboards-analytics.init.js"></script>
-        
-        <script>
-            (function() {
-                let attempts = 0;
-                const maxAttempts = 10;
-                
-                function ensureChartsInitialized() {
-                    attempts++;
-                    
-                    if (typeof ApexCharts !== 'undefined' && !window.chartsInitialized) {
-                        const containers = document.querySelectorAll('#responseTimes, #pagesInteraction, #userDeviceCharts, #satisfactionRate');
-                        if (containers.length > 0) {
-                            if (typeof initializeAllCharts === 'function') {
-                                initializeAllCharts();
-                                return;
-                            }
-                        }
-                    }
-                    
-                    if (attempts < maxAttempts && !window.chartsInitialized) {
-                        setTimeout(ensureChartsInitialized, 200);
-                    }
-                }
-                
-                setTimeout(ensureChartsInitialized, 300);
-            })();
         </script>
     @endpush
 </x-app-layout>

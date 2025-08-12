@@ -532,46 +532,6 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
     chart.render();
 }
 
-function barChartDashboard(id, seriesData, labelData, heightChart, statusColors) {
-    console.log(statusColors);
-    var options = {
-        series: [{
-            data: seriesData
-        }],
-        chart: {
-            type: 'bar',
-            height: heightChart
-        },
-        plotOptions: {
-            bar: {
-                borderRadius: 4,
-                horizontal: true,
-                distributed: true
-            }
-        },
-        fill: {
-            type: 'gradient',
-        },
-        colors: statusColors,
-        dataLabels: {
-            enabled: false
-        },
-        
-        xaxis: {
-            categories: labelData,
-            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
-            labels: {
-                formatter: function (val) {
-                    return parseInt(val);
-                }
-            }
-        }
-    };
-
-    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
-    chart.render();
-}
-
 // DONUT CHART FUNCTION
 function donutChart(id, seriesData, labelData, heightChart, statusColors) {
     const colors = statusColors || getColor(seriesData.length);
@@ -628,6 +588,89 @@ function donutChart(id, seriesData, labelData, heightChart, statusColors) {
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
         console.warn(`Donut chart container #${id} not found`);
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+
+    chartElement._chart = chart;
+}
+
+// VERTICAL BAR CHART FUNCTION
+function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) {
+    const colors = statusColors || getColor(seriesData.length);
+    
+    var options = {
+        series: [{
+            name: 'Tasks Assigned',
+            data: seriesData
+        }],
+        chart: {
+            type: 'bar',
+            height: heightChart,
+            toolbar: {
+                show: false
+            }
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: false,
+                columnWidth: '60%',
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        colors: colors,
+        xaxis: {
+            categories: labelData,
+            labels: {
+                style: {
+                    fontSize: '12px'
+                },
+                rotate: -45
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Number of Tasks'
+            }
+        },
+        grid: {
+            show: true,
+            borderColor: '#e2e8f0',
+            strokeDashArray: 0,
+            position: 'back',
+            xaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            yaxis: {
+                lines: {
+                    show: true
+                }
+            }
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val + " tasks"
+                }
+            }
+        }
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        console.warn(`Vertical bar chart container #${id} not found`);
         return null;
     }
 
