@@ -819,3 +819,20 @@ function getColor(count) {
 
     return colors;
 }
+
+
+//GENERATE RANDOM LIGHT COLOR
+function generateLightColor(count, saturation = 90, lightness = 96) {
+    const colors = [];
+    if (count <= 0) return colors;
+
+    // We calculate the step between each hue in the 360-degree color wheel.
+    const hueStep = 360 / count;
+
+    for (let i = 0; i < count; i++) {
+        const hue = Math.round(i * hueStep);
+        colors.push(`hsl(${hue}, ${saturation}%, ${lightness}%)`);
+    }
+
+    return colors;
+}
