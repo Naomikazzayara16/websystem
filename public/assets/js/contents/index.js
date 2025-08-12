@@ -878,6 +878,136 @@ function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, s
     return chart;
 }
 
+// STACKED BAR CHART FUNCTION
+function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors, isHorizontal = true, xAxisTitle = null, yAxisTitle = null) {
+    const colors = statusColors || getColor(seriesData.length);
+    
+    // Default titles based on orientation
+    const defaultXTitle = isHorizontal ? 'Number of Tasks' : 'Categories';
+    const defaultYTitle = isHorizontal ? 'Categories' : 'Number of Tasks';
+    
+    var options = {
+        series: seriesData,
+        chart: {
+            type: 'bar',
+            height: heightChart,
+            stacked: true,
+            toolbar: {
+                show: false
+            },
+            animations: {
+                enabled: true,
+                easing: 'easeinout',
+                speed: 800
+            }
+        },
+        colors: colors,
+        plotOptions: {
+            bar: {
+                horizontal: isHorizontal,
+                columnWidth: isHorizontal ? '55%' : '60%',
+                endingShape: 'rounded',
+                borderRadius: 4
+            },
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val) {
+                return val > 0 ? val : '';
+            },
+            style: {
+                fontSize: '11px',
+                fontWeight: 'normal',
+                colors: ['#fff']
+            }
+        },
+        stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+        },
+        xaxis: {
+            categories: categoryData,
+            labels: {
+                style: {
+                    colors: '#64748b',
+                    fontSize: '12px'
+                },
+                rotate: isHorizontal ? 0 : -45
+            },
+            title: {
+                text: xAxisTitle || defaultXTitle,
+                style: {
+                    color: '#64748b',
+                    fontSize: '12px'
+                }
+            }
+        },
+        yaxis: {
+            title: {
+                text: yAxisTitle || defaultYTitle,
+                style: {
+                    color: '#64748b',
+                    fontSize: '12px'
+                }
+            },
+            labels: {
+                style: {
+                    colors: '#64748b',
+                    fontSize: '12px'
+                }
+            }
+        },
+        fill: {
+            opacity: 1
+        },
+        grid: {
+            show: true,
+            borderColor: '#e2e8f0',
+            strokeDashArray: 3
+        },
+        legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            floating: false,
+            fontSize: '12px',
+            fontFamily: 'Inter, sans-serif',
+            markers: {
+                width: 12,
+                height: 12,
+                radius: 3
+            }
+        },
+        tooltip: {
+            theme: 'light',
+            y: {
+                formatter: function (val) {
+                    return val + ' tasks';
+                }
+            }
+        }
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        console.warn(`Stacked bar chart container #${id} not found`);
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+    
+    // Store chart reference for cleanup
+    chartElement._chart = chart;
+    
+    return chart;
+}
+
 //FORMAT RUPIAH
 function inputDecimal(id) {
     const priceInput = document.getElementById(id);

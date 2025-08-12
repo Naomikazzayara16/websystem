@@ -83,6 +83,10 @@
                 display: none !important;
             }
 
+            #tasks-table_length {
+                display: none !important;
+            }
+
             #task-table_info {
                 display: none !important;
             }
@@ -449,7 +453,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                             </div>
                             <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="{{ $totalDeals }}">{{ $totalDeals }}</span></h5>
+                                <h5><span class="counter-value" data-target="{{ $totalDeals }}">{{ number_format($totalDeals) }}</span></h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -458,7 +462,7 @@
                                     6.8%
                                 </span>
                             </div>
-                            <p class="text-slate-500 dark:text-slate-200">Your deal leads out of {{ $totalLeads }} total leads</p>
+                            <p class="text-slate-500 dark:text-slate-200">Your deal leads out of {{ number_format($totalLeads) }} total leads</p>
                     </div>
                 </div>
                 
@@ -469,7 +473,7 @@
                         <div class="flex items-center justify-center bg-orange-500 rounded-md size-12 text-15 text-orange-50">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cog" class="lucide lucide-cog"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path><path d="M12 2v2"></path><path d="M12 22v-2"></path><path d="m17 20.66-1-1.73"></path><path d="M11 10.27 7 3.34"></path><path d="m20.66 17-1.73-1"></path><path d="m3.34 7 1.73 1"></path><path d="M14 12h8"></path><path d="M2 12h2"></path><path d="m20.66 7-1.73 1"></path><path d="m3.34 17 1.73-1"></path><path d="m17 3.34-1 1.73"></path><path d="m11 13.73-4 6.93"></path></svg>
                         </div>                            <div class="flex items-center mt-5 mb-2 gap-2">
-                                <h5><span class="counter-value" data-target="103">103</span></h5>
+                                <h5><span class="counter-value" data-target="{{ $activeProjects }}">{{ number_format($activeProjects) }}</span></h5>
                                 <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                         <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -478,7 +482,7 @@
                                     12.3%
                                 </span>
                             </div>
-                        <p class="text-slate-500 dark:text-slate-200">Your active projects out of 200 projects</p>
+                        <p class="text-slate-500 dark:text-slate-200">Your active projects out of {{ number_format($totalProjects) }} projects</p>
                     </div>
                 </div>
                 
@@ -490,7 +494,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" class="lucide lucide-coins"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg>
                         </div>
                         <div class="flex items-center mt-5 mb-2 gap-2">
-                            <h5><span class="counter-value" data-target="150">150</span></h5>
+                            <h5><span class="counter-value" data-target="{{ $activeTasks }}">{{ number_format($activeTasks) }}</span></h5>
                             <span class="hidden px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-green-50 border-green-100 text-green-500 dark:bg-zink-700 dark:border-green-900 ms-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up inline-block size-3 ltr:mr-1 rtl:ml-1">
                                     <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
@@ -499,7 +503,7 @@
                                 8.5%
                             </span>
                         </div>
-                        <p class="text-slate-500 dark:text-slate-200">Your active tasks out of 200 tasks</p>
+                        <p class="text-slate-500 dark:text-slate-200">Your active tasks out of {{ number_format($totalTasks) }} tasks</p>
                     </div>
                 </div>
             </div>
@@ -507,7 +511,7 @@
             <!-- Row 2: Top Tasks Table -->
             <div class="card">
                 <div class="card-body">
-                    <div class="flex items-center gap-3 mb-4">
+                    <div class="flex items-center gap-3">
                         <h6 class="text-15 grow">Tasks</h6>
                         <div class="flex gap-2">
                             <button data-modal-target="filterModal" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
@@ -622,28 +626,14 @@
     </div>
 
     @push('page-js')
-        <!-- Load core libraries first -->
-        <script src="assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
-        <script src="assets/libs/@popperjs/core/umd/popper.min.js"></script>
-        <script src="assets/libs/tippy.js/tippy-bundle.umd.min.js"></script>
-        <script src="assets/libs/simplebar/simplebar.min.js"></script>
-        <script src="assets/libs/prismjs/prism.js"></script>
-        <script src="assets/libs/lucide/umd/lucide.js"></script>
-        <script src="assets/js/tailwick.bundle.js"></script>
-        
-        <!-- Load index.js for DataTable functions -->
         <script src="assets/js/contents/index.js"></script>
-        
-        <!-- Load ApexCharts before analytics init -->
         <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
-        
-        <!-- Load analytics initialization last -->
         <script src="assets/js/pages/dashboards-analytics.init.js"></script>
         
 
         <!-- Task Distribution Chart -->
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function() {     
                 // Initialize Task Distribution Chart
                 function initTaskDistributionChart() {
                     if (typeof ApexCharts === 'undefined') {
@@ -654,354 +644,98 @@
                     const taskContainer = document.querySelector('#taskDistributionChart');
                     if (!taskContainer) return;
 
-                    const options = {
-                        series: [
-                            {
-                                name: 'Done',
-                                data: [44, 35, 58, 42]
-                            },
-                            {
-                                name: 'Review',
-                                data: [13, 22, 20, 18]
-                            },
-                            {
-                                name: 'In Progress',
-                                data: [11, 15, 12, 10]
-                            }
-                        ],
-                        chart: {
-                            type: 'bar',
-                            height: 350,
-                            stacked: true,
-                            toolbar: {
-                                show: false
-                            },
-                            animations: {
-                                enabled: true,
-                                easing: 'easeinout',
-                                speed: 800
-                            }
-                        },
-                        colors: ['#10b981', '#3b82f6','#ef4444'],
-                        plotOptions: {
-                            bar: {
-                                horizontal: true,
-                                columnWidth: '55%',
-                                endingShape: 'rounded',
-                                borderRadius: 4
-                            },
-                        },
-                        dataLabels: {
-                            enabled: true,
-                            formatter: function (val) {
-                                return val + ' tasks'
-                            },
-                            style: {
-                                fontSize: '11px',
-                                fontWeight: 'normal',
-                                colors: ['#fff']
-                            }
-                        },
-                        stroke: {
-                            show: true,
-                            width: 2,
-                            colors: ['transparent']
-                        },
-                        xaxis: {
-                            categories: ['E-Commerce Platform', 'Mobile App Development', 'API Integration', 'Database Migration'],
-                            labels: {
-                                style: {
-                                    colors: '#64748b',
-                                    fontSize: '12px'
-                                }
-                            },
-                            title: {
-                                text: 'Number of Tasks',
-                                style: {
-                                    color: '#64748b',
-                                    fontSize: '12px'
-                                }
-                            }
-                        },
-                        yaxis: {
-                            title: {
-                                text: 'Projects',
-                                style: {
-                                    color: '#64748b',
-                                    fontSize: '12px'
-                                }
-                            },
-                            labels: {
-                                style: {
-                                    colors: '#64748b',
-                                    fontSize: '12px'
-                                }
-                            }
-                        },
-                        fill: {
-                            opacity: 1
-                        },
-                        grid: {
-                            show: true,
-                            borderColor: '#e2e8f0',
-                            strokeDashArray: 3
-                        },
-                        legend: {
-                            position: 'top',
-                            horizontalAlign: 'right',
-                            floating: false,
-                            fontSize: '12px',
-                            fontFamily: 'Inter, sans-serif',
-                            markers: {
-                                width: 12,
-                                height: 12,
-                                radius: 3
-                            }
-                        },
-                        tooltip: {
-                            theme: 'light',
-                            y: {
-                                formatter: function (val, opts) {
-                                    return val + ' tasks';
-                                }
-                            }
-                        }
-                    };
+                    // if data is empty
+                    @if(isset($taskDistributionData['isEmpty']) && $taskDistributionData['isEmpty'])
+                        taskContainer.innerHTML = '<div class="flex items-center justify-center h-64 text-slate-500 dark:text-slate-400">' +
+                                                '<div class="text-center">' +
+                                                '<svg class="w-16 h-16 mx-auto mb-4 text-slate-300 dark:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>' +
+                                                '</svg>' +
+                                                '<p class="text-lg font-medium">{{ $taskDistributionData['emptyMessage'] ?? 'No tasks for you' }}</p>' +
+                                                '<p class="text-sm mt-2">Tasks will appear here when they are assigned to projects</p>' +
+                                                '</div>' +
+                                                '</div>';
+                    @else
+                        var taskDistributionSeries = {!! $taskDistributionData['seriesJson'] !!};
+                        var taskDistributionCategories = {!! $taskDistributionData['categoriesJson'] !!};
+                        var taskDistributionColors = {!! $taskDistributionData['colorsJson'] !!};
 
-                    const chart = new ApexCharts(taskContainer, options);
-                    chart.render();
+                        stackedBarChart(
+                            'taskDistributionChart',
+                            taskDistributionSeries,
+                            taskDistributionCategories,
+                            350,
+                            taskDistributionColors,
+                            true,
+                            'Number of Tasks', 
+                            'Projects' 
+                        );
+                    @endif
                 }
 
                 // Initialize the chart with a small delay
                 setTimeout(initTaskDistributionChart, 500);
 
-                // Define dummy data for tasks table
-                const tasksData = [
-                    {
-                        id: 1,
-                        project_name: "Project Alpha",
-                        type: "Feature",
-                        level: "High",
-                        feature_name: "Security Module",
-                        task_name: "Authentication System",
-                        category: "Backend",
-                        start_date: "01 Jul 2025",
-                        due_date: "15 Jul 2025",
-                        assignee_name: "John Doe",
-                        priority: "High",
-                        progress: "72%",
-                        status: "In Progress",
-                        requester_name: "Project Manager",
-                        request_date: "25 Jun 2025"
-                    },
-                    {
-                        id: 2,
-                        project_name: "Project Beta",
-                        type: "Bug Fix",
-                        level: "Medium",
-                        feature_name: "Payment System",
-                        task_name: "API Integration",
-                        category: "Backend",
-                        start_date: "05 Jul 2025",
-                        due_date: "20 Jul 2025",
-                        assignee_name: "Jane Smith",
-                        priority: "Medium",
-                        progress: "45%",
-                        status: "In Progress",
-                        requester_name: "Client",
-                        request_date: "30 Jun 2025"
-                    },
-                    {
-                        id: 3,
-                        project_name: "Project Gamma",
-                        type: "Enhancement",
-                        level: "Low",
-                        feature_name: "Frontend",
-                        task_name: "UI/UX Design",
-                        category: "Frontend",
-                        start_date: "10 Jul 2025",
-                        due_date: "25 Jul 2025",
-                        assignee_name: "Mike Johnson",
-                        priority: "Low",
-                        progress: "90%",
-                        status: "Completed",
-                        requester_name: "Design Team",
-                        request_date: "05 Jul 2025"
-                    },
-                    {
-                        id: 4,
-                        project_name: "Project Alpha",
-                        type: "Feature",
-                        level: "High",
-                        feature_name: "Backend",
-                        task_name: "Database Migration",
-                        category: "Database",
-                        start_date: "15 Jul 2025",
-                        due_date: "30 Jul 2025",
-                        assignee_name: "Alice Lee",
-                        priority: "Medium",
-                        progress: "25%",
-                        status: "Pending",
-                        requester_name: "System Admin",
-                        request_date: "10 Jul 2025"
-                    },
-                    {
-                        id: 5,
-                        project_name: "Project Beta",
-                        type: "Testing",
-                        level: "Medium",
-                        feature_name: "Quality Assurance",
-                        task_name: "Testing & QA",
-                        category: "Testing",
-                        start_date: "20 Jul 2025",
-                        due_date: "05 Aug 2025",
-                        assignee_name: "Bob Wilson",
-                        priority: "High",
-                        progress: "65%",
-                        status: "In Progress",
-                        requester_name: "QA Lead",
-                        request_date: "15 Jul 2025"
-                    },
-                    {
-                        id: 6,
-                        project_name: "Project Gamma",
-                        type: "Documentation",
-                        level: "Low",
-                        feature_name: "Documentation",
-                        task_name: "Technical Documentation",
-                        category: "Documentation",
-                        start_date: "25 Jul 2025",
-                        due_date: "10 Aug 2025",
-                        assignee_name: "Sarah Davis",
-                        priority: "Low",
-                        progress: "30%",
-                        status: "Pending",
-                        requester_name: "Technical Writer",
-                        request_date: "20 Jul 2025"
-                    },
-                    {
-                        id: 7,
-                        project_name: "Project Delta",
-                        type: "Enhancement",
-                        level: "Medium",
-                        feature_name: "Performance",
-                        task_name: "Performance Optimization",
-                        category: "Backend",
-                        start_date: "01 Aug 2025",
-                        due_date: "15 Aug 2025",
-                        assignee_name: "Tom Brown",
-                        priority: "Medium",
-                        progress: "55%",
-                        status: "In Progress",
-                        requester_name: "Performance Team",
-                        request_date: "25 Jul 2025"
-                    },
-                    {
-                        id: 8,
-                        project_name: "Project Beta",
-                        type: "Security",
-                        level: "High",
-                        feature_name: "Security",
-                        task_name: "Security Audit",
-                        category: "Security",
-                        start_date: "05 Aug 2025",
-                        due_date: "20 Aug 2025",
-                        assignee_name: "Emily Taylor",
-                        priority: "High",
-                        progress: "15%",
-                        status: "Pending",
-                        requester_name: "Security Team",
-                        request_date: "01 Aug 2025"
-                    },
-                    {
-                        id: 9,
-                        project_name: "Project Gamma",
-                        type: "Feature",
-                        level: "Medium",
-                        feature_name: "Mobile",
-                        task_name: "Mobile Responsiveness",
-                        category: "Frontend",
-                        start_date: "10 Aug 2025",
-                        due_date: "25 Aug 2025",
-                        assignee_name: "Chris Anderson",
-                        priority: "Medium",
-                        progress: "80%",
-                        status: "In Progress",
-                        requester_name: "Mobile Team",
-                        request_date: "05 Aug 2025"
-                    },
-                    {
-                        id: 10,
-                        project_name: "Project Alpha",
-                        type: "DevOps",
-                        level: "High",
-                        feature_name: "DevOps",
-                        task_name: "Deployment Setup",
-                        category: "DevOps",
-                        start_date: "15 Aug 2025",
-                        due_date: "30 Aug 2025",
-                        assignee_name: "David Martinez",
-                        priority: "High",
-                        progress: "40%",
-                        status: "In Progress",
-                        requester_name: "DevOps Team",
-                        request_date: "10 Aug 2025"
-                    }
-                ];
-
-                // Override AJAX for tasks table to use dummy data
-                const originalAjax = $.ajax;
-                $.ajax = function(options) {
-                    if (options.url && options.url.includes('/api/dashboard/tasks')) {
-                        // Simulate server response with pagination
-                        const start = parseInt(options.data?.start) || 0;
-                        const length = parseInt(options.data?.length) || 10;
-                        const data = tasksData.slice(start, start + length);
-
-                        if (options.success) {
-                            setTimeout(() => {
-                                options.success({
-                                    draw: options.data?.draw || 1,
-                                    recordsTotal: tasksData.length,
-                                    recordsFiltered: tasksData.length,
-                                    data: data
-                                });
-                            }, 300);
-                        }
-                        return { abort: function() {} };
-                    }
-                    return originalAjax.apply(this, arguments);
-                };
-
-                // Initialize DataTable with Button functionality
-                console.log('Checking for loadDataTableWithButton function...');
-                console.log('Function available:', typeof window.loadDataTableWithButton);
-                console.log('Function available (global):', typeof loadDataTableWithButton);
+                // Initialize DataTable Tasks
+                const tasksTableData = @json($tasksTableData);
                 
-                if (typeof loadDataTableWithButton === 'function') {
-                    console.log('Initializing DataTable with loadDataTableWithButton...');
-                    loadDataTableWithButton({
-                        ajaxUrl: '/api/dashboard/tasks', 
-                        tableId: '#tasks-table', 
-                        filters: [], 
-                        isFilter: false, 
+                if (typeof initializeSimpleDataTable === 'function') {
+                    initializeSimpleDataTable('#tasks-table', tasksTableData, [
+                        { 
+                            data: null, 
+                            title: 'No',
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        { data: 'project_name', title: 'Project Name' },
+                        { data: 'feature_name', title: 'Feature' },
+                        { data: 'task_name', title: 'Task' },
+                        { data: 'type', title: 'Type' },
+                        { data: 'level', title: 'Level' },
+                        { data: 'category', title: 'Category' },
+                        { data: 'start_date', title: 'Start Date' },
+                        { data: 'due_date', title: 'Due Date' },
+                        { data: 'assignee_name', title: 'Assignee' },
+                        { data: 'priority', title: 'Priority' },
+                        { data: 'progress', title: 'Progress' },
+                        { data: 'status', title: 'Status' },
+                        { data: 'requester_name', title: 'Requested By' },
+                        { data: 'request_date', title: 'Requested Date' }
+                    ]);
+                } else if (typeof $('#tasks-table').DataTable === 'function') {
+                    // Fallback to basic DataTable initialization
+                    $('#tasks-table').DataTable({
+                        data: tasksTableData,
                         columns: [
-                            { data: 'id', name: 'id', title: 'No',orderable: false },
-                            { data: 'project_name', name: 'project_name', title: 'Project Name',orderable: false },
-                            { data: 'feature_name', name: 'feature', title: 'Feature',orderable: false },
-                            { data: 'task_name', name: 'task', title: 'Task',orderable: false },
-                            { data: 'type', name: 'type', title: 'Type',orderable: false },
-                            { data: 'level', name: 'level', title: 'Level',orderable: false },
-                            { data: 'category', name: 'category', title: 'Category',orderable: false },
-                            { data: 'start_date', name: 'start_date', title: 'Start Date',orderable: false },
-                            { data: 'due_date', name: 'due_date', title: 'Due Date',orderable: false },
-                            { data: 'assignee_name', name: 'assignee_name', title: 'Assignee',orderable: false },
-                            { data: 'priority', name: 'priority', title: 'Priority',orderable: false },
-                            { data: 'progress', name: 'percentage_progress', title: 'Progress',orderable: false },
-                            { data: 'status', name: 'status', title: 'Status',orderable: false },
-                            { data: 'requester_name', name: 'requester_name', title: 'Requested By',orderable: false },
-                            { data: 'request_date', name: 'request_date', title: 'Requested Date',orderable: false }
-                        ]
+                            { 
+                                data: null, 
+                                title: 'No',
+                                render: function(data, type, row, meta) {
+                                    return meta.row + 1;
+                                }
+                            },
+                            { data: 'project_name', title: 'Project Name' },
+                            { data: 'feature_name', title: 'Feature' },
+                            { data: 'task_name', title: 'Task' },
+                            { data: 'type', title: 'Type' },
+                            { data: 'level', title: 'Level' },
+                            { data: 'category', title: 'Category' },
+                            { data: 'start_date', title: 'Start Date' },
+                            { data: 'due_date', title: 'Due Date' },
+                            { data: 'assignee_name', title: 'Assignee' },
+                            { data: 'priority', title: 'Priority' },
+                            { data: 'progress', title: 'Progress' },
+                            { data: 'status', title: 'Status' },
+                            { data: 'requester_name', title: 'Requested By' },
+                            { data: 'request_date', title: 'Requested Date' }
+                        ],
+                        responsive: true,
+                        ordering: false,
+                        searching: true,
+                        paging: false,
+                        info: false,
+                        lengthChange: false
                     });
                 } 
             });
