@@ -33,7 +33,7 @@ class LeadsActivity extends Model
     protected $fillable = [
         'leads_guid',
         'pic_guid',
-        'job_activity_id',
+        'type_activity_id',
         'status_activity_id',
         'parent_id',
         'title',
@@ -89,10 +89,10 @@ class LeadsActivity extends Model
     }
 
     /**
-     * ACTIVITY JOB OBJECT
+     * ACTIVITY TYPE OBJECT
      */
-    public function job()
+    public function type()
     {
-        return $this->belongsTo(ParameterDetail::class, 'job_activity_id');
+        return $this->belongsTo(ParameterDetail::class, 'type_activity_id');
     }
 }

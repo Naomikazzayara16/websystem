@@ -58,6 +58,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                 });
             },
             dataSrc: function (json) {
+                console.log(json.data);
                 return json.data;
             }
         },
@@ -164,18 +165,18 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                                 </div>
                             `);
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            // let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            // $('.table-data').wrap(wrapper);
 
-            function updateOverflow() {
-                if (window.innerWidth >= 1024) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                } else if (window.innerWidth >= 640) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                }
-            }
+            // function updateOverflow() {
+            //     if (window.innerWidth >= 1024) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+            //     } else if (window.innerWidth >= 640) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+            //     }
+            // }
 
-            updateOverflow();
+            // updateOverflow();
 
             $('#excelWrapper').addClass('relative dropdown')
             $(".btn-excel").appendTo("#excelWrapper");
@@ -413,7 +414,7 @@ function hideShowCard(header, type) {
 }
 
 //PIE CHART
-function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
+function pieChart(id, seriesData, labels, heightChart, widthChart, satuan, colors = null) {
     var options = {
         series: seriesData,
         labels: labels,
@@ -440,7 +441,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
                 fontWeight: 'bold',
             }
         },
-        colors: getColor(seriesData.length),
+        colors: colors ?? getColor(seriesData.length),
         fill: {
             opacity: 1
         },
@@ -480,12 +481,13 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
 
     chart.render().then(() => {
         const legendContainer = document.querySelector(`#${id}Legend`);
+        const chartColors = Array.isArray(colors) && colors.length === seriesData.length ? colors : getColor(seriesData.length);;
         legendContainer.innerHTML = labels.map((label, i) => `
         <div class="flex items-center text-sm">
             <div style="
             width: 10px;
             height: 10px;
-            background: ${getColor(seriesData.length)[i]};
+            background: ${chartColors[i]};
             border-radius: 9999px; /* BULAT */
             margin-right: 8px;
             "></div>
@@ -495,7 +497,8 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
     });
 }
 
-function barChart(id, seriesData, labelData, heightChart) {
+function barChart(id, seriesData, labelData, heightChart, statusColors) {
+    console.log(statusColors);
     var options = {
         series: [{
             data: seriesData
@@ -508,9 +511,10 @@ function barChart(id, seriesData, labelData, heightChart) {
             bar: {
                 borderRadius: 4,
                 horizontal: true,
+                distributed: true
             }
         },
-        colors: '#eab308',
+        colors: statusColors,
         dataLabels: {
             enabled: false
         },

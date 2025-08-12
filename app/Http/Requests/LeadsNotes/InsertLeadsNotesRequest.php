@@ -24,7 +24,15 @@ class InsertLeadsNotesRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'status_notes' => 'required',
             'notes' => 'required'
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'status_notes_edit' => 'status',
         ];
     }
 
@@ -34,6 +42,7 @@ class InsertLeadsNotesRequest extends FormRequest
 
         // Simpan input lama secara manual
         session()->flash('data_failed_notes', request()->input());
+        session()->flash('section', 'notes');
 
         $exception->redirectTo = route('leads-view-page', ['guid' => request()->input('leads_guid_notes')]);
 

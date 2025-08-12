@@ -3,6 +3,9 @@
 namespace App\Http\Requests\Profile;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
 class ChangeProfilePictureRequest extends FormRequest
 {
@@ -26,7 +29,7 @@ class ChangeProfilePictureRequest extends FormRequest
                 'required',            // File is required
                 'file',                // Must be a file
                 'mimes:jpg,jpeg,png',  // Only jpg, jpeg, png files
-                'max:1024',            // Max file size is 1MB (1024KB)
+                'max:2048',            // Max file size is 1MB (2048KB)
             ],
         ];
     }
@@ -44,5 +47,15 @@ class ChangeProfilePictureRequest extends FormRequest
             'file.mimes' => 'The file must be a type of: jpg, jpeg, png.',
             'file.max' => 'The file size must be less than 1MB.',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $exception = new ValidationException($validator);
+
+        // Customize the redirect route here
+        $exception->redirectTo = route('profile-view-data'); // Set your custom route here
+
+        throw $exception; // Throw the exception after redirect customization
     }
 }

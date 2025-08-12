@@ -94,7 +94,6 @@
                                         </li>
                                     @endforeach
                                 @endif
-
                                 @foreach(Request::segments() as $segment)
                                 @php
                                     $nextSegment = $loop->iteration < count(Request::segments()) ? Request::segment($loop->iteration + 1) : null;
@@ -106,7 +105,7 @@
                                         @else
                                             @continue
                                         @endif
-                                    @elseif($loop->last == count(Request::segments()) || isGuidOrNumber($nextSegment))
+                                    @elseif($loop->last || (isGuidOrNumber($nextSegment) && !Request::segment($loop->iteration + 2)))
                                         <li class="{{ $loop->last || (isGuidOrNumber($nextSegment) && !Request::segment($loop->iteration + 2)) ? '' : 'relative before:content-[\'\ea54\'] before:font-remix ltr:before:-right-1 rtl:before:-left-1  before:absolute before:text-[18px] before:-top-[3px] ltr:pr-4 rtl:pl-4 before:text-slate-400 dark:text-zink-200' }}">
                                             {{ formatSegment($segment) }}
                                         </li>

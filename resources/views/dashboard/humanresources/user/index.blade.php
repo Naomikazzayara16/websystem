@@ -108,9 +108,9 @@
                                         </div>
                                     </div>
 
-                                    @foreach ($user as $item)
+                                    @foreach ($summaryUser as $item)
                                     @php
-                                    $officeName = $item->office->office_name ?? '-';
+                                    $officeName = $item->office_name ?? '-';
                                     $colors = [
                                     'WIT Bandung' => ['bg' => 'bg-custom-100 dark:bg-custom-950', 'icon' => 'bg-custom-500'],
                                     'WIT Jakarta' => ['bg' => 'bg-orange-100 dark:bg-orange-950', 'icon' => 'bg-orange-500'],

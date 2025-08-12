@@ -54,11 +54,11 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      ** PROFILE ROUTES **
      ********************/
     Route::group(['prefix' => 'profile'], function () {
-        Route::get('/', [ProfileController::class, 'editView'])->name('profile.edit.view');
-        Route::get('/change-password', [ProfileController::class, 'changePasswordView'])->name('profile.change-password.view');
-        Route::post('/', [ProfileController::class, 'editData'])->name('profile.edit.data');
-        Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile.change-password.data');
-        Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile.profile-picture.data');
+        Route::get('/', [ProfileController::class, 'editView'])->name('profile-view-data');
+        Route::get('/change-password', [ProfileController::class, 'changePasswordView'])->name('profile-change-password-view');
+        Route::post('/', [ProfileController::class, 'editData'])->name('profile-edit-data');
+        Route::post('/change-password', [ProfileController::class, 'changePasswordData'])->name('profile-change-password-data');
+        Route::post('/change-profile-picture', [ProfileController::class, 'changeProfilePictureData'])->name('profile-profile-picture-data');
     });
 
 
@@ -245,6 +245,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/datatable', [LeadController::class, 'getDataTable'])->name('leads-datatable-data')->middleware('permission:marketing-leads,is_read');
         Route::post('/insert', [LeadController::class, 'create'])->name('leads-add-data')->middleware('permission:marketing-leads,is_create');
         Route::put('/edit', [LeadController::class, 'update'])->name('leads-edit-data')->middleware('permission:marketing-leads,is_update');
+        Route::put('/edit/detail', [LeadController::class, 'updateDetail'])->name('leads-edit-detail-data')->middleware('permission:marketing-leads,is_update');
         Route::get('/{guid}/detail', [LeadController::class, 'viewPage'])->name('leads-view-page')->middleware('permission:marketing-leads,is_read');
         Route::get('/view/{guid}', [LeadController::class, 'viewData'])->name('leads-detail-data')->middleware('permission:marketing-leads,is_read');
         Route::delete('/{guid}', [LeadController::class, 'destroy'])->name('leads-delete-data')->middleware('permission:marketing-leads,is_delete');
@@ -252,7 +253,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         //ACTIVITY
         Route::prefix('activity')->middleware('permission:marketing-leads')->group(function () {
             Route::post('/insert', [LeadsActivityController::class, 'create'])->name('leads-activity-add-data')->middleware('permission:marketing-leads,is_create');
-            Route::get('/list', [LeadsActivityController::class, 'dropDownData'])->name('leads-activity-dropdown-data')->middleware('permission:marketing-leads,is_read');
+            Route::get('/list/{guid}', [LeadsActivityController::class, 'dropDownData'])->name('leads-activity-dropdown-data')->middleware('permission:marketing-leads,is_read');
             Route::put('/edit', [LeadsActivityController::class, 'update'])->name('leads-activity-edit-data')->middleware('permission:marketing-leads,is_update');
             Route::get('/view/{guid}', [LeadsActivityController::class, 'viewData'])->name('leads-activity-detail-data')->middleware('permission:marketing-leads,is_read');
             Route::delete('/{guid}', [LeadsActivityController::class, 'destroy'])->name('leads-activity-delete-data')->middleware('permission:marketing-leads,is_delete');
@@ -261,8 +262,8 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         //DOCUMENT
         Route::prefix('document')->middleware('permission:marketing-leads')->group(function () {
             Route::post('/insert', [LeadsDocumentController::class, 'create'])->name('leads-document-add-data')->middleware('permission:marketing-leads,is_create');
+            Route::get('/list/{guid}', [LeadsDocumentController::class, 'dropDownData'])->name('leads-document-dropdown-data')->middleware('permission:marketing-leads,is_read');
             Route::get('/datatable', [LeadsDocumentController::class, 'getDataTable'])->name('leads-document-datatable-data')->middleware('permission:marketing-leads,is_read');
-            Route::get('/list', [LeadsDocumentController::class, 'dropDownData'])->name('leads-document-dropdown-data')->middleware('permission:marketing-leads,is_read');
             Route::put('/edit', [LeadsDocumentController::class, 'update'])->name('leads-document-edit-data')->middleware('permission:marketing-leads,is_update');
             Route::get('/view/{guid}', [LeadsDocumentController::class, 'viewData'])->name('leads-document-detail-data')->middleware('permission:marketing-leads,is_read');
             Route::delete('/{guid}', [LeadsDocumentController::class, 'destroy'])->name('leads-document-delete-data')->middleware('permission:marketing-leads,is_delete');
@@ -275,7 +276,12 @@ Route::middleware(['auth', 'user.session'])->group(function () {
             Route::get('/view/{guid}', [LeadsNotesController::class, 'viewData'])->name('leads-note-detail-data')->middleware('permission:marketing-leads,is_read');
             Route::delete('/{guid}', [LeadsNotesController::class, 'destroy'])->name('leads-note-delete-data')->middleware('permission:marketing-leads,is_delete');
         });
-    });   
+    }); 
+    
+    //ACTIVITY
+    Route::prefix('activity')->middleware('permission:marketing-activity')->group(function () {
+        Route::get('/', [LeadsActivityController::class, 'index'])->name('activity-view-data')->middleware('permission:marketing-activity,is_read');
+    });
 
     /*****************************
      ** PROJECT ROUTES **

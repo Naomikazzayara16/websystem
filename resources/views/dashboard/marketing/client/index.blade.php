@@ -53,7 +53,7 @@
                         </div>
                     </div>
 
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <table id="basic_tables" class="table-data w-full display hover group">
                                 <thead>

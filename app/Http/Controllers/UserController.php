@@ -28,9 +28,14 @@ class UserController extends Controller
     {
         $total = User::count();
 
-        $user = User::with('office')
-                        ->select('office_guid', DB::raw('count(*) as total'))
-                        ->groupBy('office_guid')
+        $summaryUser = DB::table('offices')
+                        ->leftJoin('users', function ($join) {
+                            $join->on('users.office_guid', '=', 'offices.guid')
+                                ->whereNull('users.deleted_at');
+                        })
+                        ->whereNull('offices.deleted_at')
+                        ->select('offices.guid as office_guid', 'offices.office_name', DB::raw('COUNT(users.guid) as total'))
+                        ->groupBy('offices.guid', 'offices.office_name')
                         ->get();
 
        $departments = User::with('department')
@@ -69,7 +74,7 @@ class UserController extends Controller
         $divisions = Division::select('division_name', 'guid')->get();
         $listUsers = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
 
-        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData', 'offices', 'roles', 'types', 'departments', 'divisions', 'positions', 'listUsers', 'status'));
+        return view('dashboard.humanresources.user.index', compact('total', 'summaryUser', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData', 'offices', 'roles', 'types', 'departments', 'divisions', 'positions', 'listUsers', 'status'));
     }
 
     public function dropDownData()

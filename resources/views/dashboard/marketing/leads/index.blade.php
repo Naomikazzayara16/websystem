@@ -53,7 +53,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div class="flex space-x-2">
                                 <div id="listFilterBtnWrapper"></div>
@@ -96,8 +96,8 @@
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div id="div-dashboard" class="flex flex-col h-full">
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
-                                    <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-8">
+                                    <div class="xl:col-span-3 md:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="file-edit"></i>
                                         </div>
@@ -119,7 +119,7 @@
                                     $color = $colors[$officeName] ?? $colors['default'];
                                     @endphp
 
-                                    <div class="xl:col-span-3 flex flex-col {{ $color['bg'] }} rounded-md p-6">
+                                    <div class="xl:col-span-3 md:col-span-3 flex flex-col {{ $color['bg'] }} rounded-md p-6">
                                         <div class="flex justify-center items-center {{ $color['icon'] }} text-white rounded-md size-10">
                                             <i data-lucide="file-edit"></i>
                                         </div>
@@ -130,20 +130,14 @@
                                     </div>
                                     @endforeach
 
-                                    <div class="xl:col-span-6 flex flex-col">
-                                        <label class="mb-4">Type</label>
-                                        <div id="typeChart" class="apex-charts w-full h-full" dir="ltr"></div>
-                                        <div id="typeChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
-                                    </div>
-
-                                    <div class="xl:col-span-6 flex flex-col mr-2">
+                                    <div class="xl:col-span-12 md:col-span-12 flex flex-col mr-2">
                                         <label class="mb-4">Category</label>
                                         <div id="categoryChart" class="apex-charts w-full h-full"></div>
                                         <div id="categoryChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-12 mb-9">
-                                    <div class="col-span-12 flex flex-col">
+                                <div class="grid grid-cols-12 md:col-span-12 mb-9">
+                                    <div class="col-span-12 md:col-span-12 flex flex-col">
                                         Status
                                         <div id="statusChart" class="apex-charts w-full h-full" data-chart-colors='["bg-orange-500"]' dir="ltr"></div>
                                     </div>
@@ -169,59 +163,7 @@
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
                                         </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_type" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_type') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_type" id="leads_type">
-                                                    @foreach($types as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_type')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
-                                                    @foreach($categories as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_category')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_top" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_top') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_top" id="leads_top">
-                                                    @foreach($tops as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_top')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
-                                                    @foreach($status as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_status')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="office_guid" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                                 <select value="{{ old('office_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid" id="office_guid">
@@ -230,41 +172,6 @@
                                                     @endforeach
                                                 </select>
                                                 @error('office_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
-                                                    @foreach($companies as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('company_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
-                                                    @foreach($clients as $item)
-                                                    <option value="{{ $item->guid }}" data-email="{{ $item->email }}">{{ $item->client_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('client_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="name" class="inline-block mb-2 text-base font-medium">Client Email</label>
-                                                <input value="{{ old('client_email') }}" id="client_email" type="text" name="client_email" class="form-input mb-1 {{ $errors->has('client_emal') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Client Email">
-                                                @error('client_email')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
@@ -297,6 +204,67 @@
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
+                                                <label for="company_guid" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('company_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid" id="company_guid">
+                                                    @foreach($companies as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('company_guid')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="client_guid" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('client_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid" id="client_guid">
+                                                    @foreach($clients as $item)
+                                                    <option value="{{ $item->guid }}" data-email="{{ $item->email }}">{{ $item->client_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('client_guid')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="leads_category" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_category') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category" id="leads_category">
+                                                    @foreach($categories as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_category')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_status') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status" id="leads_status">
+                                                    @foreach($status as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_status')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="deal_date" class="inline-block mb-2 text-base font-medium">Deal Date</label>
+                                                <input type="text" name="deal_date" id="deal_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
+                                                @error('deal_date')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">Price<span class="text-red-400 ">*</span></label>
                                                 <div class="flex items-center">
                                                     <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
@@ -309,51 +277,25 @@
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
-                                                <label for="name" class="inline-block mb-2 text-base font-medium">Quotation Number</label>
-                                                <input value="{{ old('quotation_number') }}" id="quotation_number" type="text" name="quotation_number" class="form-input mb-1 {{ $errors->has('quotation_number') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Quotation Number">
-                                                @error('quotation_number')
+                                                <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date<span class="text-red-400">*</span></label>
+                                                <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                @error('start_date')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Sender</label>
-                                                <select value="{{ old('sender_guid') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="sender_guid" id="sender_guid">
-                                                    <option value="">- No selected -</option>
-                                                    @foreach($users as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('sender_guid')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="quotation_publish" class="inline-block mb-2 text-base font-medium">Quotation Publish</label>
-                                                <input type="text" name="quotation_publish" id="quotation_publish" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
-                                                @error('quotation_publish')
+                                                <label for="end_date" class="inline-block mb-2 text-base font-medium">End Date<span class="text-red-400">*</span></label>
+                                                <input type="text" name="end_date" id="end_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                @error('end_date')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
                                         </div>
                                         <div class="xl:col-span-12">
                                             <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Portofolio Publish</label>
-                                                <select value="{{ old('portofolio_publish') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="portofolio_publish" id="portofolio_publish">
-                                                    <option value="1">True</option>
-                                                    <option value="0">False</option>
-                                                </select>
-                                                @error('portofolio_publish')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="description" class="inline-block mb-2 text-base font-medium">Description<span class="text-red-400 ">*</span></label>
+                                                <label for="description" class="inline-block mb-2 text-base font-medium">Description</label>
                                                 <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description" name="description" rows="3"></textarea>
                                                 @error('description')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -393,64 +335,12 @@
                                         </div>
                                         <div class="xl:col-span-12">
                                             <label for="email" class="inline-block mb-2 text-base font-medium">Name</label>
-                                            <input type="text" name="leads_name_edit" value="{{ old('leads_name_edit') }}" id="leads_name_edit" class="form-input mb-1 {{ $errors->has('leads_name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
+                                            <input type="text" name="leads_name_edit" value="{{ old('leads_name_edit') }}" id="leads_name_edit" class="form-input mb-1 {{ $errors->has('leads_name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name">
                                             @error('leads_name_edit')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
                                             @endError
                                         </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_type_edit" class="inline-block mb-2 text-base font-medium">Type<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_type_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_type_edit" id="leads_type_edit">
-                                                    @foreach($types as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_type_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_category_edit" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_category_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category_edit" id="leads_category_edit">
-                                                    @foreach($categories as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_category_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_top_edit" class="inline-block mb-2 text-base font-medium">TOP<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_top_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_top_edit" id="leads_top_edit">
-                                                    @foreach($tops as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_top_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="leads_status_edit" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('leads_status_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status_edit" id="leads_status_edit">
-                                                    @foreach($status as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('leads_status_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
+                                        <div class="xl:col-span-12">
                                             <div>
                                                 <label for="office_guid_edit" class="inline-block mb-2 text-base font-medium">Office<span class="text-red-400 ">*</span></label>
                                                 <select value="{{ old('office_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="office_guid_edit" id="office_guid_edit">
@@ -459,41 +349,6 @@
                                                     @endforeach
                                                 </select>
                                                 @error('office_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="company_guid_edit" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('company_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid_edit" id="company_guid_edit">
-                                                    @foreach($companies as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('company_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="client_guid_edit" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
-                                                <select value="{{ old('client_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid_edit" id="client_guid_edit">
-                                                    @foreach($clients as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->client_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('client_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="name" class="inline-block mb-2 text-base font-medium">Client Email</label>
-                                                <input value="{{ old('client_email_edit') }}" id="client_email_edit" type="text" name="client_email_edit" class="form-input mb-1 {{ $errors->has('client_email_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Client Email">
-                                                @error('client_email_edit')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
@@ -526,6 +381,68 @@
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
+                                                <label for="company_guid_edit" class="inline-block mb-2 text-base font-medium">Company<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('company_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="company_guid_edit" id="company_guid_edit">
+                                                    @foreach($companies as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->company_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('company_guid_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="client_guid_edit" class="inline-block mb-2 text-base font-medium">Client<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('client_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="client_guid_edit" id="client_guid_edit">
+                                                    @foreach($clients as $item)
+                                                    <option value="{{ $item->guid }}">{{ $item->client_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('client_guid_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-12">
+                                            <div>
+                                                <label for="leads_category_edit" class="inline-block mb-2 text-base font-medium">Category<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_category_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_category_edit" id="leads_category_edit">
+                                                    @foreach($categories as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_category_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="leads_status_edit" class="inline-block mb-2 text-base font-medium">Status<span class="text-red-400 ">*</span></label>
+                                                <select value="{{ old('leads_status_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="leads_status_edit" id="leads_status_edit">
+                                                    @foreach($status as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('leads_status_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-6">
+                                            <div>
+                                                <label for="deal_date_edit" class="inline-block mb-2 text-base font-medium">Deal Date</label>
+                                                <input type="text" name="deal_date_edit" id="deal_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
+                                                @error('deal_date_edit')
+                                                <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @endError
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="xl:col-span-12">
+                                            <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">Price<span class="text-red-400 ">*</span></label>
                                                 <div class="flex items-center">
                                                     <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
@@ -538,50 +455,24 @@
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
-                                                <label for="name" class="inline-block mb-2 text-base font-medium">Quotation Number</label>
-                                                <input value="{{ old('quotation_number_edit') }}" id="quotation_number_edit" type="text" name="quotation_number_edit" class="form-input mb-1 {{ $errors->has('quotation_number_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Quotation Number">
-                                                @error('quotation_number_edit')
+                                                <label for="start_date_edit" class="inline-block mb-2 text-base font-medium">Start Date<span class="text-red-400">*</span></label>
+                                                <input type="text" name="start_date_edit" id="start_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                @error('start_date_edit')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
                                         </div>
                                         <div class="xl:col-span-6">
                                             <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Sender</label>
-                                                <select value="{{ old('sender_guid_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="sender_guid_edit" id="sender_guid_edit">
-                                                    <option value="">- No selected -</option>
-                                                    @foreach($users as $item)
-                                                    <option value="{{ $item->guid }}">{{ $item->name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('sender_guid_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-6">
-                                            <div>
-                                                <label for="quotation_publish" class="inline-block mb-2 text-base font-medium">Quotation Publish</label>
-                                                <input type="text" name="quotation_publish_edit" id="quotation_publish_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date" disabled>
-                                                @error('quotation_publish_edit')
+                                                <label for="end_date_edit" class="inline-block mb-2 text-base font-medium">End Date<span class="text-red-400">*</span></label>
+                                                <input type="text" name="end_date_edit" id="end_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="Y-m-d" placeholder="Select Date">
+                                                @error('end_date_edit')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
                                             </div>
                                         </div>
                                         <div class="xl:col-span-12">
-                                            <div>
-                                                <label for="leads_status" class="inline-block mb-2 text-base font-medium">Portofolio Publish</label>
-                                                <select value="{{ old('portofolio_publish_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="portofolio_publish_edit" id="portofolio_publish_edit">
-                                                    <option value="1">True</option>
-                                                    <option value="0">False</option>
-                                                </select>
-                                                @error('portofolio_publish_edit')
-                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @endError
-                                            </div>
-                                        </div>
-                                        <div class="xl:col-span-12">
-                                            <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description<span class="text-red-400 ">*</span></label>
+                                            <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
                                             <textarea class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" id="description_edit" name="description_edit" rows="3"></textarea>
                                             @error('description_edit')
                                             <span class="text-sm text-red-400">{{ $message }}</span>
@@ -737,17 +628,6 @@
                         </div>
                         <div class="xl:col-span-12">
                             <div>
-                                <label for="status_filter" class="inline-block mb-2 text-base font-medium">Type</label>
-                                <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
-                                    <option value="">- No selected -</option>
-                                    @foreach($types as $item)
-                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="xl:col-span-12">
-                            <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Category</label>
                                 <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
                                     <option value="">- No selected -</option>
@@ -757,7 +637,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="xl:col-span-12">
+                        <div class="xl:col-span-12 md:col-span-2">
                             <div>
                                 <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
                                 <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
@@ -799,17 +679,13 @@
             var picSelected = null;
             var networkSelected = null;
             var statusSelected = null;
-            var typeSelected = null;
             var categorySelected = null;
-            var topSelected = null;
-            var senderSelected = null;
-            var portofolioSelected = null;
-            var typeLabels = @json($typeLabels);
-            var typeData = @json($typeData);
             var categoryLabels = @json($categoryLabels);
             var categoryData = @json($categoryData);
+            var categoryColors = @json($categoryColors);
             var statusLabels = @json($statusLabels);
             var statusData = @json($statusData);
+            var statusColors = @json($statusColors);
 
             failedInsert();
             failedEdit();
@@ -823,9 +699,8 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('typeChart', typeData, typeLabels, 300, 250, 'leads');
-            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads');
-            barChart('statusChart', statusData, statusLabels, 350);
+            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads', categoryColors);
+            barChart('statusChart', statusData, statusLabels, 350, statusColors);
             //END
 
             //FORMAT PRICE
@@ -833,63 +708,31 @@
             inputDecimal('price_edit');
             //END
 
-            //ENABLE DATE
-            $('#sender_guid').on('change', function() {
-                $('#quotation_publish').prop('disabled', false);
-
-                flatpickr(document.getElementById("quotation_publish"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
+            //FORMAT DATE
+            flatpickr(document.getElementById("start_date"), {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d",
             });
 
-            $('#sender_guid_edit').on('change', function() {
-                $('#quotation_publish_edit').prop('disabled', false);
+            flatpickr(document.getElementById("start_date_edit"), {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d",
+            });
 
-                flatpickr(document.getElementById("quotation_publish_edit"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
+            flatpickr(document.getElementById("end_date"), {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d",
+            });
+
+            flatpickr(document.getElementById("end_date_edit"), {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d",
             });
             //END
-
-            //ACTION DISABLE QUOTATION PUBLISH
-            $(document).on('mousedown', '.choices__button', function() {
-                $('#quotation_publish').val('');
-                $('#quotation_publish').prop('disabled', true);
-
-                $('#quotation_publish_edit').val('');
-                $('#quotation_publish_edit').prop('disabled', true);
-
-                flatpickr(document.getElementById("quotation_publish"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
-
-                flatpickr(document.getElementById("quotation_publish_edit"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
-            });
-
-            //EMAIL CLIENT
-            $('#client_guid').on('change', function() {
-                let selectedOption = $(this).find('option:selected');
-                let email = selectedOption.data('email');
-
-                $('#client_email').val(email);
-            });
-
-            $('#client_guid_edit').on('change', function() {
-                let selectedOption = $(this).find('option:selected');
-                let email = selectedOption.data('email');
-
-                $('#client_email_edit').val(email);
-            });
 
             //PENGATURAN HREF OTHER TAB
             if (urlParams.has("add")) {
@@ -922,7 +765,6 @@
                 renderChoices("office_filter", 'Select Office', true, null);
                 renderChoices("client_filter", 'Select Client', true, null);
                 renderChoices("pic_filter", 'Select PIC', true, null);
-                renderChoices("type_filter", 'Select Type', true, null);
                 renderChoices("category_filter", 'Select Category', true, null);
                 renderChoices("status_filter", 'Select Status', true, null);
             });
@@ -939,6 +781,51 @@
                 }
             });
             //END
+
+            // ENABLE DEAL DATE 
+            $('#leads_status').on('change', function() {
+                if($(this).val() == 64){
+                    $('#deal_date').prop('disabled', false);
+
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#deal_date').prop('disabled', true);
+
+                    $('#deal_date').val('');
+                    flatpickr(document.getElementById("deal_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+            });
+
+            $('#leads_status_edit').on('change', function() {
+                if($(this).val() == 64){
+                    $('#deal_date_edit').prop('disabled', false);
+
+                    flatpickr(document.getElementById("deal_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#deal_date_edit').prop('disabled', true);
+
+                    $('#deal_date_edit').val('');
+                    flatpickr(document.getElementById("deal_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+            });
 
             //FUNCTION
             function initialDataTable(isFilter) {
@@ -960,7 +847,7 @@
 
                             html += '<div class="grow">';
                             html += '<h6>' + data['leads_name'] + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200">' + (data['office'] != null ? data['office']['office_name'] : '-') + '</p>';
+                            html += '<p class="text-slate-400 dark:text-slate-200">' + data['leads_number'] + '</p>';
                             html += '</div>';
 
                             return html;
@@ -1044,106 +931,15 @@
             }
 
             function openDrawerAdd() {
-                renderChoices("leads_type", 'Select Type', false, typeSelected);
                 renderChoices("leads_category", 'Select Category', false, categorySelected);
-                renderChoices("leads_top", 'Select TOP', false, topSelected);
                 renderChoices("leads_status", 'Select Status', false, statusSelected);
                 renderChoices("office_guid", 'Select Office', false, officeSelected);
                 renderChoices("company_guid", 'Select Company', false, companySelected);
                 renderChoices("client_guid", 'Select Client', false, clientSelected);
                 renderChoices("pic_guid", 'Select PIC', false, picSelected);
                 renderChoices("network_guid", 'Select Network', false, networkSelected);
-                renderChoices("sender_guid", 'Select Sender', true, senderSelected);
-                renderChoices("portofolio_publish", 'Select Postofolio Publish', false, portofolioSelected);
 
                 hideShowCard('Add Data', 'add');
-            }
-
-            function viewData(guid) {
-                var route = "{{ route('leads-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
-
-                $.ajax({
-                    url: route,
-                    method: 'GET',
-                    success: function(response) {
-                        $('#name_view').text(response.data.leads_name);
-                        $('#code_view').text(response.data.leads_number);
-
-                        $('#type_view').text(response.data.type.value1);
-                        $('#category_view').text(response.data.category.value1);
-                        $('#top_view').text(response.data.top.value1);
-                        $('#description_view').text(response.data.description != null ? response.data.description : '-');
-
-                        if (response.data.status) {
-                            let typeDetail = response.data.status;
-                            let typeViewHTML = '';
-
-                            if (typeDetail.value2 == null && typeDetail.icon == null) {
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                       ${typeDetail.value1}
-                                    </span>
-                                `;
-                            } else if (typeDetail.value2 == null && typeDetail.icon != null) {
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">
-                                      <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
-                                    </span>
-                                `;
-                            } else if (typeDetail.value2 != null && typeDetail.icon != null) {
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
-                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        <i data-lucide="${typeDetail.icon}" class="size-3 mr-1.5"></i> ${typeDetail.value1}
-                                    </span>
-                                `;
-                            } else if (typeDetail.value2 != null && typeDetail.icon == null) {
-                                typeViewHTML = `
-                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"
-                                        style="background-color: ${typeDetail.value2}; color: ${typeDetail.value3 == null ? '#FFFFFF' : typeDetail.value3}">
-                                        ${typeDetail.value1}
-                                    </span>
-                                `;
-                            }
-
-                            $('#status_view').html(typeViewHTML);
-                        } else {
-                            $('#status_view').html('-');
-                        }
-
-                        lucide.createIcons();
-
-                        $('#company_view').text(response.data.company.company_name);
-                        $('#office_view').text(response.data.office.office_name);
-                        $('#client_view').text(response.data.client.client_name);
-                        $('#pic_view').text(response.data.pic.name);
-                        $('#network_view').text(response.data.network.network_name);
-                        $('#email_view').text(response.data.client_email != null ? response.data.client_email : '-');
-                        $('#price_view').text('Rp. ' + response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
-                        $('#sender_view').text(response.data.sender != null ? response.data.sender.name : '-');
-
-                        $('#quotation_publish_view').text('-');
-                        if (response.data.quotation_publish) {
-                            const date = new Date(response.data.quotation_publish);
-                            const options = {
-                                day: 'numeric',
-                                month: 'short',
-                                year: 'numeric'
-                            };
-                            const formatted = date.toLocaleDateString('en-GB', options);
-                            $('#quotation_publish_view').text(formatted);
-                        }
-
-                        $('#quotation_number_view').text(response.data.quotation_number != null ? response.data.quotation_number : '-');
-                        $('#portofolio_publsih_view').text(response.data.portofolio_publish ? 'True' : 'False');
-
-                        hideShowCard('Leads Details', 'view');
-                    },
-                    error: function(xhr) {
-                        console.error("Error fetching data", xhr);
-                        alert('Failed to fetch data. Please try again.');
-                    }
-                });
             }
 
             function editData(guid) {
@@ -1160,29 +956,50 @@
                             $('#guid').val(response.data.guid);
                             $('#client_email_edit').val(response.data.client_email != null ? response.data.client_email : response.data.client.email);
 
-                            renderChoices("leads_type_edit", 'Select Type', false, response.data.type_leads_id);
                             renderChoices("leads_category_edit", 'Select Category', false, response.data.category_leads_id);
-                            renderChoices("leads_top_edit", 'Select TOP', false, response.data.top_leads_id);
                             renderChoices("leads_status_edit", 'Select Status', false, response.data.status_leads_id);
                             renderChoices("office_guid_edit", 'Select Office', false, response.data.office_guid);
                             renderChoices("company_guid_edit", 'Select Company', false, response.data.company_guid);
                             renderChoices("client_guid_edit", 'Select Client', false, response.data.client_guid);
                             renderChoices("pic_guid_edit", 'Select PIC', false, response.data.pic_guid);
                             renderChoices("network_guid_edit", 'Select Network', false, response.data.network_guid);
-                            renderChoices("sender_guid_edit", 'Select Sender', true, response.data.sender_guid);
-                            renderChoices("portofolio_publish_edit", 'Select Postofolio Publish', false, response.data.portofolio_publish.toString());
                             $('#description_edit').val(response.data.description);
 
                             $('#price_edit').val(response.data.price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
 
-                            $('#quotation_number_edit').val(response.data.quotation_number);
+                            if (response.data.start_date) {
+                                let date = response.data.start_date;
 
-                            $('#quotation_publish_edit').prop('disabled', response.data.sender_guid != null ? false : true);
+                                const datePicker = document.getElementById("start_date_edit");
+                                datePicker.value = date;
 
-                            $('#quotation_publish_edit').val('');
-                            if (response.data.quotation_publish) {
-                                let date = response.data.quotation_publish;
-                                const datePicker = document.getElementById("quotation_publish_edit");
+                                flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
+                            if (response.data.end_date) {
+                                let date = response.data.end_date;
+
+                                const datePicker = document.getElementById("end_date_edit");
+                                datePicker.value = date;
+
+                                flatpickr(datePicker, {
+                                    altInput: true,
+                                    altFormat: "d M Y",
+                                    dateFormat: "Y-m-d",
+                                    defaultDate: date,
+                                });
+                            }
+
+                            if(response.data.deal_date){
+                                let date = response.data.deal_date;
+
+                                $('#deal_date_edit').prop('disabled', false);
+                                const datePicker = document.getElementById("deal_date_edit");
                                 datePicker.value = date;
 
                                 flatpickr(datePicker, {
@@ -1211,24 +1028,40 @@
                     $('#description').val(failedData['description']);
                     $('#client_email').val(failedData['client_email']);
 
-                    typeSelected = failedData['leads_type'];
                     statusSelected = failedData['leads_status'];
-                    topSelected = failedData['leads_top'];
                     categorySelected = failedData['leads_category'];
                     officeSelected = failedData['office_guid'];
                     companySelected = failedData['company_guid'];
                     clientSelected = failedData['client_guid'];
                     picSelected = failedData['pic_guid'];
                     networkSelected = failedData['network_guid'];
-                    senderSelected = failedData['sender_guid'];
-                    portofolioSelected = failedData['portofolio_publish'];
-
-                    if (senderSelected) {
-                        $('#quotation_publish').prop('disabled', false);
-                        $('#quotation_publish').val(failedData['quotation_publish']);
-                    }
 
                     $('#price').val(failedData['price']);
+
+                    if (failedData['start_date']) {
+                        let date = failedData['start_date'];
+
+                        const datePicker = document.getElementById("start_date");
+                        datePicker.value = date;
+
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: date,
+                        });
+                    }
+
+                    if (failedData['end_date']) {
+                        let date = failedData['end_date'];
+
+                        const datePicker = document.getElementById("end_date");
+                        datePicker.value = date;
+
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: date,
+                        });
+                    }
+
                     openDrawerAdd();
                 }
             }
@@ -1240,28 +1073,33 @@
                     $('#guid').val(failedDataEdit['guid']);
                     $('#client_email').val(failedDataEdit['client_email_edit']);
 
-                    renderChoices("leads_type_edit", 'Select Type', false, failedDataEdit['leads_type_edit']);
                     renderChoices("leads_category_edit", 'Select Category', false, failedDataEdit['leads_category_edit']);
-                    renderChoices("leads_top_edit", 'Select TOP', false, failedDataEdit['leads_top_edit']);
                     renderChoices("leads_status_edit", 'Select Status', false, failedDataEdit['leads_status_edit']);
                     renderChoices("office_guid_edit", 'Select Office', false, failedDataEdit['office_guid_edit']);
                     renderChoices("company_guid_edit", 'Select Company', false, failedDataEdit['company_guid_edit']);
                     renderChoices("client_guid_edit", 'Select Client', false, failedDataEdit['client_guid_edit']);
                     renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
                     renderChoices("network_guid_edit", 'Select Network', false, failedDataEdit['network_guid_edit']);
-                    renderChoices("sender_guid_edit", 'Select Sender', true, failedDataEdit['sender_guid_edit']);
-                    renderChoices("portofolio_publish_edit", 'Select Postofolio Publish', false, failedDataEdit['portofolio_publish_edit']);
                     $('#description_edit').val(failedDataEdit['description_edit']);
 
                     $('#price_edit').val(failedDataEdit['price_edit']);
 
-                    $('#quotation_number_edit').val(failedDataEdit['quotation_number_edit']);
+                    if (failedDataEdit['start_date_edit']) {
+                        let date = failedDataEdit['start_date_edit'];
 
-                    if (failedDataEdit['quotation_publish_edit']) {
-                        let date = failedDataEdit['quotation_publish_edit'];
+                        const datePicker = document.getElementById("start_date_edit");
+                        datePicker.value = date;
 
-                        $('#quotation_publish_edit').prop('disabled', false);
-                        const datePicker = document.getElementById("quotation_publish_edit");
+                        flatpickr(datePicker, {
+                            dateFormat: "Y-m-d",
+                            defaultDate: date,
+                        });
+                    }
+
+                    if (failedDataEdit['end_date_edit']) {
+                        let date = failedDataEdit['end_date_edit'];
+
+                        const datePicker = document.getElementById("end_date_edit");
                         datePicker.value = date;
 
                         flatpickr(datePicker, {
@@ -1278,7 +1116,6 @@
                 renderChoices("office_filter", 'Select Office', true, $('#office_filter').val());
                 renderChoices("client_filter", 'Select Client', true, $('#client_filter').val());
                 renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
-                renderChoices("type_filter", 'Select Type', true, $('#type_filter').val());
                 renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
                 renderChoices("status_filter", 'Select Status', true, $('#status_filter').val());
                 toggleElementState('filterModal', true, 0);
@@ -1289,7 +1126,6 @@
             window.openModalFilter = openModalFilter;
             window.initialDataTable = initialDataTable;
             window.editData = editData;
-            window.viewData = viewData;
         });
     </script>
     @endpush

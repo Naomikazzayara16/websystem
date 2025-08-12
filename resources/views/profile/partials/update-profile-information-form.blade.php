@@ -5,7 +5,7 @@
             <p class="mb-4 text-slate-500 dark:text-zink-200">Update your photo and personal
                 details here easily.</p>
 
-            <form method="post" action="{{ route('profile.edit.data') }}">
+            <form method="post" action="{{ route('profile-edit-data') }}">
                 @csrf
 
                 <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
