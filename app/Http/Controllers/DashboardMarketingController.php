@@ -170,10 +170,11 @@ class DashboardMarketingController extends Controller
 
         $topClientsData = [];
         foreach ($topClients as $clientStat) {
-            $clientData = Client::find($clientStat->client_guid);
+            $clientData = Client::with('company')->find($clientStat->client_guid);
             if ($clientData) {
                 $topClientsData[] = [
                     'client_name' => $clientData->client_name ?? 'Unknown Client',
+                    'company_name' => $clientData->company->company_name ?? 'Unknown Company',
                     'total_leads' => intval($clientStat->total_leads),
                     'total_deals' => intval($clientStat->total_deals),
                     'total_income' => floatval($clientStat->total_income)
@@ -203,10 +204,11 @@ class DashboardMarketingController extends Controller
 
         $topPicsData = [];
         foreach ($topPics as $picStat) {
-            $picData = User::find($picStat->pic_guid);
+            $picData = User::with('position')->find($picStat->pic_guid);
             if ($picData) {
                 $topPicsData[] = [
                     'pic_name' => $picData->name ?? 'Unknown PIC',
+                    'position' => $picData->position->position_name ?? 'Unknown Position',
                     'total_leads' => intval($picStat->total_leads),
                     'hot_call' => intval($picStat->hot_call),
                     'warm_call' => intval($picStat->warm_call),

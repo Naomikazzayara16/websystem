@@ -45,6 +45,10 @@
                 cursor: default !important;
             }
 
+            #task-table_paginate {
+                display: none !important;
+            }
+
         </style>
     @endpush
 
@@ -311,7 +315,15 @@
                     {
                         data: 'client_name',
                         name: 'client_name',
-                        title: 'Client\'s Name'
+                        title: 'Name',
+                        render: function(data, type, row) {
+                            return `
+                                <div class="grow">
+                                    <h6>${data}</h6>
+                                    <p class="text-slate-400 dark:text-slate-200">${row.company_name || 'N/A'}</p>
+                                </div>
+                            `;
+                        }
                     },
                     {
                         data: 'total_leads',
@@ -378,7 +390,15 @@
                         },
                         { 
                             data: 'pic_name', 
-                            title: 'PIC Name' 
+                            title: 'Name',
+                            render: function(data, type, row) {
+                                return `
+                                    <div class="grow">
+                                        <h6>${data}</h6>
+                                        <p class="text-slate-400 dark:text-slate-200">${row.position || 'N/A'}</p>
+                                    </div>
+                                `;
+                            }
                         },
                         { 
                             data: 'total_leads', 
