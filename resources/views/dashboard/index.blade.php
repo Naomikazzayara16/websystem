@@ -105,8 +105,8 @@
                             <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=IA" alt="Profile" class="size-12 rounded-full border-2 border-slate-200 dark:border-zink-600">
                         </div>
                         <div class="flex-1">
-                            <h5 class="text-15 font-semibold text-slate-800 dark:text-zink-100 mb-1">Andi</h5>
-                            <p class="text-13 text-slate-500 dark:text-slate-400">Developer</p>
+                            <h5 class="text-15 font-semibold text-slate-800 dark:text-zink-100 mb-1">{{ $currentUserName }}</h5>
+                            <p class="text-13 text-slate-500 dark:text-slate-400">{{ $curretUserPosition }}</p>
                         </div>
                     </div>
                     <div class="border-t border-slate-200 dark:border-zink-600 my-4"></div>
@@ -188,7 +188,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">29 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -230,7 +230,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">27 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -251,7 +251,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">26 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -272,7 +272,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">25 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -293,7 +293,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">24 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -314,7 +314,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">23 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -335,7 +335,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">22 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -356,7 +356,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">15 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -377,7 +377,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">10 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -398,7 +398,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">05 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -419,7 +419,7 @@
                                             <div class="text-xs font-medium text-slate-700 dark:text-slate-300">01 Jul</div>
                                             <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-400 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
+                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
                                         <div class="flex-1 ml-8 max-w-xs">
                                             <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
                                                 <div class="flex items-center justify-between mb-2">
@@ -634,6 +634,7 @@
         <!-- Task Distribution Chart -->
         <script>
             document.addEventListener('DOMContentLoaded', function() {     
+                console.log('current user name')
                 // Initialize Task Distribution Chart
                 function initTaskDistributionChart() {
                     if (typeof ApexCharts === 'undefined') {
@@ -698,7 +699,34 @@
                         { data: 'due_date', title: 'Due Date' },
                         { data: 'assignee_name', title: 'Assignee' },
                         { data: 'priority', title: 'Priority' },
-                        { data: 'progress', title: 'Progress' },
+                        { 
+                            data: 'progress', 
+                            title: 'Progress',
+                            render: function(data, type, row) {
+                                const progress = parseInt(data) || 0;
+                                let colorClass = '';
+                                let bgClass = '';
+
+                                if (progress <= 25) {
+                                    colorClass = 'text-red-500';
+                                    bgClass = 'bg-red-100 dark:bg-red-500/20';
+                                } else if (progress <= 50) {
+                                    colorClass = 'text-orange-500';
+                                    bgClass = 'bg-orange-100 dark:bg-orange-500/20';
+                                } else if (progress <= 75) {
+                                    colorClass = 'text-yellow-500';
+                                    bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
+                                } else if (progress < 100) {
+                                    colorClass = 'text-custom-500';
+                                    bgClass = 'bg-custom-100 dark:bg-custom-500/20';
+                                } else {
+                                    colorClass = 'text-green-500';
+                                    bgClass = 'bg-green-100 dark:bg-green-500/20';
+                                }
+
+                                return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
+                            }  
+                        },
                         { data: 'status', title: 'Status' },
                         { data: 'requester_name', title: 'Requested By' },
                         { data: 'request_date', title: 'Requested Date' }
@@ -725,7 +753,34 @@
                             { data: 'due_date', title: 'Due Date' },
                             { data: 'assignee_name', title: 'Assignee' },
                             { data: 'priority', title: 'Priority' },
-                            { data: 'progress', title: 'Progress' },
+                            { 
+                                data: 'progress', 
+                                title: 'Progress',
+                                render: function(data, type, row) {
+                                    const progress = parseInt(data) || 0;
+                                    let colorClass = '';
+                                    let bgClass = '';
+
+                                    if (progress <= 25) {
+                                        colorClass = 'text-red-500';
+                                        bgClass = 'bg-red-100 dark:bg-red-500/20';
+                                    } else if (progress <= 50) {
+                                        colorClass = 'text-orange-500';
+                                        bgClass = 'bg-orange-100 dark:bg-orange-500/20';
+                                    } else if (progress <= 75) {
+                                        colorClass = 'text-yellow-500';
+                                        bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
+                                    } else if (progress < 100) {
+                                        colorClass = 'text-custom-500';
+                                        bgClass = 'bg-custom-100 dark:bg-custom-500/20';
+                                    } else {
+                                        colorClass = 'text-green-500';
+                                        bgClass = 'bg-green-100 dark:bg-green-500/20';
+                                    }
+
+                                    return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
+                                }  
+                            },
                             { data: 'status', title: 'Status' },
                             { data: 'requester_name', title: 'Requested By' },
                             { data: 'request_date', title: 'Requested Date' }
