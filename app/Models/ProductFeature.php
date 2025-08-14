@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ProductRelationTag extends Model
+class ProductFeature extends Model
 {
     use HasFactory, SoftDeletes;
     /**
@@ -15,14 +15,15 @@ class ProductRelationTag extends Model
      * @var string
      */
 
-    protected $primaryKey = "guid";
+    protected $primaryKey = "id";
 
     /**
      * The "type" of the primary key ID.
      *
-     * @var string
+     * @var integer
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
+
 
     /**
      * The attributes that are mass assignable.
@@ -31,9 +32,13 @@ class ProductRelationTag extends Model
      */
     protected $fillable = [
         'product_guid',
-        'product_tag_guid',
+        'parent_id',
+        'level',
+        'order_number',
+        'feature_name',
+        'description',
         'created_by',
-        'updated_by'
+        'updated_by',
 
     ];
 
@@ -57,13 +62,36 @@ class ProductRelationTag extends Model
         'updated_at' => 'datetime'
     ];
 
+    /**
+     * FEATURE PARENT OBJECT
+     */
+    public function parent()
+    {
+        return $this->belongsTo(ProductFeature::class, 'parent_id');
+    }
+
+    /**
+     * FEATURE SUB PARENT OBJECT
+     */
+    public function sub_feature()
+    {
+        return $this->hasMany(ProductFeature::class, 'parent_id');
+    }
+
+    /**
+     * TYPE FEATURE OBJECT
+     */
+    public function type()
+    {
+        return $this->hasMany(ProductTypeFeature::class, 'feature_product_id');
+    }
+
+
+    /**
+     * FEATURE PRODUCT OBJECT
+     */
     public function product()
     {
         return $this->belongsTo(Product::class, 'product_guid');
-    }
-
-    public function tag()
-    {
-        return $this->belongsTo(ProductTag::class, 'product_tag_guid');
     }
 }

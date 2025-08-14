@@ -24148,6 +24148,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: .625rem
 }
 
+.h-15 {
+    height: 4rem
+}
+
 .h-20 {
     height: 5rem
 }
@@ -24604,6 +24608,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .max-w-\[550px\] {
     max-width: 550px
+}
+
+.max-w-\[8rem\] {
+    max-width: 8rem
 }
 
 .max-w-xs {
@@ -30251,6 +30259,10 @@ td.gridjs-td:last-child {
 .invalid\:border-red-500:invalid {
     --tw-border-opacity: 1;
     border-color: rgb(239 68 68 / var(--tw-border-opacity))
+}
+
+.hover\:block:hover {
+    display: block
 }
 
 .hover\:z-10:hover {

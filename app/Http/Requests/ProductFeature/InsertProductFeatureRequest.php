@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\ProductTag;
+namespace App\Http\Requests\ProductFeature;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 
-class EditProductTagRequest extends FormRequest
+class InsertProductFeatureRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,27 +24,29 @@ class EditProductTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_tag_name_edit' => 'required'
+            'feature_name' => 'required',
+            'level' => 'required',
+            'parent_id' => 'required_if:level,2',
+            'order_number' => 'required'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'product_tag_name_edit' => 'product tag name'
+            'feature_name' => 'name'
         ];
     }
 
-
     protected function failedValidation(Validator $validator)
     {
-        $execption = new ValidationException($validator);
+        $exception = new ValidationException($validator);
+        session()->flash('data_failed_feature', request()->input());
+        session()->flash('section', 'feature');
 
-        // Simpan input lama secara manual
-        session()->flash('data_failed_edit', request()->input());
+        $exception->redirectTo = url()->previous();
 
-        $execption->redirectTo = route('product-tag-view-data');
-
-        throw $execption;
+        throw $exception;
     }
 }
+

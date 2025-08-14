@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ProductRelationUser extends Model
+class ProductTypeFeature extends Model
 {
     use HasFactory, SoftDeletes;
     /**
@@ -15,14 +16,14 @@ class ProductRelationUser extends Model
      * @var string
      */
 
-    protected $primaryKey = "guid";
+    protected $primaryKey = "id";
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     /**
      * The attributes that are mass assignable.
@@ -30,10 +31,10 @@ class ProductRelationUser extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'product_guid',
-        'user_guid',
+        'type_product_id',
+        'feature_product_id',
         'created_by',
-        'updated_by'
+        'updated_by',
 
     ];
 
@@ -57,13 +58,19 @@ class ProductRelationUser extends Model
         'updated_at' => 'datetime'
     ];
 
-    public function product()
+    /**
+     * TYPE OBJECT
+     */
+    public function type()
     {
-        return $this->belongsTo(Product::class, 'product_guid');
+        return $this->belongsTo(ProductType::class, 'type_product_id');
     }
 
-    public function user()
+    /**
+     * FEATURE OBJECT
+     */
+    public function feature()
     {
-        return $this->belongsTo(User::class, 'user_guid');
+        return $this->belongsTo(ProductFeature::class, 'feature_product_id');
     }
 }

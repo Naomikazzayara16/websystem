@@ -148,7 +148,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
         dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
         buttons:button,
         initComplete: function () {
-            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+            $(tableId + 'thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
             $('.dataTables_filter label').contents().filter(function () {
                 return this.nodeType === 3;
             }).remove();
@@ -498,7 +498,6 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan, color
 }
 
 function barChart(id, seriesData, labelData, heightChart, statusColors) {
-    console.log(statusColors);
     var options = {
         series: [{
             data: seriesData
@@ -532,6 +531,107 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
     chart.render();
 }
+
+function treeMapChart(id, seriesData, heightChart, titleText = '', colors = []) {
+    var options = {
+        series: seriesData,
+        legend: { show: false },
+        chart: {
+            height: heightChart,
+            type: 'treemap'
+        },
+        title: {
+            text: titleText || 'Treemap Chart',
+            align: 'left'
+        },
+        colors: colors.length ? colors : getColor(seriesData.length)
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart = 250, barColor = '#FF4560') {
+    var options = {
+        series: [{
+            name: seriesName,
+            data: seriesData
+        }],
+        chart: {
+            height: heightChart,
+            type: 'bar',
+             toolbar: {
+                show: false
+            }
+        },
+        colors: [barColor],
+        plotOptions: {
+            bar: {
+                borderRadius: 10,
+                columnWidth: '50%',
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            width: 2
+        },
+        xaxis: {
+            labels: {
+                rotate: -45,
+            },
+            categories: labelData,
+            tickPlacement: 'on'
+        },
+        yaxis: {
+            title: {
+                text: seriesName,
+            },
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function(val) { return val; }
+            },
+            forceNiceScale: true,
+            min: 0
+        },
+       tooltip: {
+            enabled: true,
+            shared: false,
+            y: {
+                formatter: function (val) {
+                    return val; 
+                },
+                style: {
+                    textAlign: 'center' // ini membuat teks rata tengah
+                }
+            },
+            style: {
+                textAlign: 'center' // ini membuat teks rata tengah
+            }
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shade: 'light',
+                type: "horizontal",
+                shadeIntensity: 0.25,
+                gradientToColors: undefined,
+                inverseColors: true,
+                opacityFrom: 0.85,
+                opacityTo: 0.85,
+                stops: [50, 0, 100]
+            },
+        },
+        legend: {
+            show: false
+        },
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
 
 //FORMAT RUPIAH
 function inputDecimal(id) {

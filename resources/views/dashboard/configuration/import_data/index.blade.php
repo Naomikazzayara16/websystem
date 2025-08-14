@@ -115,6 +115,36 @@
             <div class="card">
                 <div class="card-body">
                     <h6 class="mb-4 text-15">
+                        Product Data
+                    </h6>
+                    <p class="mb-4">
+                        <a href="https://drive.google.com/uc?id=1PLKvuBqXBdML15fnmNkunn6au-cbDsSk&export=downloads" class="text-green-500 hover:underline">
+                            Download Template
+                        </a>
+                    </p>
+                    <form id="formImport12" action="{{ route('import-product-data') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="flex items-center gap-2">
+                            <input type="file" name="file" id="file" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500">
+                            <button id="btn-import12" type="submit" class="flex items-center justify-center gap-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                <div id="loadingImport12" class="hidden">
+                                    <svg class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </div>
+                                Import
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="xl:col-span-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="mb-4 text-15">
                         Company Data
                     </h6>
                     <p class="mb-4">
@@ -516,6 +546,17 @@
 
                 document.getElementById('loadingImport11').classList.remove('hidden');
                 $('#btn-import11').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            $('#formImport12').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('loadingImport12').classList.remove('hidden');
+                $('#btn-import12').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
 
                 setTimeout(function() {
                     e.target.submit();
