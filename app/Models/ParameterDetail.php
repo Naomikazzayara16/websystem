@@ -87,4 +87,9 @@ class ParameterDetail extends Model
     {
         return $this->hasMany(Lead::class, 'status_leads_id', 'id');
     }
+
+    public function product_category()
+    {
+        return $this->hasMany(Product::class, 'category_product_id', 'id');
+    }
 }
