@@ -1142,19 +1142,6 @@
                                                 </svg>
                                             </div>
                                         `);
-
-                        let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-                        $('.table-data').wrap(wrapper);
-
-                        function updateOverflow() {
-                            if (window.innerWidth >= 1024) {
-                                $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                            } else if (window.innerWidth >= 640) {
-                                $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                            }
-                        }
-
-                        updateOverflow();
                     },
                     buttons: access['human-resource-product']['is_create'] ? [{
                         text: '<a href="' + window.location.href + '?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>',
