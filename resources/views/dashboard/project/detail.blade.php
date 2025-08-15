@@ -47,11 +47,11 @@
             <div class="xl:col-span-6">
                 <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] mb-5">
                     <div class="card rounded-lg h-20 bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
-                        <div class="card-body rounded-lg">
+                        <div class="card-body rounded-lg flex items-center justify-between h-full">
                             <div class="flex items-center gap-3">
                                 @if($data->url_image)
-                                <div class="shrink-0" style="width:150px;">
-                                    <img src="{{$data->url_image}}" alt="" class="">
+                                <div class="shrink-0">
+                                    <img src="{{ $data->url_image }}" alt="" class="w-full max-w-[8rem] h-[60px] object-cover rounded-md">
                                 </div>
                                 @else
                                 @php
@@ -63,12 +63,16 @@
                                 $initials = strtoupper(substr($words[0], 0, 1));
                                 }
                                 @endphp
-                                <div class="flex items-center justify-center rounded-md size-12 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950">{{ $initials }}</div>
+                                <div class="flex items-center justify-center rounded-md size-12 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950">
+                                    {{ $initials }}
+                                </div>
                                 @endif
-                                <div class="grow">
+                                <div>
                                     <h6>{{ $data->client->client_name }}</h6>
                                     <p class="text-slate-500 dark:text-zink-200">{{ $data->company->company_name }}</p>
                                 </div>
+                            </div>
+                            <div class="flex items-center gap-2">
                                 <button id="button-edit" type="button" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20"><i data-lucide="file-edit" class="inline-block size-4 mr-1"></i><span class="align-middle">Edit</span></button>
                                 <a id="button-cancel-edit" href="{{ route('project-view-page', ['guid' => $data->guid]) }}" class="hidden flex items-center justify-center text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50"><span class="d-none d-sm-inline-block">Cancel</span></a>
                                 <button id="button-save" type="click" class="hidden flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
