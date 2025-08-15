@@ -737,8 +737,8 @@
                                 $('#basic_price_edit').val(response.data.basic_price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
                             }
 
-                            if(response.data.basic_price){
-                                $('#advance_price_edit').val(response.data.basic_price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+                            if(response.data.advance_price){
+                                $('#advance_price_edit').val(response.data.advance_price.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
                             }
                             
                             if(response.data.enterprise_price){

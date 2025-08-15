@@ -18,7 +18,7 @@ class ProductTypeFeatureController extends Controller
     {
         $types = ProductType::where('product_guid', $request->input('guid'))->distinct()->with('type')->get();
 
-        $features = ProductFeature::whereNull('parent_id')->with('sub_feature')->orderBy('id', 'asc');
+        $features = ProductFeature::where('product_guid', $request->input('guid'))->whereNull('parent_id')->with('sub_feature')->orderBy('id', 'asc');
 
         if ($request->input('search')) {
             $features = $features->whereRaw('LOWER(feature_name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
