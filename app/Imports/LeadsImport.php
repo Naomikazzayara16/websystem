@@ -28,27 +28,24 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
         //CATEGORY
         $category = ParameterDetail::where('value1', $row['category'])->first();
         if ($category == null) {
-
-            $paramMaster = ParameterMaster::where('parameter_master_name', 'Project Category')->first();
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMaster->id)->orderByDesc('order_number')->first();
+            $order_number = ParameterDetail::where('parameter_master_id', config('constant.leads_category_master'))->orderByDesc('order_number')->first();
 
             $category = ParameterDetail::create([
                 'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMaster->id,
+                'parameter_master_id' => $order_number->id,
                 'value1' => $row['category']
             ]);
         }
 
         //STATUS
-        $paramMasterLeads = ParameterMaster::where('parameter_master_name', 'Leads Status')->first();
-        $status = ParameterDetail::where('value1', $row['status'])->where('parameter_master_id', $paramMasterLeads->id)->first();
+        $status = ParameterDetail::where('value1', $row['status'])->where('parameter_master_id', config('constant.leads_status_master'))->first();
         if ($status == null) {
 
-            $order_number = ParameterDetail::where('parameter_master_id', $paramMasterLeads->id)->orderByDesc('order_number')->first();
+            $order_number = ParameterDetail::where('parameter_master_id', config('constant.leads_status_master'))->orderByDesc('order_number')->first();
 
             $status = ParameterDetail::create([
                 'order_number' => $order_number->order_number + 1,
-                'parameter_master_id' => $paramMasterLeads->id,
+                'parameter_master_id' => $order_number->id,
                 'value1' => $row['status']
             ]);
         }
@@ -88,6 +85,16 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             $end_date = null;
         }
 
+        //DEAL DATE
+        $deal_date = $row['deal_date'];
+
+        if (is_numeric($deal_date) && $deal_date != null) {
+            $deal_date = Date::excelToDateTimeObject($deal_date)->format('Y-m-d');
+        }
+        else if($deal_date == null){
+            $deal_date = null;
+        }
+
         return new Lead([
             'leads_number' => $row['leads_number'],
             'leads_name' => $row['leads_name'],
@@ -101,6 +108,7 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             'price' => $row['price'],
             'end_date' => $end_date,
             'start_date' => $start_date,
+            'deal_date' => $deal_date,
             'description' => $row['description'],
         ]);
     }
@@ -118,8 +126,15 @@ class LeadsImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmpty
             'category' => 'required',
             'status' => 'required',
             'start_date' => 'required',
-            'end_date' => 'required',
-            'price' => 'required'
+            'end_date' => 'required | after_or_equal:start_date',
+            'price' => 'required',
+            '*.deal_date'    => function ($attribute, $value, $onFailure) {
+                $row = $this->currentRow ?? [];
+                if (isset($row['status']) && strcasecmp(trim($row['status']), 'Deal') !== 0 && $value) {
+                    $onFailure("Deal date can only be filled if status is Deal.");
+                }
+            },
         ];
     }
 }
+
