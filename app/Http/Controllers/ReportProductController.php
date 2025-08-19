@@ -4,11 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ReportProduct\InsertReportProductRequest;
 use App\Http\Requests\ReportProduct\EditReportProductRequest;
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\ParameterDetail;
 use App\Models\ReportProduct;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
 
@@ -46,9 +50,29 @@ class ReportProductController extends Controller
         return view('dashboard.marketing.commercial.product.index', compact('stats', 'users', 'categories', 'allCategories', 'allStatuses'));
     }
 
-    public function getDatatable()
+    public function getDatatable(SearchRequest $request)
     {
         $products = ReportProduct::with(['pic', 'category', 'creator', 'status'])->select('report_products.*');
+
+        if($request->input('search')){
+            $products = $products->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
+        }
+
+        if($request->input('pic')){
+            $products = $products->where('pic_guid', $request->input('pic'));
+        }
+
+        if($request->input('category')){
+            $products = $products->where('category_id', $request->input('category'));
+        }
+
+        if($request->input('status')){
+            $products = $products->where('status_id', $request->input('status'));
+        }
+
+        if($request->input('product_owner')){
+            $products = $products->where('product_owner_guid', $request->input('product_owner'));
+        }
 
         return DataTables::of($products)
             ->addIndexColumn()
@@ -73,25 +97,46 @@ class ReportProductController extends Controller
     public function create(InsertReportProductRequest $request)
     {
         $validated = $request->validated();
-        
+
+        $this->validatePrice($request);
+
+        $bottom_price = str_replace('.', '', $request->input('bottom_price'));
+        $bottom_price = str_replace(',', '.', $bottom_price);
+
+        $top_price = str_replace('.', '', $request->input('top_price'));
+        $top_price = str_replace(',', '.', $top_price);
+
+        $validated['bottom_price'] = (float)$bottom_price;
+        $validated['top_price'] = (float)$top_price;
+
         $product = new ReportProduct();
+        
         $product->fill($validated);
         $product->created_by = auth()->user()->guid;
         
         if ($request->hasFile('deck_file')) {
             $document = $request->file('deck_file');
+            $source_name = $document->hashName();
             $path = 'files/products/decks/';
-            $save_name = 'Deck-' . $product->name . '-' . time() . '.' . $document->extension();
+
+            $name = substr($product->name, 0, 20);
+            $save_name = 'Deck-' . $name . '-' . time() . '.' . $document->extension();
             $url = asset('storage/' . $path . $save_name);
 
-            $fileRecord = File::create([
-                'type' => 'product-deck', 'source_name' => $document->hashName(), 'save_name' => $save_name,
-                'path' => $path, 'size' => $document->getSize(), 'extension' => $document->extension(),
-                'references_guid' => $product->guid, 'url' => $url, 'created_by' => auth()->user()->guid
+            File::create([
+                'type' => 'commercial-product',
+                'source_name' => $source_name,                
+                'save_name' => $save_name,
+                'path' => $path, 
+                'size' => $document->getSize(), 
+                'extension' => $document->extension(),
+                'references_guid' => $product->guid,
+                'url' => $url, 
+                'created_by' => auth()->user()->guid
             ]);
 
             $document->storeAs($path, $save_name, 'public');
-            $product->deck_file_guid = $fileRecord->guid;
+            $product->deck_file_url = $url;
         }
         
         $product->save();
@@ -102,7 +147,7 @@ class ReportProductController extends Controller
    public function viewData($guid)
     {
         $product = ReportProduct::where('guid', $guid)
-            ->with(['pic', 'category', 'status', 'teamMembers', 'deckFile', 'guidelines'])
+            ->with(['pic', 'category', 'status', 'teamMembers', 'guidelines', 'product_owner'])
             ->firstOrFail();
 
         $product->increment('view_count');
@@ -116,11 +161,35 @@ class ReportProductController extends Controller
     }
 
     public function getProductData($guid){
-        $product = ReportProduct::where('guid', $guid)->with(['teamMembers', 'deckFile'])->firstOrFail();
+        $product = ReportProduct::where('guid', $guid)->with(['teamMembers'])->firstOrFail();
 
         $product->team_member_guid = $product->teamMembers->pluck('guid');
 
         return response()->json($product);
+    }
+
+    private function validatePrice(Request $request){
+        $bottom_price = (float) str_replace(['.', ','], ['', '.'], $request->input('bottom_price'));
+        $top_price = (float) str_replace(['.', ','], ['', '.'], $request->input('top_price'));
+
+        $errors = [];
+
+        if ($bottom_price < 0) {
+            $errors['bottom_price'] = 'The bottom price cannot be negative.';
+        }
+        if ($top_price < 0) {
+            $errors['top_price'] = 'The top price cannot be negative.';
+        }
+        if ($top_price < $bottom_price) {
+            $errors['top_price'] = 'The top price must be greater than or equal to the bottom price.';
+        }
+
+        if (!empty($errors)) {
+            session()->flash('data_failed_edit_product', $request->input());
+
+            throw ValidationException::withMessages($errors)
+                    ->redirectTo(url()->previous());
+        }
     }
 
     public function update(EditReportProductRequest $request)
@@ -128,7 +197,19 @@ class ReportProductController extends Controller
         $validator = $request->validated();
         $product = ReportProduct::where('guid', $validator['guid'])->firstOrFail();
         
+        
         $validator['updated_by'] = auth()->user()->guid;
+
+        $this->validatePrice($request);
+
+        $bottom_price = str_replace('.', '', $request->input('bottom_price'));
+        $bottom_price = str_replace(',', '.', $bottom_price);
+
+        $top_price = str_replace('.', '', $request->input('top_price'));
+        $top_price = str_replace(',', '.', $top_price);
+
+        $validator['bottom_price'] = (float)$bottom_price;
+        $validator['top_price'] = (float)$top_price;
 
         if ($request->has('team_members')) {
             $product->teamMembers()->sync($validator['team_members']);
@@ -144,19 +225,27 @@ class ReportProductController extends Controller
             }
 
             $document = $request->file('deck_file');
+
+            $source_name = $document->hashName();
             $path = 'files/products/decks/';
             $save_name = 'Deck-' . $validator['name'] . '-' . time() . '.' . $document->extension();
             $url = asset('storage/' . $path . $save_name);
 
             $fileRecord = File::create([
-                'type' => 'product-deck', 'source_name' => $document->hashName(), 'save_name' => $save_name,
-                'path' => $path, 'size' => $document->getSize(), 'extension' => $document->extension(),
-                'references_guid' => $product->guid, 'url' => $url, 'created_by' => auth()->user()->guid
+                'type' => 'commercial-product',
+                'source_name' => $source_name,                
+                'save_name' => $save_name,
+                'path' => $path, 
+                'size' => $document->getSize(), 
+                'extension' => $document->extension(),
+                'references_guid' => $product->guid,
+                'url' => $url, 
+                'created_by' => auth()->user()->guid
             ]);
 
             
             $document->storeAs($path, $save_name, 'public');
-            $product->deck_file_guid = $fileRecord->guid;
+            $product->deck_file_url = $url;
         }
 
         $product->update($validator);

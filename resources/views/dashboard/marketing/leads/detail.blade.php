@@ -207,7 +207,7 @@
                                             </div>
                                         </div>
                                         <div class="grid grid-cols-1">
-                                            <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
+                                            <div class="bg-slate-100 dark:bpg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">
                                                 Client
                                             </div>
                                             <div class="grid grid-cols-2 gap-4 px-3.5 py-1.5 border-b border-slate-200 dark:border-zink-500">

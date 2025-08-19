@@ -15,29 +15,35 @@ class InsertReportProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'category_id' => 'required|integer|exists:parameter_details,id',
-            'code' => 'nullable|integer',
-            'status_id' => 'required|integer|exists:parameter_details,id',
+            'name' => 'required|string',
+            'category_id' => 'required|exists:parameter_details,id',
+            'code' => 'required|string',
+            'status_id' => 'required|exists:parameter_details,id',
             'description' => 'nullable|string',
-            'deck_file' => 'nullable|file|mimes:pdf|max:10240',
-            'top_price' => 'required|numeric|min:0',
-            'bottom_price' => 'required|numeric|min:0',
+            'deck_file' => 'required|file|mimes:pdf',
+            'top_price' => 'required',
+            'bottom_price' => 'required',
             'version' => 'nullable|string|max:50',
-            'pic_guid' => 'nullable|uuid|exists:users,guid',
+            'pic_guid' => 'required|uuid|exists:users,guid',
             'publish_date' => 'nullable|date',
-            'product_owner' => 'nullable|string|max:255',
-            'link_url' => 'nullable|url|max:255',
-            'link_password' => 'nullable|string|max:255',
-            'media_url' => 'nullable|url|max:255',
-            'team_member_guid' => 'nullable|uuid|exists:users,guid',
+            'product_owner_guid' => 'required|uuid|exists:users,guid',
+            'demo_url' => 'nullable|url|max:255',
+            'demo_username' => 'nullable|string|max:255',
+            'demo_password' => 'nullable|string|max:255',
+            'image_url' => 'nullable|url|max:255',
+            'video_url' => 'nullable|url|max:255',
+            'team_members' => 'nullable|array',
+            'team_members.*' => 'uuid|exists:users,guid',
         ];
     }
 
-    protected function failedValidation($validator){
-        $exception = new ValidationException($validator);
-        session()->flash('data_failed_insert_product', $this->input());
+    protected function failedValidation($validator)
+    {
+        
+        $sessionKey = $this->isMethod('put') ? 'data_failed_edit_product' : 'data_failed_insert_product';
+        session()->flash($sessionKey, $this->input());
 
+        $exception = new ValidationException($validator);
         $exception->redirectTo = route('commercial-product-view-data');
 
         throw $exception;

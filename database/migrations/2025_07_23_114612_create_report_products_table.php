@@ -16,10 +16,10 @@ return new class extends Migration
             $table->uuid('guid')->unique();
             $table->string('name');
             $table->unsignedInteger('category_id');
-            $table->unsignedInteger('code')->nullable();
+            $table->string('code');
             $table->unsignedInteger('status_id')->nullable();
             $table->text('description')->nullable();
-            $table->uuid('deck_file_guid')->nullable(); 
+            $table->string('deck_file_url'); 
             $table->decimal('top_price', 15, 2);
             $table->decimal('bottom_price', 15, 2)->default(0); // New price column
             $table->string('version')->nullable();
@@ -28,7 +28,7 @@ return new class extends Migration
             $table->uuid('updated_by')->nullable(); 
             $table->date('publish_date')->nullable();
 
-            $table->string('product_owner')->nullable();            
+            $table->string('product_owner_guid')->nullable();            
             $table->unsignedInteger('view_count')->default(0);
             $table->unsignedInteger('deal_count')->default(0);
 

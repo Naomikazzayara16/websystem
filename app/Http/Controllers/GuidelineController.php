@@ -27,26 +27,28 @@ class GuidelineController extends Controller
             'content' => $validate['content'],             
         ]);
 
-        return response()->json(['success' => 'Guideline created successfully.']);
+        $redirectUrl = route('commercial-product-detail-data', ['guid' => $product->guid]) . '?tab=guidelines';
+
+        return redirect($redirectUrl)->with('success', 'Guideline created successfully.');
     }
 
     /**
      * Update the specified guideline in storage.
      */
-    public function update(EditGuidelineRequest $request, $guid)
+    public function update(EditGuidelineRequest $request)
     {
         $validator = $request->validated();
         
-        $guideline = Guideline::findOrFail($guid);
-        if (!$guideline) {
-            return response()->json(['errors' => $validator->errors()], 422);
-        }
+        $guideline = Guideline::findOrFail($validator['guideline_guid']);
+        
         $guideline->update([
             'title' => $validator['title'],
             'content' => $validator['content'],
         ]);
 
-        return response()->json(['success' => 'Guideline updated successfully.']);
+        $redirectUrl = route('commercial-product-detail-data', ['guid' => $guideline->report_product_guid]) . '?tab=guidelines';
+
+        return redirect($redirectUrl)->with('success', 'Guideline updated successfully.');
     }
 
     /**
@@ -55,8 +57,13 @@ class GuidelineController extends Controller
     public function destroy($id)
     {
         $guideline = Guideline::findOrFail($id);
+        
+        $productGuid = $guideline->report_product_guid;
+        
         $guideline->delete();
 
-        return response()->json(['success' => 'Guideline deleted successfully.']);
+        $redirectUrl = route('commercial-product-detail-data', ['guid' => $productGuid]) . '?tab=guidelines';
+        
+        return redirect($redirectUrl)->with('success', 'Guideline deleted successfully.');
     }
 }

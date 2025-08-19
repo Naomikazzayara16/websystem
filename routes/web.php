@@ -420,7 +420,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         //Guidelines
         Route::prefix('/guideline')->middleware('permission:marketing-commercial-product')->group(function(){
             Route::post('/insert', [GuidelineController::class, 'create'])->name('guideline-add-data')->middleware('permission:marketing-commercial-product,is_update');
-            Route::put('/{guid}', [GuidelineController::class, 'update'])->name('guideline-edit-data')->middleware('permission:marketing-commercial-product,is_update');
+            Route::put('/edit', [GuidelineController::class, 'update'])->name('guideline-edit-data')->middleware('permission:marketing-commercial-product,is_update');
             Route::delete('/{guid}', [GuidelineController::class, 'destroy'])->name('guideline-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
         });
     });

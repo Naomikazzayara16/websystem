@@ -39,7 +39,7 @@ class ReportProduct extends Model
         'code',
         'status_id',
         'description',
-        'deck_file_guid',
+        'deck_file_url  ',
         'top_price',
         'bottom_price',
         'version',
@@ -47,7 +47,7 @@ class ReportProduct extends Model
         'created_by',
         'updated_by',
         'publish_date',
-        'product_owner',
+        'product_owner_guid',
         'team_member_guid',
         'view_count',
         'deal_count',
@@ -69,11 +69,7 @@ class ReportProduct extends Model
 
     /**
      * Get the deck file associated with the report product.
-     */
-    public function deckFile()
-    {
-        return $this->belongsTo(File::class, 'deck_file_guid', 'guid');
-    }
+     */    
 
     public function guidelines(){
         return $this->hasMany(Guideline::class, 'report_product_guid', 'guid');
@@ -101,6 +97,10 @@ class ReportProduct extends Model
     public function pic()
     {
         return $this->belongsTo(User::class, 'pic_guid', 'guid');
+    }
+
+    public function product_owner(){
+        return $this->belongsTo(User::class, 'product_owner_guid', 'guid');
     }
 
     /**

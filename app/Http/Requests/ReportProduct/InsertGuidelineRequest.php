@@ -25,7 +25,7 @@ class InsertGuidelineRequest extends FormRequest
         $exception = new ValidationException($validator);
         session()->flash('data_failed_insert_guideline', $this->input());
 
-        $exception->redirectTo = route('commercial-product-view-data');
+        $exception->redirectTo = url()->previous();
 
         throw $exception;
     }

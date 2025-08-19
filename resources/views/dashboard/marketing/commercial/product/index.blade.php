@@ -12,6 +12,16 @@
         .choices__inner {
             padding-left: 4px !important;
         }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .choices {
+            margin-bottom: 0 !important;
+        }
     </style>
 
     <div class="grid grid-cols-12 gap-6">
@@ -34,10 +44,10 @@
 
                     <div class="flex flex-col gap-2 mb-8">
                         <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Most Dealing Product</h6>
-                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col">
+                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col overflow-hidden">
                             @forelse($stats['most_dealing'] as $product)
-                            <li class="flex items-center justify-between">
-                                <span>{{ $product->name }}</span>
+                            <li class="flex items-center justify-between gap-6">
+                                <span class="truncate md:max-w-24">{{ $product->name }}</span>
                                 <span class="text-sm text-slate-500">{{ $product->deal_count }} Deals</span>
                             </li>
                             @empty
@@ -48,10 +58,10 @@
 
                     <div class="flex flex-col gap-2">
                         <h6 class=" font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Most View Product</h6>
-                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col">
+                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col overflow-hidden">
                             @forelse($stats['most_viewed'] as $product)
-                            <li class="flex items-center justify-between">
-                                <span>{{ $product->name }}</span>
+                            <li class="flex items-center justify-between gap-6">
+                                <span class="truncate md:max-w-24">{{ $product->name }}</span>
                                 <span class="text-sm text-slate-500">{{ $product->view_count }} Views</span>
                             </li>
                             @empty
@@ -67,19 +77,19 @@
         <div id="div-list" class="col-span-12 xl:col-span-9">
             <div class="card">
                 <div class="card-body">
-                    <table id="basic_tables" class="w-full display">
+                    <table id="basic_tables" class="w-full display table-fixed">
                         <thead>
                             <tr>
                                 <th style="width: 5%;">No</th>
-                                <th style="width: 25%;">Product</th>
-                                <th style="10%">Price</th>
-                                <th style="10%">Last updates</th>
+                                <th style="width: 15%;">Product</th>
+                                <th style="width: 15%;">Price</th>
+                                <th style="width: 10%;">Last updates</th>
                                 <th style="width: 10%;">Created at</th>
                                 <th style="width: 10%;">Created by</th>
                                 <th style="width: 10%;">PIC</th>
                                 <th style="width: 10%;">Category</th>
-                                <th style="width: 5%;">Ver</th>
-                                <th style="width: 5%;">Action</th>
+                                <th style="width: 7%;">Ver</th>
+                                <th style="width: 8%;">Action</th>
                             </tr>
                         </thead>
                         <tbody></tbody>
@@ -103,22 +113,31 @@
             <div class="p-4 overflow-y-auto">
                 <div class="grid grid-cols-1 gap-4">
                     <div>
+                        <div>
+                            <label for="code_add" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400">*</span></label>
+                            <input id="code_add" placeholder="Input Code" type="text" name="code" class="form-input" value="{{ old('code') }}">
+                            @error('code')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+                    <div>
                         <label for="name_add" class="inline-block mb-2 text-base font-medium">Name <span
                                 class="text-red-400">*</span></label>
                         <input id="name_add" placeholder="Input Name" type="text" name="name"
                             class="form-input" value="{{ old('name') }}" required>
-                    </div>
-                    <div>
-                        <div>
-                            <label for="code_add" class="inline-block mb-2 text-base font-medium">Code</label>
-                            <input id="code_add" placeholder="Input Code" type="number" name="code" class="form-input" value="{{ old('code') }}">
-                        </div>
+                        @error('name')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div>
                         <label for="version_add" class="inline-block mb-2 text-base font-medium">Version</label>
                         <input value="1.0" id="version_add" type="text" name="version" class="form-input" value="{{ old('version', '1.0') }}" placeholder="Input Version">
-                    </div>                    
+                        @error('version')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
+                    </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -131,6 +150,9 @@
                                         {{ $category->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('category_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="status_add" class="inline-block mb-2 text-base font-medium">Status <span
@@ -143,47 +165,69 @@
                                     </option>
                                 @endforeach
                             </select>
+                            @error('status_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
+             
                         <div>
                             <label for="bottom_price_add" class="inline-block mb-2 text-base font-medium">Bottom Price
                                 <span class="text-red-400">*</span></label>
-                            <input id="bottom_price_add" type="number" name="bottom_price" class="form-input"
-                                step="0.01" placeholder="Input Price" value="{{ old('bottom_price') }}" required>
+                                <div class="flex items-center">
+                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                    <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price') }}" required>
+                                </div>
+                                @error('bottom_price')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                @enderror
                         </div>
                         <div>
                             <label for="top_price_add" class="inline-block mb-2 text-base font-medium">Top Price <span
                                     class="text-red-400">*</span></label>
-                            <input id="top_price_add" type="number" name="top_price" class="form-input"
-                                step="0.01" placeholder="Input Price" value="{{ old('top_price') }}" required>
+                            <div class="flex items-center">
+                                <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}" required>
+                                @error('top_price')
+                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="pic_guid_add" class="inline-block mb-2 text-base font-medium">PIC</label>
+                            <label for="pic_guid_add" class="inline-block mb-2 text-base font-medium">PIC <span class="text-red-400">*</span></label>
                             <select name="pic_guid" id="pic_guid_add">
-                                <option value="">Select a PIC</option>
+                                <option value="">Select PIC</option>
                                 @foreach ($users as $user)
                                     <option value="{{ $user->guid }}"
                                         {{ old('pic_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
                                     </option>
                                 @endforeach
+
                             </select>
+                            @error('pic_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="product_owner_add" class="inline-block mb-2 text-base font-medium">Product
-                                Owner</label>
-                            <select name="product_owner" id="product_owner_add">
-                                <option value="">Select a Product Owner</option>
+                                Owner <span class="text-red-400">*</span></label>
+                            <select name="product_owner_guid" id="product_owner_add">
+                                <option value="">Select Product Owner</option>
                                 @foreach ($users as $user)
-                                    <option value="{{ $user->name }}"
-                                        {{ old('product_owner') == $user->name ? 'selected' : '' }}>{{ $user->name }}
+                                    <option value="{{ $user->guid }}"
+                                        {{ old('product_owner_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
                                     </option>
                                 @endforeach
                             </select>
+                            @error('product_owner_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     
@@ -197,54 +241,81 @@
                                     {{ $user->name }}</option>
                             @endforeach
                         </select>
+                        @error('team_members')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div>
                         <label for="publish_date_add" class="inline-block mb-2 text-base font-medium">Publish
                             Date</label>
                         <input id="publish_date_add" type="date" name="publish_date" placeholder="Select Date" class="form-input flatpickr-date"
                             value="{{ old('publish_date') }}">
+                        @error('publish_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div>
                         <label for="description_add"
                             class="inline-block mb-2 text-base font-medium">Description</label>
                         <textarea id="description_add" name="description" class="form-input"
-                            rows="3">{{ old('description') }}</textarea>
+                            rows="3" placeholder="Input Description">{{ old('description') }} </textarea>
+                        @error('description')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <hr>
                     <div>
                         <label for="demo_url_add" class="inline-block mb-2 text-base font-medium">Demo URL</label>
                         <input id="demo_url_add" type="url" name="demo_url" class="form-input"
-                            placeholder="https://example.com/report" value="{{ old('demo_url') }}">
+                            placeholder="Input Demo URL" value="{{ old('demo_url') }}">
+                        @error('demo_url')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="demo_username_add" class="inline-block mb-2 text-base font-medium">Demo
                                 Username</label>
                             <input id="demo_username_add" type="url" name="demo_username" class="form-input"
-                                placeholder="https://example.com/report" value="{{ old('demo_username') }}">
+                                placeholder="Input Demo Username" value="{{ old('demo_username') }}">
+                            @error('demo_username')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="demo_password_add" class="inline-block mb-2 text-base font-medium">Demo
                                 Password</label>
                             <input id="demo_password_add" type="text" name="demo_password" class="form-input"
-                                placeholder="Optional password">
+                                placeholder="Input Demo Password">
+                            @error('demo_password')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="video_url_add" class="inline-block mb-2 text-base font-medium">Video URL</label>
                             <input id="video_url_add" type="url" name="video_url" class="form-input"
-                                placeholder="Insert Video URL" value="{{ old('video_url') }}">
+                                placeholder="Input Video URL" value="{{ old('video_url') }}">
+                            @error('video_url')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="image_url_add" class="inline-block mb-2 text-base font-medium">Photo URL</label>
                             <input id="image_url_add" type="url" name="image_url" class="form-input"
-                                placeholder="Insert Photo URL" value="{{ old('image_url') }}">
+                                placeholder="Input Photo URL" value="{{ old('image_url') }}">
+                            @error('image_url')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div>
-                        <label for="deck_file_add" class="inline-block mb-2 text-base font-medium">Deck (PDF)</label>
+                        <label for="deck_file_add" class="inline-block mb-2 text-base font-medium">Deck (PDF) <span class="text-red-400">*</span></label>
                         <input id="deck_file_add" type="file" name="deck_file" class="form-file" accept=".pdf">
+                        @error('deck_file')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>
@@ -257,9 +328,8 @@
             </div>
         </form>
     </div>
-
-    <div id="drawer-edit" drawer-end
-        class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
+    
+    <div id="drawer-edit" drawer-end class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
         <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
@@ -271,18 +341,25 @@
                 <input type="hidden" id="guid_edit" name="guid">
                 <div class="grid grid-cols-1 gap-4">
                     <div>
-                        <label for="name_edit" class="inline-block mb-2 text-base font-medium">Product Name <span class="text-red-400">*</span></label>
-                        <input id="name_edit" type="text" name="name" class="form-input">
+                        <label for="code_edit" class="inline-block mb-2 text-base font-medium">Product Code<span class="text-red-400">*</span></label>
+                        <input id="code_edit" type="text" name="code" class="form-input {{ $errors->has('code') ? 'border-red-400' : '' }}" value="{{ old('code') }}">
+                        @error('code')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="code_edit" class="inline-block mb-2 text-base font-medium">Product Code</label>
-                            <input id="code_edit" type="number" name="code" class="form-input">
-                        </div>
-                        <div>
-                            <label for="version_edit" class="inline-block mb-2 text-base font-medium">Version</label>
-                            <input id="version_edit" type="text" name="version" class="form-input">
-                        </div>
+                    <div>
+                        <label for="name_edit" class="inline-block mb-2 text-base font-medium">Product Name <span class="text-red-400">*</span></label>
+                        <input id="name_edit" type="text" name="name" class="form-input {{ $errors->has('name') ? 'border-red-400' : '' }}" placeholder="Input Name" value="{{ old('name') }}">
+                        @error('name')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div>
+                        <label for="version_edit" class="inline-block mb-2 text-base font-medium">Version</label>
+                        <input id="version_edit" type="text" name="version" class="form-input {{ $errors->has('version') ? 'border-red-400' : '' }}" placeholder="Input Version" value="{{ old('version') }}">
+                        @error('version')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -290,28 +367,46 @@
                             <select name="category_id" id="category_edit" required>
                                 <option value="">Select a category</option>
                                 @foreach($allCategories as $category)
-                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('category_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
-                           <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
+                        <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
                             <select name="status_id" id="status_edit" required>
                                 <option value="">Select a status</option>
                                 @foreach($allStatuses as $status)
-                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}" {{ old('status_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
+                            @error('status_id')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                         <div>
+                        <div>
                             <label for="bottom_price_edit" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
-                            <input id="bottom_price_edit" type="number" name="bottom_price" class="form-input" step="0.01">
+                            <div class="flex items-center">
+                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                    <input type="text" id="bottom_price_edit" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('bottom_price') }}" required>
+                            </div>
+                            @error('bottom_price')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="top_price_edit" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
-                            <input id="top_price_edit" type="number" name="top_price" class="form-input" step="0.01" required>
+                            <div class="flex items-center">
+                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                    <input type="text" id="top_price_edit" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('top_price') }}" required>
+                            </div>
+                            @error('top_price')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
@@ -320,64 +415,85 @@
                             <select name="pic_guid" id="pic_guid_edit">
                                 <option value="">Select a PIC</option>
                                 @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                                <option value="{{ $user->guid }}" {{ old('pic_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('pic_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="product_owner_edit" class="inline-block mb-2 text-base font-medium">Product Owner</label>
-                            <select name="product_owner" id="product_owner_edit">
-                                <option value="">Select a Product Owner</option>
+                            <select name="product_owner_guid" id="product_owner_edit">
+                                <option value="">Select Product Owner</option>
                                 @foreach($users as $user)
-                                <option value="{{ $user->name }}">{{ $user->name }}</option>
+                                <option value="{{ $user->guid }}" {{ old('product_owner_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                 @endforeach
                             </select>
+                            @error('product_owner_guid')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div>
                         <label for="team_members_edit" class="inline-block mb-2 text-base font-medium">Team Members</label>
                         <select name="team_members[]" id="team_members_edit" multiple>
                             @foreach($users as $user)
-                                <option value="{{ $user->guid }}">{{ $user->name }}</option>
+                            <option value="{{ $user->guid }}" {{ is_array(old('team_members')) && in_array($user->guid, old('team_members')) ? 'selected' : '' }}>{{ $user->name }}</option>
                             @endforeach
                         </select>
+                        @error('team_members')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
-                     <div>
+                    <div>
                         <label for="publish_date_edit" class="inline-block mb-2 text-base font-medium">Publish Date</label>
-                        <input id="publish_date_edit" type="date" name="publish_date" class="form-input flatpickr-date" placeholder="Select Date">
+                        <input id="publish_date_edit" type="date" name="publish_date" class="form-input flatpickr-date {{ $errors->has('publish_date') ? 'border-red-400' : '' }}" placeholder="Select Date" value="{{ old('publish_date') }}">
+                        @error('publish_date')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div>
                         <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                        <textarea id="description_edit" name="description" class="form-input" rows="3"></textarea>
+                        <textarea id="description_edit" name="description" class="form-input" rows="3" placeholder="Input Description">{{ old('description') }}</textarea>
                     </div>
                     <hr>
                     <div>
                         <label for="demo_url_edit" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="demo_url_edit" type="url" name="demo_url" class="form-input">
+                        <input id="demo_url_edit" type="url" name="demo_url" class="form-input" placeholder="Input Demo URL" value="{{ old('demo_url') }}">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                         <div>
+                        <div>
                             <label for="demo_username_edit" class="inline-block mb-2 text-base font-medium">Demo Username</label>
-                            <input id="demo_username_edit" type="text" name="demo_username" class="form-input">
+                            <input id="demo_username_edit" type="text" name="demo_username" class="form-input" placeholder="Input Demo Username" value="{{ old('demo_username') }}">
                         </div>
-                         <div>
+                        <div>
                             <label for="demo_password_edit" class="inline-block mb-2 text-base font-medium">Demo Password</label>
-                            <input id="demo_password_edit" type="text" name="demo_password" class="form-input">
+                            <input id="demo_password_edit" type="text" name="demo_password" class="form-input" placeholder="Input Demo Password">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="video_url_edit" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                            <input id="video_url_edit" type="url" name="video_url" class="form-input">
+                            <input id="video_url_edit" type="url" name="video_url" class="form-input" placeholder="Input Video URL" value="{{ old('video_url') }}">
                         </div>
-                         <div>
+                        <div>
                             <label for="image_url_edit" class="inline-block mb-2 text-base font-medium">Image URL</label>
-                            <input id="image_url_edit" type="url" name="image_url" class="form-input">
+                            <input id="image_url_edit" type="url" name="image_url" class="form-input" placeholder="Input Image URL" value="{{ old('image_url') }}">
                         </div>
                     </div>
                     <div>
-                        <label for="deck_file_edit" class="inline-block mb-2 text-base font-medium">Deck (Current: <a id="current_deck_file" href="#" target="_blank" class="text-blue-500">None</a>)</label>
-                        <input id="deck_file_edit" type="file" name="deck_file" class="form-file" accept=".pdf">
+                        <label for="deck_file_edit" class="inline-block mb-2 text-base font-medium">Deck<span class="text-red-400">*</span></label>
+                        <input id="deck_file_edit" type="file" name="deck_file" class="form-file" accept=".pdf" placeholder="Input Deck">
+                        <div class="flex items-center gap-3" id="deck-preview-wrapper-edit" style="display: none;">
+                            <a href="#" id="deck-preview-link-edit" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                                <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
+                                <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
+                            </a>
+                        </div>
+                        @error('deck_file')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>
@@ -391,7 +507,64 @@
 
     <div id="filter-modal" modal-center
         class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
-        {{-- FILTER MODAL CONTENT --}}
+        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
+                <h5 class="text-16">Filtering Data</h5>
+                <button data-modal-close="filter-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
+            </div>
+            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="product_owner_filter" class="inline-block mb-2 text-base font-medium">Product Owner</label>
+                            <select value="{{ old('product_owner_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="product_owner_filter" id="product_owner_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($users as $item)
+                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="pic_filter" class="inline-block mb-2 text-base font-medium">PIC</label>
+                            <select value="{{ old('pic_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="pic_filter" id="pic_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($users as $item)
+                                <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="category_filter" class="inline-block mb-2 text-base font-medium">Category</label>
+                            <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($allCategories as $category)
+                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-12">
+                        <div>
+                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($allStatuses as $item)
+                                <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
+                <button type="reset" id="reset-filter" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-500 dark:hover:bg-zink-500 dark:border-zink-500 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
+                <button type="submit" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
+            </div>
+        </div>
     </div>
 
     @push('page-js')
@@ -404,14 +577,28 @@
                 var access = <?php echo json_encode(session('permission_access')); ?>;
                 const urlParams = new URLSearchParams(window.location.search);
 
-                const addDatePicker = flatpickr("#publish_date_add", {  dateFormat: "d M Y" });
-                const editDatePicker = flatpickr("#publish_date_edit", { dateFormat: "d M Y" });
+                const addDatePicker = flatpickr("#publish_date_add", {   altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d", });
+                const editDatePicker = flatpickr("#publish_date_edit", {       altInput: true,
+                    altFormat: "d M Y",
+                    dateFormat: "Y-m-d", });
+                
+                const failedDataInsert = <?php echo json_encode(session('data_failed_insert_product')); ?>;
+                const failedDataEdit = <?php echo json_encode(session('data_failed_edit_product')); ?>;
 
                 initialDataTable(true);
+
                 
                 actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
                 actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('commercial-product-view-data') }}");
                 coloringCategory();
+
+                inputDecimal('bottom_price_add')
+                inputDecimal('bottom_price_edit')
+                inputDecimal('top_price_add')
+                inputDecimal('top_price_edit')
+
 
                 if (urlParams.has("delete")) {
                     const guid = urlParams.get("delete");
@@ -426,6 +613,9 @@
                     const guid = urlParams.get("edit");
                     editData(guid);
                 }
+
+                failedEdit();
+                failedInsert();
 
                 $('#apply-filter').on('click', function(e) {
                     toggleElementState('filter-modal', false, null);
@@ -481,7 +671,7 @@
                     `);
 
                     $(tableId).DataTable({
-                        destroy: true,
+                    destroy: true,
                         processing: true,
                         serverSide: true,
                         paging: true,
@@ -623,9 +813,81 @@
                     }
                 }
 
+                function failedInsert(){
+                    if(failedDataInsert){
+                        $('#code_add').val(failedDataInsert['code']);
+                        $('#name_add').val(failedDataInsert['name']);
+                        $('#version_add').val(failedDataInsert['version']);
+                        $('#bottom_price_add').val(failedDataInsert['bottom_price']);
+                        $('#top_price_add').val(failedDataInsert['top_price']);
+                        $('#description_add').val(failedDataInsert['description']);
+                        $('#demo_url_add').val(failedDataInsert['demo_url']);
+                        $('#demo_username_add').val(failedDataInsert['demo_username']);
+                        $('#demo_password_add').val(failedDataInsert['demo_password']);
+                        $('#image_url_add').val(failedDataInsert['image_url']);
+                        $('#video_url_add').val(failedDataInsert['video_url']);
+                        
+                        $('#deck_file_add').val(failedDataInsert['deck_file']);
+
+                        renderChoices('category_add', 'Select Category', false, failedDataInsert['category_id']);
+                        renderChoices('status_add', 'Select Status', false, failedDataInsert['status_id']);
+                        renderChoices('pic_guid_add', 'Select PIC', false, failedDataInsert['pic_guid']);
+                        renderChoices('product_owner_add', 'Select Product Owner', false, failedDataInsert['product_owner_guid']);
+                        renderChoices('team_members_add', 'Select Team Members', true, failedDataInsert['team_members']);
+
+                        if (failedDataInsert['publish_date']) {
+                            const addDatePicker = flatpickr("#publish_date_add", {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d"
+                            });
+                            addDatePicker.setDate(failedDataInsert['publish_date']);
+                        }
+
+                        // Open the drawer
+                        toggleElementState('drawer-add', true, 0);
+                    }
+                }
+
+                function failedEdit(){
+                    if(failedDataEdit){
+                        $('#guid_edit').val(failedDataEdit['guid']);
+                        $('#code_edit').val(failedDataEdit['code']);
+                        $('#name_edit').val(failedDataEdit['name']);
+                        $('#version_edit').val(failedDataEdit['version']);
+                        $('#bottom_price_edit').val(failedDataEdit['bottom_price']);
+                        $('#top_price_edit').val(failedDataEdit['top_price']);
+                        $('#description_edit').val(failedDataEdit['description']);
+                        $('#demo_url_edit').val(failedDataEdit['demo_url']);
+                        $('#demo_username_edit').val(failedDataEdit['demo_username']);
+                        $('#demo_password_edit').val(failedDataEdit['demo_password']);
+                        $('#image_url_edit').val(failedDataEdit['image_url']);
+                        $('#video_url_edit').val(failedDataEdit['video_url']);                        
+                        $('#deck_file_edit').val(failedDataEdit['deck_file']);
+
+                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_id']);
+                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_id']);
+                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid']);
+                        renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid']);
+                        renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members']);
+                        
+                        if (failedDataEdit['publish_date']) {
+                            const editDatePicker = flatpickr("#publish_date_edit", {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d"
+                            });
+                            editDatePicker.setDate(failedDataEdit['publish_date']);
+                        }
+                
+                        // Open the drawer
+                        toggleElementState('drawer-edit', true, 0);
+                    }
+                }
+
                 function initialDataTable(isFilter) {
                     const url = "{{ route('commercial-product-datatable-data') }}";
-                    const filters = ['pic_filter', 'category_filter'];
+                    const filters = ['pic', 'category', 'status', 'product_owner'];
                     const columns = [
                     {
                         data: 'DT_RowIndex',
@@ -637,10 +899,10 @@
                         data: 'name',
                         name: 'name',
                         orderable: false,
-                        searchable: false,
+                        searchable: false,                    
                         render: function(data, type,row) {
-                            let html = '<div class="grow">';
-                            html += '<h6>' + row.name + '</h6>';
+                            let html = '<div class="grow    ">';
+                            html += '<h6 class="truncate">' + row.name + '</h6>';
                             html += '<p class="text-slate-400 dark:text-slate-200">' + row.code + '</p>'; 
                             html += '</div>';
                             return html;
@@ -649,7 +911,22 @@
                         data: 'price',
                         name: 'price',
                         orderable: false,
-                        searchable: false
+                        searchable: false,
+                          render: function(data, type, row) {
+                            const formatCurrency = (number) => {
+                                if (number === null || typeof number === 'undefined') {
+                                    return '—';
+                                }                                
+                                return  number;
+                            };                                              
+                            return `
+                                <div class="flex flex-col gap-2 items-center">
+                                    <span>Rp. ${row.bottom_price ? formatDecimal(row.bottom_price) : 0}</span>
+                                    to
+                                    <span>Rp. ${row.top_price ? formatDecimal(row.top_price) : 0}</span>
+                                </div>
+                            `;
+                        }
                     }, {
                         data: 'updated_at',
                         name: 'updated_at',
@@ -786,17 +1063,32 @@
                         $('#video_url_edit').val(data.video_url);
                         $('#image_url_edit').val(data.image_url);
 
-                        if(data.deck_file) {
-                            console.log("TEST");
-                            $('#current_deck_file').attr('href', data.deck_file.url).text('View Current File');
-                        } else {
-                            $('#current_deck_file').removeAttr('href').text('None');
+                        if(data.deck_file_url) {                            
+                            const fileName = data.deck_file_url.split('/').pop();
+                            const extension = data.deck_file_url.split('.').pop().toLowerCase();
+
+                            $('#deck-preview-wrapper-edit').show();
+                            $('#deck-preview-link-edit').attr('href', data.deck_file_url)
+                            $('#file-name').text(fileName);
+                            console.log("File Name: ", fileName);
+                            console.log("File URL: ", data.deck_file_url);
+                            console.log("Extension: ",extension);
+                            if (extension == 'pdf') {
+                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                            } else if (extension == 'xlsx') {
+                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                            } else if (extension == 'doc' || extension == 'docx') {
+                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                            }
+
+                        } else {                        
+                            $('#deck-preview-wrapper-edit').hide()                            
                         }
 
                         renderChoices("pic_guid_edit", 'Select PIC', false, data.pic_guid);
                         renderChoices("category_edit", 'Select Category', false, data.category_id);
                         renderChoices("status_edit", 'Select Status', false, data.status_id);
-                        renderChoices("product_owner_edit", 'Select Product Owner', false, data.product_owner);
+                        renderChoices("product_owner_edit", 'Select Product Owner', false, data.product_owner_guid);
                         renderChoices("team_members_edit", 'Select Team Members', true, data.team_member_guid);
 
                         toggleElementState('drawer-edit', true, 0);
@@ -804,10 +1096,25 @@
                 }
                 
                 function openFilterModal() {
-                    renderChoices("pic_filter", 'Select PIC', $('#pic_filter').val());
-                    renderChoices("category_filter", 'Select Category', $('#category_filter').val());
-                    renderChoices('product_owner_filter', 'Select Project Owner', $('#product_owner_filter').val());
+                    renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
+                    renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
+                    renderChoices('product_owner_filter', 'Select Project Owner', true, $('#product_owner_filter').val());
+                    renderChoices('status_filter', 'Select Status', true, $('#status_filter').val());
                     toggleElementState('filter-modal', true, 0);
+                }
+
+                function formatDecimal(number){
+                    let value = number.toString().replace(/[^0-9]/g, '');
+
+                    let parts = value.split(',');
+
+                    let integer = parts[0];
+                    let decimal = parts[1] || '';
+
+                    integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                    value = decimal ? `${integer},${decimal}` : integer;
+                    return value;
                 }
                 window.editData = editData;
             });

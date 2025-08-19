@@ -34,11 +34,28 @@
         .rich-text-content li {
             margin-bottom: 0.25rem;
         }
+        
+        .choices {
+            margin-bottom: 0 !important;
+        }
 
         .ck-editor__editable_inline {
             min-height: 200px !important;
             height: auto !important;
             overflow-y: auto;
+        }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .clamp-1{
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
         }
     </style>
 
@@ -48,9 +65,9 @@
             <div class="card bg-gradient-to-r to-custom-100 dark:to-custom-500/20 from-transparent">
                 <div class="card-body flex flex-row justify-between items-center">
                     <!-- View Mode Header -->
-                    <div id="header-view-mode" class="flex justify-between items-center w-full">
-                        <div>
-                            <h5 class="text-xl font-semibold">{{ $product->name }}</h5>
+                    <div id="header-view-mode" class="flex justify-between items-center w-full overflow-hidden " style="gap: 32px;">
+                        <div class="truncate">
+                            <h5 class="text-xl truncate font-semibold">{{ $product->name }}</h5>
                             <p class="text-sm text-slate-500 dark:text-zink-200">{{ $product->code }}</p>
                         </div>
                         <div id="edit-on-overview"
@@ -60,17 +77,15 @@
                     </div>
 
                     <!-- Edit Mode Header -->
-                    <div id="header-edit-mode" class="hidden flex justify-between items-center w-full">
-                        <div class="flex flex-col gap-1 w-1/2">
-                             <label for="edit_header_name_overview" class="text-xs text-white/70">Product Name</label>
-                             <input type="text" id="edit_header_name_overview" form="overviewForm" name="name" class="form-input w-full text-xl  bg-transparent text-slate-700 border-white/50" value="{{ $product->name }}" />
-                             <label for="edit_header_code_overview" class="text-xs text-white/70 mt-1">Code</label>
-                             <input type="text" id="edit_header_code_overview" form="overviewForm" name="code" class="form-input w-full text-sm bg-transparent text-slate-700 border-white/50" value="{{ $product->code }}" />
+                    <div id="header-edit-mode" class="hidden flex justify-between gap-6 items-center w-full">
+                        <div class="truncate ">
+                            <h5 class="text-xl truncate font-semibold">{{ $product->name }}</h5>
+                            <p class="text-sm text-slate-500 dark:text-zink-200">{{ $product->code }}</p>
                         </div>
                         <div class="justify-end flex flex-row gap-2 items-center">
                             <a href="{{ route('commercial-product-detail-data', ['guid' => $product->guid]) }}" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300">Cancel</a>
                             <button form="overviewForm" id="button-save" type="submit" class=" flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                    <div id="loadingUpdate" class="hidden">
+                                    <div id="loadingUpdateSave" class="hidden">
                                         <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -108,106 +123,100 @@
                     </div>
 
                     <div id="view-overview-wrapper" class="flex flex-col h-full overflow-y-auto">
-                        <form id="overviewForm" method="POST" action="{{ route('commercial-product-edit-data')}}" class="flex flex-col h-fit" enctype="multipart/form-data">
+                        <form id="overviewForm" method="POST" action="{{ route('commercial-product-edit-data')}}" class="flex flex-col h-fit flex-1" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div>                        
                                 <input id="edit_guid_overview" type="hidden" name="guid" value="{{ $product->guid }}" />
-                                
-                                <div class="">
-                                    <h6 class="text-15">Description</h6>
-                                    <div >
-                                        <p class="mt-2 text-slate-500 text-base view-mode-el">{!! $product->description ?? '-' !!}</p>
-                                        <textarea name="description" class="form-input mt-2 edit-mode-el" rows="4">{{ $product->description }}</textarea>
-                                    </div>
-                                </div>
-                                
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                                    
-                                    <div>
-                                        <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">File History</h6>
-                                        <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
-                                            <li class="flex justify-between items-center">
-                                                <span class="w-1/3">Created Date:</span>
-                                                <div class="w-2/3">
-                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->created_at)->format('M d, Y') }}</span>
-                                                </div>
-                                            </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Last Update:</span>
-                                                <div class="w-2/3 font-semibold">
-                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->updated_at)->format('M d, Y') }}</span>
-                                                </div>
-                                            </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Version:</span>
-                                                <div class="w-2/3 font-semibold">
-                                                    <span class="font-normal block w-full text-right view-mode-el">{{ $product->version ?? '-' }}</span>
-                                                    <input type="text" name="version" class="form-input w-full edit-mode-el" value="{{ $product->version }}" />
-                                                </div>
-                                            </li>                                            
-                                        </ul>
-                                    </div>
-                                    <div class="flex flex-row w-full gap-2">
-                                        <div class="flex flex-1 flex-col gap-4">
-                                            <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Category</h6>
-                                            <div class="flex justify-center">
-                                                <span class="px-2.5 py-0.5 text-s font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center view-mode-el" style="min-width: 64px;">{{ $product->category->name ?? '-' }}</span>
-                                                <select id="edit_category_overview" name="category_id" class="form-input w-full edit-mode-el">
-                                                    @foreach ($allCategories as $category)
-                                                        <option value="{{ $category->id }}" {{ $product->category_id == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="flex flex-1 flex-col gap-4">
-                                            <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Status</h6>
-                                            <div class="flex justify-center">
-                                                <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->status->value1 ?? '-' }}</span>
-                                                 <select id="edit_status_overview" name="status_id" class="form-input w-full edit-mode-el">
-                                                    @foreach ($allStatuses as $status)
-                                                        <option value="{{ $status->id }}" {{ $product->status_id == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <input type="hidden" name="name" value="{{ $product->name }}" />
+                                <input type="hidden" name="code" value="{{ $product->code }}" />
+                                <input type="hidden" name="top_price" value="{{ $product->top_price }}" />
+                                <input type="hidden" name="bottom_price" value="{{ $product->bottom_price }}" />
 
+                                <div class="">
+                                    <h6 class="text-15 px-3.5">Description</h6>
+                                    <div class="px-3.5">
+                                        <p class="mt-2  text-slate-500 text-base view-mode-el">{!! $product->description ?? '-' !!}</p>
+                                        <textarea name="description" class="form-input mt-2 edit-mode-el" rows="4" placeholder="Input Description">{{ $product->description }}</textarea>
+                                    </div>
+                                    @error('description')
+                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                                
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                                     <div>
-                                        <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Product Detail</h6>
-                                        <ul class="mt-2 pl-2 gap-4 text-base flex flex-col">
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Product Owner:</span>
+                                        <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Product Detail</h6>
+                                        <ul class="mt-2  px-3.5 gap-4 text-base flex flex-col">
+
+                                            <li class="flex justify-between items-center gap-4">
+                                                <span class="w-1/3">Category</span>
+                                                <div class="w-2/3 font-semibold flex justify-end">                 
+                                                    <div class="w-fit">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->category->value1 ?? '-' }}</span>
+                                                        <select id="edit_category_overview" name="category_id" class="form-input w-full edit-mode-el">
+                                                            @foreach ($allCategories as $category)
+                                                                <option value="{{ $category->id }}" {{ $product->category_id == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('category_id')
+                                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="flex justify-between items-center gap-4">
+                                                <span class="w-1/3">Status</span>
+                                                <div class="w-2/3 font-semibold flex justify-end">                 
+                                                    <div class="w-fit">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->status->value1 ?? '-' }}</span>
+                                                        <select id="edit_status_overview" name="status_id" class="form-input w-full edit-mode-el">
+                                                            @foreach ($allStatuses as $status)
+                                                                <option value="{{ $status->id }}" {{ $product->status_id == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @error('status_id')
+                                                            <span class="text-sm text-red-400">{{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="flex justify-between items-center gap-1 ">
+                                                <span class="w-1/3">Product Owner</span>
                                                 <div class="w-2/3 font-semibold">
-                                                    <span class="font-normal block w-full text-right view-mode-el">{{ $product->product_owner ?? '-' }}</span>
+                                                    <span class="font-normal block w-full text-right view-mode-el">{{ $product->product_owner->name ?? '-' }}</span>
                                                     <select 
                                                     id="edit_owner_overview"
-                                                    name="product_owner" class="form-input w-full edit-mode-el">
-                                                        <option value="">Select a Product Owner</option>
+                                                    name="product_owner_guid" class="form-input w-full edit-mode-el">
+                                                        <option value="">Select Product Owner</option>
                                                         @foreach ($users as $user)
-                                                            <option value="{{ $user->name }}" {{ $product->product_owner == $user->name ? 'selected' : '' }}>{{ $user->name }}</option>
+                                                            <option value="{{ $user->guid }}" {{ $product->product_owner->guid == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                                         @endforeach
                                                     </select>
+                                                    @error('product_owner_guid')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">PIC:</span>
+                                            <li class="flex justify-between items-center gap-4">
+                                                <span class="flex">PIC</span>
                                                 <div class="w-2/3 font-semibold">
                                                     <span class="font-normal block w-full text-right view-mode-el">{{ $product->pic->name ?? '-' }}</span>
                                                     <select 
                                                     id="edit_pic_overview"
                                                     name="pic_guid" class="form-input w-full edit-mode-el">
-                                                        <option value="">Select a PIC</option>
+                                                        <option value="">Select PIC</option>
                                                         @foreach ($users as $user)
                                                             <option value="{{ $user->guid }}" {{ $product->pic_guid == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                                         @endforeach
                                                     </select>
+                                                    @error('pic_guid')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-start font-semibold">
-                                                <span class="w-1/3">The Team:</span>
+                                            <li class="flex justify-between items-start gap-4">
+                                                <span class="w-1/3">The Team</span>
                                                 <div class="w-2/3 font-semibold">
                                                     <span id="view_team_overview" class="font-normal block w-full text-right view-mode-el">
                                                         @forelse($product->teamMembers as $member)
@@ -221,47 +230,105 @@
                                                             <option value="{{ $user->guid }}" {{ $product->teamMembers->contains($user) ? 'selected' : '' }}>{{ $user->name }}</option>
                                                         @endforeach
                                                     </select>
+                                                    @error('team_members')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
                                         </ul>
-                                    </div>
-                                    
+                                    </div>                                 
                                     <div>
-                                        <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Product Demo</h6>
-                                        <ul class="mt-2 pl-2 gap-4 text-base flex flex-col">
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Video Link:</span>
-                                                <div class="w-2/3 font-semibold">
-                                                    <a href="{{ $product->video_url }}" target="_blank" class="font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->video_url ?? '-' }}</a>
-                                                    <input type="url" name="video_url" class="form-input w-full edit-mode-el" value="{{ $product->video_url }}" />
+                                        <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">File History</h6>
+                                        <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
+                                            <li class="flex justify-between items-center">
+                                                <span class="w-1/3">Created Date</span>
+                                                <div class="w-2/3">
+                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->created_at)->format('M d, Y') }}</span>
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Image Link:</span>
+                                            <li class="flex justify-between items-center">
+                                                <span class="w-1/3">Last Update</span>
                                                 <div class="w-2/3 font-semibold">
-                                                    <a href="{{ $product->image_url }}" target="_blank" class="font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->image_url ?? '-' }}</a>
-                                                    <input type="url" name="image_url" class="form-input w-full edit-mode-el" value="{{ $product->image_url }}" />
+                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->updated_at)->format('M d, Y') }}</span>
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Demo URL:</span>
+                                            <li class="flex justify-between items-center ">
+                                                <span class="w-1/3">Version:</span>
                                                 <div class="w-2/3 font-semibold">
-                                                    <a href="{{ $product->demo_url }}" target="_blank" class="font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->demo_url ?? '-' }}</a>
-                                                    <input type="url" name="demo_url" class="form-input w-full edit-mode-el" value="{{ $product->demo_url }}" />
+                                                    <span class="font-normal block w-full text-right view-mode-el">{{ $product->version ?? '-' }}</span>
+                                                    <input type="text" name="version" placeholder="Input Version" class="form-input w-full edit-mode-el" value="{{ $product->version }}" />
+                                                    @error('version')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+                                            </li>                                            
+                                        </ul>
+                                    </div>  
+                                </div>
+                                
+
+                                <div class=" gap-6 mt-6">                                                                    
+                                    <div>
+                                        <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Product Demo</h6>
+                                        <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
+                                            <li class="flex justify-between items-center ">
+                                                <span class="w-1/3">Video Link</span>
+                                                <div class="w-2/3 font-semibold">
+                                                    @if ($product->video_url)
+                                                        <a href="{{ $product->video_url }}" target="_blank" class="truncate font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->video_url ?? '-' }}</a>
+                                                    @else
+                                                        <span class="font-normal block w-full text-right view-mode-el">-</span>
+                                                    @endif
+
+                                                    <input type="url" name="video_url" class="form-input w-full edit-mode-el" value="{{ $product->video_url }}" placeholder="Input Video URL" />
+                                                    @error('video_url')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Username:</span>
+                                            <li class="flex justify-between items-center ">
+                                                <span class="w-1/3">Image Link</span>
                                                 <div class="w-2/3 font-semibold">
-                                                    <span class="font-normal block w-full text-right view-mode-el">{{ $product->demo_username ?? '-' }}</span>
-                                                    <input type="text" name="demo_username" class="form-input w-full edit-mode-el" value="{{ $product->demo_username }}" />
+                                                    @if ($product->image_url)
+                                                        <a href="{{ $product->image_url }}" target="_blank" class="truncate font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->image_url }}</a>
+                                                    @else
+                                                        <span class="font-normal block w-full text-right view-mode-el">-</span>
+                                                    @endif
+                                                    <input type="url" name="image_url" class="form-input w-full edit-mode-el" value="{{ $product->image_url }}" placeholder="Input Image URL" />
+                                                    @error('image_url')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center font-semibold">
-                                                <span class="w-1/3">Password:</span>
+                                            <li class="flex justify-between items-center ">
+                                                <span class="w-1/3">Demo URL</span>
+                                                <div class="w-2/3 font-semibold">
+                                                    @if ($product->demo_url)
+                                                        <a href="{{ $product->demo_url }}" target="_blank" class="truncate block font-normal  w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->demo_url }}</a>
+                                                    @else
+                                                        <span class="font-normal block w-full text-right view-mode-el">-</span>
+                                                    @endif
+                                                    <input type="url" name="demo_url" class="form-input w-full edit-mode-el" value="{{ $product->demo_url }}" placeholder="Input Demo URL"/>
+                                                    @error('demo_url')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+                                            </li>
+                                            <li class="flex justify-between items-center">
+                                                <span class="w-1/3">Username</span>
+                                                <div class="w-2/3 font-semibold">
+                                                    <span class="truncate font-normal block w-full text-right view-mode-el">{{ $product->demo_username ?? '-' }}</span>
+                                                    <input type="text" name="demo_username" class="form-input w-full edit-mode-el" value="{{ $product->demo_username }}" placeholder="Input Username" />
+                                                </div>
+                                            </li>
+                                            <li class="flex justify-between items-center">
+                                                <span class="w-1/3">Password</span>
                                                 <div class="w-2/3 font-semibold">
                                                     <span class="font-normal block w-full text-right view-mode-el">{{ $product->demo_password ?? '-' }}</span>
-                                                    <input type="text" name="demo_password" class="form-input w-full edit-mode-el" value="{{ $product->demo_password }}" />
+                                                    <input type="text" name="demo_password" class="form-input w-full edit-mode-el" value="{{ $product->demo_password }}" placeholder="Input Password"/>
+                                                    @error('demo_password')
+                                                        <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @enderror
                                                 </div>
                                             </li>
                                         </ul>
@@ -269,9 +336,11 @@
                                 </div>
                             </div>
 
-                            <div class="flex flex-row gap-3 mt-auto pt-8 view-mode-el justify-end items-center ">
-                                <button type="button" class="btn bg-orange-500 text-white hover:bg-orange-600">Request Access</button>
-                                <button type="button" id="btn-download" class="btn bg-custom-500 text-white hover:bg-custom-600 justify-center">Download</button>
+                            <div class="mt-auto view-mode-el">
+                                <div class="flex gap-3 flex-row items-center w-full mt-auto">
+                                    <button type="button" class="btn bg-orange-500 flex-1 text-white hover:bg-orange-600">Request Access</button>
+                                    <button type="button" id="btn-download" class="btn bg-custom-500 text-white hover:bg-custom-600 flex-1 justify-center">Download</button>
+                                </div>
                             </div>
                         </form>
                     </div>
@@ -296,17 +365,19 @@
         <div id="div-file-view" class="col-span-12 xl:col-span-6 h-full">
             <div class="card">
                 <div class="card-body div-deck-header flex items-center justify-between">
-                    <h6 class="text-xl font-semibold">Preview Deck</h6>
+                    <h6 id="header-preview-deck" class="text-xl font-semibold">Preview Deck</h6>
                     <a href="{{ route('commercial-product-view-data') }}" id="button-cancel" type="button" class="flex items-center text-custom-500 hover:text-custom-800 text-[16px] h-12">
                         <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left mr-2 fill-custom-500 dark:fill-zink-500"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></span><span>Back</span>
                     </a>
                 </div>
             </div>
             <div class="card overflow-y-auto" style="height: 95%; max-height: 70vh;">
+            
                 <div id="div-dashboard" class="card-body h-full flex flex-col gap-5">
                     <div class="w-full bg-slate-200 dark:bg-zink-600 rounded" style="height: 100%;">
-                        @if($product->deckFile)
-                            <iframe id="view-preview-iframe" src="{{ asset('assets/libs/pdfjs/web/viewer.html') }}?file={{ urlencode($product->deckFile->url) }}" class="w-full h-full border-0 aspect-video"></iframe>
+                        @if($product->deck_file_url)
+                            
+                            <iframe id="view-preview-iframe" src="{{ asset('assets/libs/pdfjs/web/viewer.html') }}?file={{ urlencode($product->deck_file_url) }}" class="w-full h-full border-0 aspect-video"></iframe>
                         @else
                             <p id="view-preview-none" class="flex items-center justify-center h-full text-slate-500">No preview available.</p>
                         @endif
@@ -316,21 +387,23 @@
                     </div>
                 </div>
                  <div id="div-add-guideline" class="hidden p-4">
-                    <form id="formAddGuideline" >
-                        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zink-500">
-                            <h4 id="header-add-guideline">Add Guideline</h4>
-                        </div>
+                    <form id="formAddGuideline" action="{{ route('guideline-add-data') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="product_guid" value="{{ $product->guid }}">
                         <div class="flex flex-col gap-4 py-4">
                             <div>
                                 <label for="guideline-title-add" class="inline-block mb-2 text-base font-medium">Title</label>
                                 <input type="text" id="guideline-title-add" name="title" class="form-input" placeholder="Enter Title">
-                                @error('file')
+                                @error('title')
                                 <span class=" text-sm text-red-400">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div>
-                                <label for="guideline-content" class="inline-block mb-2 text-base font-medium">Content</label>
-                                <textarea id="guideline-content" name="content" rows="5"></textarea>
+                                <label for="guideline-content-add" class="inline-block mb-2 text-base font-medium">Content</label>
+                                <textarea id="guideline-content-add" name="content" rows="5"></textarea>
+                                @error('content')
+                                <span class=" text-sm text-red-400">{{ $message }}</span>
+                                @enderror
                             </div>
                         </div>
                         <div class="flex items-center justify-end gap-2 pt-2  border-slate-200 dark:border-zink-500">
@@ -340,19 +413,25 @@
                     </form>
                 </div>
                 <div id="div-edit-guideline" class="hidden p-4">
-                    <form id="formEditGuideline">
-                        <input type="hidden" id="edit-guideline-id">
-                        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zink-500">
-                            <h4 id="header-edit-guideline">Edit Guideline</h4>
-                        </div>
+                    <form id="formEditGuideline" action="{{ route('guideline-edit-data') }}" method="post">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" name="guideline_guid" id="guideline-guid-edit">
                         <div class="flex flex-col gap-4 py-4">
                             <div>
-                                <label for="edit-guideline-title" class="inline-block mb-2 text-base font-medium">Title</label>
-                                <input type="text" id="edit-guideline-title" name="title" class="form-input" placeholder="Enter Title">
+                                <label for="guideline-title-edit" class="inline-block mb-2 text-base font-medium">Title</label>
+                                <input type="text" id="guideline-title-edit" name="title" class="form-input" placeholder="Enter Title">
+                                @error('title')
+                                <span class=" text-sm text-red-400">{{ $message }}</span>
+                                @enderror
                             </div>
                             <div>
-                                <label for="edit-guideline-content" class="inline-block mb-2 text-base font-medium">Content</label>
-                                <textarea id="edit-guideline-content" name="edit_guideline_content" rows="5"></textarea>
+                                <label for="guideline-content-edit" class="inline-block mb-2 text-base font-medium">Content</label>
+                                <textarea id="guideline-content-edit" name="content" rows="5"></textarea>
+                                @error('content')
+                                <span class=" text-sm text-red-400">{{ $message }}</span>
+                                @enderror
+                                
                             </div>
                         </div>
                         <div class="flex items-center justify-end gap-2 pt-2  border-slate-200 dark:border-zink-500">
@@ -381,11 +460,16 @@
                 const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
                 var access = <?php echo json_encode(session('permission_access')); ?>;
 
-                ClassicEditor.create(document.querySelector('#guideline-content')).then(editor => { addGuidelineEditor = editor; });
-                ClassicEditor.create(document.querySelector('#edit-guideline-content')).then(editor => { editGuidelineEditor = editor; });
+                const failedDataEditProduct = <?php echo json_encode(session('data_failed_edit_product')); ?>;
+                const failedDataEditGuideline = <?php echo json_encode(session('data_failed_edit_guideline')); ?>;
+                const failedDataInsertGuideline = <?php echo json_encode(session('data_failed_insert_guideline')); ?>;
 
-                if (urlParams.has('edit')) {
-                    toggleEditMode();
+                if(!addGuidelineEditor && !failedDataInsertGuideline){
+                    ClassicEditor.create(document.querySelector('#guideline-content-add')).then(editor => { addGuidelineEditor = editor; });
+                }
+                
+                if(!editGuidelineEditor && !failedDataEditGuideline){
+                    ClassicEditor.create(document.querySelector('#guideline-content-edit')).then(editor => { editGuidelineEditor = editor; });
                 }
 
                 $('#edit-on-overview').on('click', function() {
@@ -393,32 +477,34 @@
                     const data = currentProductData;
                     
                     renderChoices("edit_pic_overview", 'Select PIC', false, data.pic_guid);
-                    renderChoices("edit_owner_overview", 'Select Product Owner', false, data
-                        .product_owner);
+                    renderChoices("edit_owner_overview", 'Select Product Owner', false, data.product_owner_guid);
                     renderChoices("edit_team_overview", 'Select Team Members', true, data.team_members.map(e => e.guid));
                     renderChoices('edit_category_overview', 'Select Category', false, data.category_id);
                     renderChoices('edit_status_overview', 'Select Status', false, data.status_id);
 
+                    showOverviewTab();
                     toggleEditMode();
+                    hideShowCard('div-dashboard');
                 });
+
+
+                if(urlParams.get('tab') === 'guidelines'){
+                    showGuidelineTab();
+                }
+
+                failedEdit();
+                failedInsert();
                 
                 $('#tab-overview a').on('click', function() {
-                    $('#tab-overview').addClass('active');
-                    $('#tab-guidelines').removeClass('active');
-                    $('#view-overview-wrapper').show();
-                    $('#view-guideline-wrapper').hide();
+                    showOverviewTab();
                 });
 
                 $('#tab-guidelines a').on('click', function() {
-                    $('#tab-guidelines').addClass('active');
-                    $('#tab-overview').removeClass('active');
-                    $('#view-overview-wrapper').hide();
-                    $('#view-guideline-wrapper').css('display', 'flex');
-                    renderGuidelines(currentProductData.guidelines);
+                    showGuidelineTab();
                 });
 
                 $('#btn-add-guideline').on('click', function(){
-                    hideShowCard('Add Guideline', 'add-guideline');
+                    hideShowCard('add-guideline');
                 });
 
                 $(document).on('click', '.btn-edit-guideline', function(e) {
@@ -426,12 +512,21 @@
                     const id = $(this).data('id');
                     const guideline = currentProductData.guidelines.find(g => g.id === id);
                     if (guideline) {
-                        $('#edit-guideline-id').val(guideline.id);
-                        $('#edit-guideline-title').val(guideline.title);
+                        $('#guideline-guid-edit').val(guideline.guid);
+                        $('#guideline-title-edit').val(guideline.title);
+                        $('#guideline-content-edit').val(guideline.content);
                         editGuidelineEditor.setData(guideline.content);
-                        hideShowCard('Edit Guideline', 'edit-guideline');
+                        hideShowCard('edit-guideline');
                     }
                 });
+
+                $('#formEditGuideline').on('submit', function() {
+                    if (editGuidelineEditor) {
+                        const editorData = editGuidelineEditor.getData();
+                        $('#guideline-content-edit').val(editorData);
+                    }
+                });
+                
 
                 $(document).on('click', '.btn-delete-guideline', function() {
                     const guid = $(this).data('id');
@@ -461,72 +556,106 @@
                     });
                 });
 
-                $('#formAddGuideline').on('submit', function(e) {
-                    e.preventDefault();
-                    $.ajax({
-                        url: "{{ route('guideline-add-data') }}",
-                        type: 'POST',
-                        data: {
-                            _token: CSRF_TOKEN,
-                            product_guid: currentProductData.guid,
-                            title : $('#guideline-title-add').val(),
-                            content : addGuidelineEditor.getData()
-                        },
-                        success: function(response) {
-                            showToast("success", response['success']);
-                            addGuidelineEditor.setData('');
-                            $('#guideline-title-add').val('');
-                            refreshProductData();
-                            hideShowCard('Back', 'dashboard');
-                        },
-                        error: function() { Swal.fire('Error!', 'Something went wrong.', 'error'); }
-                    });
-                });
+                $('#btn-fullscreen').on('click', renderFullScreen);
+            
+
+                function showGuidelineTab(){
+                    $('#tab-guidelines').addClass('active');
+                    $('#tab-overview').removeClass('active');
+                    $('#view-overview-wrapper').hide();
+                    $('#view-guideline-wrapper').css('display', 'flex');
+                    renderGuidelines(currentProductData.guidelines);
+                }
+
+                function showOverviewTab(){
+                    $('#tab-overview').addClass('active');
+                    $('#tab-guidelines').removeClass('active');
+                    $('#view-overview-wrapper').show();
+                    $('#view-guideline-wrapper').hide();
+                }
 
 
-                $('#formEditGuideline').on('submit', function(e) {
-                    e.preventDefault();
-                    const guid = $('#edit-guideline-id').val();
-                    $.ajax({
-                        url: `{{ route('guideline-edit-data', ['guid' => ':guid']) }}`.replace(':guid', guid),
-                        type: 'PUT',
-                        data: {
-                            _token: CSRF_TOKEN,
-                            title : $("#edit-guideline-title").val(),
-                            content : editGuidelineEditor.getData(),
-                        },
-                        success: function(response) {
-                            refreshProductData();
-                            showToast("success", response['success']);
-                            hideShowCard('Back', 'dashboard');
-                        },
-                        error: function() { Swal.fire('Error!', 'Something went wrong.', 'error'); }
-                    });
-                });
+                function failedEdit() {
+                    if(failedDataEditProduct){
+                        toggleEditMode(failedDataEditProduct);
+                    }
+
+                    if(failedDataEditGuideline){
+                        $('#guideline-title-edit').val(failedDataEditGuideline.title);
+                        $('#guideline-content-edit').val(failedDataEditGuideline.content);
+                        if(editGuidelineEditor){
+                            editGuidelineEditor.setData(failedDataEditGuideline.content);
+                        }else{
+                            ClassicEditor.create(document.querySelector('#guideline-content-edit')).then(editor => { 
+                                editGuidelineEditor = editor;
+                                editGuidelineEditor.setData(failedDataEditGuideline.content);
+                             });
+                        }
+                        showGuidelineTab();
+                        hideShowCard('edit-guideline');
+                    }
+                }
+
+                function failedInsert(){
+                    if(failedDataInsertGuideline){
+                        $('#guideline-title-add').val(failedDataInsertGuideline.title);
+                        $('#guideline-content-add').val(failedDataInsertGuideline.content);
+                        if(addGuidelineEditor){
+                            addGuidelineEditor.setData(failedDataInsertGuideline.content);
+                        }else{
+                            ClassicEditor.create(document.querySelector('#guideline-content-add')).then(editor => {
+                                addGuidelineEditor = editor;
+                                addGuidelineEditor.setData(failedDataInsertGuideline.content);
+                            });
+                        }
+                        showGuidelineTab();
+                        hideShowCard('add-guideline');                                               
+                    }
+                }
 
                 function refreshProductData() {
                     location.reload();
                 }
 
-                function toggleEditMode() {
-                    $('#overviewForm').addClass('is-editing');
+            function toggleEditMode(initialData = null) {
+                // Use the provided initialData, or fall back to the original product data
+                const dataForForm = initialData || currentProductData;
 
-                    // 2. Switch the main header from view to edit mode
-                    $('#header-view-mode').hide();
-                    $('#header-edit-mode').removeClass('hidden');
+                // Repopulate text-based fields if failed data is provided
+                if (initialData) {
+                    // Find the form using its ID for more specific selectors
+                    const form = $('#overviewForm');
+                    form.find('textarea[name="description"]').val(dataForForm.description);
+                    form.find('input[name="version"]').val(dataForForm.version);
+                    form.find('input[name="video_url"]').val(dataForForm.video_url);
+                    form.find('input[name="image_url"]').val(dataForForm.image_url);
+                    form.find('input[name="demo_url"]').val(dataForForm.demo_url);
+                    form.find('input[name="demo_username"]').val(dataForForm.demo_username);
+                    form.find('input[name="demo_password"]').val(dataForForm.demo_password);
+                }
+                
+                // Switch the UI to edit mode
+                $('#overviewForm').addClass('is-editing');
+                $('#header-view-mode').hide();
+                $('#header-edit-mode').removeClass('hidden');
+                $('#tab-menu').hide();
 
-                    // 3. Hide the tabs
-                    $('#tab-menu').hide();
+                // Initialize dropdowns with the correct data
+                renderChoices("edit_pic_overview", 'Select PIC', false, dataForForm.pic_guid);
+                renderChoices("edit_owner_overview", 'Select Product Owner', false, dataForForm.product_owner_guid);
+                
+                // The team members data from a failed validation will be a simple array of GUIDs
+                const teamMemberGuids = Array.isArray(dataForForm.team_members) && dataForForm.team_members[0].guid 
+                    ? dataForForm.team_members.map(e => e.guid) 
+                    : dataForForm.team_members;
+                renderChoices("edit_team_overview", 'Select Team Members', true, teamMemberGuids);
 
-                    // 4. Initialize the dropdowns now that they are visible
-                    renderChoices("edit_pic_overview", 'Select PIC', false, currentProductData.pic_guid);
-                    renderChoices("edit_owner_overview", 'Select Product Owner', false, currentProductData.product_owner);
-                    renderChoices("edit_team_overview", 'Select Team Members', true, currentProductData.team_members.map(e => e.guid));
-                    renderChoices('edit_category_overview', 'Select Category', false, currentProductData.category_id);
-                    renderChoices('edit_status_overview', 'Select Status', false, currentProductData.status_id);
-                }   
+                renderChoices('edit_category_overview', 'Select Category', false, dataForForm.category_id);
+                renderChoices('edit_status_overview', 'Select Status', false, dataForForm.status_id);
+            }
 
-                function renderGuidelines(guidelines) {
+
+            function renderGuidelines(guidelines) {
                     const list = $('#guideline-list');
                     list.empty();
 
@@ -574,18 +703,20 @@
                     }
                 }
 
-                $('#btn-fullscreen').on('click', renderFullScreen);
-
-                function hideShowCard(headerText, type) {
+                function hideShowCard(type) {
                     $('.btn-back-card').off('click').on('click', function(){
                         hideShowElement(['div-dashboard'],['div-add-guideline','div-edit-guideline']);
+                        $('#header-preview-deck').text("Preview Deck");
                     });
 
                     if (type === "add-guideline") {  
+                        $('#header-preview-deck').text("Add Guideline");
                         hideShowElement(['div-add-guideline'], ['div-dashboard','div-edit-guideline']);
                     } else if (type === "edit-guideline") {
-                        hideShowElement(['div-edit-guideline'], ['div-dashboard','div-add-guideline']);
+                        $('#header-preview-deck').text("Edit Guideline");
+                        hideShowElement([ 'div-edit-guideline'], ['div-dashboard','div-add-guideline']);
                     } else if (type === "dashboard") {
+                        $('#header-preview-deck').text("Preview Deck");
                         hideShowElement(['div-dashboard'], ['div-add-guideline', 'div-edit-guideline']);
                     }
                 }

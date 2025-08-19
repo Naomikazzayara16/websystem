@@ -25,17 +25,16 @@ class EditReportProductRequest extends FormRequest
         return [
             'guid' => 'required|uuid|exists:report_products,guid',
             'name' => 'required|string|max:255',
-            'category_id' => 'required|integer|exists:parameter_details,id',
-            'code' => 'nullable|integer',
-            'status_id' => 'required|integer|exists:parameter_details,id',
+            'category_id' => 'required|exists:parameter_details,id',
+            'code' => 'required|string|max:255',
+            'status_id' => 'required|exists:parameter_details,id',
             'description' => 'nullable|string',
-            'preview_url' => 'nullable|url|max:255',
-            'top_price' => 'required|numeric|min:0',
-            'bottom_price' => 'required|numeric|min:0',
+            'top_price' => 'required',
+            'bottom_price' => 'required',
             'version' => 'nullable|string|max:50',
-            'pic_guid' => 'nullable|uuid|exists:users,guid',
+            'pic_guid' => 'required|uuid|exists:users,guid',
             'publish_date' => 'nullable|date',
-            'product_owner' => 'nullable|string|max:255',
+            'product_owner_guid' => 'required|uuid|exists:users,guid',
             'demo_url' => 'nullable|url|max:255',
             'demo_username' => 'nullable|string|max:255',
             'demo_password' => 'nullable|string|max:255',
@@ -43,15 +42,17 @@ class EditReportProductRequest extends FormRequest
             'video_url' => 'nullable|url|max:255',
             'team_members' => 'nullable|array',
             'team_members.*' => 'uuid|exists:users,guid',
+            'deck_file' => 'nullable|file|mimes:pdf',
         ];
     }
 
-    protected function failedValidation($validator){
+    protected function failedValidation($validator)
+    {        
+
         $exception = new ValidationException($validator);
         session()->flash('data_failed_edit_product', $this->input());
-        $exception->redirectTo = route('commercial-product-view-data');
+        $exception->redirectTo = url()->previous();
 
         throw $exception;
-
     }
 }
