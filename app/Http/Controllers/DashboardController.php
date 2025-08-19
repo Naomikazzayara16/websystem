@@ -18,9 +18,9 @@ use function Laravel\Prompts\select;
 class DashboardController extends Controller
 {
     public function index(){
-        $currentUser = Auth::user()->load('position'); 
+        $currentUser = Auth::user()->load('roles'); 
         $currentUserName = $currentUser->name ?? 'Guest';
-        $curretUserPosition = $currentUser->position->position_name ?? 'N/A';
+        $currentUserRole = $currentUser->roles->first()->name ?? 'N/A';
         
         // Total Leads KPI
         $allUserLeads = Lead::where('pic_guid', $currentUser->guid)->get();
@@ -122,6 +122,9 @@ class DashboardController extends Controller
                 'taskCategory',
                 'taskPriority'
             ])
+            ->whereHas('taskStatus', function($query) {
+                $query->where('value1', 'In Progress');
+            })
             ->orderBy('due_date', 'asc')
             ->take(10)
             ->get();
@@ -156,7 +159,7 @@ class DashboardController extends Controller
             'taskDistributionData',
             'tasksTableData',
             'currentUserName',
-            'curretUserPosition'
+            'currentUserRole'
         ));
     }
 }

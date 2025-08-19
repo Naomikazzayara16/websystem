@@ -101,12 +101,33 @@
             <div class="card">
                 <div class="card-body">
                     <div class="flex items-center gap-4">
-                        <div class="relative">
-                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=IA" alt="Profile" class="size-12 rounded-full border-2 border-slate-200 dark:border-zink-600">
-                        </div>
+                        @if(!empty(auth()->user()->url_photo))
+                            <div class="bg-slate-100 rounded-full">
+                                <img src="{{ auth()->user()->url_photo }}" alt="" class="w-[37.5px] h-[37.5px] rounded-full object-cover object-center">
+                            </div>
+                        @else
+                            @php
+                                    $words = explode(' ', trim(auth()->user()->name));
+                                            $initials = '';
+                                            if (count($words) >= 2) {
+                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                            } elseif (count($words) === 1) {
+                                            $initials = strtoupper(substr($words[0], 0, 1));
+                                            }
+                                @endphp
+                                @if(auth()->user()->gender == 'Laki-Laki')
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
+                                        {{ $initials }}
+                                    </div>
+                                @else
+                                    <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
+                                        {{ $initials }}
+                                    </div>
+                                @endif
+                            @endif
                         <div class="flex-1">
                             <h5 class="text-15 font-semibold text-slate-800 dark:text-zink-100 mb-1">{{ $currentUserName }}</h5>
-                            <p class="text-13 text-slate-500 dark:text-slate-400">{{ $curretUserPosition }}</p>
+                            <p class="text-13 text-slate-500 dark:text-slate-400">{{ $currentUserRole }}</p>
                         </div>
                     </div>
                     <div class="border-t border-slate-200 dark:border-zink-600 my-4"></div>
@@ -550,21 +571,15 @@
     <div id="filterModal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Filtering Data</h5>
+                <h5 class="text-16">Filter Data</h5>
                 <button data-modal-close="filterModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
-                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="project_filter" class="inline-block mb-2 text-base font-medium">Project</label>
-                            <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
-                                <option value="">- No selected -</option>
-                                <option value="">Project Alpha</option>
-                                <option value="">Project Beta</option>
-                                <option value="">Project Gamma</option>
-                            </select>
-                        </div>
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <label for="project_filter" class="inline-block mb-2 text-base font-medium">Project Name</label>
+                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="project_filter" id="project_filter" multiple>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -588,8 +603,7 @@
                         <div>
                             <label for="sort_column" class="inline-block mb-2 text-base font-medium">Sort Column</label>
                             <select value="{{ old('sort_column') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="sort_column" id="sort_column">
-                                <option value="">- Select Column -</option>
-                                <option value="no">No</option>
+                                <option value="">Select Column</option>
                                 <option value="project_name">Project Name</option>
                                 <option value="feature_name">Feature Name</option>
                                 <option value="task_name">Task Name</option>
@@ -598,12 +612,12 @@
                                 <option value="category">Category</option>
                                 <option value="start_date">Start Date</option>
                                 <option value="due_date">Due Date</option>
-                                <option value="assignee">Assignee</option>
+                                <option value="assignee_name">Assignee</option>
                                 <option value="priority">Priority</option>
                                 <option value="progress">Progress</option>
                                 <option value="status">Status</option>
-                                <option value="requested_by">Requested By</option>
-                                <option value="requested_date">Requested Date</option>
+                                <option value="requester_name">Requested By</option>
+                                <option value="request_date">Requested Date</option>
                             </select>
                         </div>
                     </div>
@@ -635,6 +649,48 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {     
                 console.log('current user name')
+                
+                let sortColumnChoices = null;
+                let sortDirectionChoices = null;
+                
+                if (typeof Choices !== 'undefined') {
+                    const sortColumnElement = document.getElementById('sort_column');
+                    const sortDirectionElement = document.getElementById('sort_direction');
+                    
+                    if (sortColumnElement) {
+                        sortColumnChoices = new Choices(sortColumnElement, {
+                            searchEnabled: false,
+                            itemSelectText: '',
+                            shouldSort: false
+                        });
+                    }
+                    
+                    if (sortDirectionElement) {
+                        sortDirectionChoices = new Choices(sortDirectionElement, {
+                            searchEnabled: false,
+                            itemSelectText: '',
+                            shouldSort: false
+                        });
+                    }
+                }
+                
+                // Initialize filter dropdown for multi-selection
+                let projectFilterChoices = null;
+                
+                if (typeof Choices !== 'undefined') {
+                    const projectFilterElement = document.getElementById('project_filter');
+                    if (projectFilterElement) {
+                        projectFilterChoices = new Choices(projectFilterElement, {
+                            searchEnabled: true,
+                            removeItemButton: true,
+                            placeholder: true,
+                            placeholderValue: 'Select project names...',
+                            itemSelectText: '',
+                            shouldSort: false
+                        });
+                    }
+                }
+                
                 // Initialize Task Distribution Chart
                 function initTaskDistributionChart() {
                     if (typeof ApexCharts === 'undefined') {
@@ -653,13 +709,16 @@
                                                 '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>' +
                                                 '</svg>' +
                                                 '<p class="text-lg font-medium">{{ $taskDistributionData['emptyMessage'] ?? 'No tasks for you' }}</p>' +
-                                                '<p class="text-sm mt-2">Tasks will appear here when they are assigned to projects</p>' +
                                                 '</div>' +
                                                 '</div>';
                     @else
                         var taskDistributionSeries = {!! $taskDistributionData['seriesJson'] !!};
                         var taskDistributionCategories = {!! $taskDistributionData['categoriesJson'] !!};
                         var taskDistributionColors = {!! $taskDistributionData['colorsJson'] !!};
+                        
+                        if (!taskDistributionColors || taskDistributionColors.length === 0) {
+                            taskDistributionColors = ['rgba(0,143,251,1)', 'rgba(255,69,96,1)', 'rgba(254,176,25,1)', 'rgba(0,227,150,1)'];
+                        }
 
                         stackedBarChart(
                             'taskDistributionChart',
@@ -674,68 +733,27 @@
                     @endif
                 }
 
-                // Initialize the chart with a small delay
                 setTimeout(initTaskDistributionChart, 500);
 
-                // Initialize DataTable Tasks
                 const tasksTableData = @json($tasksTableData);
                 
-                if (typeof initializeSimpleDataTable === 'function') {
-                    initializeSimpleDataTable('#tasks-table', tasksTableData, [
-                        { 
-                            data: null, 
-                            title: 'No',
-                            render: function(data, type, row, meta) {
-                                return meta.row + 1;
-                            }
-                        },
-                        { data: 'project_name', title: 'Project Name' },
-                        { data: 'feature_name', title: 'Feature' },
-                        { data: 'task_name', title: 'Task' },
-                        { data: 'type', title: 'Type' },
-                        { data: 'level', title: 'Level' },
-                        { data: 'category', title: 'Category' },
-                        { data: 'start_date', title: 'Start Date' },
-                        { data: 'due_date', title: 'Due Date' },
-                        { data: 'assignee_name', title: 'Assignee' },
-                        { data: 'priority', title: 'Priority' },
-                        { 
-                            data: 'progress', 
-                            title: 'Progress',
-                            render: function(data, type, row) {
-                                const progress = parseInt(data) || 0;
-                                let colorClass = '';
-                                let bgClass = '';
+                function initializeTasksTable(data = null) {
+                    const tableData = data || tasksTableData;
+                    
+                    try {
+                        const tableElement = document.getElementById('tasks-table');
+                        if (!tableElement) {
+                            console.warn('Tasks table element not found');
+                            return;
+                        }
 
-                                if (progress <= 25) {
-                                    colorClass = 'text-red-500';
-                                    bgClass = 'bg-red-100 dark:bg-red-500/20';
-                                } else if (progress <= 50) {
-                                    colorClass = 'text-orange-500';
-                                    bgClass = 'bg-orange-100 dark:bg-orange-500/20';
-                                } else if (progress <= 75) {
-                                    colorClass = 'text-yellow-500';
-                                    bgClass = 'bg-yellow-100 dark:bg-yellow-500/20';
-                                } else if (progress < 100) {
-                                    colorClass = 'text-custom-500';
-                                    bgClass = 'bg-custom-100 dark:bg-custom-500/20';
-                                } else {
-                                    colorClass = 'text-green-500';
-                                    bgClass = 'bg-green-100 dark:bg-green-500/20';
-                                }
+                        if ($.fn.DataTable.isDataTable('#tasks-table')) {
+                            $('#tasks-table').DataTable().destroy();
+                        }
 
-                                return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
-                            }  
-                        },
-                        { data: 'status', title: 'Status' },
-                        { data: 'requester_name', title: 'Requested By' },
-                        { data: 'request_date', title: 'Requested Date' }
-                    ]);
-                } else if (typeof $('#tasks-table').DataTable === 'function') {
-                    // Fallback to basic DataTable initialization
-                    $('#tasks-table').DataTable({
-                        data: tasksTableData,
-                        columns: [
+                        $('#tasks-table').empty();
+
+                        const tableColumns = [
                             { 
                                 data: null, 
                                 title: 'No',
@@ -784,15 +802,195 @@
                             { data: 'status', title: 'Status' },
                             { data: 'requester_name', title: 'Requested By' },
                             { data: 'request_date', title: 'Requested Date' }
-                        ],
-                        responsive: true,
-                        ordering: false,
-                        searching: true,
-                        paging: false,
-                        info: false,
-                        lengthChange: false
+                        ];
+
+                        if (typeof initializeSimpleDataTable === 'function') {
+                            initializeSimpleDataTable('#tasks-table', tableData, tableColumns);
+                        } else if (typeof $ !== 'undefined' && $.fn.DataTable) {
+                            $('#tasks-table').DataTable({
+                                data: tableData,
+                                columns: tableColumns,
+                                responsive: true,
+                                ordering: false,
+                                searching: true,
+                                paging: false,
+                                info: false,
+                                lengthChange: false
+                            });
+                        } else {
+                            console.warn('No DataTable implementation available');
+                        }
+                    } catch (error) {
+                        console.error('Error initializing tasks table:', error);
+                    }
+                }
+
+                initializeTasksTable();
+                
+                function populateFilterOptions() {
+                    const projectNames = new Set();
+                    
+                    tasksTableData.forEach(row => {
+                        if (row.project_name && row.project_name !== 'N/A') {
+                            projectNames.add(row.project_name);
+                        }
+                    });
+
+                    const projectSelectElement = document.getElementById('project_filter');
+                    if (projectSelectElement) {
+                        projectSelectElement.innerHTML = '';
+
+                        Array.from(projectNames).sort().forEach(projectName => {
+                            const option = document.createElement('option');
+                            option.value = projectName;
+                            option.textContent = projectName;
+                            projectSelectElement.appendChild(option);
+                        });
+
+                        if (projectFilterChoices) {
+                            projectFilterChoices.destroy();
+                            projectFilterChoices = new Choices(projectSelectElement, {
+                                searchEnabled: true,
+                                removeItemButton: true,
+                                placeholder: true,
+                                placeholderValue: 'Select project names...',
+                                itemSelectText: '',
+                                shouldSort: false
+                            });
+                        }
+                    }
+                }
+                
+                // Initialize filter options
+                populateFilterOptions();
+                
+                // Filter functionality
+                const applyFilterButton = document.getElementById('apply-filter');
+                if (applyFilterButton) {
+                    applyFilterButton.addEventListener('click', function() {
+                        let filteredData = [...tasksTableData];
+                        
+                        const selectedProjects = projectFilterChoices ? projectFilterChoices.getValue(true) : [];
+                        
+                        if (selectedProjects && selectedProjects.length > 0) {
+                            filteredData = filteredData.filter(row => {
+                                return row.project_name && selectedProjects.includes(row.project_name);
+                            });
+                        }
+                        
+                        initializeTasksTable(filteredData);
+                        
+                        const closeButton = document.querySelector('[data-modal-close="filterModal"]');
+                        if (closeButton) {
+                            closeButton.click();
+                        }
+                    });
+                }
+                
+                // Reset filter functionality
+                const resetFilterButton = document.getElementById('reset-filter');
+                if (resetFilterButton) {
+                    resetFilterButton.addEventListener('click', function() {
+                        if (projectFilterChoices) {
+                            projectFilterChoices.removeActiveItems();
+                        }
+
+                        initializeTasksTable();
                     });
                 } 
+                
+                // Sort functionality
+                let currentTableInstance = null;
+                
+                if (typeof initializeSimpleDataTable === 'function') {
+                    currentTableInstance = initializeSimpleDataTable;
+                } else if (typeof $('#tasks-table').DataTable === 'function') {
+                    currentTableInstance = $('#tasks-table').DataTable();
+                }
+                
+                const applySortButton = document.getElementById('apply-sort');
+                if (applySortButton) {
+                    applySortButton.addEventListener('click', function() {
+                        let sortColumn, sortDirection;
+                        
+                        if (sortColumnChoices && sortDirectionChoices) {
+                            sortColumn = sortColumnChoices.getValue(true);
+                            sortDirection = sortDirectionChoices.getValue(true);
+                        } else {
+                            sortColumn = document.getElementById('sort_column').value;
+                            sortDirection = document.getElementById('sort_direction').value;
+                        }
+                        
+                        if (!sortColumn) {
+                            alert('Please select a column to sort by');
+                            return;
+                        }
+                        
+                        let sortedData = [...tasksTableData];
+                        
+                        sortedData.sort(function(a, b) {
+                            let aVal = a[sortColumn];
+                            let bVal = b[sortColumn];
+                            
+                            if (aVal === null || aVal === undefined || aVal === 'N/A') aVal = '';
+                            if (bVal === null || bVal === undefined || bVal === 'N/A') bVal = '';
+                            
+                            if (sortColumn === 'start_date' || sortColumn === 'due_date' || sortColumn === 'request_date') {
+                                if (aVal === '' || aVal === 'N/A') aVal = new Date(0);
+                                else aVal = new Date(aVal);
+                                
+                                if (bVal === '' || bVal === 'N/A') bVal = new Date(0);
+                                else bVal = new Date(bVal);
+                            }
+                            else if (sortColumn === 'progress') {
+                                aVal = parseInt(String(aVal).replace('%', '')) || 0;
+                                bVal = parseInt(String(bVal).replace('%', '')) || 0;
+                            }
+                            else {
+                                const aNum = parseFloat(aVal);
+                                const bNum = parseFloat(bVal);
+                                
+                                if (!isNaN(aNum) && !isNaN(bNum)) {
+                                    aVal = aNum;
+                                    bVal = bNum;
+                                } else {
+                                    aVal = String(aVal).toLowerCase();
+                                    bVal = String(bVal).toLowerCase();
+                                }
+                            }
+                            
+                            let result;
+                            if (aVal < bVal) result = -1;
+                            else if (aVal > bVal) result = 1;
+                            else result = 0;
+                            
+                            return sortDirection === 'desc' ? -result : result;
+                        });
+                        
+                        initializeTasksTable(sortedData);
+                        
+                        const closeButton = document.querySelector('[data-modal-close="sortByModal"]');
+                        if (closeButton) {
+                            closeButton.click();
+                        }
+                    });
+                }
+                
+                // Reset sort functionality
+                const resetSortButton = document.getElementById('reset-sort');
+                if (resetSortButton) {
+                    resetSortButton.addEventListener('click', function() {
+                        if (sortColumnChoices && sortDirectionChoices) {
+                            sortColumnChoices.setChoiceByValue('');
+                            sortDirectionChoices.setChoiceByValue('asc');
+                        } else {
+                            document.getElementById('sort_column').value = '';
+                            document.getElementById('sort_direction').value = 'asc';
+                        }
+                        
+                        initializeTasksTable();
+                    });
+                }
             });
         </script>
     @endpush
