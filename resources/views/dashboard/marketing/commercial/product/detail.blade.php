@@ -96,18 +96,11 @@
                         </div>
                         <div class="justify-end flex flex-row gap-2 items-center">
                             <a href="{{ route('commercial-product-detail-data', ['guid' => $product->guid]) }}" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300">Cancel</a>
-                            <button form="overviewForm" id="button-save" type="submit" class=" flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                                    <div id="loadingUpdateSave" class="hidden">
+                            <button form="overviewForm" id="buttonEditProduct" type="submit" class=" flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                    <div id="loadingEditProduct" class="hidden">
                                         <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                        </svg>
-                                    </div>
-                                    <div id="icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save inline-block mr-1 size-4">
-                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                                            <polyline points="7 3 7 8 15 8"></polyline>
                                         </svg>
                                     </div>
                                     Save
@@ -399,7 +392,7 @@
                     </div>
                 </div>
                  <div id="div-add-guideline" class="hidden p-4">
-                    <form id="formAddGuideline" action="{{ route('guideline-add-data') }}" method="POST">
+                    <form id="formAddGuideline" action="{{ route('guideline-add-data') }}" method="POST" data-action-form-class="add">
                         @csrf
                         <input type="hidden" name="product_guid" value="{{ $product->guid }}">
                         <div class="flex flex-col gap-4 py-4">
@@ -419,13 +412,21 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-end gap-2 pt-2  border-slate-200 dark:border-zink-500">
-                            <button type="button" class="btn bg-slate-100 text-slate-500 hover:bg-slate-200 btn-back-card">Cancel</button>
-                            <button type="submit" class="btn bg-custom-500 text-white hover:bg-custom-600">Save</button>
+                            <button type="button" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50 btn-back-card">Cancel</button>
+                            <button type="submit" id="buttonAdd" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                <div id="loadingAdd" class="hidden">
+                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </div>    
+                                Save
+                            </button>
                         </div>
                     </form>
                 </div>
                 <div id="div-edit-guideline" class="hidden p-4">
-                    <form id="formEditGuideline" action="{{ route('guideline-edit-data') }}" method="post">
+                    <form id="formEditGuideline" action="{{ route('guideline-edit-data') }}" method="post" data-action-form-class="edit">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="guideline_guid" id="guideline-guid-edit">
@@ -447,8 +448,16 @@
                             </div>
                         </div>
                         <div class="flex items-center justify-end gap-2 pt-2  border-slate-200 dark:border-zink-500">
-                            <button type="button" class="btn bg-slate-100 text-slate-500 hover:bg-slate-200 btn-back-card">Cancel</button>
-                            <button type="submit" class="btn bg-custom-500 text-white hover:bg-custom-600">Save</button>
+                            <button type="button" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50 btn-back-card">Cancel</button>
+                            <button type="submit" id="buttonEdit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                <div id="loadingEdit" class="hidden">
+                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </div>    
+                                Save
+                        </button>
                         </div>
                     </form>
                 </div>
@@ -469,6 +478,7 @@
                 let editGuidelineEditor;
                 const currentProduct = <?php echo json_encode($product) ?>;
                 const urlParams = new URLSearchParams(window.location.search);
+                const section = '{{ session('section') }}';
                 const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
                 var access = <?php echo json_encode(session('permission_access')); ?>;
 
@@ -484,6 +494,14 @@
                     ClassicEditor.create(document.querySelector('#guideline-content-edit')).then(editor => { editGuidelineEditor = editor; });
                 }
 
+                if(section === 'guidelines'){
+                    showGuidelineTab();
+                }
+
+                if(section === 'overview'){
+                    showOverviewTab();
+                }
+
                 $('#edit-on-overview').on('click', function() {
 
                     const data = currentProductData;
@@ -496,13 +514,8 @@
 
                     showOverviewTab();
                     toggleEditMode();
-                    hideShowCard('div-dashboard');
+                    hideShowCard('dashboard');
                 });
-
-
-                if(urlParams.get('tab') === 'guidelines'){
-                    showGuidelineTab();
-                }
 
                 failedEdit();
                 failedInsert();
@@ -539,6 +552,12 @@
                     }
                 });
 
+
+                $('#overviewForm').on('submit', function(){
+                    document.getElementById('loadingEditProduct').classList.remove('hidden');
+                    $('#buttonEditProduct').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+                })
+
                  $('#guideline-list').on('click', '.read-more-btn', function(e) {
                     e.preventDefault(); 
                     
@@ -557,30 +576,10 @@
 
                 $(document).on('click', '.btn-delete-guideline', function() {
                     const guid = $(this).data('id');
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: "You won't be able to revert this!",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            $.ajax({
-                                url: `{{ route('guideline-delete-data', ['guid' => ':guid']) }}`.replace(':guid', guid),
-                                type: 'DELETE',
-                                data: { _token: CSRF_TOKEN },
-                                success: function(response) {
-                                    refreshProductData();
-                                    Swal.fire('Deleted!', response.success, 'success');
-                                },
-                                error: function() {
-                                    Swal.fire('Error!', 'Could not delete the guideline.', 'error');
-                                }
-                            });
-                        }
-                    });
+                    const productGuid = currentProduct.guid;
+                    const deleteUrl = '{{ route('guideline-delete-data', ['guid' => ':guid']) }}'.replace(':guid', guid);
+                    const redirectUrl = '{{ route('commercial-product-detail-data', ['guid' => ':productGuid']) }}'.replace(':productGuid', productGuid) + "?tab=guidelines";
+                    swalV2(deleteUrl, redirectUrl);
                 });
 
                 $('#btn-fullscreen').on('click', renderFullScreen);
@@ -672,7 +671,7 @@
                 renderChoices("edit_owner_overview", 'Select Product Owner', false, dataForForm.product_owner_guid);
                 
                 // The team members data from a failed validation will be a simple array of GUIDs
-                const teamMemberGuids = Array.isArray(dataForForm.team_members) && dataForForm.team_members[0].guid 
+                const teamMemberGuids = Array.isArray(dataForForm.team_members) && dataForForm.length > 0 && dataForForm.team_members[0].guid 
                     ? dataForForm.team_members.map(e => e.guid) 
                     : dataForForm.team_members;
                 renderChoices("edit_team_overview", 'Select Team Members', true, teamMemberGuids);

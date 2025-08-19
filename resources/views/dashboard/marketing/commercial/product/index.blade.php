@@ -101,7 +101,7 @@
 
     <div id="drawer-add" drawer-end
         class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
-        <form id="formAdd" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-add-data') }}"
+        <form id="formAdd" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-add-data') }}" data-action-form-class="add"
             enctype="multipart/form-data">
             @csrf
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -125,7 +125,7 @@
                         <label for="name_add" class="inline-block mb-2 text-base font-medium">Name <span
                                 class="text-red-400">*</span></label>
                         <input id="name_add" placeholder="Input Name" type="text" name="name"
-                            class="form-input" value="{{ old('name') }}" required>
+                            class="form-input" value="{{ old('name') }}" >
                         @error('name')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -142,7 +142,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="category_add" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                            <select name="category_id" id="category_add" required>
+                            <select name="category_id" id="category_add" >
                                 <option value="">Select category</option>
                                 @foreach ($allCategories as $category)
                                     <option value="{{ $category->id }}"
@@ -157,7 +157,7 @@
                         <div>
                             <label for="status_add" class="inline-block mb-2 text-base font-medium">Status <span
                             class="text-red-400">*</span></label>
-                            <select name="status_id" id="status_add" required>
+                            <select name="status_id" id="status_add" >
                                 <option value="">Select status</option>
                                 @foreach ($allStatuses as $status)
                                     <option value="{{ $status->id }}"
@@ -178,7 +178,7 @@
                                 <span class="text-red-400">*</span></label>
                                 <div class="flex items-center">
                                     <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                    <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price') }}" required>
+                                    <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price') }}" >
                                 </div>
                                 @error('bottom_price')
                                     <span class="text-sm text-red-400">{{ $message }}</span>
@@ -189,7 +189,7 @@
                                     class="text-red-400">*</span></label>
                             <div class="flex items-center">
                                 <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}" required>
+                                <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}" >
                                 @error('top_price')
                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                 @enderror
@@ -321,16 +321,22 @@
             </div>
 
             <div class="flex justify-end gap-2 p-4 mt-auto">
-                <button type="button" data-drawer-close="drawer-add"
-                    class="btn bg-slate-100 text-slate-500 hover:bg-slate-200">Cancel</button>
-                <button id="buttonAdd" type="submit"
-                    class="btn bg-custom-500 text-white hover:bg-custom-600">Save</button>
+                <button type="button" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50 btn-back-card">Cancel</button>
+                <button type="submit" id="buttonAdd" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <div id="loadingAdd" class="hidden">
+                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </div>    
+                    Save
+                </button>
             </div>
         </form>
     </div>
     
     <div id="drawer-edit" drawer-end class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
-        <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data">
+        <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data" data>
             @csrf
             @method('PUT')
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -364,7 +370,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="category_edit" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                            <select name="category_id" id="category_edit" required>
+                            <select name="category_id" id="category_edit" >
                                 <option value="">Select a category</option>
                                 @foreach($allCategories as $category)
                                 <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
@@ -376,7 +382,7 @@
                         </div>
                         <div>
                         <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
-                            <select name="status_id" id="status_edit" required>
+                            <select name="status_id" id="status_edit" >
                                 <option value="">Select a status</option>
                                 @foreach($allStatuses as $status)
                                 <option value="{{ $status->id }}" {{ old('status_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
@@ -392,7 +398,7 @@
                             <label for="bottom_price_edit" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                             <div class="flex items-center">
                                     <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                    <input type="text" id="bottom_price_edit" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('bottom_price') }}" required>
+                                    <input type="text" id="bottom_price_edit" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('bottom_price') }}" >
                             </div>
                             @error('bottom_price')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -402,7 +408,7 @@
                             <label for="top_price_edit" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                             <div class="flex items-center">
                                     <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                    <input type="text" id="top_price_edit" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('top_price') }}" required>
+                                    <input type="text" id="top_price_edit" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('top_price') }}" >
                             </div>
                             @error('top_price')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
@@ -455,7 +461,7 @@
                     </div>
                     <div>
                         <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                        <textarea id="description_edit" name="description" class="form-input" rows="3" placeholder="Input Description">{{ old('description') }}</textarea>
+                        <textarea id="description_edit" name="description" class="form-input" rows="3" placeholder="Input Description"></textarea>
                     </div>
                     <hr>
                     <div>
@@ -498,8 +504,16 @@
                 </div>
             </div>
             <div class="flex justify-end gap-2 p-4 mt-auto">
-                <button type="button" data-drawer-close="drawer-edit" class="btn bg-slate-100 text-slate-500 hover:bg-slate-200">Cancel</button>
-                <button id="buttonEdit" type="submit" class="btn bg-custom-500 text-white hover:bg-custom-600">Save</button>
+                <button type="button" data-drawer-close="drawer-edit"  class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50 btn-back-card">Cancel</button>
+                <button type="submit" id="buttonEdit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                    <div id="loadingEdit" class="hidden">
+                        <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </div>    
+                    Save
+                </button>
             </div>
         </form>
     </div>
@@ -913,17 +927,23 @@
                         orderable: false,
                         searchable: false,
                           render: function(data, type, row) {
-                            const formatCurrency = (number) => {
-                                if (number === null || typeof number === 'undefined') {
-                                    return '—';
-                                }                                
-                                return  number;
+                            const formatPrice = (value) => {
+                                const number = parseFloat(value);
+
+                                if (isNaN(number)) {
+                                    return '0,00'; 
+                                }
+
+                                return number.toLocaleString('id-ID', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
                             };                                              
                             return `
                                 <div class="flex flex-col gap-2 items-center">
-                                    <span>Rp. ${row.bottom_price ? formatDecimal(row.bottom_price) : 0}</span>
+                                    <span>Rp. ${row.bottom_price ? formatPrice(row.bottom_price) : 0}</span>
                                     to
-                                    <span>Rp. ${row.top_price ? formatDecimal(row.top_price) : 0}</span>
+                                    <span>Rp. ${row.top_price ? formatPrice(row.top_price) : 0}</span>
                                 </div>
                             `;
                         }
@@ -1113,7 +1133,7 @@
 
                     integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-                    value = decimal ? `${integer},${decimal}` : integer;
+                    value = decimal ? `${integer},${decimal},00` : integer;                    
                     return value;
                 }
                 window.editData = editData;

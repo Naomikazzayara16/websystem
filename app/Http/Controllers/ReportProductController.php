@@ -101,9 +101,11 @@ class ReportProductController extends Controller
         $this->validatePrice($request);
 
         $bottom_price = str_replace('.', '', $request->input('bottom_price'));
+        $bottom_price = preg_replace('/,00$/', '', $bottom_price);
         $bottom_price = str_replace(',', '.', $bottom_price);
 
         $top_price = str_replace('.', '', $request->input('top_price'));
+        $top_price = preg_replace('/,00$/', '', $top_price);
         $top_price = str_replace(',', '.', $top_price);
 
         $validated['bottom_price'] = (float)$bottom_price;
@@ -203,10 +205,13 @@ class ReportProductController extends Controller
         $this->validatePrice($request);
 
         $bottom_price = str_replace('.', '', $request->input('bottom_price'));
+        $bottom_price = preg_replace('/,00$/', '', $bottom_price);
         $bottom_price = str_replace(',', '.', $bottom_price);
 
         $top_price = str_replace('.', '', $request->input('top_price'));
+        $top_price = preg_replace('/,00$/', '', $top_price);
         $top_price = str_replace(',', '.', $top_price);
+
 
         $validator['bottom_price'] = (float)$bottom_price;
         $validator['top_price'] = (float)$top_price;
@@ -263,6 +268,6 @@ class ReportProductController extends Controller
         }
         $product->delete();
 
-        return redirect()->route('commercial-product-view-data')->with(['success' => 'Product deleted successfully!']);
+        return redirect()->back()->with(['success' => 'Product deleted successfully!']);
     }
 }
