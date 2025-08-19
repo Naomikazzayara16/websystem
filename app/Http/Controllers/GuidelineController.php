@@ -39,7 +39,7 @@ class GuidelineController extends Controller
     {
         $validator = $request->validated();
         
-        $guideline = Guideline::findOrFail($validator['guideline_guid']);
+        $guideline = Guideline::where('guid', $validator['guideline_guid'])->firstOrFail();
         
         $guideline->update([
             'title' => $validator['title'],

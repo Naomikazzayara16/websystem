@@ -45,6 +45,18 @@
             overflow-y: auto;
         }
 
+        .line-clamp-3 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+
+        .read-more-btn {
+            display: none; /* Hidden by default, JS will show it if needed */
+            cursor: pointer;
+        }
+
         .truncate {
             overflow: hidden;
             text-overflow: ellipsis;
@@ -526,6 +538,21 @@
                         $('#guideline-content-edit').val(editorData);
                     }
                 });
+
+                 $('#guideline-list').on('click', '.read-more-btn', function(e) {
+                    e.preventDefault(); 
+                    
+                    const targetSelector = $(this).data('target');
+                    const content = $(targetSelector);
+
+                    content.toggleClass('line-clamp-3');
+
+                    if (content.hasClass('line-clamp-3')) {
+                        $(this).text('Show More');
+                    } else {
+                        $(this).text('Show Less');
+                    }
+                });
                 
 
                 $(document).on('click', '.btn-delete-guideline', function() {
@@ -656,39 +683,57 @@
 
 
             function renderGuidelines(guidelines) {
-                    const list = $('#guideline-list');
-                    list.empty();
+                const list = $('#guideline-list');
+                list.empty();
 
-                    if (guidelines && guidelines.length > 0) {
-                        guidelines.sort((a, b) => a.order - b.order);
+                if (guidelines && guidelines.length > 0) {
+                    guidelines.sort((a, b) => a.order - b.order);
 
-                        guidelines.forEach(g => {
-                            let guidelineHTML = `
-                                <div class="guideline-item bg-white dark:bg-zink-700 border border-slate-200 dark:border-zink-500 rounded-lg p-4 mb-4 shadow-sm" data-id="${g.id}">
-                                    <h5 class="text-lg font-semibold text-slate-800 dark:text-zink-50 mb-2 text-wrap break-words">${g.title}</h5>
-                                    <div class="prose max-w-none dark:prose-invert text-slate-600 dark:text-zink-200 text-wrap break-words">${g.content}</div>
-                                    <div class="flex justify-between items-center mt-4 pt-3 border-t border-slate-200 dark:border-zink-500">
-                                        <div class="text-xs text-slate-400 dark:text-zink-400">
-                                            Last updated: ${new Date(g.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                                        </div>
-                                        <div class="flex items-center space-x-2">`;
-                            
-                            if (access["marketing-commercial-product"].is_update) {
-                                guidelineHTML += `<a href="#" class="btn-edit-guideline flex items-center justify-center size-8 p-0 text-slate-500 btn bg-slate-100 hover:text-sky-500 hover:bg-sky-100 focus:bg-sky-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-sky-500/20 dark:hover:text-sky-500 dark:focus:bg-sky-500/20" data-id="${g.id}" title="Edit"><i data-lucide="edit" class="size-4"></i></a>`;
-                            }
-                            if (access["marketing-commercial-product"].is_delete) {
-                                guidelineHTML += `<a href="#" class="btn-delete-guideline flex items-center justify-center size-8 p-0 text-slate-500 btn bg-slate-100 hover:text-red-500 hover:bg-red-100 focus:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-500 dark:focus:bg-red-500/20" data-id="${g.id}" title="Delete"><i data-lucide="trash-2" class="size-4"></i></a>`;
-                            }
+                    guidelines.forEach(g => {
+                        // ✅ MODIFIED HTML TEMPLATE
+                        let guidelineHTML = `
+                            <div class="guideline-item bg-white dark:bg-zink-700 border border-slate-200 dark:border-zink-500 rounded-lg p-4 mb-4 shadow-sm" data-id="${g.id}">
+                                <h5 class="text-lg font-semibold text-slate-800 dark:text-zink-50 mb-2 text-wrap break-words">${g.title}</h5>
+                                
+                                <div id="guideline-content-${g.id}" class="prose max-w-none dark:prose-invert text-slate-600 dark:text-zink-200 text-wrap break-words line-clamp-3">
+                                    ${g.content}
+                                </div>
+                                
+                                <button class="read-more-btn text-blue-500 items-left font-medium hover:underline" data-target="#guideline-content-${g.id}">
+                                    Show More
+                                </button>
 
-                            guidelineHTML += `</div></div></div>`;
-                            list.append(guidelineHTML);
-                        });
-                    } else {
-                        list.append('<p class="text-slate-500 dark:text-zink-200">No guidelines have been added for this product.</p>');
-                    }
-                    lucide.createIcons();
+                                <div class="flex justify-between items-center mt-4 pt-3 border-t border-slate-200 dark:border-zink-500">
+                                    <div class="text-xs text-slate-400 dark:text-zink-400">
+                                        Last updated: ${new Date(g.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                    </div>
+                                    <div class="flex items-center space-x-2">`;
+                        
+                        if (access["marketing-commercial-product"].is_update) {
+                            guidelineHTML += `<a href="#" class="btn-edit-guideline flex items-center justify-center size-8 p-0 text-slate-500 btn bg-slate-100 hover:text-sky-500 hover:bg-sky-100 focus:bg-sky-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-sky-500/20 dark:hover:text-sky-500 dark:focus:bg-sky-500/20" data-id="${g.id}" title="Edit"><i data-lucide="edit" class="size-4"></i></a>`;
+                        }
+                        if (access["marketing-commercial-product"].is_delete) {
+                            guidelineHTML += `<a href="#" class="btn-delete-guideline flex items-center justify-center size-8 p-0 text-slate-500 btn bg-slate-100 hover:text-red-500 hover:bg-red-100 focus:bg-red-100 dark:bg-zink-600 dark:text-zink-200 dark:hover:bg-red-500/20 dark:hover:text-red-500 dark:focus:bg-red-500/20" data-id="${g.id}" title="Delete"><i data-lucide="trash-2" class="size-4"></i></a>`;
+                        }
+
+                        guidelineHTML += `</div></div></div>`;
+                        list.append(guidelineHTML);
+                    });
+
+                    list.find('.guideline-item').each(function() {
+                        const contentDiv = $(this).find('.prose')[0];
+                        const readMoreBtn = $(this).find('.read-more-btn');
+
+                        if (contentDiv.scrollHeight > contentDiv.clientHeight) {
+                            readMoreBtn.show();
+                        }
+                    });
+
+                } else {
+                    list.append('<p class="text-slate-500 dark:text-zink-200">No guidelines have been added for this product.</p>');
                 }
-
+                lucide.createIcons();
+            }
                 function renderFullScreen(){
                     const iframe = document.getElementById('view-preview-iframe');
                     if (!iframe) return;
