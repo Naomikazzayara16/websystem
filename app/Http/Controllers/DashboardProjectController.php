@@ -105,25 +105,25 @@ class DashboardProjectController extends Controller
         $projectCategoryColorsJson = json_encode($projectCategoryColors);
 
         // Project Status 
-        $projectStatuses = Project::select('status_project_id', DB::raw('COUNT(*) as total'))
+        $projectStatusMaster = config('constant.project_status_master');
+        $allProjectStatuses = DB::table('parameter_details')
+            ->where('parameter_master_id', $projectStatusMaster)
+            ->orderBy('id')
+            ->get();
+
+        $projectStatusCounts = Project::select('status_project_id', DB::raw('COUNT(*) as total'))
             ->whereNotNull('status_project_id')
             ->groupBy('status_project_id')
-            ->orderBy('total', 'desc')
-            ->get();
+            ->pluck('total', 'status_project_id');
             
         $projectStatusLabels = [];
         $projectStatusSeries = [];
         $projectStatusColors = [];
         
-        foreach ($projectStatuses as $status) {
-            $statusDetail = DB::table('parameter_details')
-                ->where('id', $status->status_project_id)
-                ->first();
-            if ($statusDetail) {
-                $projectStatusLabels[] = $statusDetail->value1;
-                $projectStatusSeries[] = intval($status->total);
-                $projectStatusColors[] = $statusDetail->value2;
-            }
+        foreach ($allProjectStatuses as $status) {
+            $projectStatusLabels[] = $status->value1;
+            $projectStatusSeries[] = intval($projectStatusCounts[$status->id] ?? 0); 
+            $projectStatusColors[] = $status->value2;
         }
         
         if (count(array_filter($projectStatusColors, fn($color) => !is_null($color) && !empty($color))) === 0) {
@@ -135,25 +135,25 @@ class DashboardProjectController extends Controller
         $projectStatusColorsJson = json_encode($projectStatusColors);
 
         // Task Status 
-        $taskStatuses = Task::select('status_id', DB::raw('COUNT(*) as total'))
+        $taskStatusMaster = config('constant.task_status_master'); 
+        $allTaskStatuses = DB::table('parameter_details')
+            ->where('parameter_master_id', $taskStatusMaster)
+            ->orderBy('id')
+            ->get();
+
+        $taskStatusCounts = Task::select('status_id', DB::raw('COUNT(*) as total'))
             ->whereNotNull('status_id')
             ->groupBy('status_id')
-            ->orderBy('total', 'desc')
-            ->get();
+            ->pluck('total', 'status_id');
             
         $taskStatusLabels = [];
         $taskStatusSeries = [];
         $taskStatusColors = [];
         
-        foreach ($taskStatuses as $status) {
-            $statusDetail = DB::table('parameter_details')
-                ->where('id', $status->status_id)
-                ->first();
-            if ($statusDetail) {
-                $taskStatusLabels[] = $statusDetail->value1;
-                $taskStatusSeries[] = intval($status->total);
-                $taskStatusColors[] = $statusDetail->value2;
-            }
+        foreach ($allTaskStatuses as $status) {
+            $taskStatusLabels[] = $status->value1;
+            $taskStatusSeries[] = intval($taskStatusCounts[$status->id] ?? 0); 
+            $taskStatusColors[] = $status->value2;
         }
         
         if (count(array_filter($taskStatusColors, fn($color) => !is_null($color) && !empty($color))) === 0) {
@@ -172,7 +172,11 @@ class DashboardProjectController extends Controller
         $userData = [];
         
         foreach ($allUsers as $user) {
-            $taskCount = Task::where('assignee_guid', $user->guid)->count();
+            $taskCount = Task::where('assignee_guid', $user->guid)
+                ->whereHas('taskStatus', function($query) {
+                    $query->where('value1', '!=', 'Done');
+                })
+                ->count();
             
             $userData[] = [
                 'name' => $user->name,

@@ -50,7 +50,7 @@ class DashboardMarketingController extends Controller
         // Lead Status Distribution
         $allLeadStatuses = DB::table('parameter_details')
             ->where('parameter_master_id', 15) 
-            ->select('id', 'value1', 'value2')
+            ->select('id', 'value1', 'value3')
             ->orderBy('order_number', 'asc')
             ->get();
             
@@ -59,7 +59,7 @@ class DashboardMarketingController extends Controller
         $statusColors = [];
 
         $leadsStatus = Lead::select('status_leads_id', DB::raw('count(*) as total'))
-            ->with('status:id,value1,value2')
+            ->with('status:id,value1,value3')
             ->whereNotNull('status_leads_id')
             ->groupBy('status_leads_id')
             ->get()
@@ -67,7 +67,7 @@ class DashboardMarketingController extends Controller
         
         foreach ($allLeadStatuses as $status) {
             $statusNames[] = $status->value1;
-            $statusColors[] = $status->value2;
+            $statusColors[] = $status->value3;
             $count = isset($leadsStatus[$status->id]) ? $leadsStatus[$status->id]->total : 0;
             $statusCounts[] = $count;
         }
@@ -209,6 +209,8 @@ class DashboardMarketingController extends Controller
                 $topPicsData[] = [
                     'pic_name' => $picData->name ?? 'Unknown PIC',
                     'position' => $picData->position->position_name ?? 'Unknown Position',
+                    'photo_url' => $picData->photo_url,
+                    'gender' => $picData->gender ?? 'male',
                     'total_leads' => intval($picStat->total_leads),
                     'hot_call' => intval($picStat->hot_call),
                     'warm_call' => intval($picStat->warm_call),

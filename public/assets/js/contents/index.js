@@ -413,7 +413,7 @@ function hideShowCard(header, type) {
 }
 
 //PIE CHART
-function pieChart(id, seriesData, labels, heightChart, widthChart, satuan, colors = null) {
+function pieChart(id, seriesData, labels, heightChart, widthChart, denomination, colors = null) {
     var options = {
         series: seriesData,
         labels: labels,
@@ -466,7 +466,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan, color
                                 border-radius: 5px; 
                                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                             ">
-                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${satuan ? satuan : ''}
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${denomination ? denomination : ''}
                             </div>
                         `;
             }
@@ -533,7 +533,7 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
 }
 
 // DONUT CHART FUNCTION
-function donutChart(id, seriesData, labelData, heightChart, statusColors) {
+function donutChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
     const colors = statusColors || getColor(seriesData.length);
     
     var options = {
@@ -568,7 +568,7 @@ function donutChart(id, seriesData, labelData, heightChart, statusColors) {
             theme: 'dark',
             y: {
                 formatter: function (val) {
-                    return val + ' items';
+                    return val + ' ' + denomination;
                 }
             }
         },
@@ -686,12 +686,11 @@ function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) 
 }
 
 // TREEMAP CHART FUNCTION
-function treemapChart(id, seriesData, labelData, heightChart, statusColors) {
+function treemapChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
     console.log('TreemapChart - Input data:', { seriesData, labelData, statusColors });
     
     const colors = statusColors || getColor(seriesData.length);
     
-    // Treemap expects data in a specific format: [{x: 'label', y: value}]
     let formattedData = [];
     if (Array.isArray(seriesData) && Array.isArray(labelData)) {
         formattedData = seriesData.map((value, index) => ({
@@ -699,7 +698,6 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors) {
             y: value
         }));
     } else if (Array.isArray(seriesData)) {
-        // If seriesData is already in correct format
         formattedData = seriesData;
     }
     
@@ -754,7 +752,7 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors) {
             theme: 'dark',
             y: {
                 formatter: function (val) {
-                    return val + ' items';
+                    return val + ' ' + denomination;
                 }
             }
         }

@@ -57,7 +57,7 @@
                                     71%
                                 </span>
                             </div>
-                <p class="text-slate-500 dark:text-slate-200"> Your running projects out of {{ number_format($totalProjects) }} projects</p>
+                <p class="text-slate-500 dark:text-slate-200"> Your active projects out of {{ number_format($totalProjects) }} projects</p>
             </div>
         </div><!--end col-->
         
@@ -194,8 +194,9 @@
                     'projectStatusChart',
                     projectStatusSeries,
                     projectStatusLabels,
-                    270,
-                    projectStatusColors
+                    310,
+                    projectStatusColors,
+                    'projects' 
                 );
             }
 
@@ -216,7 +217,8 @@
                     projectTypeData,  
                     null,          
                     270, 
-                    projectTypeColors
+                    projectTypeColors,
+                    'projects' 
                 );
             }
 
@@ -238,7 +240,8 @@
                     projectCategoryData,  
                     null,          
                     270, 
-                    projectCategoryColors
+                    projectCategoryColors, 
+                    'projects'
                 );
             }
 
@@ -260,7 +263,8 @@
                     taskStatusSeries,
                     taskStatusLabels,
                     270,
-                    taskStatusColors
+                    taskStatusColors,
+                    'tasks'
                 );
             }
 

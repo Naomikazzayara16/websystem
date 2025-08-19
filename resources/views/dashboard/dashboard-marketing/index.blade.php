@@ -259,6 +259,7 @@
                             labelsData, 
                             400, 
                             [],
+                            'leads'
                         );
 
                         // Leads Report Chart
@@ -288,7 +289,8 @@
                             categoryData,  
                             null,          
                             270, 
-                            categoryColors
+                            categoryColors,
+                            'leads'
                         );
                     }
                 }, 100);
@@ -347,8 +349,8 @@
                         title: 'Total Income',
                         render: function(data, type, row) {
                             return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                                minimumFractionDigits: 0,
-                                maximumFractionDigits: 0
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
                             });
                         }
                     }
@@ -389,15 +391,27 @@
                             } 
                         },
                         { 
-                            data: 'pic_name', 
+                            data: 'pic_name',
                             title: 'Name',
                             render: function(data, type, row) {
-                                return `
-                                    <div class="grow">
-                                        <h6>${data}</h6>
-                                        <p class="text-slate-400 dark:text-slate-200">${row.position || 'N/A'}</p>
-                                    </div>
-                                `;
+                                let html = '';
+
+                                html += '<div class="flex items-center gap-4">'
+
+                                if (row['photo_url'] != null) {
+                                    html += data['gender'] == 'Laki-Laki' ? '<div class="w-10 h-10 rounded-full overflow-hidden"> <img src="' + data['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>' : '<div class="w-10 h-10 rounded-full overflow-hidden"> <img src="' + row['url_photo'] + '" alt="" class="object-cover w-full h-full rounded-full "></div>'
+                                } else {
+                                    let inisialNama = row['pic_name'].split(' ').map(name => name.charAt(0)).join('').substring(0, 2);
+
+                                    html += row['gender'] == 'Laki-Laki' ? '<div class="flex items-center justify-center rounded-full size-10 bg-custom-100 text-custom-500 dark:bg-custom-950">' + inisialNama + '</div>' : data['gender'] == 'Perempuan' ? '<div class="flex items-center justify-center rounded-full size-10 bg-pink-100 text-pink-500 dark:bg-pink-500/20">' + inisialNama + '</div>' : '<div class="flex items-center justify-center rounded-full size-10 bg-slate-100 text-slate-500 dark:bg-slate-500/20">' + inisialNama + '</div>';
+                                }
+
+                                html += '<div class="grow">'
+                                html += '<h6>' + row['pic_name'] + '</h6>'
+                                html += '<p class="text-slate-500 dark:text-zink-200">' + (row['position'] != null ? row['position'] : "-") + '</p>'
+                                html += '</div>'
+
+                                return html;
                             }
                         },
                         { 
@@ -461,8 +475,8 @@
                             title: 'Price',
                             render: function(data, type, row) {
                                 return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                                    minimumFractionDigits: 0,
-                                    maximumFractionDigits: 0
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
                                 });
                             }
                         }
