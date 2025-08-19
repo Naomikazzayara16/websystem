@@ -35,6 +35,15 @@ class ProfileEditRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email')->ignore($this->user()->guid, 'guid'),
             ],
+            'phone_number' => ['nullable', 'string'],
+            'birth_date' => ['nullable', 'date'],
+            'gender' => ['nullable', 'string'],
+            'religion' => ['nullable', 'string'],
+            'is_main_address' => ['nullable', 'boolean'],
+            'address' => ['nullable', 'string'],
+            'bank_account' => ['nullable', 'string'],
+            'account_number' => ['nullable', 'string'],
+            'npwp' => ['nullable', 'string'],
         ];
     }
 
@@ -51,7 +60,7 @@ class ProfileEditRequest extends FormRequest
         $exception = new ValidationException($validator);
 
         // Customize the redirect route here
-        $exception->redirectTo = route('profile.edit.view'); // Set your custom route here
+        $exception->redirectTo = route('profile-view-data'); // Set your custom route here
 
         throw $exception; // Throw the exception after redirect customization
     }

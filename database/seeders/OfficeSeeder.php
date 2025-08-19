@@ -25,5 +25,31 @@ class OfficeSeeder extends Seeder
             "latitude" => "-6.914744",
             "longitude" => "107.609810"
         ]);
+
+        Office::create([
+            "guid" => "8538919c-317d-4da0-8072-c5fa3adfa61d",
+            'code' => "WITJKT",
+            "office_name" => "WIT Jakarta",
+            "country_id" => 1,
+            "province_id" => 5,
+            "city_id" => 3,
+            "address" => "Rukan Permata Senayan, Blok B26, Grogol Utara, Kec. Kby. Lama, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12210",
+            "phone" => "+62222000289",
+            "latitude" => "0",
+            "longitude" => "0"
+        ]);
+
+        Office::create([
+            "guid" => "cce04c5e-1ae7-4b3b-b246-ffeb5b9b5d54",
+            'code' => "WITSBY",
+            "office_name" => "WIT Surabaya",
+            "country_id" => 1,
+            "province_id" => 7,
+            "city_id" => 4,
+            "address" => "Jl. Arief Rahman Hakim No.187, Keputih, Kec. Sukolilo, Jawa, Timur, Surabaya, Jawa Timur 60117",
+            "phone" => "+62222000289",
+            "latitude" => "0",
+            "longitude" => "0"
+        ]);
     }
 }

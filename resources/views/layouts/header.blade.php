@@ -214,22 +214,28 @@
                                 </div>
                             @else
                                 @php
-                                    $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                    $words = explode(' ', trim(auth()->user()->name));
+                                            $initials = '';
+                                            if (count($words) >= 2) {
+                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                            } elseif (count($words) === 1) {
+                                            $initials = strtoupper(substr($words[0], 0, 1));
+                                            }
                                 @endphp
                                 @if(auth()->user()->gender == 'Laki-Laki')
                                     <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
-                                        {{ $inisial }}
+                                        {{ $initials }}
                                     </div>
                                 @else
                                     <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
-                                        {{ $inisial }}
+                                        {{ $initials }}
                                     </div>
                                 @endif
                             @endif
                         </button>
                         <div class="absolute z-50 hidden p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[14rem] dark:bg-zink-600"
                             aria-labelledby="dropdownMenuButton">
-                            <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
+                            <a href="{{ route('profile-view-data') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
                                     @if(!empty(auth()->user()->url_photo))
                                         <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
@@ -237,15 +243,21 @@
                                         </div>
                                     @else
                                         @php
-                                            $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                            $words = explode(' ', trim(auth()->user()->name));
+                                            $initials = '';
+                                            if (count($words) >= 2) {
+                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                            } elseif (count($words) === 1) {
+                                            $initials = strtoupper(substr($words[0], 0, 1));
+                                            }
                                         @endphp
                                         @if(auth()->user()->gender == 'Laki-Laki')
                                             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
-                                                {{ $inisial }}
+                                                {{ $initials }}
                                             </div>
                                         @else
                                             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
-                                                {{ $inisial }}
+                                                {{ $initials }}
                                             </div>
                                         @endif
                                     @endif
@@ -259,12 +271,12 @@
                             <ul>
                                 <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500"
-                                        href="{{ route('profile.edit.view') }}"><i data-lucide="user-2"
+                                        href="{{ route('profile-view-data') }}"><i data-lucide="user-2"
                                             class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i> Profile</a>
                                 </li>
                                 <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500"
-                                        href="{{ route('profile.change-password.view') }}"><i data-lucide="key"
+                                        href="{{ route('profile-change-password-view') }}"><i data-lucide="key"
                                             class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i> Change Password</a>
                                 </li>
                                 <li class="pt-2 mt-2 border-t border-slate-200 dark:border-zink-500">

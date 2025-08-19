@@ -2,28 +2,27 @@
 
 namespace App\Models;
 
-use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class LeadsDetail extends Model
+class ProductType extends Model
 {
-    use HasFactory, Uuid, SoftDeletes;
-
+    use HasFactory, SoftDeletes;
     /**
      * The primary key associated with the table.
      *
      * @var string
      */
-    protected $primaryKey = 'guid';
+
+    protected $primaryKey = "id";
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     /**
      * The attributes that are mass assignable.
@@ -31,12 +30,11 @@ class LeadsDetail extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'leads_guid',
-        'type_leads_detail_id',
-        'notes',
-        'url_document',
+        'product_guid',
+        'type_product_id',
         'created_by',
-        'updated_by'
+        'updated_by',
+
     ];
 
     /**
@@ -45,8 +43,8 @@ class LeadsDetail extends Model
      * @var array<int, string>
      */
     protected $hidden = [
-        'created_at',
-        'updated_at'
+        // 'created_at',
+        // 'updated_at'
     ];
 
     /**
@@ -60,18 +58,26 @@ class LeadsDetail extends Model
     ];
 
     /**
-     * LEADS OBJECT
+     * TYPE OBJECT
      */
-    public function leads()
+    public function type()
     {
-        return $this->belongsTo(Lead::class, 'leads_guid');
+        return $this->belongsTo(ParameterDetail::class, 'type_product_id');
     }
 
     /**
-     * TYPE LEADS DETAIL OBJECT
+     * PRODUCT OBJECT
      */
-    public function type_detail()
+    public function product()
     {
-        return $this->belongsTo(ParameterDetail::class, 'type_leads_detail_id');
+        return $this->belongsTo(Product::class, 'product_guid');
+    }
+
+    /**
+     * FEATURE OBJECT
+     */
+    public function feature()
+    {
+        return $this->hasMany(ProductTypeFeature::class, 'type_product_id');
     }
 }

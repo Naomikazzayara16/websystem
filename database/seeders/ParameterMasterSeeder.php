@@ -45,7 +45,7 @@ class ParameterMasterSeeder extends Seeder
         ]);
         ParameterMaster::create([
             'id' => 9,
-            'parameter_master_name' => 'Project Platform'
+            'parameter_master_name' => 'Project Service'
         ]);
         ParameterMaster::create([
             'id' => 10,
@@ -65,7 +65,49 @@ class ParameterMasterSeeder extends Seeder
         ]);
         ParameterMaster::create([
             'id' => 16,
-            'parameter_master_name' => 'Leads Detail Type'
+            'parameter_master_name' => 'Leads Category'
+        ]);
+        ParameterMaster::create([
+            'id' => 17,
+            'parameter_master_name' => 'Project Activity Type'
+        ]);
+        ParameterMaster::create([
+            'id' => 18,
+            'parameter_master_name' => 'Leads Activity Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 19,
+            'parameter_master_name' => 'Leads Activity Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 20,
+            'parameter_master_name' => 'Task Type'
+        ]);
+        ParameterMaster::create([
+            'id' => 21,
+            'parameter_master_name' => 'Task Level'
+        ]);
+        ParameterMaster::create([
+            'id' => 22,
+            'parameter_master_name' => 'Task Category'
+        ]);
+        ParameterMaster::create([
+            'id' => 23,
+            'parameter_master_name' => 'Task Priority'
+        ]);
+        ParameterMaster::create([
+            'id' => 24,
+            'parameter_master_name' => 'Task Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 25,
+            'parameter_master_name' => 'Leads Document Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 26,
+            'parameter_master_name' => 'Leads Notes Status'
         ]);
     }
 }

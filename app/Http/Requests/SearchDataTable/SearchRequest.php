@@ -23,6 +23,7 @@ class SearchRequest extends FormRequest
     {
         return [
             'search' => 'nullable|string|max:255',
+            'guid' => 'nullable'
         ];
     }
 }

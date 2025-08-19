@@ -23720,6 +23720,22 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     margin-left: .5rem
 }
 
+.ml-3 {
+    margin-left: .75rem
+}
+
+.ml-4 {
+    margin-left: 1rem
+}
+
+.ml-6 {
+    margin-left: 1.5rem
+}
+
+.ml-7 {
+    margin-left: 1.75rem
+}
+
 .ml-auto {
     margin-left: auto
 }
@@ -24132,6 +24148,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: .625rem
 }
 
+.h-15 {
+    height: 4rem
+}
+
 .h-20 {
     height: 5rem
 }
@@ -24264,6 +24284,9 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: 600px
 }
 
+.h-\[60px\] {
+    height: 60px
+}
 
 .h-full {
     height: 100%
@@ -24275,6 +24298,22 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .max-h-\[350px\] {
     max-height: 350px
+}
+
+.max-h-\[20px\] {
+    max-height: 20px
+}
+
+.max-h-\[18px\] {
+    max-height: 18px
+}
+
+.max-h-\[30px\] {
+    max-height: 30px
+}
+
+.max-h-\[50px\] {
+    max-height: 50px
 }
 
 .max-h-\[100px\] {
@@ -24554,12 +24593,28 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-width: 80rem
 }
 
+.max-w-\[200px\] {
+    max-width: 200px
+}
+
 .max-w-\[300px\] {
     max-width: 300px
 }
 
+.max-w-\[400px\] {
+    max-width: 400px
+}
+
+.max-w-\[500px\] {
+    max-width: 500px
+}
+
 .max-w-\[550px\] {
     max-width: 550px
+}
+
+.max-w-\[8rem\] {
+    max-width: 8rem
 }
 
 .max-w-xs {
@@ -27153,6 +27208,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     padding: .5rem
 }
 
+.p-2\.5 {
+    padding: .625rem
+}
+
 .p-3 {
     padding: .75rem
 }
@@ -27464,6 +27523,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .pr-2 {
     padding-right: .5rem
+}
+
+.pr-3 {
+    padding-right: .75rem
 }
 
 .pr-4 {
@@ -29680,6 +29743,11 @@ td.gridjs-td:last-child {
     border-width: 4px
 }
 
+.after\:border-2\.5:after {
+    content: var(--tw-content);
+    border-width: 2.5px
+}
+
 .after\:border-l-2:after {
     content: var(--tw-content);
     border-left-width: 2px
@@ -30194,6 +30262,10 @@ td.gridjs-td:last-child {
 .invalid\:border-red-500:invalid {
     --tw-border-opacity: 1;
     border-color: rgb(239 68 68 / var(--tw-border-opacity))
+}
+
+.hover\:block:hover {
+    display: block
 }
 
 .hover\:z-10:hover {
@@ -36112,6 +36184,14 @@ td.gridjs-td:last-child {
         grid-column: span 12 / span 12
     }
 
+    .md\:col-span-10 {
+        grid-column: span 10 / span 10
+    }
+
+    .md\:col-span-1 {
+        grid-column: span 1 / span 1
+    }
+
     .md\:col-span-2 {
         grid-column: span 2 / span 2
     }
@@ -36236,8 +36316,16 @@ td.gridjs-td:last-child {
         max-width: 32rem
     }
 
+    .md\:w-\[60rem\] {
+        max-width: 60rem
+    }
+
     .md\:max-w-md {
         max-width: 28rem
+    }
+
+    .md\:max-w-\[250px\] {
+        max-width: 250px
     }
 
     .md\:grid-cols-12 {
@@ -36624,6 +36712,14 @@ td.gridjs-td:last-child {
         grid-column: span 12 / span 12
     }
 
+    .xl\:col-span-10 {
+        grid-column: span 10 / span 10
+    }
+
+    .xl\:col-span-1 {
+        grid-column: span 1 / span 1
+    }
+
     .xl\:col-span-2 {
         grid-column: span 2 / span 2
     }
@@ -36801,6 +36897,14 @@ td.gridjs-td:last-child {
         max-width: 28rem
     }
 
+    .xl\:max-w-\[280px\] {
+        max-width: 280px
+    }
+
+    .xl\:max-w-\[400px\] {
+        max-width: 400px
+    }
+
     .xl\:grid-cols-1 {
         grid-template-columns: repeat(1, minmax(0, 1fr))
     }
@@ -36860,6 +36964,10 @@ td.gridjs-td:last-child {
 
     .xl\:pt-8 {
         padding-top: 2rem
+    }
+
+    .xl\:ml-2 {
+        margin-left: 0.5rem
     }
 
     .xl\:shadow-md {
@@ -37262,6 +37370,10 @@ td.gridjs-td:last-child {
 
 .ltr\:pl-3:where([dir=ltr], [dir=ltr] *) {
     padding-left: .75rem
+}
+
+.ltr\:pl-4:where([dir=ltr], [dir=ltr] *) {
+    padding-left: 1rem
 }
 
 .ltr\:pl-6:where([dir=ltr], [dir=ltr] *) {
@@ -38279,6 +38391,12 @@ td.gridjs-td:last-child {
     content: var(--tw-content);
     --tw-bg-opacity: 1;
     background-color: rgb(59 130 246 / var(--tw-bg-opacity))
+}
+
+.\[\&\.active\]\:after\:border-orange-500.active:after {
+    content: var(--tw-content);
+    --tw-border-opacity: 1;
+    border-color: rgb(249 115 22 / var(--tw-border-opacity))
 }
 
 .\[\&\.active\]\:after\:border-custom-500.active:after {

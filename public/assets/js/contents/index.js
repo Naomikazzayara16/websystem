@@ -58,6 +58,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                 });
             },
             dataSrc: function (json) {
+                console.log(json.data);
                 return json.data;
             }
         },
@@ -147,7 +148,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
         dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
         buttons:button,
         initComplete: function () {
-            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+            $(tableId + 'thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
             $('.dataTables_filter label').contents().filter(function () {
                 return this.nodeType === 3;
             }).remove();
@@ -164,18 +165,18 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                                 </div>
                             `);
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            // let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
+            // $('.table-data').wrap(wrapper);
 
-            function updateOverflow() {
-                if (window.innerWidth >= 1024) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                } else if (window.innerWidth >= 640) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                }
-            }
+            // function updateOverflow() {
+            //     if (window.innerWidth >= 1024) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
+            //     } else if (window.innerWidth >= 640) {
+            //         $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+            //     }
+            // }
 
-            updateOverflow();
+            // updateOverflow();
 
             $('#excelWrapper').addClass('relative dropdown')
             $(".btn-excel").appendTo("#excelWrapper");

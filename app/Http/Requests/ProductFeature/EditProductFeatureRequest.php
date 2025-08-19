@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\LeadsDetail;
+namespace App\Http\Requests\ProductFeature;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 
-class EditLeadsDetailRequest extends FormRequest
+class EditProductFeatureRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,19 +24,20 @@ class EditLeadsDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_guid_edit' => 'required | exists:leads,guid',
-            'type_leads_detail_id_edit' => 'required | exists:parameter_details,id',
-            'notes_edit' => 'required',
-            'url_document_edit' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
+            'feature_name_edit' => 'required',
+            'level_edit' => 'required',
+            'parent_id_edit' => 'required_if:level_edit,2',
+            'order_number_edit' => 'required'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'leads_guid_edit' => 'leads',
-            'type_leads_detail_id_edit' => 'type',
-             'url_document_edit' => 'url document'
+            'feature_name_edit' => 'name',
+            'level_edit' => 'level',
+            'parent_id_edit' => 'parent',
+            'order_number_edit' => 'order number'
         ];
     }
 
@@ -44,8 +45,8 @@ class EditLeadsDetailRequest extends FormRequest
     {
         $exception = new ValidationException($validator);
 
-        // Simpan input lama secara manual
-        session()->flash('data_failed_edit', request()->input());
+        session()->flash('data_failed_edit_feature', request()->input());
+        session()->flash('section', 'feature');
 
         $exception->redirectTo = url()->previous();
 

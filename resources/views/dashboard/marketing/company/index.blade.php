@@ -61,7 +61,7 @@
                         </div>
                     </div>
 
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div class="flex space-x-2">
                                 <div id="listFilterBtnWrapper"></div>

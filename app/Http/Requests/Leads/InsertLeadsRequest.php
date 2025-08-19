@@ -32,13 +32,11 @@ class InsertLeadsRequest extends FormRequest
             'network_guid' => 'required | exists:networks,guid',
             'pic_guid' => 'required | exists:users,guid',
             'leads_category' => 'required | exists:parameter_details,id',
-            'leads_type' => 'required | exists:parameter_details,id',
             'leads_status' => 'required | exists:parameter_details,id',
-            'leads_top' => 'required | exists:parameter_details,id',
             'quotation_publish' => 'required_with:sender_guid',
             'price' => 'required',
-            'client_email' => 'nullable | email',
-            'description' => 'required'
+            'start_date' => 'required',
+            'end_date' => 'required |after_or_equal:start_date'
         ];
     }
 
@@ -53,10 +51,7 @@ class InsertLeadsRequest extends FormRequest
             'network_guid' => 'network',
             'pic_guid' => 'pic',
             'leads_category' => 'category',
-            'leads_type' => 'type',
-            'leads_status' => 'status',
-            'leads_top' => 'top',
-            'sender_guid' => 'sender',
+            'leads_status' => 'status'
         ];
     }
 

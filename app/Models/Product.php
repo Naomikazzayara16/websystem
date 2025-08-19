@@ -31,11 +31,14 @@ class Product extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'code',
+        'category_product_id',
         'product_name',
         'description',
-        'is_google_drive',
-        'preview_link',
-        'download_link',
+        'basic_price',
+        'advance_price',
+        'enterprise_price',
+        'url_image',
         'created_by',
         'updated_by',
 
@@ -60,4 +63,12 @@ class Product extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime'
     ];
+
+    /**
+     * PRODUCT CATEGORY OBJECT
+     */
+    public function category()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'category_product_id');
+    }
 }

@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\LeadsDetail;
+namespace App\Http\Requests\ProductFeature;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 
-class InsertLeadsDetailRequest extends FormRequest
+class InsertProductFeatureRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,30 +24,29 @@ class InsertLeadsDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_guid' => 'required | exists:leads,guid',
-            'type_leads_detail_id' => 'required | exists:parameter_details,id',
-            'notes' => 'required',
-            'url_document' => 'nullable|file|mimes:doc,docx,xlsx,pdf'
+            'feature_name' => 'required',
+            'level' => 'required',
+            'parent_id' => 'required_if:level,2',
+            'order_number' => 'required'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'leads_guid' => 'leads',
-            'type_leads_detail_id' => 'type'
+            'feature_name' => 'name'
         ];
     }
 
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
-
-        // Simpan input lama secara manual
-        session()->flash('data_failed', request()->input());
+        session()->flash('data_failed_feature', request()->input());
+        session()->flash('section', 'feature');
 
         $exception->redirectTo = url()->previous();
 
         throw $exception;
     }
 }
+
