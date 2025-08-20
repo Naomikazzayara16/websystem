@@ -3,38 +3,6 @@
 
     @push('page-css')
         <style>
-            /* Timeline vertical line */
-            .timeline-container::before {
-                content: '';
-                position: absolute;
-                left: 60px; 
-                top: 0;
-                bottom: 0;
-                width: 2px;
-                background: transparent;
-                border-left: 2px dashed #cbd5e1;
-                z-index: 1;
-            }
-            
-            .dark .timeline-container::before {
-                border-left-color: #64748b;
-            }
-
-            .timeline-line {
-                z-index: 0;
-            }
-            
-            .timeline-dot {
-                z-index: 10;
-                margin-left: 6px; 
-                position: relative;
-                background-clip: padding-box; 
-            }
-            
-            .timeline-container .flex-1.ml-8 {
-                margin-left: 1.5rem !important; 
-            }
-            
             #responseTimes,
             #pagesInteraction,
             #platformPerspective,
@@ -159,297 +127,561 @@
                     <div class="flex-1 overflow-y-auto min-h-0">
                         <h7 class="text-sm font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">Daily Attendance Log</h7>
                         <div class="pr-2">
-                            <div class="relative timeline-container">
-                                <div class="space-y-5">
-                                    <!-- Today - Jul 31 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">31 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                            <div class="flex flex-col mt-2">
+                                <!-- Today - Jul 31 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">31 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 30 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">30 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 30 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">30 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 29 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">29 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 29 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">29 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Work From Home</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-purple-100 text-purple-800 border-purple-100 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/20">
+                                                            WFH
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 09:15 AM</div>
-                                                    <div>Check Out: 05:45 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 09:15 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:45 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 28 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">28 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 28 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">28 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 27 (Weekend - Absent) -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">27 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 27 (Weekend - Absent) -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">27 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 26 (Weekend - Absent) -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">26 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 26 (Weekend - Absent) -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">26 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 25 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">25 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 25 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">25 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 24 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">24 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 24 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">24 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Work From Home</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-purple-100 text-purple-800 border-purple-100 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/20">
+                                                            WFH
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 23 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">23 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 23 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">23 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 22 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">22 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 22 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">22 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Work From Home</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-purple-100 text-purple-800 border-purple-100 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/20">
+                                                            WFH
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:28 AM</div>
-                                                    <div>Check Out: 05:28 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:28 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:28 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 15 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">15 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 15 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">15 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 10 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">10 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 10 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">10 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Work From Home</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 dark:border-transparent">WFH</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Work From Home</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-purple-100 text-purple-800 border-purple-100 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/20">
+                                                            WFH
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:26 AM</div>
-                                                    <div>Check Out: 05:26 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:26 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:26 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 05 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">05 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 05 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">05 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 before:absolute ltr:before:border-l ltr:before:left-[.22rem] rtl:before:border-r before:border-slate-200 rtl:before:right-[.22rem] before:top-1.5 before:-bottom-1.5 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5 pb-4 dark:before:border-zink-500">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Jul 01 -->
-                                    <div class="relative flex items-start">
-                                        <div class="flex-shrink-0 w-16 text-right pr-4">
-                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-300">01 Jul</div>
-                                            <div class="text-xs text-slate-500 dark:text-slate-400">2025</div>
+                                <!-- Jul 01 -->
+                                <div class="grid grid-cols-12 md:grid-cols-12 xl:grid-cols-12">
+                                    <div class="xl:col-span-2 md:col-span-1 flex flex-col text-center">
+                                        <div class="text-slate-400 font-medium text-sm">01 Jul</div>
+                                        <div class="text-slate-400 text-xs">2025</div>
+                                    </div>
+                                    <div class="xl:col-span-10 md:col-span-10 flex">
+                                        <div class="relative ltr:pl-6 rtl:pr-6 after:absolute after:w-2 after:h-2 after:bg-custom-500 after:rounded-full ltr:after:left-0 rtl:after:right-0 after:top-1.5">
                                         </div>
-                                        <div class="relative w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-zink-700 shadow timeline-dot"></div>
-                                        <div class="flex-1 ml-8 max-w-xs">
-                                            <div class="bg-white dark:bg-zink-600 rounded-lg p-3">
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100">Jakarta</h4>
-                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200 dark:border-transparent">WFO</span>
+                                        <div class="flex flex-col border rounded-md border-slate-200 dark:border-zink-500 w-full mb-2">
+                                            <div class="p-2">
+                                                <div class="flex justify-between">
+                                                    <div class="flex flex-col justify-start">
+                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                    </div>
+                                                    <div class="flex flex-col items-end">
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
+                                                            WFO
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                                                    <div>Check In: 08:30 AM</div>
-                                                    <div>Check Out: 05:30 PM</div>
+                                            </div>
+                                            <div class="p-2 border-t border-slate-200 dark:border-zink-500">
+                                                <div class="flex justify-between items-center">
+                                                    <div class="flex justify-start space-x-2">
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check In: 08:30 AM</span>
+                                                        </div>
+                                                        <div class="flex text-slate-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                            <span>Check Out: 05:30 PM</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

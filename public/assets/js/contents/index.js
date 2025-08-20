@@ -749,14 +749,6 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors, deno
                 }
             }
         },
-        tooltip: {
-            theme: 'dark',
-            y: {
-                formatter: function (val) {
-                    return val + ' ' + denomination;
-                }
-            }
-        }
     };
 
     // Clean up any existing chart

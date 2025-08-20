@@ -51,12 +51,12 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'user.session'])->group(function () {
-
+    // Dashboard General 
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
-    // dashboard marketing
-    Route::get('/dashboard/marketing', [DashboardMarketingController::class, 'index'])->name('dashboard-marketing');
-    // dashboard project
-    Route::get('/dashboard/project', [DashboardProjectController::class, 'index'])->name('dashboard-project');
+    // Dashboard Marketing
+    Route::get('/dashboard-marketing', [DashboardMarketingController::class, 'index'])->name('dashboard-marketing');
+    // Dashboard Project
+    Route::get('/dashboard-project', [DashboardProjectController::class, 'index'])->name('dashboard-project');
 
     /********************
      ** PROFILE ROUTES **
