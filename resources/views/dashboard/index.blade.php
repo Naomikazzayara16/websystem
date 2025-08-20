@@ -880,8 +880,6 @@
         <!-- Task Distribution Chart -->
         <script>
             document.addEventListener('DOMContentLoaded', function() {     
-                console.log('current user name')
-                
                 let sortColumnChoices = null;
                 let sortDirectionChoices = null;
                 
@@ -916,7 +914,7 @@
                             searchEnabled: true,
                             removeItemButton: true,
                             placeholder: true,
-                            placeholderValue: 'Select project names...',
+                            placeholderValue: 'Select Project',
                             itemSelectText: '',
                             shouldSort: false
                         });
@@ -974,10 +972,6 @@
                     
                     try {
                         const tableElement = document.getElementById('tasks-table');
-                        if (!tableElement) {
-                            console.warn('Tasks table element not found');
-                            return;
-                        }
 
                         if ($.fn.DataTable.isDataTable('#tasks-table')) {
                             $('#tasks-table').DataTable().destroy();

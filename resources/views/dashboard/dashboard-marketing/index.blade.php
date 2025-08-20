@@ -300,8 +300,6 @@
             $(document).ready(function() {
                 // Top 10 Valuable Clients Data
                 let valuableClientsData = {!! $topClientsDataJson !!};
-                
-                console.log('Valuable Clients Data:', valuableClientsData);
 
                 let valuableClientsColumns = [
                     {
@@ -375,8 +373,6 @@
 
                 // PIC Performance Data from Database
                 let picPerformanceData = {!! $topPicsDataJson !!};
-                
-                console.log('PIC Performance Data:', picPerformanceData);
                 
                 const picPerformanceTable = $('#pic_performance_table').DataTable({
                     data: picPerformanceData,

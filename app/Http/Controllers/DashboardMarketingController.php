@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Permission;
 use App\Models\User;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Lead;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Symfony\Component\HttpFoundation\Session\Session;
-
-use function Laravel\Prompts\select;
 
 class DashboardMarketingController extends Controller
 {

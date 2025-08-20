@@ -180,12 +180,7 @@
             // Project by Status Chart
             function initProjectStatusChart() {
                 const chartElement = document.querySelector("#projectStatusChart");
-                if (!chartElement) {
-                    console.warn('Project Status chart container not found');
-                    return;
-                }
-
-                // Use Real Database Data
+                
                 var projectStatusLabels = {!! $projectStatusLabelsJson !!};
                 var projectStatusSeries = {!! $projectStatusSeriesJson !!};
                 var projectStatusColors = {!! $projectStatusColorsJson !!};
@@ -203,12 +198,7 @@
             // Project by Type Chart 
             function initProjectTypeChart() {
                 const chartElement = document.querySelector("#projectTypeChart");
-                if (!chartElement) {
-                    console.warn('Project Type chart container not found');
-                    return;
-                }
-
-                // Use Real Database Data
+                
                 var projectTypeData = {!! $projectTypeDataJson !!};
                 var projectTypeColors = {!! $projectTypeColorsJson !!};
 
@@ -225,15 +215,9 @@
             // Project by Category Chart 
             function initProjectCategoryChart() {
                 const chartElement = document.querySelector("#projectCategoryChart");
-                if (!chartElement) {
-                    console.warn('Project Category chart container not found');
-                    return;
-                }
-
-                // Use Real Database Data
+                
                 var projectCategoryData = {!! $projectCategoryDataJson !!};
                 var projectCategoryColors = {!! $projectCategoryColorsJson !!};
-                console.log('category colors', projectCategoryColors);
 
                 treemapChart(
                     'projectCategoryChart', 
@@ -248,12 +232,7 @@
             // Task by Status Chart
             function initTaskStatusChart() {
                 const chartElement = document.querySelector("#taskStatusChart");
-                if (!chartElement) {
-                    console.warn('Task Status chart container not found');
-                    return;
-                }
-
-                // Use Real Database Data
+                
                 var taskStatusLabels = {!! $taskStatusLabelsJson !!};
                 var taskStatusSeries = {!! $taskStatusSeriesJson !!};
                 var taskStatusColors = {!! $taskStatusColorsJson !!};
@@ -271,12 +250,7 @@
             // Tasks by Assignee Chart (Bar Chart)
             function initTasksByAssigneeChart() {
                 const chartElement = document.querySelector("#tasksByAssigneeChart");
-                if (!chartElement) {
-                    console.warn('Tasks by Assignee chart container not found');
-                    return;
-                }
-
-                // Use Real Database Data
+                
                 var taskAssigneeLabels = {!! $taskAssigneeLabelsJson !!};
                 var taskAssigneeSeries = {!! $taskAssigneeSeriesJson !!};
                 var taskAssigneeColors = {!! $taskAssigneeColorsJson !!};
@@ -301,7 +275,6 @@
                     initTaskStatusChart();
                     initTasksByAssigneeChart();
                     
-                    console.log('Project and Task dashboard charts initialized');
                     window.projectChartsInitialized = true;
                 }
             }

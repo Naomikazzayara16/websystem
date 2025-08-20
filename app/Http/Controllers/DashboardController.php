@@ -3,17 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
-use App\Models\Permission;
-use App\Models\User;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\ParameterDetail;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpFoundation\Session\Session;
-
-use function Laravel\Prompts\select;
 
 class DashboardController extends Controller
 {
@@ -50,7 +43,7 @@ class DashboardController extends Controller
         $totalTasks = Task::where('assignee_guid', $currentUser->guid)->count();
 
         // Task Distribution Stack Bar Chart Data
-        $taskStatusMaster = config('constant.task_status_master'); // Should be 24
+        $taskStatusMaster = config('constant.task_status_master'); 
         $taskStatuses = ParameterDetail::where('parameter_master_id', $taskStatusMaster)
             ->orderBy('id')
             ->get();
