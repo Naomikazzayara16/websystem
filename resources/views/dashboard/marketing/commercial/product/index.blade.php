@@ -2,9 +2,7 @@
     @section('title', 'Product')
 
        @push('page-css')
-    {{-- Choices.js CSS --}}
     <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css') }}">
-    {{-- Flatpickr CSS --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     @endpush
 
@@ -21,6 +19,11 @@
 
         .choices {
             margin-bottom: 0 !important;
+        }
+
+        .clamp-1{            
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
         }
     </style>
 
@@ -44,14 +47,17 @@
 
                     <div class="flex flex-col gap-2 mb-8">
                         <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Most Dealing Product</h6>
-                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col overflow-hidden">
+                        <ul class="space-y-4 pl-2 text-sm font-semibold gap-4 flex flex-col overflow-hidden">
                             @forelse($stats['most_dealing'] as $product)
-                            <li class="flex items-center justify-between gap-6">
-                                <span class="truncate md:max-w-24">{{ $product->name }}</span>
-                                <span class="text-sm text-slate-500">{{ $product->deal_count }} Deals</span>
-                            </li>
+                                  <li class="flex justify-between items-center gap-4">
+        
+                                    <span class="truncate min-w-0">{{ $product->name }}</span>
+
+                                    <p class="texts-sm text-slate-500 whitespace-nowrap">{{ $product->deal_count }} Deals</p>
+
+                                </li>
                             @empty
-                            <li>No data available.</li>
+                            <li class="text-center text-slate-400">No data available.</li>
                             @endforelse
                         </ul>
                     </div>
@@ -60,12 +66,12 @@
                         <h6 class=" font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Most View Product</h6>
                         <ul class="space-y-4 pl-2 text-sm font-semibold gap-2 flex flex-col overflow-hidden">
                             @forelse($stats['most_viewed'] as $product)
-                            <li class="flex items-center justify-between gap-6">
-                                <span class="truncate md:max-w-24">{{ $product->name }}</span>
-                                <span class="text-sm text-slate-500">{{ $product->view_count }} Views</span>
+                            <li class="flex justify-between items-center gap-4">
+                                <span class="truncate min-w-0">{{ $product->name }}</span>
+                                <span class="text-sm text-slate-500 whitespace-nowrap">{{ $product->view_count }} Views</span>
                             </li>
                             @empty
-                            <li>No data available.</li>
+                            <li class="text-center text-slate-400">No data available.</li>
                             @endforelse
                         </ul>
                     </div>
@@ -81,14 +87,15 @@
                         <thead>
                             <tr>
                                 <th style="width: 5%;">No</th>
-                                <th style="width: 15%;">Product</th>
-                                <th style="width: 15%;">Price</th>
+                                <th style="width: 12%;">Product</th>
+                                <th style="width: 12%;" class="text-center">Price</th>
                                 <th style="width: 10%;">Last updates</th>
                                 <th style="width: 10%;">Created at</th>
                                 <th style="width: 10%;">Created by</th>
                                 <th style="width: 10%;">PIC</th>
-                                <th style="width: 10%;">Category</th>
-                                <th style="width: 7%;">Ver</th>
+                                <th style="width: 10%;" class="text-center">Category</th>
+                                <th style="width: 10%;" class="text-center">Status</th>
+                                <th style="width: 8%;">Ver</th>
                                 <th style="width: 8%;">Action</th>
                             </tr>
                         </thead>
@@ -142,30 +149,30 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="category_add" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                            <select name="category_id" id="category_add" >
+                            <select name="category_product_id" id="category_add" >
                                 <option value="">Select category</option>
                                 @foreach ($allCategories as $category)
                                     <option value="{{ $category->id }}"
-                                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                        {{ old('category_product_id') == $category->id ? 'selected' : '' }}>
                                         {{ $category->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('category_id')
+                            @error('category_product_id')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
                             <label for="status_add" class="inline-block mb-2 text-base font-medium">Status <span
                             class="text-red-400">*</span></label>
-                            <select name="status_id" id="status_add" >
+                            <select name="status_product_id" id="status_add" >
                                 <option value="">Select status</option>
                                 @foreach ($allStatuses as $status)
                                     <option value="{{ $status->id }}"
-                                        {{ old('status_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}
+                                        {{ old('status_product_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}
                                     </option>
                                 @endforeach
                             </select>
-                            @error('status_id')
+                            @error('status_product_id')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
@@ -262,50 +269,49 @@
                         @error('description')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
-                    </div>
-                    <hr>
+                    </div>                
                     <div>
-                        <label for="demo_url_add" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="demo_url_add" type="url" name="demo_url" class="form-input"
-                            placeholder="Input Demo URL" value="{{ old('demo_url') }}">
-                        @error('demo_url')
+                        <label for="url_demo_add" class="inline-block mb-2 text-base font-medium">Demo URL</label>
+                        <input id="url_demo_add" type="url" name="url_demo" class="form-input"
+                            placeholder="Input Demo URL" value="{{ old('url_demo') }}">
+                        @error('url_demo')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="demo_username_add" class="inline-block mb-2 text-base font-medium">Demo
+                            <label for="username_demo_add" class="inline-block mb-2 text-base font-medium">Demo
                                 Username</label>
-                            <input id="demo_username_add" type="url" name="demo_username" class="form-input"
-                                placeholder="Input Demo Username" value="{{ old('demo_username') }}">
-                            @error('demo_username')
+                            <input id="username_demo_add" type="text" name="username_demo" class="form-input"
+                                placeholder="Input Demo Username" value="{{ old('username_demo') }}">
+                            @error('username_demo')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
-                            <label for="demo_password_add" class="inline-block mb-2 text-base font-medium">Demo
+                            <label for="password_demo_add" class="inline-block mb-2 text-base font-medium">Demo
                                 Password</label>
-                            <input id="demo_password_add" type="text" name="demo_password" class="form-input"
+                            <input id="password_demo_add" type="text" name="password_demo" class="form-input"
                                 placeholder="Input Demo Password">
-                            @error('demo_password')
+                            @error('password_demo')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="video_url_add" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                            <input id="video_url_add" type="url" name="video_url" class="form-input"
-                                placeholder="Input Video URL" value="{{ old('video_url') }}">
-                            @error('video_url')
+                            <label for="url_video_add" class="inline-block mb-2 text-base font-medium">Video URL</label>
+                            <input id="url_video_add" type="url" name="url_video" class="form-input"
+                                placeholder="Input Video URL" value="{{ old('url_video') }}">
+                            @error('url_video')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
-                            <label for="image_url_add" class="inline-block mb-2 text-base font-medium">Photo URL</label>
-                            <input id="image_url_add" type="url" name="image_url" class="form-input"
-                                placeholder="Input Photo URL" value="{{ old('image_url') }}">
-                            @error('image_url')
+                            <label for="url_image_add" class="inline-block mb-2 text-base font-medium">Photo URL</label>
+                            <input id="url_image_add" type="url" name="url_image" class="form-input"
+                                placeholder="Input Photo URL" value="{{ old('url_image') }}">
+                            @error('url_image')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
@@ -336,7 +342,7 @@
     </div>
     
     <div id="drawer-edit" drawer-end class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
-        <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data" data>
+        <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data" data-action-form-class="edit">
             @csrf
             @method('PUT')
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -370,25 +376,25 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="category_edit" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                            <select name="category_id" id="category_edit" >
+                            <select name="category_product_id" id="category_edit" >
                                 <option value="">Select a category</option>
                                 @foreach($allCategories as $category)
-                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
+                                <option value="{{ $category->id }}" {{ old('category_product_id') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('category_id')
+                            @error('category_product_id')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
                         <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
-                            <select name="status_id" id="status_edit" >
+                            <select name="status_product_id" id="status_edit" >
                                 <option value="">Select a status</option>
                                 @foreach($allStatuses as $status)
-                                <option value="{{ $status->id }}" {{ old('status_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}" {{ old('status_product_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('status_id')
+                            @error('status_product_id')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
@@ -463,29 +469,29 @@
                         <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
                         <textarea id="description_edit" name="description" class="form-input" rows="3" placeholder="Input Description"></textarea>
                     </div>
-                    <hr>
+                    
                     <div>
-                        <label for="demo_url_edit" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="demo_url_edit" type="url" name="demo_url" class="form-input" placeholder="Input Demo URL" value="{{ old('demo_url') }}">
+                        <label for="url_demo_edit" class="inline-block mb-2 text-base font-medium">Demo URL</label>
+                        <input id="url_demo_edit" type="url" name="url_demo" class="form-input" placeholder="Input Demo URL" value="{{ old('url_demo') }}">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="demo_username_edit" class="inline-block mb-2 text-base font-medium">Demo Username</label>
-                            <input id="demo_username_edit" type="text" name="demo_username" class="form-input" placeholder="Input Demo Username" value="{{ old('demo_username') }}">
+                            <label for="username_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Username</label>
+                            <input id="username_demo_edit" type="text" name="username_demo" class="form-input" placeholder="Input Demo Username" value="{{ old('username_demo') }}">
                         </div>
                         <div>
-                            <label for="demo_password_edit" class="inline-block mb-2 text-base font-medium">Demo Password</label>
-                            <input id="demo_password_edit" type="text" name="demo_password" class="form-input" placeholder="Input Demo Password">
+                            <label for="password_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Password</label>
+                            <input id="password_demo_edit" type="text" name="password_demo" class="form-input" placeholder="Input Demo Password">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="video_url_edit" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                            <input id="video_url_edit" type="url" name="video_url" class="form-input" placeholder="Input Video URL" value="{{ old('video_url') }}">
+                            <label for="url_video_edit" class="inline-block mb-2 text-base font-medium">Video URL</label>
+                            <input id="url_video_edit" type="url" name="url_video" class="form-input" placeholder="Input Video URL" value="{{ old('url_video') }}">
                         </div>
                         <div>
-                            <label for="image_url_edit" class="inline-block mb-2 text-base font-medium">Image URL</label>
-                            <input id="image_url_edit" type="url" name="image_url" class="form-input" placeholder="Input Image URL" value="{{ old('image_url') }}">
+                            <label for="url_image_edit" class="inline-block mb-2 text-base font-medium">Image URL</label>
+                            <input id="url_image_edit" type="url" name="url_image" class="form-input" placeholder="Input Image URL" value="{{ old('url_image') }}">
                         </div>
                     </div>
                     <div>
@@ -835,16 +841,16 @@
                         $('#bottom_price_add').val(failedDataInsert['bottom_price']);
                         $('#top_price_add').val(failedDataInsert['top_price']);
                         $('#description_add').val(failedDataInsert['description']);
-                        $('#demo_url_add').val(failedDataInsert['demo_url']);
-                        $('#demo_username_add').val(failedDataInsert['demo_username']);
-                        $('#demo_password_add').val(failedDataInsert['demo_password']);
-                        $('#image_url_add').val(failedDataInsert['image_url']);
-                        $('#video_url_add').val(failedDataInsert['video_url']);
+                        $('#url_demo_add').val(failedDataInsert['url_demo']);
+                        $('#username_demo_add').val(failedDataInsert['username_demo']);
+                        $('#password_demo_add').val(failedDataInsert['password_demo']);
+                        $('#url_image_add').val(failedDataInsert['url_image']);
+                        $('#url_video_add').val(failedDataInsert['url_video']);
                         
                         $('#deck_file_add').val(failedDataInsert['deck_file']);
 
-                        renderChoices('category_add', 'Select Category', false, failedDataInsert['category_id']);
-                        renderChoices('status_add', 'Select Status', false, failedDataInsert['status_id']);
+                        renderChoices('category_add', 'Select Category', false, failedDataInsert['category_product_id']);
+                        renderChoices('status_add', 'Select Status', false, failedDataInsert['status_product_id']);
                         renderChoices('pic_guid_add', 'Select PIC', false, failedDataInsert['pic_guid']);
                         renderChoices('product_owner_add', 'Select Product Owner', false, failedDataInsert['product_owner_guid']);
                         renderChoices('team_members_add', 'Select Team Members', true, failedDataInsert['team_members']);
@@ -872,15 +878,15 @@
                         $('#bottom_price_edit').val(failedDataEdit['bottom_price']);
                         $('#top_price_edit').val(failedDataEdit['top_price']);
                         $('#description_edit').val(failedDataEdit['description']);
-                        $('#demo_url_edit').val(failedDataEdit['demo_url']);
-                        $('#demo_username_edit').val(failedDataEdit['demo_username']);
-                        $('#demo_password_edit').val(failedDataEdit['demo_password']);
-                        $('#image_url_edit').val(failedDataEdit['image_url']);
-                        $('#video_url_edit').val(failedDataEdit['video_url']);                        
+                        $('#url_demo_edit').val(failedDataEdit['url_demo']);
+                        $('#username_demo_edit').val(failedDataEdit['username_demo']);
+                        $('#password_demo_edit').val(failedDataEdit['password_demo']);
+                        $('#url_image_edit').val(failedDataEdit['url_image']);
+                        $('#url_video_edit').val(failedDataEdit['url_video']);                        
                         $('#deck_file_edit').val(failedDataEdit['deck_file']);
 
-                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_id']);
-                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_id']);
+                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_product_id']);
+                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_product_id']);
                         renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid']);
                         renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid']);
                         renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members']);
@@ -977,10 +983,23 @@
                         render: function(data, type, row) {
                             let html = "";
 
-                            html += `<span class="px-2.5 py-0.5 text-s font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.category_name}</span>`;
+                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.category_name}</span></div>`;
                             return html;
                         }
-                    }, {
+                    }, 
+                    {
+                        data: 'status_name',
+                        name: 'status',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            let html = "";
+
+                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.status_name}</span></div>`;
+                            return html;
+                        }
+                    }, 
+                    {
                         data: 'version',
                         name: 'version',
                         orderable: false,
@@ -1066,10 +1085,10 @@
                         $('#name_edit').val(data.name);
                         $('#code_edit').val(data.code);
                         $('#version_edit').val(data.version);
-                        $('#bottom_price_edit').val(data.bottom_price);
-                        $('#top_price_edit').val(data.top_price);
-                        
-                        
+
+                        $('#bottom_price_edit').val(formatDecimal(data.bottom_price));
+                        $('#top_price_edit').val(formatDecimal(data.top_price));
+
                         if (data.publish_date) { 
                             editDatePicker.setDate(data.publish_date); } 
                         else {
@@ -1077,11 +1096,11 @@
                         }
 
                         $('#description_edit').val(data.description);
-                        $('#demo_url_edit').val(data.demo_url);
-                        $('#demo_username_edit').val(data.demo_username);
-                        $('#demo_password_edit').val(data.demo_password);
-                        $('#video_url_edit').val(data.video_url);
-                        $('#image_url_edit').val(data.image_url);
+                        $('#url_demo_edit').val(data.url_demo);
+                        $('#username_demo_edit').val(data.username_demo);
+                        $('#password_demo_edit').val(data.password_demo);
+                        $('#url_video_edit').val(data.url_video);
+                        $('#url_image_edit').val(data.url_image);
 
                         if(data.deck_file_url) {                            
                             const fileName = data.deck_file_url.split('/').pop();
@@ -1106,8 +1125,8 @@
                         }
 
                         renderChoices("pic_guid_edit", 'Select PIC', false, data.pic_guid);
-                        renderChoices("category_edit", 'Select Category', false, data.category_id);
-                        renderChoices("status_edit", 'Select Status', false, data.status_id);
+                        renderChoices("category_edit", 'Select Category', false, data.category_product_id);
+                        renderChoices("status_edit", 'Select Status', false, data.status_product_id);
                         renderChoices("product_owner_edit", 'Select Product Owner', false, data.product_owner_guid);
                         renderChoices("team_members_edit", 'Select Team Members', true, data.team_member_guid);
 
@@ -1123,19 +1142,28 @@
                     toggleElementState('filter-modal', true, 0);
                 }
 
-                function formatDecimal(number){
-                    let value = number.toString().replace(/[^0-9]/g, '');
+                function formatDecimal(numberValue) {
+                    if (numberValue === null || numberValue === undefined || numberValue === '') {
+                        return '';
+                    }
 
-                    let parts = value.split(',');
+                    let valueStr = String(numberValue).replace('.', ',');
 
-                    let integer = parts[0];
-                    let decimal = parts[1] || '';
+                    let parts = valueStr.split(',');
+                    let integerPart = parts[0];
+                    let decimalPart = parts[1] || '';
 
-                    integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-                    value = decimal ? `${integer},${decimal},00` : integer;                    
-                    return value;
+                    if (decimalPart.length === 0) {
+                        decimalPart = '00';
+                    } else if (decimalPart.length === 1) {
+                        decimalPart += '0';
+                    }
+
+                    return `${integerPart},${decimalPart}`;
                 }
+
                 window.editData = editData;
             });
         </script>

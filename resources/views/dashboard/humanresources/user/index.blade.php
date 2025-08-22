@@ -1219,6 +1219,7 @@
                             const extension = url.split('.').pop().toLowerCase();
                             const fileName = url.split('/').pop();
 
+
                             if (extension == 'pdf') {
                                 $('#file-icon-view').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
                             } else if (extension == 'xlsx') {

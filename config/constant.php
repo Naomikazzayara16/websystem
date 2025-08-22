@@ -141,8 +141,8 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'report_product_category_master' => 23,
-    'report_product_status_master' => 24,
+    'product_commercial_category_master' => 32,
+    'product_commercial_status_master' => 33,
 
 
     /*

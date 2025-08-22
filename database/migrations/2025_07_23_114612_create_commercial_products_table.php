@@ -11,38 +11,38 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('report_products', function (Blueprint $table) {
-            $table->id();
-            $table->uuid('guid')->unique();
+        Schema::create('product_commercials', function (Blueprint $table) {
+            $table->uuid('guid')->unique()->primary();
             $table->string('name');
-            $table->unsignedInteger('category_id');
+            $table->unsignedInteger('category_product_id');
             $table->string('code');
-            $table->unsignedInteger('status_id')->nullable();
+            $table->unsignedInteger('status_product_id')->nullable();
             $table->text('description')->nullable();
             $table->string('deck_file_url'); 
             $table->decimal('top_price', 15, 2);
-            $table->decimal('bottom_price', 15, 2)->default(0); // New price column
+            $table->decimal('bottom_price', 15, 2)->default(0);
             $table->string('version')->nullable();
-            $table->uuid('pic_guid')->nullable(); 
-            $table->uuid('created_by')->nullable(); 
-            $table->uuid('updated_by')->nullable(); 
+            $table->char('pic_guid')->nullable(); 
+            $table->char('product_owner_guid');        
+
+            $table->char( 'created_by')->nullable(); 
+            $table->char('updated_by')->nullable();             
             $table->date('publish_date')->nullable();
 
-            $table->string('product_owner_guid')->nullable();            
             $table->unsignedInteger('view_count')->default(0);
             $table->unsignedInteger('deal_count')->default(0);
 
-            $table->string('demo_url')->nullable();
-            $table->string('demo_username')->nullable();
-            $table->string('demo_password')->nullable();
-            $table->string('image_url')->nullable();
-            $table->string('video_url')->nullable();
+            $table->string('url_demo')->nullable();
+            $table->string('username_demo')->nullable();
+            $table->string('password_demo')->nullable();
+            $table->string('url_image')->nullable();
+            $table->string('url_video')->nullable();
             
             $table->foreign('created_by')->references('guid')->on('users')->onDelete('set null');
             $table->foreign('updated_by')->references('guid')->on('users')->onDelete('set null');
             $table->foreign('pic_guid')->references('guid')->on('users')->onDelete('set null');
-            $table->foreign('category_id')->references('id')->on('parameter_details')->onDelete('cascade');
-            $table->foreign('status_id')->references('id')->on('parameter_details')->onDelete('cascade');
+            $table->foreign('category_product_id')->references('id')->on('parameter_details')->onDelete('cascade');
+            $table->foreign('status_product_id')->references('id')->on('parameter_details')->onDelete('cascade');
 
             $table->timestamps();
         });
@@ -53,6 +53,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('report_products');
+        Schema::dropIfExists('product_commercials');
     }
 };

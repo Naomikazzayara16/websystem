@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ReportProduct\InsertReportProductRequest;
-use App\Http\Requests\ReportProduct\EditReportProductRequest;
+use App\Http\Requests\ProductCommercial\EditProductCommercialRequest;
+use App\Http\Requests\ProductCommercial\InsertProductCommercialRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\ParameterDetail;
+use App\Models\ProductCommercial;
 use App\Models\ReportProduct;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -16,21 +17,21 @@ use Illuminate\Validation\ValidationException;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
 
-class ReportProductController extends Controller
+class ProductCommercialController extends Controller
 {
     public function index()
     {
-        $allCategories = ParameterDetail::where('parameter_master_id', config('constant.report_product_category_master'))
+        $allCategories = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_category_master'))
             ->orderBy('order_number', 'asc')
             ->get();
             
-        $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.report_product_status_master'))
+        $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_status_master'))
             ->orderBy('order_number', 'asc')
             ->get();
 
-        $categoriesWithCounts = ReportProduct::select('category_id', DB::raw('count(*) as total'))
-            ->groupBy('category_id')
-            ->pluck('total', 'category_id');
+        $categoriesWithCounts = ProductCommercial::select('category_product_id', DB::raw('count(*) as total'))
+            ->groupBy('category_product_id')
+            ->pluck('total', 'category_product_id');
 
         $categories = $allCategories->map(function ($category) use ($categoriesWithCounts) {
             return [
@@ -40,9 +41,9 @@ class ReportProductController extends Controller
         });
         
         $stats = [
-            'most_dealing' => ReportProduct::orderBy('deal_count', 'desc')->take(2)->get(),
-            'most_viewed' => ReportProduct::orderBy('view_count', 'desc')->take(2)->get(),
-            'newest' => ReportProduct::latest()->take(2)->get(),
+            'most_dealing' => ProductCommercial::orderBy('deal_count', 'desc')->take(2)->get(),
+            'most_viewed' => ProductCommercial::orderBy('view_count', 'desc')->take(2)->get(),
+            'newest' => ProductCommercial::latest()->take(2)->get(),
         ];
 
         $users = User::all(); 
@@ -52,7 +53,7 @@ class ReportProductController extends Controller
 
     public function getDatatable(SearchRequest $request)
     {
-        $products = ReportProduct::with(['pic', 'category', 'creator', 'status'])->select('report_products.*');
+        $products = ProductCommercial::with(['pic', 'category', 'creator', 'status'])->select('product_commercials.*');
 
         if($request->input('search')){
             $products = $products->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
@@ -63,11 +64,11 @@ class ReportProductController extends Controller
         }
 
         if($request->input('category')){
-            $products = $products->where('category_id', $request->input('category'));
+            $products = $products->where('category_product_id', $request->input('category'));
         }
 
         if($request->input('status')){
-            $products = $products->where('status_id', $request->input('status'));
+            $products = $products->where('status_product_id', $request->input('status'));
         }
 
         if($request->input('product_owner')){
@@ -94,7 +95,7 @@ class ReportProductController extends Controller
             ->make(true);
     }
 
-    public function create(InsertReportProductRequest $request)
+    public function create(InsertProductCommercialRequest $request)
     {
         $validated = $request->validated();
 
@@ -111,10 +112,16 @@ class ReportProductController extends Controller
         $validated['bottom_price'] = (float)$bottom_price;
         $validated['top_price'] = (float)$top_price;
 
-        $product = new ReportProduct();
+        $product = new ProductCommercial();
         
         $product->fill($validated);
         $product->created_by = auth()->user()->guid;
+
+        if($request->has('team_members')) {
+            $product->teamMembers()->sync($validated['team_members']);
+        } else {
+            $product->teamMembers()->sync([]);
+        }
         
         if ($request->hasFile('deck_file')) {
             $document = $request->file('deck_file');
@@ -148,7 +155,7 @@ class ReportProductController extends Controller
 
    public function viewData($guid)
     {
-        $product = ReportProduct::where('guid', $guid)
+        $product = ProductCommercial::where('guid', $guid)
             ->with(['pic', 'category', 'status', 'teamMembers', 'guidelines', 'product_owner'])
             ->firstOrFail();
 
@@ -156,14 +163,14 @@ class ReportProductController extends Controller
 
         // Fetch data needed for the dropdowns
         $users = User::all();
-        $allCategories = ParameterDetail::where('parameter_master_id', config('constant.report_product_category_master'))->get();
-        $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.report_product_status_master'))->get();
-        
+        $allCategories = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_category_master'))->get();
+        $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_status_master'))->get();
+
         return view('dashboard.marketing.commercial.product.detail', compact('product', 'users', 'allCategories', 'allStatuses'));
     }
 
     public function getProductData($guid){
-        $product = ReportProduct::where('guid', $guid)->with(['teamMembers'])->firstOrFail();
+        $product = ProductCommercial::where('guid', $guid)->with(['teamMembers'])->firstOrFail();
 
         $product->team_member_guid = $product->teamMembers->pluck('guid');
 
@@ -189,15 +196,14 @@ class ReportProductController extends Controller
         if (!empty($errors)) {
             session()->flash('data_failed_edit_product', $request->input());
 
-            throw ValidationException::withMessages($errors)
-                    ->redirectTo(url()->previous());
+            throw ValidationException::withMessages($errors);
         }
     }
 
-    public function update(EditReportProductRequest $request)
+    public function update(EditProductCommercialRequest $request)
     {
         $validator = $request->validated();
-        $product = ReportProduct::where('guid', $validator['guid'])->firstOrFail();
+        $product = ProductCommercial::where('guid', $validator['guid'])->firstOrFail();
         
         
         $validator['updated_by'] = auth()->user()->guid;
@@ -209,7 +215,7 @@ class ReportProductController extends Controller
         $bottom_price = str_replace(',', '.', $bottom_price);
 
         $top_price = str_replace('.', '', $request->input('top_price'));
-        $top_price = preg_replace('/,00$/', '', $top_price);
+        $top_price = preg_replace('/,00$/', '', $top_price);        
         $top_price = str_replace(',', '.', $top_price);
 
 
@@ -218,8 +224,7 @@ class ReportProductController extends Controller
 
         if ($request->has('team_members')) {
             $product->teamMembers()->sync($validator['team_members']);
-        } else {
-        // If no team members are sent, detach all of them
+        } else {        
             $product->teamMembers()->sync([]);
         }
         
@@ -236,7 +241,7 @@ class ReportProductController extends Controller
             $save_name = 'Deck-' . $validator['name'] . '-' . time() . '.' . $document->extension();
             $url = asset('storage/' . $path . $save_name);
 
-            $fileRecord = File::create([
+            File::create([
                 'type' => 'commercial-product',
                 'source_name' => $source_name,                
                 'save_name' => $save_name,
@@ -247,7 +252,6 @@ class ReportProductController extends Controller
                 'url' => $url, 
                 'created_by' => auth()->user()->guid
             ]);
-
             
             $document->storeAs($path, $save_name, 'public');
             $product->deck_file_url = $url;
@@ -261,7 +265,7 @@ class ReportProductController extends Controller
 
     public function destroy($guid)
     {
-        $product = ReportProduct::where('guid', $guid)->firstOrFail();
+        $product = ProductCommercial::where('guid', $guid)->firstOrFail();
         if ($product->deckFile) {
             Storage::disk('public')->delete($product->deckFile->path . $product->deckFile->save_name);
             $product->deckFile->delete();

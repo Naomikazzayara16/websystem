@@ -22,6 +22,8 @@ use App\Http\Controllers\NetworkController;
 use App\Http\Controllers\OfficeController;
 use App\Http\Controllers\ParameterDetailController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProductCommercialController;
+use App\Http\Controllers\ProductCommercialGuidelineController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportProductController;
 use App\Http\Controllers\RoleController;
@@ -40,6 +42,7 @@ use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TaskController;
+use App\Models\ProductCommercialGuideline;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -409,19 +412,19 @@ Route::middleware(['auth', 'user.session'])->group(function () {
      */
 
     Route::prefix('marketing-commercial-product')->middleware('permission:marketing-commercial-product')->group(function(){
-        Route::get('/', [ReportProductController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/datatable', [ReportProductController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/data/{guid}', [ReportProductController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/view/{guid}', [ReportProductController::class , 'viewData'])->name('commercial-product-detail-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::put('/edit', [ReportProductController::class, 'update'])->name('commercial-product-edit-data')->middleware('permission:marketing-commercial-product,is_update');
-        Route::delete('/{guid}', [ReportProductController::class, 'destroy'])->name('commercial-product-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
-        Route::post('/insert', [ReportProductController::class, 'create'])->name('commercial-product-add-data')->middleware('permission:marketing-commercial-product,is_create');
+        Route::get('/', [ProductCommercialController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/datatable', [ProductCommercialController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/data/{guid}', [ProductCommercialController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/view/{guid}', [ProductCommercialController::class , 'viewData'])->name('commercial-product-detail-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::put('/edit', [ProductCommercialController::class, 'update'])->name('commercial-product-edit-data')->middleware('permission:marketing-commercial-product,is_update');
+        Route::delete('/{guid}', [ProductCommercialController::class, 'destroy'])->name('commercial-product-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
+        Route::post('/insert', [ProductCommercialController::class, 'create'])->name('commercial-product-add-data')->middleware('permission:marketing-commercial-product,is_create');
 
         //Guidelines
         Route::prefix('/guideline')->middleware('permission:marketing-commercial-product')->group(function(){
-            Route::post('/insert', [GuidelineController::class, 'create'])->name('guideline-add-data')->middleware('permission:marketing-commercial-product,is_update');
-            Route::put('/edit', [GuidelineController::class, 'update'])->name('guideline-edit-data')->middleware('permission:marketing-commercial-product,is_update');
-            Route::delete('/{guid}', [GuidelineController::class, 'destroy'])->name('guideline-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
+            Route::post('/insert', [ProductCommercialGuidelineController::class, 'create'])->name('guideline-add-data')->middleware('permission:marketing-commercial-product,is_update');
+            Route::put('/edit', [ProductCommercialGuidelineController::class, 'update'])->name('guideline-edit-data')->middleware('permission:marketing-commercial-product,is_update');
+            Route::delete('/{guid}', [ProductCommercialGuidelineController::class, 'destroy'])->name('guideline-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
         });
     });
 

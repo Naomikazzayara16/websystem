@@ -11,25 +11,25 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('guidelines', function (Blueprint $table) {
-            $table->id();
-            $table->uuid('guid')->unique();
-            
-            // This is the corrected foreign key column
-            $table->uuid('report_product_guid'); 
+        Schema::create('product_commercial_guidelines', function (Blueprint $table) {
+            $table->uuid('guid')->unique()->primary();            
+            $table->char('product_commercial_guid'); 
             
             $table->string('title');
             $table->text('content');
-            $table->uuid('created_by')->nullable();
-            $table->timestamps();
+            $table->char('created_by')->nullable();
+            $table->char('updated_by')->nullable();
 
             // Foreign key constraint
-            $table->foreign('report_product_guid')
+            $table->foreign('product_commercial_guid')
                   ->references('guid')
-                  ->on('report_products')
+                  ->on('product_commercials')
                   ->onDelete('cascade');
+
+            $table->timestamps(); 
                   
             $table->foreign('created_by')->references('guid')->on('users')->onDelete('set null');
+            $table->foreign('updated_by')->references('guid')->on('users')->onDelete('set null');
         });
     }
 
@@ -37,7 +37,7 @@ return new class extends Migration
      * Reverse the migrations.
     */
     public function down(): void
-    {
-        Schema::dropIfExists('guidelines');
-    }
+{
+    Schema::dropIfExists('product_commercial_guidelines');
+}
 };

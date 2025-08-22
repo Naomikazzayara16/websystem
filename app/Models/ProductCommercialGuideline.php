@@ -6,9 +6,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-class Guideline extends Model
+class ProductCommercialGuideline extends Model
 {
     use HasFactory;
+
+
+    protected $table = 'product_commercial_guidelines';
+
+    protected $primaryKey = 'guid';
+
+
+    public $incrementing = false; 
+
+    protected $keyType = 'string';
 
     /**
      * The attributes that are mass assignable.
@@ -17,7 +27,7 @@ class Guideline extends Model
      */
     protected $fillable = [
         'guid',
-        'report_product_guid',
+        'product_commercial_guid',
         'title',
         'content',
         'created_by',
@@ -43,9 +53,9 @@ class Guideline extends Model
     /**
      * Get the product that owns the guideline.
      */
-    public function reportProduct()
+    public function productCommercial()
     {
-        return $this->belongsTo(ReportProduct::class, 'report_product_guid', 'guid');
+        return $this->belongsTo(ProductCommercial::class, 'report_product_guid', 'guid');
     }
 
     /**

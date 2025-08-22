@@ -2,27 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ReportProduct\EditGuidelineRequest;
-use App\Http\Requests\ReportProduct\InsertGuidelineRequest;
-use App\Models\Guideline;
-use App\Models\ReportProduct;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
+use App\Http\Requests\ProductCommercial\EditProductCommercialGuidelineRequest;
+use App\Http\Requests\ProductCommercial\InsertProductCommercialGuidelineRequest;
+use App\Models\ProductCommercial;
+use App\Models\ProductCommercialGuideline;
 
-class GuidelineController extends Controller
+class ProductCommercialGuidelineController extends Controller
 {
     /**
      * Store a newly created guideline in storage.
      */
-    public function create(InsertGuidelineRequest $request)
+    public function create(InsertProductCommercialGuidelineRequest $request)
     {
         $validate = $request->validated();
 
-        $product = ReportProduct::where('guid', $validate['product_guid'])->firstOrFail();
+        $product = ProductCommercial::where('guid', $validate['product_commercial_guid'])->firstOrFail();
 
-        Guideline::create([
-            'report_product_guid' => $product->guid,
+        ProductCommercialGuideline::create([
+            'product_commercial_guid' => $product->guid,
             'title' => $validate['title'],
             'content' => $validate['content'],             
         ]);
@@ -35,18 +32,18 @@ class GuidelineController extends Controller
     /**
      * Update the specified guideline in storage.
      */
-    public function update(EditGuidelineRequest $request)
+    public function update(EditProductCommercialGuidelineRequest $request)
     {
         $validator = $request->validated();
         
-        $guideline = Guideline::where('guid', $validator['guideline_guid'])->firstOrFail();
+        $guideline = ProductCommercialGuideline::where('guid', $validator['guid'])->firstOrFail();
         
         $guideline->update([
             'title' => $validator['title'],
             'content' => $validator['content'],
         ]);
 
-        $redirectUrl = route('commercial-product-detail-data', ['guid' => $guideline->report_product_guid]);
+        $redirectUrl = route('commercial-product-detail-data', ['guid' => $guideline->product_commercial_guid]);
 
         return redirect($redirectUrl)->with('success', 'Successfully Update Data')->with('section', 'guidelines');
     }
@@ -56,10 +53,10 @@ class GuidelineController extends Controller
      */
     public function destroy($id)
     {
-        $guideline = Guideline::findOrFail($id);
-        
-        $productGuid = $guideline->report_product_guid;
-        
+        $guideline = ProductCommercialGuideline::findOrFail($id);
+
+        $productGuid = $guideline->product_commercial_guid;
+
         $guideline->delete();
 
         $redirectUrl = route('commercial-product-detail-data', ['guid' => $productGuid]);
