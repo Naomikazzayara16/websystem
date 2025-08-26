@@ -781,14 +781,14 @@
                     </div>
                     <div>
                         <label for="edit_feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="feature" id="edit_feature" class="form-input">
+                        <input type="text" name="feature" id="edit_feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
                         @error('feature')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
                     <div>
                         <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
-                        <input name="task" id="edit_task" rows="3" class="form-input"></input>
+                        <input name="task" id="edit_task" rows="3" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
                         @error('task')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
