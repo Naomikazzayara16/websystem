@@ -77,23 +77,6 @@
                 white-space: nowrap;
                 min-width: fit-content;
             }
-            
-            .filter-tag .remove-tag:hover,
-            .sort-tag .remove-tag:hover {
-                opacity: 1;
-            }
-            
-            .dark .filter-tag {
-                background-color: rgba(139, 92, 246, 0.2);
-                border-color: rgba(139, 92, 246, 0.2);
-                color: rgb(196 181 253);
-            }
-            
-            .dark .sort-tag {
-                background-color: rgba(146, 64, 14, 0.2);
-                border-color: rgba(146, 64, 14, 0.2);
-                color: rgb(252 211 77);
-            }
         </style>
     @endpush
 
@@ -1217,15 +1200,6 @@
                     });
                 } 
                 
-                // Sort functionality
-                let currentTableInstance = null;
-                
-                if (typeof initializeSimpleDataTable === 'function') {
-                    currentTableInstance = initializeSimpleDataTable;
-                } else if (typeof $('#tasks-table').DataTable === 'function') {
-                    currentTableInstance = $('#tasks-table').DataTable();
-                }
-                
                 const applySortButton = document.getElementById('apply-sort');
                 if (applySortButton) {
                     applySortButton.addEventListener('click', function() {
@@ -1311,14 +1285,6 @@
                 }
                 
                 // Functions to handle filter and sort-by tags 
-                function updateFilterTags() {
-                    updateTaskIndexStyleTags();
-                }
-                
-                function updateSortByTags() {
-                    updateTaskIndexStyleTags();
-                }
-                
                 function updateTaskIndexStyleTags() {
                     const wrapperContainer = document.getElementById('listFilterBtnWrapper');
                     
@@ -1346,7 +1312,6 @@
                         const selectedDirection = sortDirectionChoices.getValue(true);
                         
                         if (selectedColumn && selectedDirection) {
-                            // Map column names to display names
                             const columnDisplayNames = {
                                 'project_name': 'Project Name',
                                 'feature_name': 'Feature Name',
@@ -1428,10 +1393,7 @@
                     }
                 };
                 
-                function updateMainWrapper() {
-                    updateTaskIndexStyleTags();
-                }
-
+                // Event listeners for apply/reset buttons only
                 document.getElementById('apply-filter').addEventListener('click', function() {
                     updateTaskIndexStyleTags();
                 });
