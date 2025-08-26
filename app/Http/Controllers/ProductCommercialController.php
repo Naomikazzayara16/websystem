@@ -99,7 +99,7 @@ class ProductCommercialController extends Controller
     {
         $validated = $request->validated();
 
-        $this->validatePrice($request);
+        $this->validatePrice($request->input('bottom_price'), $request->input('top_price'), $request, 'data_failed_insert_product');
 
         $bottom_price = str_replace('.', '', $request->input('bottom_price'));
         $bottom_price = preg_replace('/,00$/', '', $bottom_price);
@@ -177,11 +177,15 @@ class ProductCommercialController extends Controller
         return response()->json($product);
     }
 
-    private function validatePrice(Request $request){
-        $bottom_price = (float) str_replace(['.', ','], ['', '.'], $request->input('bottom_price'));
-        $top_price = (float) str_replace(['.', ','], ['', '.'], $request->input('top_price'));
+    private function validatePrice($bottom_price, $top_price, $request, $session_key){
+        $bottom_price = (float) str_replace(['.', ','], ['', '.'], $bottom_price);
+        $top_price = (float) str_replace(['.', ','], ['', '.'], $top_price);
 
         $errors = [];
+
+        if((int)$top_price == 0){
+            $errors['top_price'] = 'The top price cannot be zero.';
+        }
 
         if ($bottom_price < 0) {
             $errors['bottom_price'] = 'The bottom price cannot be negative.';
@@ -194,7 +198,7 @@ class ProductCommercialController extends Controller
         }
 
         if (!empty($errors)) {
-            session()->flash('data_failed_edit_product', $request->input());
+            session()->flash($session_key, $request->input());
 
             throw ValidationException::withMessages($errors);
         }
@@ -202,67 +206,46 @@ class ProductCommercialController extends Controller
 
     public function update(EditProductCommercialRequest $request)
     {
-        $validator = $request->validated();
-        $product = ProductCommercial::where('guid', $validator['guid'])->firstOrFail();
-        
-        
-        $validator['updated_by'] = auth()->user()->guid;
+        // The validated data already contains clean floats for prices
+        $suffixedData = $request->validated();
 
-        $this->validatePrice($request);
+        // Remove _edit from the rules
+        $validated = [];
+        foreach ($suffixedData as $key => $value) {
+            $cleanKey = str_replace('_edit', '', $key);
+            $validated[$cleanKey] = $value;
+        }                
 
-        $bottom_price = str_replace('.', '', $request->input('bottom_price'));
+        // Price Validation
+        $this->validatePrice($request->input('bottom_price_edit'), $request->input('top_price_edit'), $request, 'data_failed_edit_product');
+        
+        $bottom_price = str_replace('.', '', $request->input('bottom_price_edit'));
         $bottom_price = preg_replace('/,00$/', '', $bottom_price);
         $bottom_price = str_replace(',', '.', $bottom_price);
 
-        $top_price = str_replace('.', '', $request->input('top_price'));
-        $top_price = preg_replace('/,00$/', '', $top_price);        
+        $top_price = str_replace('.', '', $request->input('top_price_edit'));
+        $top_price = preg_replace('/,00$/', '', $top_price);
         $top_price = str_replace(',', '.', $top_price);
 
-
-        $validator['bottom_price'] = (float)$bottom_price;
-        $validator['top_price'] = (float)$top_price;
-
-        if ($request->has('team_members')) {
-            $product->teamMembers()->sync($validator['team_members']);
-        } else {        
-            $product->teamMembers()->sync([]);
-        }
+        $validated['bottom_price'] = (float)$bottom_price;
+        $validated['top_price'] = (float)$top_price;
         
+        $product = ProductCommercial::where('guid', $validated['guid'])->firstOrFail();
+        
+        $validated['updated_by'] = auth()->user()->guid;
+
+        // Update the product with the validated data
+        $product->update($validated);
+
+        $product->teamMembers()->sync($validated['team_members'] ?? []);
+
+        // Handle the file upload using the new method in the model
         if ($request->hasFile('deck_file')) {
-            if ($product->deckFile) {
-                Storage::disk('public')->delete($product->deckFile->path . $product->deckFile->save_name);
-                $product->deckFile->delete();
-            }
-
-            $document = $request->file('deck_file');
-
-            $source_name = $document->hashName();
-            $path = 'files/products/decks/';
-            $save_name = 'Deck-' . $validator['name'] . '-' . time() . '.' . $document->extension();
-            $url = asset('storage/' . $path . $save_name);
-
-            File::create([
-                'type' => 'commercial-product',
-                'source_name' => $source_name,                
-                'save_name' => $save_name,
-                'path' => $path, 
-                'size' => $document->getSize(), 
-                'extension' => $document->extension(),
-                'references_guid' => $product->guid,
-                'url' => $url, 
-                'created_by' => auth()->user()->guid
-            ]);
-            
-            $document->storeAs($path, $save_name, 'public');
-            $product->deck_file_url = $url;
+            $product->handleDeckFileUpload($request->file('deck_file'));
         }
-
-        $product->update($validator);
-        $product->save();
 
         return redirect()->back()->with(['success' => 'Successfully Updated Data']);
     }
-
     public function destroy($guid)
     {
         $product = ProductCommercial::where('guid', $guid)->firstOrFail();

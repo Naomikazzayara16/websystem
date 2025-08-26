@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductCommercial extends Model
@@ -139,6 +141,11 @@ class ProductCommercial extends Model
         return $this->belongsTo(User::class, 'updated_by', 'guid');
     }
 
+    public function deckFile()
+    {
+        return $this->hasOne(File::class, 'references_guid', 'guid');
+    }
+
     public function teamMembers()
     {    
         return $this->belongsToMany(
@@ -150,4 +157,40 @@ class ProductCommercial extends Model
             'guid'
         );
     }
+
+    /**
+     * Save the uploaded deck
+     * @param \Illuminate\Http\UploadedFile $document
+     * @return void
+     */
+    public function handleDeckFileUpload(UploadedFile $document): void
+    {
+        // Delete the old file if it exists
+        if ($this->deckFile) {
+            Storage::disk('public')->delete($this->deckFile->path . $this->deckFile->save_name);
+            $this->deckFile->delete();
+        }
+
+        $path = 'files/products/decks/';
+        $save_name = 'Deck-' . $this->name . '-' . time() . '.' . $document->extension();
+        
+        $document->storeAs($path, $save_name, 'public');
+        $url = Storage::disk('public')->url($path . $save_name);
+
+        File::create([
+            'type' => 'commercial-product',
+            'source_name' => $document->hashName(),
+            'save_name' => $save_name,
+            'path' => $path,
+            'size' => $document->getSize(),
+            'extension' => $document->extension(),
+            'references_guid' => $this->guid,
+            'url' => $url,
+            'created_by' => auth()->user()->guid,
+        ]);
+
+        $this->deck_file_url = $url;
+        $this->save();
+    }
+
 }

@@ -47,18 +47,18 @@ class InsertProductCommercialRequest extends FormRequest
 
     public function attributes()
     {
-        return [
-            'category_product_id' => 'Category',
-            'status_product_id' => 'Status',
-            'url_demo' => 'Demo URL',
+        return [        
+            'category_product_id' => 'category',
+            'status_product_id' => 'status',
+            'url_demo' => 'demo url',
             'username_demo' => 'Demo Username',
             'password_demo' => 'Demo Password',
-            'url_image' => 'Image URL',
-            'url_video' => 'Video URL',
-            'team_members' => 'Team Members',
-            'deck_file' => 'Deck File',
-            'product_owner_guid' => 'Product Owner',
-            'pic_guid' => 'PIC',
+            'url_image' => 'image url',
+            'url_video' => 'video url',
+            'team_members' => 'team members',
+            'deck_file' => 'deck file',
+            'product_owner_guid' => 'product owner',
+            'pic_guid' => 'pic',
         ];
     }
 

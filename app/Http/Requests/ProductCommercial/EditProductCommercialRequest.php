@@ -22,7 +22,7 @@ class EditProductCommercialRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [            
+        $rules =  [            
             'guid' => 'required|uuid|exists:product_commercials,guid',
             'name' => 'required|string|max:255',
             'category_product_id' => 'required|exists:parameter_details,id',
@@ -44,22 +44,35 @@ class EditProductCommercialRequest extends FormRequest
             'team_members.*' => 'uuid|exists:users,guid',            
             'deck_file' => 'nullable|file|mimes:pdf|max:10240',
         ];
+
+        // Add _edit suffix to all the rules
+        $suffixedRules = [];
+        foreach ($rules as $key => $value) {
+            if (str_contains($key, '.*')) {
+                 $newKey = str_replace('.*', '_edit.*', $key);
+                 $suffixedRules[$newKey] = $value;
+            } else {
+                 $suffixedRules[$key . '_edit'] = $value;
+            }
+        }
+        return $suffixedRules;
     }
 
     public function attributes()
     {
-        return [            
-            'category_product_id' => 'Category',
-            'status_product_id' => 'Status',
-            'url_demo' => 'Demo URL',
-            'username_demo' => 'Demo Username',
-            'password_demo' => 'Demo Password',
-            'url_image' => 'Image URL',
-            'url_video' => 'Video URL',
-            'team_members' => 'Team Members',
-            'deck_file' => 'Deck File',
-            'product_owner_guid' => 'Product Owner',
-            'pic_guid' => 'PIC',
+        return [           
+            'name_edit'  => 'name',
+            'category_product_id_edit' => 'category',
+            'status_product_id_edit' => 'status',
+            'url_demo_edit' => 'demo url',
+            'username_demo_edit' => 'demo username',
+            'password_demo_edit' => 'demo password',
+            'url_image_edit' => 'Image url',
+            'url_video_edit' => 'Video url',
+            'team_members_edit' => 'team members',
+            'deck_file_edit' => 'deck file',
+            'product_owner_guid_edit' => 'product owner',
+            'pic_guid_edit  ' => 'pic',
         ];
     }
 

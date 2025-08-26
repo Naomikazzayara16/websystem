@@ -197,10 +197,10 @@
                             <div class="flex items-center">
                                 <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
                                 <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}" >
-                                @error('top_price')
-                                    <span class="text-sm text-red-400">{{ $message }}</span>
-                                @enderror
                             </div>
+                            @error('top_price')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                             
                         </div>
                     </div>
@@ -345,56 +345,57 @@
         <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data" data-action-form-class="edit">
             @csrf
             @method('PUT')
+            
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h4 id="drawer-edit-title-drawer">Edit Product</h4>
                 <button type="button" class="text-slate-500 hover:text-slate-700" data-drawer-close="drawer-edit"><i data-lucide="x" class="size-4"></i></button>
             </div>
             <div class="p-4 overflow-y-auto">
-                <input type="hidden" id="guid_edit" name="guid">
+                <input type="hidden" id="guid_edit" name="guid_edit">
                 <div class="grid grid-cols-1 gap-4">
                     <div>
                         <label for="code_edit" class="inline-block mb-2 text-base font-medium">Product Code<span class="text-red-400">*</span></label>
-                        <input id="code_edit" type="text" name="code" class="form-input {{ $errors->has('code') ? 'border-red-400' : '' }}" value="{{ old('code') }}">
-                        @error('code')
+                        <input id="code_edit" type="text" name="code_edit" class="form-input {{ $errors->has('code') ? 'border-red-400' : '' }}" value="{{ old('code_edit') }}">
+                        @error('code_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div>
                         <label for="name_edit" class="inline-block mb-2 text-base font-medium">Product Name <span class="text-red-400">*</span></label>
-                        <input id="name_edit" type="text" name="name" class="form-input {{ $errors->has('name') ? 'border-red-400' : '' }}" placeholder="Input Name" value="{{ old('name') }}">
-                        @error('name')
+                        <input id="name_edit" type="text" name="name_edit" class="form-input {{ $errors->has('name_edit') ? 'border-red-400' : '' }}" placeholder="Input Name" value="{{ old('name_edit') }}">
+                        @error('name_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div>
                         <label for="version_edit" class="inline-block mb-2 text-base font-medium">Version</label>
-                        <input id="version_edit" type="text" name="version" class="form-input {{ $errors->has('version') ? 'border-red-400' : '' }}" placeholder="Input Version" value="{{ old('version') }}">
-                        @error('version')
+                        <input id="version_edit" type="text" name="version_edit" class="form-input {{ $errors->has('version_edit') ? 'border-red-400' : '' }}" placeholder="Input Version" value="{{ old('version_edit') }}">
+                        @error('version_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="category_edit" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                            <select name="category_product_id" id="category_edit" >
+                            <select name="category_product_id_edit" id="category_edit" >
                                 <option value="">Select a category</option>
                                 @foreach($allCategories as $category)
-                                <option value="{{ $category->id }}" {{ old('category_product_id') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
+                                <option value="{{ $category->id }}" {{ old('category_product_id_edit') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('category_product_id')
+                            @error('category_product_id_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
                         <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
-                            <select name="status_product_id" id="status_edit" >
+                            <select name="status_product_id_edit" id="status_edit" >
                                 <option value="">Select a status</option>
                                 @foreach($allStatuses as $status)
-                                <option value="{{ $status->id }}" {{ old('status_product_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
+                                <option value="{{ $status->id }}" {{ old('status_product_id_edit') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
                                 @endforeach
                             </select>
-                            @error('status_product_id')
+                            @error('status_product_id_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
@@ -403,20 +404,20 @@
                         <div>
                             <label for="bottom_price_edit" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                             <div class="flex items-center">
-                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                    <input type="text" id="bottom_price_edit" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('bottom_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('bottom_price') }}" >
+                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('bottom_price_edit') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                    <input type="text" id="bottom_price_edit" name="bottom_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('bottom_price_edit') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('bottom_price_edit') }}" >
                             </div>
-                            @error('bottom_price')
+                            @error('bottom_price_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
                             <label for="top_price_edit" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                             <div class="flex items-center">
-                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                                    <input type="text" id="top_price_edit" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('top_price') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('top_price') }}" >
+                                    <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 {{ $errors->has('top_price_edit') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
+                                    <input type="text" id="top_price_edit" name="top_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input {{ $errors->has('top_price_edit') ? 'border-red-400' : 'border-slate-200 dark:border-zink-500' }} focus:outline-none" placeholder="00.00" value="{{ old('top_price_edit') }}" >
                             </div>
-                            @error('top_price')
+                            @error('top_price_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
@@ -424,86 +425,104 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">PIC</label>
-                            <select name="pic_guid" id="pic_guid_edit">
+                            <select name="pic_guid_edit" id="pic_guid_edit">
                                 <option value="">Select a PIC</option>
                                 @foreach($users as $user)
-                                <option value="{{ $user->guid }}" {{ old('pic_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
+                                <option value="{{ $user->guid }}" {{ old('pic_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                 @endforeach
                             </select>
-                            @error('pic_guid')
+                            @error('pic_guid_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                         <div>
                             <label for="product_owner_edit" class="inline-block mb-2 text-base font-medium">Product Owner</label>
-                            <select name="product_owner_guid" id="product_owner_edit">
+                            <select name="product_owner_guid_edit" id="product_owner_edit">
                                 <option value="">Select Product Owner</option>
                                 @foreach($users as $user)
-                                <option value="{{ $user->guid }}" {{ old('product_owner_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
+                                <option value="{{ $user->guid }}" {{ old('product_owner_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                 @endforeach
                             </select>
-                            @error('product_owner_guid')
+                            @error('product_owner_guid_edit')
                                 <span class="text-sm text-red-400">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
                     <div>
                         <label for="team_members_edit" class="inline-block mb-2 text-base font-medium">Team Members</label>
-                        <select name="team_members[]" id="team_members_edit" multiple>
+                        <select name="team_members_edit[]" id="team_members_edit" multiple>
                             @foreach($users as $user)
-                            <option value="{{ $user->guid }}" {{ is_array(old('team_members')) && in_array($user->guid, old('team_members')) ? 'selected' : '' }}>{{ $user->name }}</option>
+                            <option value="{{ $user->guid }}" {{ is_array(old('team_members_edit')) && in_array($user->guid, old('team_members_edit')) ? 'selected' : '' }}>{{ $user->name }}</option>
                             @endforeach
                         </select>
-                        @error('team_members')
+                        @error('team_members_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div>
                         <label for="publish_date_edit" class="inline-block mb-2 text-base font-medium">Publish Date</label>
-                        <input id="publish_date_edit" type="date" name="publish_date" class="form-input flatpickr-date {{ $errors->has('publish_date') ? 'border-red-400' : '' }}" placeholder="Select Date" value="{{ old('publish_date') }}">
-                        @error('publish_date')
+                        <input id="publish_date_edit" type="date" name="publish_date_edit" class="form-input flatpickr-date {{ $errors->has('publish_date') ? 'border-red-400' : '' }}" placeholder="Select Date" value="{{ old('publish_date_edit') }}">
+                        @error('publish_date_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div>
                         <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                        <textarea id="description_edit" name="description" class="form-input" rows="3" placeholder="Input Description"></textarea>
+                        <textarea id="description_edit" name="description_edit" class="form-input" rows="3" placeholder="Input Description"></textarea>
+                        @error('description_edit')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     
                     <div>
                         <label for="url_demo_edit" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="url_demo_edit" type="url" name="url_demo" class="form-input" placeholder="Input Demo URL" value="{{ old('url_demo') }}">
+                        <input id="url_demo_edit" type="url" name="url_demo_edit" class="form-input" placeholder="Input Demo URL" value="{{ old('url_demo_edit') }}">
+                        @error('url_demo_edit')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="username_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Username</label>
-                            <input id="username_demo_edit" type="text" name="username_demo" class="form-input" placeholder="Input Demo Username" value="{{ old('username_demo') }}">
+                            <input id="username_demo_edit" type="text" name="username_demo_edit" class="form-input" placeholder="Input Demo Username" value="{{ old('username_demo_edit') }}">
+                            @error('username_demo_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="password_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Password</label>
-                            <input id="password_demo_edit" type="text" name="password_demo" class="form-input" placeholder="Input Demo Password">
+                            <input id="password_demo_edit" type="text" name="password_demo_edit" class="form-input" placeholder="Input Demo Password" value="{{ old('password_demo_edit') }}">
+                            @error('password_demo_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="url_video_edit" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                            <input id="url_video_edit" type="url" name="url_video" class="form-input" placeholder="Input Video URL" value="{{ old('url_video') }}">
+                            <input id="url_video_edit" type="url" name="url_video_edit" class="form-input" placeholder="Input Video URL" value="{{ old('url_video_edit') }}">
+                            @error('url_video_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div>
                             <label for="url_image_edit" class="inline-block mb-2 text-base font-medium">Image URL</label>
-                            <input id="url_image_edit" type="url" name="url_image" class="form-input" placeholder="Input Image URL" value="{{ old('url_image') }}">
+                            <input id="url_image_edit" type="url" name="url_image_edit" class="form-input" placeholder="Input Image URL" value="{{ old('url_image_edit') }}">
+                            @error('url_image_edit')
+                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <div>
                         <label for="deck_file_edit" class="inline-block mb-2 text-base font-medium">Deck<span class="text-red-400">*</span></label>
-                        <input id="deck_file_edit" type="file" name="deck_file" class="form-file" accept=".pdf" placeholder="Input Deck">
+                        <input id="deck_file_edit" type="file" name="deck_file_edit" class="form-file" accept=".pdf" placeholder="Input Deck" value="{{ old('deck_file_edit') }}">
                         <div class="flex items-center gap-3" id="deck-preview-wrapper-edit" style="display: none;">
                             <a href="#" id="deck-preview-link-edit" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
                                 <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
                                 <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
                             </a>
                         </div>
-                        @error('deck_file')
+                        @error('deck_file_edit')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
@@ -512,7 +531,7 @@
             <div class="flex justify-end gap-2 p-4 mt-auto">
                 <button type="button" data-drawer-close="drawer-edit"  class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50 btn-back-card">Cancel</button>
                 <button type="submit" id="buttonEdit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                    <div id="loadingEdit" class="hidden">
+                    <div id="loadingUpdate" class="hidden">
                         <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -594,9 +613,10 @@
 
         <script>
             $(document).ready(function() {
-                var access = <?php echo json_encode(session('permission_access')); ?>;
-                const urlParams = new URLSearchParams(window.location.search);
 
+                // Variables
+                var access = <?php echo json_encode(session('permission_access')); ?>;
+                const urlParams = new URLSearchParams(window.location.search);                
                 const addDatePicker = flatpickr("#publish_date_add", {   altInput: true,
                     altFormat: "d M Y",
                     dateFormat: "Y-m-d", });
@@ -607,19 +627,21 @@
                 const failedDataInsert = <?php echo json_encode(session('data_failed_insert_product')); ?>;
                 const failedDataEdit = <?php echo json_encode(session('data_failed_edit_product')); ?>;
 
-                initialDataTable(true);
-
-                
+                // Initiate Table
+                initialDataTable(true);                
                 actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
                 actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('commercial-product-view-data') }}");
-                coloringCategory();
-
+                
+                
+                // Formatting and Decoration            
                 inputDecimal('bottom_price_add')
                 inputDecimal('bottom_price_edit')
                 inputDecimal('top_price_add')
                 inputDecimal('top_price_edit')
 
+                coloringCategory();
 
+                // Url action based
                 if (urlParams.has("delete")) {
                     const guid = urlParams.get("delete");
                     swal("{{ route('commercial-product-view-data') }}", guid);
@@ -633,41 +655,185 @@
                     const guid = urlParams.get("edit");
                     editData(guid);
                 }
-
+                    
+                // Populate Form input with the old value
                 failedEdit();
                 failedInsert();
 
+                // Submit button on Filter modal
                 $('#apply-filter').on('click', function(e) {
                     toggleElementState('filter-modal', false, null);
                     initialDataTable(true);
                 });
 
+                // Reset all the filter choices but not closing the modal
                 $('#reset-filter').on('click', function(e) {
                     e.preventDefault();
                     renderChoices('pic_filter', 'Select PIC', true, null);
                     renderChoices('category_filter', 'Select Category', true, null);
                     renderChoices('product_owner_filter', 'Select Project Owner', true, null);
+                    renderChoices('status_filter', 'Select Status', true, null)
                 });
 
-                function coloringCategory() {
-                    const cards = document.querySelectorAll('.category-card');
-                    if (cards.length > 0) {
-                        const colors = generateLightColor(cards.length);
-                        cards.forEach((card, index) => {
-                            card.style.backgroundColor = colors[index];
+
+                //Initilize function                
+                function initialDataTable(isFilter) {
+                    const url = "{{ route('commercial-product-datatable-data') }}";
+                    const filters = ['pic', 'category', 'status', 'product_owner'];
+                    const columns = [
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        className: "text-center"
+                    }, 	
+                    {
+                        data: 'name',
+                        name: 'name',
+                        orderable: false,
+                        searchable: false,                    
+                        render: function(data, type,row) {
+                            let html = '<div class="grow    ">';
+                            html += '<h6 class="truncate">' + row.name + '</h6>';
+                            html += '<p class="text-slate-400 dark:text-slate-200">' + row.code + '</p>'; 
+                            html += '</div>';
+                            return html;
+                        }
+                    }, {
+                        data: 'price',
+                        name: 'price',
+                        orderable: false,
+                        searchable: false,
+                          render: function(data, type, row) {
+                            const formatPrice = (value) => {
+                                const number = parseFloat(value);
+
+                                if (isNaN(number)) {
+                                    return '0,00'; 
+                                }
+
+                                return number.toLocaleString('id-ID', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+                            };                                              
+                            return `
+                                <div class="flex flex-col gap-2 items-center">
+                                    <span>Rp. ${row.bottom_price ? formatPrice(row.bottom_price) : 0}</span>
+                                    to
+                                    <span>Rp. ${row.top_price ? formatPrice(row.top_price) : 0}</span>
+                                </div>
+                            `;
+                        }
+                    }, {
+                        data: 'updated_at',
+                        name: 'updated_at',
+                        orderable: false,
+                        searchable: false,
+                        render: data => formatDate(data)
+                    }, {
+                        data: 'created_at',
+                        name: 'created_at',
+                        orderable: false,
+                        searchable: false,
+                        render: data => formatDate(data)
+                    }, {
+                        data: 'created_by_name',
+                        name: 'created_by',
+                        orderable: false,
+                        searchable: false
+                    }, {
+                        data: 'pic_name',
+                        name: 'pic.name',
+                        orderable: false,
+                        searchable: false
+                    }, {
+                        data: 'category_name',
+                        name: 'category',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            let html = "";
+
+                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.category_name}</span></div>`;
+                            return html;
+                        }
+                    }, 
+                    {
+                        data: 'status_name',
+                        name: 'status',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            let html = "";
+
+                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.status_name}</span></div>`;
+                            return html;
+                        }
+                    }, 
+                    {
+                        data: 'version',
+                        name: 'version',
+                        orderable: false,
+                        searchable: false
+                    }, {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            let detailUrl = `{{ route('commercial-product-detail-data', ['guid' => ':guid']) }}`.replace(':guid', row['guid']);
+                            let html = `<div class="relative dropdown">
+                                <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i data-lucide="more-horizontal" class="size-3"></i>
+                                </button>
+                                <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+                            
+                            if (access["marketing-commercial-product"].is_read) {
+                                html += `<li><a href="${detailUrl}" class="block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview</a></li>`;
+                            }
+                            if (access["marketing-commercial-product"].is_update) {
+                                html += `<li><a href="#" data-guid="${row['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
+                            }
+                            if (access["marketing-commercial-product"].is_delete) {
+                                html += `<li><a href="#" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete</a></li>`;
+                            }
+                            html += `</ul></div>`;
+                            return html;
+                        }
+                    }];
+
+                    let button = [];
+                    if (access["marketing-commercial-product"].is_create) {
+                        button.push({
+                            text: `<a href="#" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
+                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                            action: function(e, dt, node, config) {
+                                openDrawerAdd();
+                            }
                         });
                     }
+
+                    let toolButtons = [];
+                    toolButtons.push({
+                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                        className: "btn-dt-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                        action: function() {
+                            openFilterModal();
+                        }
+                    });
+
+                    loadDataTableWithFilter({
+                        tableId: '#basic_tables',
+                        ajaxUrl: url,
+                        columns: columns,
+                        filters: filters,
+                        button: button,
+                        toolButtons: toolButtons,
+                        isFilter: isFilter,
+                    });
                 }
                 
-                function formatDate(dateString) {
-                    if (!dateString) return '—';
-                    const date = new Date(dateString);
-                    const day = String(date.getDate()).padStart(2, '0');
-                    const month = date.toLocaleString('default', { month: 'short' });
-                    const year = date.getFullYear();
-                    return `${day} ${month} ${year}`;
-                }
-
                 function loadDataTableWithFilter({
                     tableId = '#basic_tables',
                     ajaxUrl,
@@ -833,6 +999,7 @@
                     }
                 }
 
+                // Error function
                 function failedInsert(){
                     if(failedDataInsert){
                         $('#code_add').val(failedDataInsert['code']);
@@ -871,33 +1038,33 @@
 
                 function failedEdit(){
                     if(failedDataEdit){
-                        $('#guid_edit').val(failedDataEdit['guid']);
-                        $('#code_edit').val(failedDataEdit['code']);
-                        $('#name_edit').val(failedDataEdit['name']);
-                        $('#version_edit').val(failedDataEdit['version']);
-                        $('#bottom_price_edit').val(failedDataEdit['bottom_price']);
-                        $('#top_price_edit').val(failedDataEdit['top_price']);
-                        $('#description_edit').val(failedDataEdit['description']);
-                        $('#url_demo_edit').val(failedDataEdit['url_demo']);
-                        $('#username_demo_edit').val(failedDataEdit['username_demo']);
-                        $('#password_demo_edit').val(failedDataEdit['password_demo']);
-                        $('#url_image_edit').val(failedDataEdit['url_image']);
-                        $('#url_video_edit').val(failedDataEdit['url_video']);                        
-                        $('#deck_file_edit').val(failedDataEdit['deck_file']);
+                        $('#guid_edit').val(failedDataEdit['guid_edit']);
+                        $('#code_edit').val(failedDataEdit['code_edit']);
+                        $('#name_edit').val(failedDataEdit['name_edit']);
+                        $('#version_edit').val(failedDataEdit['version_edit']);
+                        $('#bottom_price_edit').val(failedDataEdit['bottom_price_edit']);
+                        $('#top_price_edit').val(failedDataEdit['top_price_edit']);
+                        $('#description_edit').val(failedDataEdit['description_edit']);
+                        $('#url_demo_edit').val(failedDataEdit['url_demo_edit']);
+                        $('#username_demo_edit').val(failedDataEdit['username_demo_edit']);
+                        $('#password_demo_edit').val(failedDataEdit['password_demo_edit']);
+                        $('#url_image_edit').val(failedDataEdit['url_image_edit']);
+                        $('#url_video_edit').val(failedDataEdit['url_video_edit']);                        
+                        $('#deck_file_edit').val(failedDataEdit['deck_file_edit']);
 
-                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_product_id']);
-                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_product_id']);
-                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid']);
-                        renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid']);
-                        renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members']);
+                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_product_id_edit']);
+                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_product_id_edit']);
+                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
+                        renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid_edit']);
+                        renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members_edit']);
                         
-                        if (failedDataEdit['publish_date']) {
+                        if (failedDataEdit['publish_date_edit']) {
                             const editDatePicker = flatpickr("#publish_date_edit", {
                                 altInput: true,
                                 altFormat: "d M Y",
                                 dateFormat: "Y-m-d"
                             });
-                            editDatePicker.setDate(failedDataEdit['publish_date']);
+                            editDatePicker.setDate(failedDataEdit['publish_date_edit']);
                         }
                 
                         // Open the drawer
@@ -905,163 +1072,8 @@
                     }
                 }
 
-                function initialDataTable(isFilter) {
-                    const url = "{{ route('commercial-product-datatable-data') }}";
-                    const filters = ['pic', 'category', 'status', 'product_owner'];
-                    const columns = [
-                    {
-                        data: 'DT_RowIndex',
-                        searchable: false,
-                        orderable: false,
-                        className: "text-center"
-                    }, 	
-                    {
-                        data: 'name',
-                        name: 'name',
-                        orderable: false,
-                        searchable: false,                    
-                        render: function(data, type,row) {
-                            let html = '<div class="grow    ">';
-                            html += '<h6 class="truncate">' + row.name + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200">' + row.code + '</p>'; 
-                            html += '</div>';
-                            return html;
-                        }
-                    }, {
-                        data: 'price',
-                        name: 'price',
-                        orderable: false,
-                        searchable: false,
-                          render: function(data, type, row) {
-                            const formatPrice = (value) => {
-                                const number = parseFloat(value);
-
-                                if (isNaN(number)) {
-                                    return '0,00'; 
-                                }
-
-                                return number.toLocaleString('id-ID', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                });
-                            };                                              
-                            return `
-                                <div class="flex flex-col gap-2 items-center">
-                                    <span>Rp. ${row.bottom_price ? formatPrice(row.bottom_price) : 0}</span>
-                                    to
-                                    <span>Rp. ${row.top_price ? formatPrice(row.top_price) : 0}</span>
-                                </div>
-                            `;
-                        }
-                    }, {
-                        data: 'updated_at',
-                        name: 'updated_at',
-                        orderable: false,
-                        searchable: false,
-                        render: data => formatDate(data)
-                    }, {
-                        data: 'created_at',
-                        name: 'created_at',
-                        orderable: false,
-                        searchable: false,
-                        render: data => formatDate(data)
-                    }, {
-                        data: 'created_by_name',
-                        name: 'created_by',
-                        orderable: false,
-                        searchable: false
-                    }, {
-                        data: 'pic_name',
-                        name: 'pic.name',
-                        orderable: false,
-                        searchable: false
-                    }, {
-                        data: 'category_name',
-                        name: 'category',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let html = "";
-
-                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.category_name}</span></div>`;
-                            return html;
-                        }
-                    }, 
-                    {
-                        data: 'status_name',
-                        name: 'status',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let html = "";
-
-                            html += `<div class="flex items-center justify-center"><span class="px-1.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status justify-center text-center">${row.status_name}</span></div>`;
-                            return html;
-                        }
-                    }, 
-                    {
-                        data: 'version',
-                        name: 'version',
-                        orderable: false,
-                        searchable: false
-                    }, {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let detailUrl = `{{ route('commercial-product-detail-data', ['guid' => ':guid']) }}`.replace(':guid', row['guid']);
-                            let html = `<div class="relative dropdown">
-                                <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i data-lucide="more-horizontal" class="size-3"></i>
-                                </button>
-                                <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
-                            
-                            if (access["marketing-commercial-product"].is_read) {
-                                html += `<li><a href="${detailUrl}" class="block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview</a></li>`;
-                            }
-                            if (access["marketing-commercial-product"].is_update) {
-                                html += `<li><a href="#" data-guid="${row['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
-                            }
-                            if (access["marketing-commercial-product"].is_delete) {
-                                html += `<li><a href="#" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete</a></li>`;
-                            }
-                            html += `</ul></div>`;
-                            return html;
-                        }
-                    }];
-
-                    let button = [];
-                    if (access["marketing-commercial-product"].is_create) {
-                        button.push({
-                            text: `<a href="#" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
-                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                            action: function(e, dt, node, config) {
-                                openDrawerAdd();
-                            }
-                        });
-                    }
-
-                    let toolButtons = [];
-                    toolButtons.push({
-                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                        className: "btn-dt-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
-                        action: function() {
-                            openFilterModal();
-                        }
-                    });
-
-                    loadDataTableWithFilter({
-                        tableId: '#basic_tables',
-                        ajaxUrl: url,
-                        columns: columns,
-                        filters: filters,
-                        button: button,
-                        toolButtons: toolButtons,
-                        isFilter: isFilter,
-                    });
-                }
-
+                // Open Drawer function
+                // Create Drawer
                 function openDrawerAdd() {
                     $('#formAdd')[0].reset();
                     $('#drawer-add-title').text('Add New Product');
@@ -1073,7 +1085,8 @@
                     addDatePicker.clear();      
                     toggleElementState('drawer-add', true);
                 }
-                
+
+                // Edit Drawer                
                 function editData(guid) {
                     const url = `{{ route('commercial-product-data', ['guid' => ':guid']) }}`.replace(':guid', guid);
                     $.get(url, function(response) {
@@ -1108,10 +1121,7 @@
 
                             $('#deck-preview-wrapper-edit').show();
                             $('#deck-preview-link-edit').attr('href', data.deck_file_url)
-                            $('#file-name').text(fileName);
-                            console.log("File Name: ", fileName);
-                            console.log("File URL: ", data.deck_file_url);
-                            console.log("Extension: ",extension);
+                            $('#file-name').text(fileName);                        
                             if (extension == 'pdf') {
                                 $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
                             } else if (extension == 'xlsx') {
@@ -1133,7 +1143,8 @@
                         toggleElementState('drawer-edit', true, 0);
                     });
                 }
-                
+
+                // Filter Drawer                        
                 function openFilterModal() {
                     renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
                     renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
@@ -1142,6 +1153,9 @@
                     toggleElementState('filter-modal', true, 0);
                 }
 
+                // Helper function
+
+                // Format decimal into shape of {x.xxx.xxx,00}, example : 23.600.000,00
                 function formatDecimal(numberValue) {
                     if (numberValue === null || numberValue === undefined || numberValue === '') {
                         return '';
@@ -1163,6 +1177,29 @@
 
                     return `${integerPart},${decimalPart}`;
                 }
+
+                // Generate a light color for Category on the left section                
+                function coloringCategory() {
+                    const cards = document.querySelectorAll('.category-card');
+                    if (cards.length > 0) {
+                        const colors = generateLightColor(cards.length);
+                        cards.forEach((card, index) => {
+                            card.style.backgroundColor = colors[index];
+                        });
+                    }
+                }
+                
+                // Format Date into {DD MMM YYYY}, example: 26 Aug 2025
+                function formatDate(dateString) {
+                    if (!dateString) return '—';
+                    const date = new Date(dateString);
+                    const day = String(date.getDate()).padStart(2, '0');
+                    const month = date.toLocaleString('default', { month: 'short' });
+                    const year = date.getFullYear();
+                    return `${day} ${month} ${year}`;
+                }
+
+
 
                 window.editData = editData;
             });
