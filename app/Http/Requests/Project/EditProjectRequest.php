@@ -4,6 +4,7 @@ namespace App\Http\Requests\Project;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EditProjectRequest extends FormRequest
@@ -24,7 +25,12 @@ class EditProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_number_edit' => 'required',
+            'project_number_edit' => [
+                            'required', 
+                            'string', 
+                            'max:50', 
+                            Rule::unique('projects', 'project_number')->ignore($this->input('guid'), 'guid')
+                        ],
             'project_name_edit' => 'required',
             'start_date_edit' => 'required',
             'company_guid_edit' => 'required | exists:companies,guid',

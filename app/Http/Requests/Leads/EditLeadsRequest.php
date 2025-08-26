@@ -4,6 +4,7 @@ namespace App\Http\Requests\Leads;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EditLeadsRequest extends FormRequest
@@ -24,7 +25,12 @@ class EditLeadsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'leads_number_edit' => 'required',
+            'leads_number_edit' =>  [
+                            'required', 
+                            'string', 
+                            'max:50', 
+                            Rule::unique('leads', 'leads_number')->ignore($this->input('guid'), 'guid')
+                        ],
             'leads_name_edit' => 'required',
             'company_guid_edit' => 'required | exists:companies,guid',
             'office_guid_edit' => 'required | exists:offices,guid',

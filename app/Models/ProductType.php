@@ -2,28 +2,27 @@
 
 namespace App\Models;
 
-use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ProductTag extends Model
+class ProductType extends Model
 {
-     use HasFactory, Uuid, SoftDeletes;
+    use HasFactory, SoftDeletes;
     /**
      * The primary key associated with the table.
      *
      * @var string
      */
 
-    protected $primaryKey = "guid";
+    protected $primaryKey = "id";
 
     /**
      * The "type" of the primary key ID.
      *
      * @var string
      */
-    protected $keyType = 'string';
+    protected $keyType = 'integer';
 
     /**
      * The attributes that are mass assignable.
@@ -31,10 +30,10 @@ class ProductTag extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'product_tag_name',
+        'product_guid',
+        'type_product_id',
         'created_by',
         'updated_by',
-        'url_image'
 
     ];
 
@@ -57,4 +56,28 @@ class ProductTag extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime'
     ];
+
+    /**
+     * TYPE OBJECT
+     */
+    public function type()
+    {
+        return $this->belongsTo(ParameterDetail::class, 'type_product_id');
+    }
+
+    /**
+     * PRODUCT OBJECT
+     */
+    public function product()
+    {
+        return $this->belongsTo(Product::class, 'product_guid');
+    }
+
+    /**
+     * FEATURE OBJECT
+     */
+    public function feature()
+    {
+        return $this->hasMany(ProductTypeFeature::class, 'type_product_id');
+    }
 }
