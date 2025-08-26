@@ -1002,41 +1002,6 @@
         </div>
     </div>
 
-    <!-- MODAL GROUP BY -->
-    <div id="groupByModal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
-        <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
-            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
-                <h5 class="text-16">Group By</h5>
-                <button data-modal-close="groupByModal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500 dark:text-zink-200 dark:hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
-                <div class="grid grid-cols-1 gap-5">
-                    <div>
-                        <label for="group_by_column" class="inline-block mb-2 text-base font-medium">Group By Column</label>
-                        <select class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="group_by_column" id="group_by_column">
-                            <option value="type">Type</option>
-                            <option value="level">Level</option>
-                            <option value="feature">Feature</option>
-                            <option value="task">Task</option>
-                            <option value="category">Category</option>
-                            <option value="priority">Priority</option>
-                            <option value="status">Status</option>
-                            <option value="assignee_name">Assignee</option>
-                            <option value="requester_name">Requested By</option>
-                            <option value="start_date">Start Date</option>
-                            <option value="due_date">Due Date</option>
-                            <option value="request_date">Request Date</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
-                <button type="reset" id="reset-group-by" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Reset</button>
-                <button type="submit" id="apply-group-by" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Content End -->
     </div>
 
@@ -1105,51 +1070,53 @@
                 }
             });
 
-            //GROUPBY HANDLING
-            $(document).on('click', '#reset-group-by', function(e) {
+            //GROUPBY DROPDOWN HANDLING
+            $(document).on('click', '.group-by-option', function(e) {
                 e.preventDefault();
-                try {
-                    // Reset the select element
-                    const selectElement = document.getElementById('group_by_column');
-                    if (selectElement) {
-                        selectElement.value = '';
-                    }
-
-                    // Reset Choices.js
-                    const choicesInstance = $('#group_by_column').data('choices');
-                    if (choicesInstance) {
-                        choicesInstance.removeActiveItems();
-                        choicesInstance.setChoiceByValue('');
-                    }
-
+                
+                const selectedColumn = $(this).data('group-by');
+                
+                // Update the dropdown button text to show selected option
+                const buttonText = selectedColumn ? $(this).text() : 'Group By';
+                $('#groupByDropdownButton').html(`
+                    <i class="align-bottom ri-group-line me-1"></i>
+                    <span class="d-none d-sm-inline-block">${buttonText}</span> 
+                    <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>
+                `);
+                
+                // Close dropdown
+                $('.dropdown-menu').addClass('hidden');
+                
+                if (selectedColumn) {
+                    // Save selected column to sessionStorage
+                    sessionStorage.setItem('taskGroupBy', selectedColumn);
+                    window.currentGroupBy = selectedColumn;
+                } else {
+                    // Reset grouping
                     sessionStorage.removeItem('taskGroupBy');
                     window.currentGroupBy = null;
-
-                    // Reset datatable 
-                    initialDataTable(true);
-
-                    toggleElementState('groupByModal', false, 0);
-                } catch (error) {
-                    console.error('Error resetting group by:', error);
-                    // Basic reset
-                    $('#group_by_column').val('');
+                }
+                
+                // Refresh datatable with/without grouping
+                initialDataTable(true);
+                
+                // Re-initialize lucide icons
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
                 }
             });
 
-            $(document).on('click', '#apply-group-by', function(e) {
+            // Dropdown toggle functionality
+            $(document).on('click', '#groupByDropdownButton', function(e) {
                 e.preventDefault();
-                const selectedColumn = $('#group_by_column').val();
-                if (selectedColumn) {
-                    // Save Selcted Column to sessionStorage
-                    sessionStorage.setItem('taskGroupBy', selectedColumn);
-                    window.currentGroupBy = selectedColumn;
+                e.stopPropagation();
+                $(this).siblings('.dropdown-menu').toggleClass('hidden');
+            });
 
-                    // Refresh datatable with grouping
-                    initialDataTable(true);
-
-                    toggleElementState('groupByModal', false, 0);
-                } else {
-                    alert('Please select a column to group by');
+            // Close dropdown when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.dropdown').length) {
+                    $('.dropdown-menu').addClass('hidden');
                 }
             });
 
@@ -1387,12 +1354,67 @@
                     });
                 }
 
-                // Group By Button
+                // Group By Dropdown Button
                 button.push({
-                    text: '<i class="align-bottom ri-group-line me-1"></i> <span class="d-none d-sm-inline-block">Group By</span>',
-                    className: "btn-group-by transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
+                    text: `
+                        <div class="relative dropdown">
+                            <button type="button" class="dropdown-toggle btn flex items-center text-white bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10" id="groupByDropdownButton">
+                                <i class="align-bottom ri-group-line me-1"></i>
+                                <span class="d-none d-sm-inline-block">Group By</span> 
+                                <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>
+                            </button>
+
+                            <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="groupByDropdownButton">
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="type" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Type
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="level" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Level
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="category" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Category
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="assignee" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Assignee
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="priority" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Priority
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="status" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Status
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="start_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Start Date
+                                    </button>
+                                </li>
+                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                    <button type="button" data-group-by="due_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Due Date
+                                    </button>
+                                </li>
+                                <li class="mt-2 border-t border-slate-200 dark:text-zink-200 hover:bg-slate-100 dark:border-zink-500">
+                                    <button type="button" data-group-by="" class="group-by-option px-4 py-1.5 w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                        Reset
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    `,
+                    className: "mr-2",
                     action: function(e, dt, node, config) {
-                        openModalGroupBy();
                     }
                 });
 
@@ -1718,40 +1740,7 @@
                 toggleElementState('filterModal', true, 0);
             }
 
-            function openModalGroupBy() {
-                try {
-                    const previousValue = sessionStorage.getItem('taskGroupBy');
-
-                    const selectElement = document.getElementById('group_by_column');
-                    if (selectElement && previousValue) {
-                        selectElement.value = previousValue;
-                    }
-
-                    const choicesInstance = $('#group_by_column').data('choices');
-                    if (choicesInstance) {
-                        choicesInstance.destroy();
-                        $('#group_by_column').removeData('choices');
-                    }
-
-                    const newChoicesInstance = new Choices(selectElement, {
-                        searchEnabled: true,
-                        placeholderValue: 'Select Column',
-                        removeItemButton: true,
-                        shouldSort: false
-                    });
-                    $('#group_by_column').data('choices', newChoicesInstance);
-
-                    if (previousValue) {
-                        newChoicesInstance.setChoiceByValue(previousValue);
-                    }
-                } catch (error) {
-                    console.error('Error opening group by modal:', error);
-                }
-                toggleElementState('groupByModal', true, 0);
-            }
-
             window.openModalFilter = openModalFilter;
-            window.openModalGroupBy = openModalGroupBy;
             window.initialDataTable = initialDataTable;
 
             // Edit
