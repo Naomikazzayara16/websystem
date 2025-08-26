@@ -58,6 +58,33 @@
             #task-table_info {
                 display: none !important;
             }
+
+            /* Filter and Sort Tags Styling */
+            #filterSortTagsWrapper {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .filter-tags-section,
+            .sort-tags-section {
+                display: inline-block;
+            }
+            
+            .filter-tag-display,
+            .sort-tag-display {
+                max-height: 350px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                align-items: center;
+                padding: 0.5rem;
+                border: 1px solid #e0d4ed;
+                background-color: white;
+                border-radius: 0.375rem;
+            }
         </style>
     @endpush
 
@@ -779,6 +806,23 @@
                         </div>
                     </div>
                     
+                    <!-- Filter and Sort-by Tags Container -->
+                    <div id="filterSortTagsWrapper" class="flex flex-wrap gap-3 mt-2 justify-end" style="display: none;">
+                        <!-- Filter Tags Container -->
+                        <div id="filterTagsContainer" class="filter-tags-section" style="display: none;">
+                            <div class="filter-tag-display max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                                <!-- Filter tags -->
+                            </div>
+                        </div>
+                        
+                        <!-- Sort-by Tags Container -->
+                        <div id="sortByTagsContainer" class="sort-tags-section" style="display: none;">
+                            <div class="sort-tag-display max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                                <!-- Sort-by tags -->
+                            </div>
+                        </div>
+                    </div>
+                    
                     <div class="overflow-x-auto">
                         <table id="tasks-table" class="w-full">
 
@@ -967,6 +1011,36 @@
 
                 const tasksTableData = @json($tasksTableData);
                 
+                function getColorForValue(value, type) {
+                    const defaultColors = {
+                        'type': ['#3C76FA', '#FF6B35', '#4CAF50', '#FF9800', '#9C27B0'],
+                        'level': ['#E91E63', '#2196F3', '#FF5722', '#607D8B', '#795548'],
+                        'category': ['#FFC107', '#00BCD4', '#8BC34A', '#FF4081', '#3F51B5'],
+                        'priority': ['#F44336', '#FF9800', '#FFEB3B', '#4CAF50', '#2196F3'],
+                        'status': ['#9E9E9E', '#FF9800', '#2196F3', '#4CAF50', '#F44336']
+                    };
+                    
+                    const colorArray = defaultColors[type] || getColor(5);
+                    const hash = value.split('').reduce((a, b) => {
+                        a = ((a << 5) - a) + b.charCodeAt(0);
+                        return a & a;
+                    }, 0);
+                    
+                    return colorArray[Math.abs(hash) % colorArray.length];
+                }
+                
+                // Badge rendering function
+                function renderBadge(value, color, type) {
+                    if (!value || value === 'N/A') {
+                        return '<span class="text-slate-400">N/A</span>';
+                    }
+                    
+                    const finalColor = color || getColorForValue(value, type);
+                    const textColor = '#FFFFFF'; 
+                    
+                    return `<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center" style="background-color:${finalColor}; color:${textColor}">${value}</span>`;
+                }
+                
                 function initializeTasksTable(data = null) {
                     const tableData = data || tasksTableData;
                     
@@ -990,13 +1064,29 @@
                             { data: 'project_name', title: 'Project Name' },
                             { data: 'feature_name', title: 'Feature' },
                             { data: 'task_name', title: 'Task' },
-                            { data: 'type', title: 'Type' },
-                            { data: 'level', title: 'Level' },
-                            { data: 'category', title: 'Category' },
+                            { data: 'type', title: 'Type',
+                                render: function(data, type, row) {
+                                    return renderBadge(data, row.type_color, 'type');
+                                } 
+                            },
+                            { data: 'level', title: 'Level',
+                                render: function(data, type, row) {
+                                    return renderBadge(data, row.level_color, 'level');
+                                } 
+                            },
+                            { data: 'category', title: 'Category',
+                                render: function(data, type, row) {
+                                    return renderBadge(data, row.category_color, 'category');
+                                } 
+                            },
                             { data: 'start_date', title: 'Start Date' },
                             { data: 'due_date', title: 'Due Date' },
                             { data: 'assignee_name', title: 'Assignee' },
-                            { data: 'priority', title: 'Priority' },
+                            { data: 'priority', title: 'Priority',
+                                render: function(data, type, row) {
+                                    return renderBadge(data, row.priority_color, 'priority');
+                                }  
+                            },
                             { 
                                 data: 'progress', 
                                 title: 'Progress',
@@ -1025,7 +1115,11 @@
                                     return `<span class="px-2.5 py-0.5 inline-block text-xs font-medium rounded border border-transparent ${bgClass} ${colorClass}">${progress}%</span>`;
                                 }  
                             },
-                            { data: 'status', title: 'Status' },
+                            { data: 'status', title: 'Status',
+                                render: function(data, type, row) {
+                                    return renderBadge(data, row.status_color, 'status');
+                                } 
+                            },
                             { data: 'requester_name', title: 'Requested By' },
                             { data: 'request_date', title: 'Requested Date' }
                         ];
@@ -1109,7 +1203,7 @@
                         const closeButton = document.querySelector('[data-modal-close="filterModal"]');
                         if (closeButton) {
                             closeButton.click();
-                        }
+                                                                                             }
                     });
                 }
                 
@@ -1215,6 +1309,136 @@
                         }
                         
                         initializeTasksTable();
+                    });
+                }
+                
+                // Functions to handle filter and sort-by tags
+                function updateFilterTags() {
+                    const filterContainer = document.getElementById('filterTagsContainer');
+                    const wrapperContainer = document.getElementById('filterSortTagsWrapper');
+                    
+                    if (!filterContainer) return;
+                    
+                    // Get the tag display container
+                    const tagDisplay = filterContainer.querySelector('.filter-tag-display');
+                    if (!tagDisplay) return;
+                    
+                    // Clear existing tags
+                    tagDisplay.innerHTML = '';
+                    
+                    let hasFilters = false;
+                    
+                    // Check for project filter
+                    if (projectFilterChoices) {
+                        const selectedProjects = projectFilterChoices.getValue(true);
+                        if (selectedProjects && selectedProjects.length > 0) {
+                            hasFilters = true;
+                            selectedProjects.forEach(project => {
+                                tagDisplay.innerHTML += `
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                        ${project}
+                                    </span>
+                                `;
+                            });
+                        }
+                    }
+                    
+                    // Show/hide filter container
+                    filterContainer.style.display = hasFilters ? 'block' : 'none';
+                    
+                    // Show/hide main wrapper
+                    updateMainWrapper();
+                }
+                
+                function updateSortByTags() {
+                    const sortContainer = document.getElementById('sortByTagsContainer');
+                    
+                    if (!sortContainer) return;
+                    
+                    // Get the tag display container
+                    const tagDisplay = sortContainer.querySelector('.sort-tag-display');
+                    if (!tagDisplay) return;
+                    
+                    // Clear existing tags
+                    tagDisplay.innerHTML = '';
+                    
+                    let hasSortBy = false;
+                    
+                    // Check for sort options
+                    if (sortColumnChoices && sortDirectionChoices) {
+                        const selectedColumn = sortColumnChoices.getValue(true);
+                        const selectedDirection = sortDirectionChoices.getValue(true);
+                        
+                        if (selectedColumn && selectedDirection) {
+                            hasSortBy = true;
+                            const sortText = `${selectedColumn} (${selectedDirection})`;
+                            tagDisplay.innerHTML += `
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                    ${sortText}
+                                </span>
+                            `;
+                        }
+                    }
+                    
+                    // Show/hide sort container
+                    sortContainer.style.display = hasSortBy ? 'block' : 'none';
+                    
+                    // Show/hide main wrapper
+                    updateMainWrapper();
+                }
+                
+                function updateMainWrapper() {
+                    const wrapperContainer = document.getElementById('filterSortTagsWrapper');
+                    const filterContainer = document.getElementById('filterTagsContainer');
+                    const sortContainer = document.getElementById('sortByTagsContainer');
+                    
+                    if (!wrapperContainer) return;
+                    
+                    const hasFilters = filterContainer && filterContainer.style.display !== 'none';
+                    const hasSortBy = sortContainer && sortContainer.style.display !== 'none';
+                    
+                    wrapperContainer.style.display = (hasFilters || hasSortBy) ? 'flex' : 'none';
+                }
+
+                // Add event listeners to update tags when filters/sort change
+                if (projectFilterChoices) {
+                    document.getElementById('project_filter').addEventListener('change', updateFilterTags);
+                }
+                
+                if (sortColumnChoices && sortDirectionChoices) {
+                    document.getElementById('sort_column').addEventListener('change', updateSortByTags);
+                    document.getElementById('sort_direction').addEventListener('change', updateSortByTags);
+                }
+                
+                // Event listeners for apply/reset buttons
+                document.getElementById('apply-filter').addEventListener('click', function() {
+                    updateFilterTags();
+                    // Add your filter apply logic here
+                });
+                
+                document.getElementById('reset-filter').addEventListener('click', function() {
+                    if (projectFilterChoices) {
+                        projectFilterChoices.removeActiveItems();
+                    }
+                    updateFilterTags();
+                });
+                
+                // Event listeners for sort modal buttons
+                const applySortBtn = document.getElementById('apply-sort');
+                const resetSortBtn = document.getElementById('reset-sort');
+                
+                if (applySortBtn) {
+                    applySortBtn.addEventListener('click', function() {
+                        updateSortByTags();
+                        // Add your sort apply logic here
+                    });
+                }
+                
+                if (resetSortBtn) {
+                    resetSortBtn.addEventListener('click', function() {
+                        if (sortColumnChoices) sortColumnChoices.setChoiceByValue('');
+                        if (sortDirectionChoices) sortDirectionChoices.setChoiceByValue('asc');
+                        updateSortByTags();
                     });
                 }
             });
