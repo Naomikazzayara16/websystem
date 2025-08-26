@@ -15,16 +15,18 @@ class EditProductCommercialGuidelineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'guid' => 'required|uuid|exists:product_commercial_guidelines,guid',
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
+            'guid_edit' => 'required|uuid|exists:product_commercial_guidelines,guid',
+            'title_edit' => 'required|string|max:255',
+            'content_edit' => 'required|string',
         ];
     }
 
     public function attributes()
     {
         return [
-            'guid' => 'Guideline',
+            'guid_edit' => 'guideline',
+            'title_edit' => 'title',
+            'content_edit' => 'content'
         ];
     }
 
@@ -32,9 +34,15 @@ class EditProductCommercialGuidelineRequest extends FormRequest
     {
         $exception = new ValidationException($validator);
 
-        session()->flash('data_failed_edit_guideline', $this->input());
+        $input = $this->input();
 
-        $exception->redirectTo = redirect()->back();
+        if (isset($input['content_edit'])) {
+            $input['content_edit'] = base64_encode($input['content_edit']);
+        }
+
+        session()->flash('data_failed_edit_guideline', $input);
+
+        session()->flash('section', 'guidelines');
 
         throw $exception;
     }

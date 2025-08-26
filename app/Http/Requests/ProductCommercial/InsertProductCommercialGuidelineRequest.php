@@ -30,9 +30,16 @@ class InsertProductCommercialGuidelineRequest extends FormRequest
     protected function failedValidation($validator)
     {
         $exception = new ValidationException($validator);
-        session()->flash('data_failed_insert_guideline', $this->input());
 
-        $exception->redirectTo = redirect()->back();
+        $input = $this->input();
+
+        if (isset($input['content'])) {
+            $input['content'] = base64_encode($input['content']);
+        }
+
+        session()->flash('data_failed_insert_guideline', $input);
+
+        session()->flash('section', 'guidelines');
 
         throw $exception;
     }

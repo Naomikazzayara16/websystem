@@ -34,13 +34,22 @@ class ProductCommercialGuidelineController extends Controller
      */
     public function update(EditProductCommercialGuidelineRequest $request)
     {
-        $validator = $request->validated();
-        
-        $guideline = ProductCommercialGuideline::where('guid', $validator['guid'])->firstOrFail();
+
+        // The validated data already contains clean floats for prices
+        $suffixedData = $request->validated();
+
+        // Remove _edit from the rules
+        $validated = [];
+        foreach ($suffixedData as $key => $value) {
+            $cleanKey = str_replace('_edit', '', $key);
+            $validated[$cleanKey] = $value;
+        }                
+
+        $guideline = ProductCommercialGuideline::where('guid', $validated['guid'])->firstOrFail();
         
         $guideline->update([
-            'title' => $validator['title'],
-            'content' => $validator['content'],
+            'title' => $validated['title'],
+            'content' => $validated['content'],
         ]);
 
         $redirectUrl = route('commercial-product-detail-data', ['guid' => $guideline->product_commercial_guid]);
