@@ -499,6 +499,17 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, denomination,
 
 function barChart(id, seriesData, labelData, heightChart, statusColors) {
     console.log(statusColors);
+    
+    let processedColors = statusColors;
+    if (statusColors && Array.isArray(statusColors)) {
+        const fallbackColors = getColor(statusColors.length);
+        processedColors = statusColors.map((color, index) => {
+            return color !== null && color !== undefined ? color : fallbackColors[index];
+        });
+    } else {
+        processedColors = getColor(seriesData.length);
+    }
+    
     var options = {
         series: [{
             data: seriesData
@@ -514,7 +525,7 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
                 distributed: true
             }
         },
-        colors: statusColors,
+        colors: processedColors,
         dataLabels: {
             enabled: false
         },
@@ -546,7 +557,6 @@ function donutChart(id, seriesData, labelData, heightChart, statusColors, denomi
         },
         plotOptions: {
             pie: {
-                startAngle: -90,
                 donut: {
                     size: '75%'
                 }

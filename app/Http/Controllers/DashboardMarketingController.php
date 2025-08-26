@@ -2,12 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Permission;
 use App\Models\User;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Lead;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Session\Session;
+
+use function Laravel\Prompts\select;
 
 class DashboardMarketingController extends Controller
 {
@@ -79,7 +86,7 @@ class DashboardMarketingController extends Controller
             $percentage = $totalLeads > 0 ? round(($statusCounts[$i] / $totalLeads) * 100, 2) : 0;
         }
 
-        // Leads Category
+       // Leads Category
         $allLeadCategories = DB::table('parameter_details')
             ->where('parameter_master_id', config('constant.leads_category_master')) 
             ->select('id', 'value1', 'value2')
@@ -88,6 +95,12 @@ class DashboardMarketingController extends Controller
         
         $categoryData = [];
         $categoryColors = [];
+        
+        $defaultColors = [
+            '#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6', 
+            '#06B6D4', '#84CC16', '#F97316', '#EC4899', '#6B7280'
+        ];
+        $colorIndex = 0;
 
         $leadsCategory = Lead::select('category_leads_id', DB::raw('count(*) as total'))
             ->with('category:id,value1,value2')
@@ -103,12 +116,18 @@ class DashboardMarketingController extends Controller
                     'x' => $category->value1,
                     'y' => intval($leadCat->total)
                 ];
-                $categoryColors[] = $category->value2;
+                // Use the category color if available, otherwise use default color
+                $color = !empty($category->value2) ? $category->value2 : $defaultColors[$colorIndex % count($defaultColors)];
+                $categoryColors[] = $color;
+                $colorIndex++;
+            } else {
+                $categoryData[] = [
+                    'x' => 'Unknown Category (ID: ' . $leadCat->category_leads_id . ')',
+                    'y' => intval($leadCat->total)
+                ];
+                $categoryColors[] = $defaultColors[$colorIndex % count($defaultColors)];
+                $colorIndex++;
             }
-        }
-        
-        if (count(array_filter($categoryColors, fn($color) => !is_null($color))) === 0) {
-            $categoryColors = [];
         }
 
         $categoryDataJson = json_encode($categoryData);
