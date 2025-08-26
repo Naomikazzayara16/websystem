@@ -59,31 +59,40 @@
                 display: none !important;
             }
 
-            /* Filter and Sort Tags Styling */
-            #filterSortTagsWrapper {
+            #listFilterBtnWrapper {
                 display: flex;
                 align-items: center;
                 gap: 0.5rem;
                 flex-wrap: wrap;
-                justify-content: flex-end;
             }
-            
-            .filter-tags-section,
-            .sort-tags-section {
-                display: inline-block;
-            }
-            
-            .filter-tag-display,
-            .sort-tag-display {
-                max-height: 350px;
+
+            #listFilterBtnWrapper .dt-buttons {
                 display: flex;
-                flex-wrap: wrap;
                 gap: 0.5rem;
                 align-items: center;
-                padding: 0.5rem;
-                border: 1px solid #e0d4ed;
-                background-color: white;
-                border-radius: 0.375rem;
+                flex-wrap: wrap;
+            }
+
+            #listFilterBtnWrapper .dt-button {
+                white-space: nowrap;
+                min-width: fit-content;
+            }
+            
+            .filter-tag .remove-tag:hover,
+            .sort-tag .remove-tag:hover {
+                opacity: 1;
+            }
+            
+            .dark .filter-tag {
+                background-color: rgba(139, 92, 246, 0.2);
+                border-color: rgba(139, 92, 246, 0.2);
+                color: rgb(196 181 253);
+            }
+            
+            .dark .sort-tag {
+                background-color: rgba(146, 64, 14, 0.2);
+                border-color: rgba(146, 64, 14, 0.2);
+                color: rgb(252 211 77);
             }
         </style>
     @endpush
@@ -793,32 +802,21 @@
                 <div class="card-body">
                     <div class="flex items-center gap-3">
                         <h6 class="text-15 grow">Tasks</h6>
-                        <div class="flex gap-2">
-                            <button data-modal-target="filterModal" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
-                                <i data-lucide="filter" class="inline-block size-4 ltr:mr-1 rtl:ml-1"></i>
-                                <span class="align-middle">Filter</span>
-                            </button>
-                            
-                            <button data-modal-target="sortByModal" class="btn-sort-by transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
-                                <i data-lucide="arrow-up-down" class="inline-block size-4 ltr:mr-1 rtl:ml-1"></i>
-                                <span class="align-middle">Sort By</span>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Filter and Sort-by Tags Container -->
-                    <div id="filterSortTagsWrapper" class="flex flex-wrap gap-3 mt-2 justify-end" style="display: none;">
-                        <!-- Filter Tags Container -->
-                        <div id="filterTagsContainer" class="filter-tags-section" style="display: none;">
-                            <div class="filter-tag-display max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
-                                <!-- Filter tags -->
-                            </div>
-                        </div>
                         
-                        <!-- Sort-by Tags Container -->
-                        <div id="sortByTagsContainer" class="sort-tags-section" style="display: none;">
-                            <div class="sort-tag-display max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
-                                <!-- Sort-by tags -->
+                        <div class="flex items-center gap-3">
+                            <!-- Filter and Sort-by Tags Container-->
+                            <div id="listFilterBtnWrapper"></div>
+
+                            <div class="flex gap-2">
+                                <button data-modal-target="filterModal" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
+                                    <i data-lucide="filter" class="inline-block size-4 ltr:mr-1 rtl:ml-1"></i>
+                                    <span class="align-middle">Filter</span>
+                                </button>
+                                
+                                <button data-modal-target="sortByModal" class="btn-sort-by transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
+                                    <i data-lucide="arrow-up-down" class="inline-block size-4 ltr:mr-1 rtl:ml-1"></i>
+                                    <span class="align-middle">Sort By</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1312,125 +1310,145 @@
                     });
                 }
                 
-                // Functions to handle filter and sort-by tags
+                // Functions to handle filter and sort-by tags 
                 function updateFilterTags() {
-                    const filterContainer = document.getElementById('filterTagsContainer');
-                    const wrapperContainer = document.getElementById('filterSortTagsWrapper');
+                    updateTaskIndexStyleTags();
+                }
+                
+                function updateSortByTags() {
+                    updateTaskIndexStyleTags();
+                }
+                
+                function updateTaskIndexStyleTags() {
+                    const wrapperContainer = document.getElementById('listFilterBtnWrapper');
                     
-                    if (!filterContainer) return;
+                    if (!wrapperContainer) return;
                     
-                    // Get the tag display container
-                    const tagDisplay = filterContainer.querySelector('.filter-tag-display');
-                    if (!tagDisplay) return;
+                    let tagsList = [];
                     
-                    // Clear existing tags
-                    tagDisplay.innerHTML = '';
-                    
-                    let hasFilters = false;
-                    
-                    // Check for project filter
+                    // Filter tags
                     if (projectFilterChoices) {
                         const selectedProjects = projectFilterChoices.getValue(true);
                         if (selectedProjects && selectedProjects.length > 0) {
-                            hasFilters = true;
                             selectedProjects.forEach(project => {
-                                tagDisplay.innerHTML += `
-                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                        ${project}
-                                    </span>
-                                `;
+                                tagsList.push({
+                                    type: 'filter',
+                                    text: project,
+                                    removeAction: `removeFilterTag('${project}')`
+                                });
                             });
                         }
                     }
                     
-                    // Show/hide filter container
-                    filterContainer.style.display = hasFilters ? 'block' : 'none';
-                    
-                    // Show/hide main wrapper
-                    updateMainWrapper();
-                }
-                
-                function updateSortByTags() {
-                    const sortContainer = document.getElementById('sortByTagsContainer');
-                    
-                    if (!sortContainer) return;
-                    
-                    // Get the tag display container
-                    const tagDisplay = sortContainer.querySelector('.sort-tag-display');
-                    if (!tagDisplay) return;
-                    
-                    // Clear existing tags
-                    tagDisplay.innerHTML = '';
-                    
-                    let hasSortBy = false;
-                    
-                    // Check for sort options
+                    // Sort-by tags
                     if (sortColumnChoices && sortDirectionChoices) {
                         const selectedColumn = sortColumnChoices.getValue(true);
                         const selectedDirection = sortDirectionChoices.getValue(true);
                         
                         if (selectedColumn && selectedDirection) {
-                            hasSortBy = true;
-                            const sortText = `${selectedColumn} (${selectedDirection})`;
-                            tagDisplay.innerHTML += `
-                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                    ${sortText}
-                                </span>
-                            `;
+                            // Map column names to display names
+                            const columnDisplayNames = {
+                                'project_name': 'Project Name',
+                                'feature_name': 'Feature Name',
+                                'task_name': 'Task Name',
+                                'type': 'Type',
+                                'level': 'Level',
+                                'category': 'Category',
+                                'start_date': 'Start Date',
+                                'due_date': 'Due Date',
+                                'assignee_name': 'Assignee',
+                                'priority': 'Priority',
+                                'progress': 'Progress',
+                                'status': 'Status',
+                                'requester_name': 'Requested By',
+                                'request_date': 'Requested Date'
+                            };
+                            
+                            const displayColumn = columnDisplayNames[selectedColumn] || selectedColumn;
+                            const displayDirection = selectedDirection.toUpperCase();
+                            
+                            tagsList.push({
+                                type: 'sort',
+                                text: `${displayColumn} (${displayDirection})`,
+                                removeAction: 'removeSortTag()'
+                            });
                         }
                     }
                     
-                    // Show/hide sort container
-                    sortContainer.style.display = hasSortBy ? 'block' : 'none';
-                    
-                    // Show/hide main wrapper
-                    updateMainWrapper();
+                    // Update container content
+                    if (tagsList.length > 0) {
+                        wrapperContainer.innerHTML = `
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                            </div>
+                        `;
+                        
+                        const container = document.getElementById('listFilterContainer');
+                        tagsList.forEach(function(tag) {
+                            let tagClasses = '';
+                            if (tag.type === 'filter') {
+                                tagClasses = 'bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20';
+                            } else if (tag.type === 'sort') {
+                                tagClasses = 'bg-orange-100 border-orange-200 text-orange-500 dark:bg-orange-500/20 dark:border-orange-500/20';
+                            }
+                            
+                            container.innerHTML += `
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border ${tagClasses}">
+                                    ${tag.text}
+                                </span>
+                            `;
+                        });
+                        
+                        wrapperContainer.classList.add('inline-block');
+                    } else {
+                        wrapperContainer.innerHTML = '';
+                        wrapperContainer.classList.remove('mb-4');
+                    }
                 }
+                
+                // Remove tag functions
+                window.removeFilterTag = function(projectName) {
+                    if (projectFilterChoices) {
+                        const currentValues = projectFilterChoices.getValue(true);
+                        const newValues = currentValues.filter(value => value !== projectName);
+                        projectFilterChoices.removeActiveItems();
+                        if (newValues.length > 0) {
+                            newValues.forEach(value => {
+                                projectFilterChoices.setChoiceByValue(value);
+                            });
+                        }
+                        updateTaskIndexStyleTags();
+                    }
+                };
+                
+                window.removeSortTag = function() {
+                    if (sortColumnChoices && sortDirectionChoices) {
+                        sortColumnChoices.setChoiceByValue('');
+                        sortDirectionChoices.setChoiceByValue('asc');
+                        updateTaskIndexStyleTags();
+                    }
+                };
                 
                 function updateMainWrapper() {
-                    const wrapperContainer = document.getElementById('filterSortTagsWrapper');
-                    const filterContainer = document.getElementById('filterTagsContainer');
-                    const sortContainer = document.getElementById('sortByTagsContainer');
-                    
-                    if (!wrapperContainer) return;
-                    
-                    const hasFilters = filterContainer && filterContainer.style.display !== 'none';
-                    const hasSortBy = sortContainer && sortContainer.style.display !== 'none';
-                    
-                    wrapperContainer.style.display = (hasFilters || hasSortBy) ? 'flex' : 'none';
+                    updateTaskIndexStyleTags();
                 }
 
-                // Add event listeners to update tags when filters/sort change
-                if (projectFilterChoices) {
-                    document.getElementById('project_filter').addEventListener('change', updateFilterTags);
-                }
-                
-                if (sortColumnChoices && sortDirectionChoices) {
-                    document.getElementById('sort_column').addEventListener('change', updateSortByTags);
-                    document.getElementById('sort_direction').addEventListener('change', updateSortByTags);
-                }
-                
-                // Event listeners for apply/reset buttons
                 document.getElementById('apply-filter').addEventListener('click', function() {
-                    updateFilterTags();
-                    // Add your filter apply logic here
+                    updateTaskIndexStyleTags();
                 });
                 
                 document.getElementById('reset-filter').addEventListener('click', function() {
                     if (projectFilterChoices) {
                         projectFilterChoices.removeActiveItems();
                     }
-                    updateFilterTags();
+                    updateTaskIndexStyleTags();
                 });
                 
-                // Event listeners for sort modal buttons
                 const applySortBtn = document.getElementById('apply-sort');
                 const resetSortBtn = document.getElementById('reset-sort');
                 
                 if (applySortBtn) {
                     applySortBtn.addEventListener('click', function() {
-                        updateSortByTags();
-                        // Add your sort apply logic here
+                        updateTaskIndexStyleTags();
                     });
                 }
                 
@@ -1438,7 +1456,7 @@
                     resetSortBtn.addEventListener('click', function() {
                         if (sortColumnChoices) sortColumnChoices.setChoiceByValue('');
                         if (sortDirectionChoices) sortDirectionChoices.setChoiceByValue('asc');
-                        updateSortByTags();
+                        updateTaskIndexStyleTags();
                     });
                 }
             });
