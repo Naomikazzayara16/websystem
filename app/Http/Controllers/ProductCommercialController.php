@@ -53,7 +53,7 @@ class ProductCommercialController extends Controller
 
     public function getDatatable(SearchRequest $request)
     {
-        $products = ProductCommercial::with(['pic', 'category', 'creator', 'status'])->select('product_commercials.*');
+        $products = ProductCommercial::with(['pic', 'category', 'creator', 'status', 'updater'])->select('product_commercials.*');
 
         if($request->input('search')){
             $products = $products->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
@@ -91,6 +91,9 @@ class ProductCommercialController extends Controller
             })
             ->addColumn('created_by_name', function ($product) {
                 return $product->creator->name ?? 'N/A';
+            })
+            ->addColumn('updated_by_name', function($product) {
+                return $product->updater->name ?? 'N/A';
             })
             ->make(true);
     }

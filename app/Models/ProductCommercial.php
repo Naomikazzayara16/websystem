@@ -186,7 +186,7 @@ class ProductCommercial extends Model
             'extension' => $document->extension(),
             'references_guid' => $this->guid,
             'url' => $url,
-            'created_by' => auth()->user()->guid,
+            'created_by' => auth()->user()->guid,        
         ]);
 
         $this->deck_file_url = $url;
