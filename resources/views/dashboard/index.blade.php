@@ -59,23 +59,31 @@
                 display: none !important;
             }
 
-            #listFilterBtnWrapper {
+            #filterTagsContainer, #sortTagsContainer {
                 display: flex;
                 align-items: center;
-                gap: 0.5rem;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
             }
 
-            #listFilterBtnWrapper .dt-buttons {
+            #filterTagsContainer > div, #sortTagsContainer > div {
                 display: flex;
                 gap: 0.5rem;
                 align-items: center;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
             }
 
-            #listFilterBtnWrapper .dt-button {
+            .tag-remove-btn {
+                cursor: pointer;
+                font-weight: bold;
+                font-size: 14px;
+                line-height: 1;
+            }
+
+            #filterTagsList span{
                 white-space: nowrap;
-                min-width: fit-content;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 300px;
             }
         </style>
     @endpush
@@ -787,8 +795,11 @@
                         <h6 class="text-15 grow">Tasks</h6>
                         
                         <div class="flex items-center gap-3">
-                            <!-- Filter and Sort-by Tags Container-->
-                            <div id="listFilterBtnWrapper"></div>
+                            <!-- Filter and Sort-by Tags Containers -->
+                            <div class="flex gap-3">
+                                <div id="filterTagsContainer"></div>
+                                <div id="sortTagsContainer"></div>
+                            </div>
 
                             <div class="flex gap-2">
                                 <button data-modal-target="filterModal" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 dt-tool-btn">
@@ -1286,22 +1297,38 @@
                 
                 // Functions to handle filter and sort-by tags 
                 function updateTaskIndexStyleTags() {
-                    const wrapperContainer = document.getElementById('listFilterBtnWrapper');
+                    const filterContainer = document.getElementById('filterTagsContainer');
+                    const sortContainer = document.getElementById('sortTagsContainer');
                     
-                    if (!wrapperContainer) return;
+                    if (!filterContainer || !sortContainer) return;
                     
-                    let tagsList = [];
+                    // Clear containers
+                    filterContainer.innerHTML = '';
+                    sortContainer.innerHTML = '';
+                    
+                    let hasFilterTags = false;
+                    let hasSortTags = false;
                     
                     // Filter tags
                     if (projectFilterChoices) {
                         const selectedProjects = projectFilterChoices.getValue(true);
                         if (selectedProjects && selectedProjects.length > 0) {
+                            hasFilterTags = true;
+                            
+                            // Create filter tags container
+                            filterContainer.innerHTML = `
+                                <div class="flex gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
+                                    <div id="filterTagsList" class="flex gap-2"></div>
+                                </div>
+                            `;
+                            
+                            const filterTagsList = document.getElementById('filterTagsList');
                             selectedProjects.forEach(project => {
-                                tagsList.push({
-                                    type: 'filter',
-                                    text: project,
-                                    removeAction: `removeFilterTag('${project}')`
-                                });
+                                filterTagsList.innerHTML += `
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                        ${project}
+                                    </span>
+                                `;
                             });
                         }
                     }
@@ -1312,6 +1339,8 @@
                         const selectedDirection = sortDirectionChoices.getValue(true);
                         
                         if (selectedColumn && selectedDirection) {
+                            hasSortTags = true;
+                            
                             const columnDisplayNames = {
                                 'project_name': 'Project Name',
                                 'feature_name': 'Feature Name',
@@ -1332,42 +1361,25 @@
                             const displayColumn = columnDisplayNames[selectedColumn] || selectedColumn;
                             const displayDirection = selectedDirection.toUpperCase();
                             
-                            tagsList.push({
-                                type: 'sort',
-                                text: `${displayColumn} (${displayDirection})`,
-                                removeAction: 'removeSortTag()'
-                            });
+                            // Create sort tags container
+                            sortContainer.innerHTML = `
+                                <div class="flex flex-wrap gap-2 items-center p-2 border border-orange-200 bg-white rounded-md">
+                                    <div id="sortTagsList" class="flex flex-wrap gap-2"></div>
+                                </div>
+                            `;
+                            
+                            const sortTagsList = document.getElementById('sortTagsList');
+                            sortTagsList.innerHTML = `
+                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-orange-100 border-orange-200 text-orange-500 dark:bg-orange-500/20 dark:border-orange-500/20">
+                                    ${displayColumn} (${displayDirection})
+                                </span>
+                            `;
                         }
                     }
                     
-                    // Update container content
-                    if (tagsList.length > 0) {
-                        wrapperContainer.innerHTML = `
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
-                            </div>
-                        `;
-                        
-                        const container = document.getElementById('listFilterContainer');
-                        tagsList.forEach(function(tag) {
-                            let tagClasses = '';
-                            if (tag.type === 'filter') {
-                                tagClasses = 'bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20';
-                            } else if (tag.type === 'sort') {
-                                tagClasses = 'bg-orange-100 border-orange-200 text-orange-500 dark:bg-orange-500/20 dark:border-orange-500/20';
-                            }
-                            
-                            container.innerHTML += `
-                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border ${tagClasses}">
-                                    ${tag.text}
-                                </span>
-                            `;
-                        });
-                        
-                        wrapperContainer.classList.add('inline-block');
-                    } else {
-                        wrapperContainer.innerHTML = '';
-                        wrapperContainer.classList.remove('mb-4');
-                    }
+                    // Show/hide containers 
+                    filterContainer.style.display = hasFilterTags ? 'block' : 'none';
+                    sortContainer.style.display = hasSortTags ? 'block' : 'none';
                 }
                 
                 // Remove tag functions
