@@ -6,14 +6,21 @@
     @endpush
 
     <style>
-        .choices__inner {
+        /* .choices__inner {
             padding-left: 4px !important;
+        } */
+        .form-input {
+            padding-left: 15px;
         }
 
         .truncate {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .choices__list {
+            padding-left: 0px;
         }
 
         .choices {
@@ -122,14 +129,14 @@
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div class="md:col-span-1">
                         <label for="code_add" class="inline-block mb-2 text-base font-medium">Code <span class="text-red-400">*</span></label>
-                        <input id="code_add" placeholder="Input Code" type="text" name="code" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" value="{{ old('code') }}">
+                        <input id="code_add" placeholder="Input Code" type="text" name="code" class="form-input mb-1 {{ $errors->has('code') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="{{ old('code') }}">
                         @error('code')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="name_add" class="inline-block mb-2 text-base font-medium">Name <span class="text-red-400">*</span></label>
-                        <input id="name_add" placeholder="Input Name" type="text" name="name" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" value="{{ old('name') }}">
+                        <input id="name_add" placeholder="Input Name" type="text" name="name" class="form-input mb-1 {{ $errors->has('name') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="{{ old('name') }}">
                         @error('name')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -137,7 +144,7 @@
 
                     <div class="md:col-span-2">
                         <label for="version_add" class="inline-block mb-2 text-base font-medium">Version</label>
-                        <input value="1.0" id="version_add" type="text" name="version" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" value="{{ old('version', '1.0') }}" placeholder="Input Version">
+                        <input value="1.0" id="version_add" type="text" name="version" class="form-input mb-1 {{ $errors->has('version') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="{{ old('version', '1.0') }}" placeholder="Input Version">
                         @error('version')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -145,7 +152,7 @@
 
                     <div class="md:col-span-1">
                         <label for="category_add" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
-                        <select name="category_product_id" id="category_add" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="category_product_id" id="category_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select category</option>
                             @foreach ($allCategories as $category)
                             <option value="{{ $category->id }}" {{ old('category_product_id') == $category->id ? 'selected' : '' }}>
@@ -174,7 +181,7 @@
                         <label for="bottom_price_add" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="00.00" value="{{ old('bottom_price') }}">
+                            <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('bottom_price') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price') }}">
                         </div>
                         @error('bottom_price')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -184,7 +191,7 @@
                         <label for="top_price_add" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="00.00" value="{{ old('top_price') }}">
+                            <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('top_price') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}">
                         </div>
                         @error('top_price')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -193,7 +200,7 @@
 
                     <div class="md:col-span-1">
                         <label for="pic_guid_add" class="inline-block mb-2 text-base font-medium">PIC <span class="text-red-400">*</span></label>
-                        <select name="pic_guid" id="pic_guid_add" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="pic_guid" id="pic_guid_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select PIC</option>
                             @foreach ($users as $user)
                             <option value="{{ $user->guid }}" {{ old('pic_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
@@ -206,7 +213,7 @@
                     </div>
                     <div class="md:col-span-1">
                         <label for="product_owner_add" class="inline-block mb-2 text-base font-medium">Product Owner <span class="text-red-400">*</span></label>
-                        <select name="product_owner_guid" id="product_owner_add" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="product_owner_guid" id="product_owner_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select Product Owner</option>
                             @foreach ($users as $user)
                             <option value="{{ $user->guid }}" {{ old('product_owner_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
@@ -241,7 +248,7 @@
 
                     <div class="md:col-span-2">
                         <label for="description_add" class="inline-block mb-2 text-base font-medium">Description</label>
-                        <textarea id="description_add" name="description" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" rows="3" placeholder="Input Description">{{ old('description') }}</textarea>
+                        <textarea id="description_add" name="description" class="form-input mb-1 {{ $errors->has('description') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" rows="3" placeholder="Input Description">{{ old('description') }}</textarea>
                         @error('description')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -249,7 +256,7 @@
 
                     <div class="md:col-span-2">
                         <label for="url_demo_add" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="url_demo_add" type="url" name="url_demo" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo URL" value="{{ old('url_demo') }}">
+                        <input id="url_demo_add" type="url" name="url_demo" class="form-input mb-1 {{ $errors->has('url_demo') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo URL" value="{{ old('url_demo') }}">
                         @error('url_demo')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -257,14 +264,14 @@
 
                     <div class="md:col-span-1">
                         <label for="username_demo_add" class="inline-block mb-2 text-base font-medium">Demo Username</label>
-                        <input id="username_demo_add" type="text" name="username_demo" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo Username" value="{{ old('username_demo') }}">
+                        <input id="username_demo_add" type="text" name="username_demo" class="form-input mb-1 {{ $errors->has('username_demo') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo Username" value="{{ old('username_demo') }}">
                         @error('username_demo')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="password_demo_add" class="inline-block mb-2 text-base font-medium">Demo Password</label>
-                        <input id="password_demo_add" type="text" name="password_demo" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo Password">
+                        <input id="password_demo_add" type="text" name="password_demo" class="form-input mb-1 {{ $errors->has('password_demo') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo Password">
                         @error('password_demo')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -272,14 +279,14 @@
 
                     <div class="md:col-span-1">
                         <label for="url_video_add" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                        <input id="url_video_add" type="url" name="url_video" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Video URL" value="{{ old('url_video') }}">
+                        <input id="url_video_add" type="url" name="url_video" class="form-input mb-1 {{ $errors->has('url_video') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Video URL" value="{{ old('url_video') }}">
                         @error('url_video')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="url_image_add" class="inline-block mb-2 text-base font-medium">Photo URL</label>
-                        <input id="url_image_add" type="url" name="url_image" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Photo URL" value="{{ old('url_image') }}">
+                        <input id="url_image_add" type="url" name="url_image" class="form-input mb-1 {{ $errors->has('url_image') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Photo URL" value="{{ old('url_image') }}">
                         @error('url_image')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
@@ -324,28 +331,28 @@
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div class="md:col-span-1">
                         <label for="code_edit" class="inline-block mb-2 text-base font-medium">Product Code<span class="text-red-400">*</span></label>
-                        <input id="code_edit" type="text" name="code_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" value="{{ old('code_edit') }}">
+                        <input id="code_edit" type="text" name="code_edit" class="form-input mb-1 {{ $errors->has('code_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="{{ old('code_edit') }}">
                         @error('code_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="name_edit" class="inline-block mb-2 text-base font-medium">Product Name <span class="text-red-400">*</span></label>
-                        <input id="name_edit" type="text" name="name_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Name" value="{{ old('name_edit') }}">
+                        <input id="name_edit" type="text" name="name_edit" class="form-input mb-1 {{ $errors->has('name_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Name" value="{{ old('name_edit') }}">
                         @error('name_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-2">
                         <label for="version_edit" class="inline-block mb-2 text-base font-medium">Version</label>
-                        <input id="version_edit" type="text" name="version_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Version" value="{{ old('version_edit') }}">
+                        <input id="version_edit" type="text" name="version_edit" class="form-input mb-1 {{ $errors->has('version_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Version" value="{{ old('version_edit') }}">
                         @error('version_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="category_edit" class="inline-block text-base font-medium">Category <span class="text-red-400">*</span></label>
-                        <select name="category_product_id_edit" id="category_edit" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="category_product_id_edit" id="category_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select a category</option>
                             @foreach($allCategories as $category)
                             <option value="{{ $category->id }}" {{ old('category_product_id_edit') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
@@ -357,7 +364,7 @@
                     </div>
                     <div class="md:col-span-1">
                         <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
-                        <select name="status_product_id_edit" id="status_edit" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="status_product_id_edit" id="status_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select a status</option>
                             @foreach($allStatuses as $status)
                             <option value="{{ $status->id }}" {{ old('status_product_id_edit') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
@@ -371,7 +378,7 @@
                         <label for="bottom_price_edit" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="bottom_price_edit" name="bottom_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="00.00" value="{{ old('bottom_price_edit') }}">
+                            <input type="text" id="bottom_price_edit" name="bottom_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('bottom_price_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price_edit') }}">
                         </div>
                         @error('bottom_price_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -381,7 +388,7 @@
                         <label for="top_price_edit" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="top_price_edit" name="top_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="00.00" value="{{ old('top_price_edit') }}">
+                            <input type="text" id="top_price_edit" name="top_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('top_price_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price_edit') }}">
                         </div>
                         @error('top_price_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -389,7 +396,7 @@
                     </div>
                     <div class="md:col-span-1">
                         <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">PIC</label>
-                        <select name="pic_guid_edit" id="pic_guid_edit" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="pic_guid_edit" id="pic_guid_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select a PIC</option>
                             @foreach($users as $user)
                             <option value="{{ $user->guid }}" {{ old('pic_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
@@ -401,7 +408,7 @@
                     </div>
                     <div class="md:col-span-1">
                         <label for="product_owner_edit" class="inline-block mb-2 text-base font-medium">Product Owner</label>
-                        <select name="product_owner_guid_edit" id="product_owner_edit" class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="product_owner_guid_edit" id="product_owner_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             <option value="">Select Product Owner</option>
                             @foreach($users as $user)
                             <option value="{{ $user->guid }}" {{ old('product_owner_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
@@ -413,7 +420,7 @@
                     </div>
                     <div class="md:col-span-2">
                         <label for="team_members_edit" class="inline-block mb-2 text-base font-medium">Team Members</label>
-                        <select name="team_members_edit[]" id="team_members_edit" multiple class="form-input border-slate-200 dark:border-zink-500">
+                        <select name="team_members_edit[]" id="team_members_edit" multiple class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
                             @foreach($users as $user)
                             <option value="{{ $user->guid }}" {{ is_array(old('team_members_edit')) && in_array($user->guid, old('team_members_edit')) ? 'selected' : '' }}>{{ $user->name }}</option>
                             @endforeach
@@ -431,42 +438,42 @@
                     </div>
                     <div class="md:col-span-2">
                         <label for="description_edit" class="inline-block mb-2 text-base font-medium">Description</label>
-                        <textarea id="description_edit" name="description_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" rows="3" placeholder="Input Description"></textarea>
+                        <textarea id="description_edit" name="description_edit" class="form-input mb-1 {{ $errors->has('description_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" rows="3" placeholder="Input Description"></textarea>
                         @error('description_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-2">
                         <label for="url_demo_edit" class="inline-block mb-2 text-base font-medium">Demo URL</label>
-                        <input id="url_demo_edit" type="url" name="url_demo_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo URL" value="{{ old('url_demo_edit') }}">
+                        <input id="url_demo_edit" type="url" name="url_demo_edit" class="form-input mb-1 {{ $errors->has('url_demo_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo URL" value="{{ old('url_demo_edit') }}">
                         @error('url_demo_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="username_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Username</label>
-                        <input id="username_demo_edit" type="text" name="username_demo_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo Username" value="{{ old('username_demo_edit') }}">
+                        <input id="username_demo_edit" type="text" name="username_demo_edit" class="form-input mb-1 {{ $errors->has('username_demo_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo Username" value="{{ old('username_demo_edit') }}">
                         @error('username_demo_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="password_demo_edit" class="inline-block mb-2 text-base font-medium">Demo Password</label>
-                        <input id="password_demo_edit" type="text" name="password_demo_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Demo Password" value="{{ old('password_demo_edit') }}">
+                        <input id="password_demo_edit" type="text" name="password_demo_edit" class="form-input mb-1 {{ $errors->has('password_demo edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Demo Password" value="{{ old('password_demo_edit') }}">
                         @error('password_demo_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="url_video_edit" class="inline-block mb-2 text-base font-medium">Video URL</label>
-                        <input id="url_video_edit" type="url" name="url_video_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Video URL" value="{{ old('url_video_edit') }}">
+                        <input id="url_video_edit" type="url" name="url_video_edit" class="form-input mb-1 {{ $errors->has('url_video_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Video URL" value="{{ old('url_video_edit') }}">
                         @error('url_video_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="md:col-span-1">
                         <label for="url_image_edit" class="inline-block mb-2 text-base font-medium">Image URL</label>
-                        <input id="url_image_edit" type="url" name="url_image_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" placeholder="Input Image URL" value="{{ old('url_image_edit') }}">
+                        <input id="url_image_edit" type="url" name="url_image_edit" class="form-input mb-1 {{ $errors->has('url_image_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Image URL" value="{{ old('url_image_edit') }}">
                         @error('url_image_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @enderror

@@ -6,10 +6,7 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css') }}">
     @endpush
 
-    <style>
-        .choices__inner {
-            padding-left: 4px !important;
-        }
+    <style>        
         /* CSS to control view/edit mode visibility */
         #overviewForm .view-mode-el { display: block; }
         #overviewForm .edit-mode-el { display: none; }
@@ -19,6 +16,15 @@
         /* Ensure grid layout for buttons in view mode */
         #overviewForm #view-button.view-mode-el {
             display: grid;
+        }
+
+        #overviewForm .badge-mode{
+            display: flex;
+            justify-content: end;
+        }
+
+        #overviewForm.is-editing .badge-mode{
+            display: block;
         }
 
         .rich-text-content ol {
@@ -37,6 +43,14 @@
         
         .choices {
             margin-bottom: 0 !important;
+        }
+
+        .form-input {
+            padding-left: 15px;
+        }
+
+        .choices__list {
+            padding-left: 0px;
         }
 
         .ck-editor__editable_inline {
@@ -68,6 +82,19 @@
             display: -webkit-box;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 1;
+        }            
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Firefox */
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+
+        /* IE and Edge */
+        .no-scrollbar {
+            -ms-overflow-style: none;
         }
     </style>
 
@@ -82,10 +109,10 @@
                             <h5 class="text-xl truncate font-semibold">{{ $product->name }}</h5>
                             <p class="text-sm text-slate-500 dark:text-zink-200">{{ $product->code }}</p>
                         </div>
-                        <div id="edit-on-overview"
-                            class="justify-end flex flex-row gap-2 items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/10 cursor-pointer">
+                        <button id="edit-on-overview"
+                            class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                             <i data-lucide="file-edit" class="inline-block size-4 mr-1"></i><span>Edit</span>
-                        </div>
+                        </button>
                     </div>
 
                     <!-- Edit Mode Header -->
@@ -149,7 +176,7 @@
                                             </button>
                                         </div>
                                         
-                                        <textarea name="description_edit" class="form-input mt-2 edit-mode-el" rows="4" placeholder="Input Description">{{ $product->description }}</textarea>
+                                        <textarea name="description_edit" class="form-input mb-1 {{ $errors->has('description_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el" rows="4" placeholder="Input Description">{{ $product->description }}</textarea>
                                     </div>
                                     @error('description_edit')
                                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -159,32 +186,44 @@
                                 <div class=" gap-6 mt-6">
                                                                     
                                     <div>
-                                        <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">File History</h6>
+                                        <div class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">File History</div>
                                         <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
-                                            <li class="flex justify-between items-center">
-                                                <span class="w-1/3">Created Date</span>
-                                                <div class="w-2/3">
-                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->created_at)->format('d M Y') }}</span>
+                                            <li class="grid grid-cols-12 items-center">
+                                                <span class="col-span-8">Created Date</span>
+                                                <div class="col-span-4 text-right">
+                                                    <span class="font-normal">{{ \Carbon\Carbon::parse($product->created_at)->format('d M Y') }}</span>
                                                 </div>
                                             </li>
-                                            <li class="flex justify-between items-center">
-                                                <span class="w-1/3">Last Update</span>
-                                                <div class="w-2/3 font-semibold">
-                                                    <span class="font-normal block w-full text-right">{{ \Carbon\Carbon::parse($product->updated_at)->format('d M Y') }}</span>
+                                            <li class="grid grid-cols-12 items-center">
+                                                <span class="col-span-8">Last Update</span>
+                                                <div class="col-span-4 text-right">
+                                                    <span class="font-normal">{{ \Carbon\Carbon::parse($product->updated_at)->format('d M Y') }}</span>
                                                 </div>
                                             </li>
                                             <li>
-                                                <div class="flex justify-between items-center ">
-                                                    <span class="w-1/3">Version:</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-8">Publish Date</span>
+                                                    <div class="col-span-4">
+                                                        <span class="font-normal block w-full text-right view-mode-el">{{ $product->publish_date ? \Carbon\Carbon::parse($product->publish_date)->format('d M Y') : '-' }}</span>
+                                                        <input type="text" name="publish_date_edit" id="publish_date_edit" class="form-input w-full edit-mode-el text-right" value="{{ $product->publish_date }}" placeholder="Select Date">
+                                                    </div>
+                                                </div>
+                                                @error('publish_date_edit')
+                                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                                @enderror
+                                            </li>
+                                            <li>
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-8">Version:</span>
+                                                    <div class="col-span-4">
                                                         <span class="font-normal block w-full text-right view-mode-el">{{ $product->version ?? '-' }}</span>
-                                                        <input type="text" name="version_edit" placeholder="Input Version" class="form-input w-full edit-mode-el" value="{{ $product->version }}" />                                                    
+                                                        <input type="text" name="version_edit" placeholder="Input Version" class="form-input mb-1 {{ $errors->has('version_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el text-right" value="{{ $product->version }}" />
                                                     </div>
                                                 </div> 
                                                 @error('version_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @enderror
-                                            </li>                                   
+                                            </li>                                     
                                         </ul>
                                     </div>  
                                 </div>
@@ -192,22 +231,18 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 gap-6 mt-6">                                                                    
                                      <div>
                                         <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Product Detail</h6>
-                                        <ul class="mt-2  px-3.5 gap-4 text-base flex flex-col">
+                                        <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
                                             <li>
-                                                <div class="flex justify-between items-center gap-4">
-                                                    <span class="w-1/3">Category</span>
-                                                    <div class="w-2/3 font-semibold ">                 
-                                                        <div class="w-fit">
-                                                            <div class="flex justify-end w-fit">
-                                                            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->category->value1 ?? '-' }}</span>
-                                                            </div>
-                                                            <select id="edit_category_overview" name="category_product_id_edit" class="form-input w-full edit-mode-el">
-                                                                @foreach ($allCategories as $category)
-                                                                    <option value="{{ $category->id }}" {{ $product->category_product_id == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            
-                                                        </div>
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Category</span>
+                                                    <div class="col-span-8 font-semibold badge-mode">      
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->category->value1 ?? '-' }}</span>
+                                                        <select id="edit_category_overview" name="category_product_id_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50 edit-mode-el">
+                                                            <option value="">Select Category</option>
+                                                            @foreach ($allCategories as $category)
+                                                                <option value="{{ $category->id }}" {{ $product->category_product_id == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 @error('category_product_id_edit')
@@ -215,20 +250,16 @@
                                                 @enderror
                                             </li>
                                             <li>
-                                                <div class="flex justify-between items-center gap-4">
-                                                    <span class="w-1/3">Status</span>
-                                                    <div class="w-2/3 font-semibold ">                 
-                                                            <div class="flex justify-end w-fit">
-                                                                <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->status->value1 ?? '-' }}</span>
-                                                            </div>
-                                                            <select id="edit_status_overview" name="status_product_id_edit" class="form-input w-full edit-mode-el">
-                                                                @foreach ($allStatuses as $status)
-                                                                    <option value="{{ $status->id }}" {{ $product->status_product_id == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            @error('status_product_id_edit')
-                                                                <span class="text-sm text-red-400">{{ $message }}</span>
-                                                            @enderror
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Status</span>
+                                                    <div class="col-span-8 font-semibold badge-mode">      
+                                                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status view-mode-el" >{{ $product->status->value1 ?? '-' }}</span>
+                                                        <select id="edit_status_overview" name="status_product_id_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50 edit-mode-el">
+                                                            @foreach ($allStatuses as $status)
+                                                                <option value="">Select Status</option>
+                                                                <option value="{{ $status->id }}" {{ $product->status_product_id == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 @error('status_product_id_edit')
@@ -236,19 +267,16 @@
                                                 @enderror
                                             </li>
                                             <li>
-
-                                                <div class="flex justify-between items-center gap-1 ">
-                                                    <span class="w-1/3">Product Owner</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Product Owner</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         <span class="font-normal block w-full text-right view-mode-el">{{ $product->product_owner->name ?? '-' }}</span>
-                                                        <select 
-                                                        id="edit_owner_overview"
-                                                        name="product_owner_guid_edit" class="form-input w-full edit-mode-el">
+                                                        <select id="edit_owner_overview" name="product_owner_guid_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50 edit-mode-el">
                                                             <option value="">Select Product Owner</option>
                                                             @foreach ($users as $user)
-                                                                <option value="{{ $user->guid }}" {{ $product->product_owner->guid == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
+                                                                <option value="{{ $user->guid }}" {{ optional($product->product_owner)->guid == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                                             @endforeach
-                                                        </select>                                                        
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 @error('product_owner_guid_edit')
@@ -256,18 +284,16 @@
                                                 @enderror
                                             </li>
                                             <li>
-                                                <div class="flex justify-between items-center gap-4">
-                                                    <span class="flex">PIC</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">PIC</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         <span class="font-normal block w-full text-right view-mode-el">{{ $product->pic->name ?? '-' }}</span>
-                                                        <select 
-                                                        id="edit_pic_overview"
-                                                        name="pic_guid_edit" class="form-input w-full edit-mode-el">
+                                                        <select id="edit_pic_overview" name="pic_guid_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50 edit-mode-el">
                                                             <option value="">Select PIC</option>
                                                             @foreach ($users as $user)
                                                                 <option value="{{ $user->guid }}" {{ $product->pic_guid == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                                                             @endforeach
-                                                        </select>                                                    
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 @error('pic_guid_edit')
@@ -275,9 +301,9 @@
                                                 @enderror
                                             </li>
                                             <li>
-                                                <div class="flex justify-between items-start gap-4">
-                                                    <span class="w-1/3">The Team</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-start">
+                                                    <span class="col-span-4">The Team</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         <span id="view_team_overview" class="font-normal block w-full text-right view-mode-el">
                                                             @forelse($product->teamMembers as $member)
                                                                 {{ $member->name }}<br>
@@ -285,11 +311,11 @@
                                                                 -
                                                             @endforelse
                                                         </span>
-                                                        <select id="edit_team_overview" name="team_members_edit[]" multiple class="form-input hidden w-full">
+                                                        <select id="edit_team_overview" name="team_members_edit[]" multiple class="form-input border-slate-200 dark:border-zink-500 choices__input z-50 hidden w-full">
                                                             @foreach ($users as $user)
                                                                 <option value="{{ $user->guid }}" {{ $product->teamMembers->contains($user) ? 'selected' : '' }}>{{ $user->name }}</option>
                                                             @endforeach
-                                                        </select>                                                    
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 @error('team_members_edit')
@@ -302,16 +328,15 @@
                                         <h6 class="bg-slate-100 dark:bg-slate-500/20 px-3.5 py-1.5 font-semibold border-b border-slate-200 dark:border-zink-500">Product Demo</h6>
                                         <ul class="mt-2 px-3.5 gap-4 text-base flex flex-col">
                                             <li>
-                                                <div class="flex justify-between items-center ">
-                                                    <span class="w-1/3">Video Link</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Video Link</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         @if ($product->url_video)
                                                             <a href="{{ $product->url_video }}" target="_blank" class="truncate font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->url_video ?? '-' }}</a>
                                                         @else
                                                             <span class="font-normal block w-full text-right view-mode-el">-</span>
                                                         @endif
-
-                                                        <input type="url" name="url_video_edit" class="form-input w-full edit-mode-el" value="{{ $product->url_video }}" placeholder="Input Video URL" />                                                        
+                                                        <input type="url" name="url_video_edit" class="form-input mb-1 {{ $errors->has('url_video_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el " value="{{ $product->url_video }}" placeholder="Input Video URL" />
                                                     </div>
                                                 </div>
                                                 @error('url_video_edit')
@@ -319,64 +344,63 @@
                                                 @enderror
                                             </li>
                                             <li>
-                                                <div class="flex justify-between items-center ">
-                                                    <span class="w-1/3">Image Link</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Image Link</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         @if ($product->url_image)
                                                             <a href="{{ $product->url_image }}" target="_blank" class="truncate font-normal block w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->url_image }}</a>
                                                         @else
                                                             <span class="font-normal block w-full text-right view-mode-el">-</span>
                                                         @endif
-                                                        <input type="url" name="url_image_edit" class="form-input w-full edit-mode-el" value="{{ $product->url_image }}" placeholder="Input Image URL" />
-                                                        
+                                                        <input type="url" name="url_image_edit" class="form-input mb-1 {{ $errors->has('url_image_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el" value="{{ $product->url_image }}" placeholder="Input Image URL" />
                                                     </div>
-                                                </div>      
+                                                </div>   
                                                 @error('url_image_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
-                                                @enderror   
-                                            </li>           
+                                                @enderror
+                                            </li>    
                                             <li>
-                                                <div class="flex justify-between items-center ">
-                                                    <span class="w-1/3">Demo URL</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Demo URL</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         @if ($product->url_demo)
-                                                            <a href="{{ $product->url_demo }}" target="_blank" class="truncate block font-normal  w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->url_demo }}</a>
+                                                            <a href="{{ $product->url_demo }}" target="_blank" class="truncate block font-normal w-full text-right text-blue-500 hover:underline view-mode-el">{{ $product->url_demo }}</a>
                                                         @else
                                                             <span class="font-normal block w-full text-right view-mode-el">-</span>
                                                         @endif
-                                                        <input type="url" name="url_demo_edit" class="form-input w-full edit-mode-el" value="{{ $product->url_demo }}" placeholder="Input Demo URL"/>
+                                                        <input type="url" name="url_demo_edit" class="form-input mb-1 {{ $errors->has('url_demo_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el " value="{{ $product->url_demo }}" placeholder="Input Demo URL"/>
                                                     </div>
                                                 </div>
                                                 @error('url_demo_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @enderror
-                                            </li>        
+                                            </li>   
                                             <li>
-                                                <div class="flex justify-between items-center">
-                                                    <span class="w-1/3">Username</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Username</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         <span class="truncate font-normal block w-full text-right view-mode-el">{{ $product->username_demo ?? '-' }}</span>
-                                                        <input type="text" name="username_demo_edit" class="form-input w-full edit-mode-el" value="{{ $product->username_demo }}" placeholder="Input Username" />
+                                                        <input type="text" name="username_demo_edit" class="form-input mb-1 {{ $errors->has('username_demo_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el " value="{{ $product->username_demo }}" placeholder="Input Username" />
                                                     </div>
                                                 </div>
                                                 @error('username_demo_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @enderror
-                                            </li>   
+                                            </li>  
                                             <li>
-                                                <div class="flex justify-between items-center">
-                                                    <span class="w-1/3">Password</span>
-                                                    <div class="w-2/3 font-semibold">
+                                                <div class="grid grid-cols-12 items-center">
+                                                    <span class="col-span-4">Password</span>
+                                                    <div class="col-span-8 font-semibold">
                                                         <span class="font-normal block w-full text-right view-mode-el truncate">{{ $product->password_demo ?? '-' }}</span>
-                                                        <input type="text" name="password_demo_edit" class="form-input w-full edit-mode-el" value="{{ $product->password_demo }}" placeholder="Input Password"/>
+                                                        <input type="text" name="password_demo_edit" class="form-input mb-1 {{ $errors->has('password_demo_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200 edit-mode-el " value="{{ $product->password_demo }}" placeholder="Input Password"/>
                                                     </div>
                                                 </div>
                                                 @error('password_demo_edit')
                                                     <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @enderror
-                                            </li>                 
+                                            </li>       
                                         </ul>
-                                    </div>
+                                    </div> 
                                 </div>
                             </div>
 
@@ -392,12 +416,12 @@
                     <div id="view-guideline-wrapper" class="h-full flex-col gap-4 hidden max-h-full" style="overflow-y: hidden;">
                          <div class="flex flex-row justify-between">
                             <label class="text-lg font-medium relative">Guidelines</label>
-                            <div id="btn-add-guideline" class="justify-end flex flex-row gap-2 items-center text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/10 cursor-pointer">
+                            <button id="btn-add-guideline" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
                                 <i data-lucide="plus" class="inline-block size-4 mr-1"></i><span>Add Data</span>
-                            </div>
+                            </button>
                         </div>
-                        <div id="guideline-list-container" class="h-max overflow-y-scroll">
-                            <div id="guideline-list" class="flex flex-col gap-3">
+                        <div id="guideline-list-container" class="h-max overflow-y-scroll no-scrollbar">
+                            <div id="guideline-list" class="flex flex-col gap-3 no-scrollbar">
                                 {{-- Guidelines will be rendered here by JS --}}
                             </div>
                         </div>
@@ -437,7 +461,7 @@
                         <div class="flex flex-col gap-4 py-4">
                             <div>
                                 <label for="guideline-title-add" class="inline-block mb-2 text-base font-medium">Title</label>
-                                <input type="text" id="guideline-title-add" name="title" class="form-input" placeholder="Enter Title">
+                                <input type="text" id="guideline-title-add" name="title" class="form-input" placeholder="Input Title">
                                 @error('title')
                                 <span class=" text-sm text-red-400">{{ $message }}</span>
                                 @enderror
@@ -472,7 +496,7 @@
                         <div class="flex flex-col gap-4 py-4">
                             <div>
                                 <label for="guideline-title-edit" class="inline-block mb-2 text-base font-medium">Title</label>
-                                <input type="text" id="guideline-title-edit" name="title_edit" class="form-input" placeholder="Enter Title">
+                                <input type="text" id="guideline-title-edit" name="title_edit" class="form-input" placeholder="Input Title">
                                 @error('title_edit')
                                 <span class=" text-sm text-red-400">{{ $message }}</span>
                                 @enderror
@@ -516,6 +540,8 @@
                 let currentProductData = @json($product);
                 let addGuidelineEditor;
                 let editGuidelineEditor;
+                let publishDatePicker;
+                
                 const currentProduct = <?php echo json_encode($product) ?>;
                 const urlParams = new URLSearchParams(window.location.search);
                 const section = '{{ session('section') }}';
@@ -525,7 +551,6 @@
                 const failedDataEditProduct = <?php echo json_encode(session('data_failed_edit_product')); ?>;
                 const failedDataEditGuideline = <?php echo json_encode(session('data_failed_edit_guideline')); ?>;
                 const failedDataInsertGuideline = <?php echo json_encode(session('data_failed_insert_guideline')); ?>;
-
 
                 // Setup Editor
                 if(!addGuidelineEditor && !failedDataInsertGuideline){
@@ -783,6 +808,12 @@
                     $('#header-edit-mode').removeClass('hidden');
                     $('#tab-menu').hide();
 
+                    publishDatePicker = flatpickr("#publish_date_edit", {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d",
+                        defaultDate: dataForForm.publish_date
+                    });
 
                     $('#top-price-edit').val(formatDecimal(dataForForm.top_price));
                     $('#bottom-price-edit').val(formatDecimal(dataForForm.bottom_price));
