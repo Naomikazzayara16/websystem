@@ -415,6 +415,8 @@ function hideShowCard(header, type) {
 
 //PIE CHART
 function pieChart(id, seriesData, labels, heightChart, widthChart, denomination, colors = null) {
+    const validatedColors = replaceWhiteColor(colors ?? getColor(seriesData.length));
+    
     var options = {
         series: seriesData,
         labels: labels,
@@ -441,7 +443,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, denomination,
                 fontWeight: 'bold',
             }
         },
-        colors: colors ?? getColor(seriesData.length),
+        colors: validatedColors,
         fill: {
             opacity: 1
         },
@@ -481,13 +483,12 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, denomination,
 
     chart.render().then(() => {
         const legendContainer = document.querySelector(`#${id}Legend`);
-        const chartColors = Array.isArray(colors) && colors.length === seriesData.length ? colors : getColor(seriesData.length);;
         legendContainer.innerHTML = labels.map((label, i) => `
         <div class="flex items-center text-sm">
             <div style="
             width: 10px;
             height: 10px;
-            background: ${chartColors[i]};
+            background: ${validatedColors[i]};
             border-radius: 9999px; /* BULAT */
             margin-right: 8px;
             "></div>
@@ -509,6 +510,8 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
     } else {
         processedColors = getColor(seriesData.length);
     }
+    
+    processedColors = replaceWhiteColor(processedColors);
     
     var options = {
         series: [{
@@ -546,7 +549,7 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
 
 // DONUT CHART FUNCTION
 function donutChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
-    const colors = statusColors || getColor(seriesData.length);
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
     
     var options = {
         series: seriesData,
@@ -598,7 +601,6 @@ function donutChart(id, seriesData, labelData, heightChart, statusColors, denomi
 
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
-        console.warn(`Donut chart container #${id} not found`);
         return null;
     }
 
@@ -615,7 +617,7 @@ function donutChart(id, seriesData, labelData, heightChart, statusColors, denomi
 
 // VERTICAL BAR CHART FUNCTION
 function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) {
-    const colors = statusColors || getColor(seriesData.length);
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
     
     var options = {
         series: [{
@@ -681,7 +683,6 @@ function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) 
 
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
-        console.warn(`Vertical bar chart container #${id} not found`);
         return null;
     }
 
@@ -698,9 +699,7 @@ function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) 
 
 // TREEMAP CHART FUNCTION
 function treemapChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
-    console.log('TreemapChart - Input data:', { seriesData, labelData, statusColors });
-    
-    const colors = statusColors || getColor(seriesData.length);
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
     
     let formattedData = [];
     if (Array.isArray(seriesData) && Array.isArray(labelData)) {
@@ -712,10 +711,7 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors, deno
         formattedData = seriesData;
     }
     
-    // Sort data by value (descending) to ensure larger items appear first/left
     formattedData.sort((a, b) => b.y - a.y);
-    
-    console.log('TreemapChart - Formatted and sorted data:', formattedData);
     
     var options = {
         series: [{
@@ -761,10 +757,8 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors, deno
         },
     };
 
-    // Clean up any existing chart
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
-        console.warn(`Treemap chart container #${id} not found`);
         return null;
     }
 
@@ -772,17 +766,12 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors, deno
         chartElement._chart.destroy();
         chartElement._chart = null;
     }
-
-    console.log('TreemapChart - Creating chart with options:', options);
     
     var chart = new ApexCharts(chartElement, options);
     chart.render().then(() => {
-        console.log('TreemapChart - Chart rendered successfully');
     }).catch((error) => {
-        console.error('TreemapChart - Error rendering chart:', error);
     });
     
-    // Store chart reference for cleanup
     chartElement._chart = chart;
     
     return chart;
@@ -790,7 +779,7 @@ function treemapChart(id, seriesData, labelData, heightChart, statusColors, deno
 
 // DOUBLE LINE CHART FUNCTION
 function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, statusColors, series1Name = 'Series 1', series2Name = 'Series 2') {
-    const colors = statusColors || getColor(2);
+    const colors = replaceWhiteColor(statusColors || getColor(2));
     
     var options = {
         series: [{
@@ -854,10 +843,8 @@ function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, s
         },
     };
 
-    // Clean up any existing chart
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
-        console.warn(`Double line chart container #${id} not found`);
         return null;
     }
 
@@ -868,12 +855,9 @@ function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, s
 
     var chart = new ApexCharts(chartElement, options);
     chart.render().then(() => {
-        console.log('DoubleLineChart - Chart rendered successfully');
     }).catch((error) => {
-        console.error('DoubleLineChart - Error rendering chart:', error);
     });
     
-    // Store chart reference for cleanup
     chartElement._chart = chart;
     
     return chart;
@@ -881,9 +865,8 @@ function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, s
 
 // STACKED BAR CHART FUNCTION
 function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors, isHorizontal = true, xAxisTitle = null, yAxisTitle = null) {
-    const colors = statusColors || getColor(seriesData.length);
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
     
-    // Default titles based on orientation
     const defaultXTitle = isHorizontal ? 'Number of Tasks' : 'Categories';
     const defaultYTitle = isHorizontal ? 'Categories' : 'Number of Tasks';
     
@@ -991,7 +974,6 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
 
     const chartElement = document.querySelector(`#${id}`);
     if (!chartElement) {
-        console.warn(`Stacked bar chart container #${id} not found`);
         return null;
     }
 
@@ -1003,7 +985,6 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
     var chart = new ApexCharts(chartElement, options);
     chart.render();
     
-    // Store chart reference for cleanup
     chartElement._chart = chart;
     
     return chart;
@@ -1298,4 +1279,32 @@ function getColor(count) {
     }
 
     return colors;
+}
+
+// VALIDATE AND REPLACE WHITE COLORS
+function replaceWhiteColor(colors) {
+    if (!colors || !Array.isArray(colors)) {
+        return colors;
+    }
+    
+    const replacementColor = ['#06b6d4', '#10b981', '#3b82f6', '#ef4444',  '#f59e0b', '#8b5cf6', '#ec4899', '#84cc16'];
+    let colorIndex = 0;
+    
+    return colors.map(color => {
+        const normalizedColor = color?.toString().toLowerCase().trim();
+        const isWhite = normalizedColor === '#ffffff' || 
+                       normalizedColor === '#fff' || 
+                       normalizedColor === 'white' || 
+                       normalizedColor === 'rgb(255,255,255)' || 
+                       normalizedColor === 'rgba(255,255,255,1)' ||
+                       normalizedColor === 'hsl(0,0%,100%)';
+        
+        if (isWhite) {
+            const replacementColor = replacementColor[colorIndex % replacementColor.length];
+            colorIndex++;
+            return replacementColor;
+        }
+        
+        return color;
+    });
 }

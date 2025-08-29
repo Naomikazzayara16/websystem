@@ -1005,14 +1005,14 @@
                 
                 function getColorForValue(value, type) {
                     const defaultColors = {
-                        'type': ['#3C76FA', '#FF6B35', '#4CAF50', '#FF9800', '#9C27B0'],
-                        'level': ['#E91E63', '#2196F3', '#FF5722', '#607D8B', '#795548'],
-                        'category': ['#FFC107', '#00BCD4', '#8BC34A', '#FF4081', '#3F51B5'],
-                        'priority': ['#F44336', '#FF9800', '#FFEB3B', '#4CAF50', '#2196F3'],
-                        'status': ['#9E9E9E', '#FF9800', '#2196F3', '#4CAF50', '#F44336']
+                        'type': ['#0ea5e9', '#f97316', '#10b981', '#8b5cf6', '#ec4899'],
+                        'level': ['#06b6d4', '#ef4444', '#f59e0b', '#84cc16', '#6366f1'],
+                        'category': ['#eab308', '#14b8a6', '#8b5cf6', '#f97316', '#3b82f6'],
+                        'priority': ['#dc2626', '#ea580c', '#facc15', '#22c55e', '#0ea5e9'],
+                        'status': ['#6b7280', '#f59e0b', '#3b82f6', '#059669', '#dc2626']
                     };
                     
-                    const colorArray = defaultColors[type] || getColor(5);
+                    const colorArray = defaultColors[type] || ['#0ea5e9', '#f97316', '#10b981', '#8b5cf6', '#ec4899'];
                     const hash = value.split('').reduce((a, b) => {
                         a = ((a << 5) - a) + b.charCodeAt(0);
                         return a & a;
@@ -1028,9 +1028,20 @@
                     }
                     
                     const finalColor = color || getColorForValue(value, type);
-                    const textColor = '#FFFFFF'; 
+                    function hexToRgb(hex) {
+                        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                        return result ? {
+                            r: parseInt(result[1], 16),
+                            g: parseInt(result[2], 16),
+                            b: parseInt(result[3], 16)
+                        } : {r: 100, g: 116, b: 139}; 
+                    }
                     
-                    return `<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center" style="background-color:${finalColor}; color:${textColor}">${value}</span>`;
+                    const rgb = hexToRgb(finalColor);
+                    const bgColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.1)`;
+                    const textColor = finalColor;
+                    
+                    return `<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center" style="background-color: ${bgColor}; color: ${textColor};">${value}</span>`;
                 }
                 
                 function initializeTasksTable(data = null) {
@@ -1053,7 +1064,14 @@
                                     return meta.row + 1;
                                 }
                             },
-                            { data: 'project_name', title: 'Project Name' },
+                            { data: 'project_name', title: 'Project Name',
+                                render: function(data, type, row) {
+                                    if (!data || data === 'N/A') {
+                                        return '<span class="text-slate-400">N/A</span>';
+                                    }
+                                    return `<div class="max-w-[200px] whitespace-normal break-words">${data}</div>`;
+                                }
+                            },
                             { data: 'feature_name', title: 'Feature' },
                             { data: 'task_name', title: 'Task' },
                             { data: 'type', title: 'Type',
