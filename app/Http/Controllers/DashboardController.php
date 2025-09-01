@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Auth;
 class DashboardController extends Controller
 {
     public function index(){
-        $currentUser = Auth::user()->load('roles'); 
-        $currentUserName = $currentUser->name ?? 'Guest';
-        $currentUserRole = $currentUser->roles->first()->name ?? 'N/A';
+        $currentUser = Auth::user();
         
         // Total Leads KPI
         $allUserLeads = Lead::where('pic_guid', $currentUser->guid)->get();
@@ -29,7 +27,7 @@ class DashboardController extends Controller
         // Total Projects KPI
         $activeProjects = Project::where('pic_guid', $currentUser->guid)
             ->whereDoesntHave('project_status', function($query) {
-                $query->whereIn('value1', ['Completed', 'Maintenance', 'Hold']);
+                $query->whereIn('id', [config('constant.project_status_maintenance'), config('constant.project_status_complate'), config('constant.project_status_hold')]);
             })->count();
             
         $totalProjects = Project::where('pic_guid', $currentUser->guid)->count();
@@ -37,7 +35,7 @@ class DashboardController extends Controller
         // Total Tasks KPI
         $activeTasks = Task::where('assignee_guid', $currentUser->guid)
             ->whereDoesntHave('taskStatus', function($query) {
-                $query->where('value1', 'Done');
+                $query->where('value1', config('constant.task_status_done'));
             })->count();
             
         $totalTasks = Task::where('assignee_guid', $currentUser->guid)->count();
@@ -150,9 +148,7 @@ class DashboardController extends Controller
             'activeTasks', 
             'totalTasks',
             'taskDistributionData',
-            'tasksTableData',
-            'currentUserName',
-            'currentUserRole'
+            'tasksTableData'
         ));
     }
 }

@@ -3,7 +3,7 @@
 
     @push('page-css')
         <style>
-            #responseTimes,
+            /* #responseTimes,
             #pagesInteraction,
             #platformPerspective,
             #userDeviceCharts,
@@ -37,7 +37,7 @@
             
             .apexcharts-canvas {
                 visibility: visible !important;
-            }
+            } */
             
             .dataTables_filter {
                 display: none !important;
@@ -90,9 +90,7 @@
 
     <!-- Content Start -->
     <div class="grid grid-cols-12 gap-6">
-        <!-- Left Column -->
         <div class="col-span-12 lg:col-span-4 space-y-6">
-            <!-- Profile Card -->
             <div class="card">
                 <div class="card-body">
                     <div class="flex items-center gap-4">
@@ -121,8 +119,8 @@
                                 @endif
                             @endif
                         <div class="flex-1">
-                            <h5 class="text-15 font-semibold text-slate-800 dark:text-zink-100 mb-1">{{ $currentUserName }}</h5>
-                            <p class="text-13 text-slate-500 dark:text-slate-400">{{ $currentUserRole }}</p>
+                            <h5 class="text-15 font-semibold text-slate-800 dark:text-zink-100 mb-1">{{ auth()->user()->name }}</h5>
+                            <p class="text-13 text-slate-500 dark:text-slate-400">{{ auth()->user()->position->position_name }}</p>
                         </div>
                     </div>
                     <div class="border-t border-slate-200 dark:border-zink-600 my-4"></div>
@@ -136,23 +134,24 @@
             <!-- Attendance Summary Card -->
             <div class="card" style="height: 850px;">
                 <div class="card-body flex flex-col h-full">
-                    <h6 class="text-15 font-semibold mb-4 flex-shrink-0">Attendance Summary</h6>
-                    <h7 class="text-sm font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">This Month</h7>
+                    <div class="mb-4">
+                        <h6 class="text-15 font-semibold flex-shrink-0">Attendance Summary</h6>
+                        <h7 class="text-xs font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">This Month</h7>
+                    </div>
                     <div class="mb-4 flex-shrink-0">
                         <div class="grid grid-cols-2 gap-4">
                             <div class="text-center p-3 bg-green-50 dark:bg-green-500/10 rounded">
                                 <div class="text-xl font-semibold text-green-600 dark:text-green-400">28</div>
                                 <div class="text-xs text-slate-600 dark:text-slate-300">Total Check In</div>
                             </div>
-                            <div class="text-center p-3 bg-sky-50 dark:bg-sky-500/10 rounded">
-                                <div class="text-xl font-semibold text-sky-600 dark:text-sky-400">28</div>
+                            <div class="text-center p-3 bg-red-50 dark:bg-red-500/10 rounded">
+                                <div class="text-xl font-semibold text-red-600 dark:text-red-400">28</div>
                                 <div class="text-xs text-slate-600 dark:text-slate-300">Total Check Out</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex-1 overflow-y-auto min-h-0">
-                        <h7 class="text-sm font-medium text-slate-400 dark:text-slate-300 mb-3 block sticky top-0 bg-white dark:bg-zink-700 py-1 z-10">Daily Attendance Log</h7>
                         <div class="pr-2">
                             <div class="flex flex-col mt-2">
                                 <!-- Today - Jul 31 -->
@@ -168,7 +167,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -179,13 +178,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400  text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -208,7 +207,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -219,13 +218,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -259,13 +258,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 09:15 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:45 PM</span>
                                                         </div>
                                                     </div>
@@ -288,7 +287,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -299,13 +298,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -328,7 +327,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -339,13 +338,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -368,7 +367,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -379,13 +378,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -408,7 +407,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -419,13 +418,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -459,13 +458,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -488,7 +487,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -499,13 +498,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -539,13 +538,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:28 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:28 PM</span>
                                                         </div>
                                                     </div>
@@ -568,7 +567,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -579,13 +578,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -619,13 +618,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:26 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:26 PM</span>
                                                         </div>
                                                     </div>
@@ -648,7 +647,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -659,13 +658,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>
@@ -688,7 +687,7 @@
                                             <div class="p-2">
                                                 <div class="flex justify-between">
                                                     <div class="flex flex-col justify-start">
-                                                        <h6 class="text-sm font-semibold">Jakarta</h6>
+                                                        <h6 class="text-sm font-semibold">WIT Jakarta</h6>
                                                     </div>
                                                     <div class="flex flex-col items-end">
                                                         <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center bg-sky-100 text-sky-800 border-sky-100 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/20">
@@ -699,13 +698,13 @@
                                             </div>
                                             <div class="p-2 border-t border-slate-200 dark:border-zink-500">
                                                 <div class="flex justify-between items-center">
-                                                    <div class="flex justify-start space-x-2">
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                    <div class="flex justify-start space-x-4">
+                                                        <div class="flex items-center text-green-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check In: 08:30 AM</span>
                                                         </div>
-                                                        <div class="flex text-slate-400 text-xs">
-                                                            <i data-lucide="clock" class="size-3 mr-1.5"></i>
+                                                        <div class="flex items-center text-red-400 text-xs">
+                                                            <i data-lucide="clock" class="size-3 mr-1"></i>
                                                             <span>Check Out: 05:30 PM</span>
                                                         </div>
                                                     </div>

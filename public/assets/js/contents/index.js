@@ -1300,9 +1300,9 @@ function replaceWhiteColor(colors) {
                        normalizedColor === 'hsl(0,0%,100%)';
         
         if (isWhite) {
-            const replacementColor = replacementColor[colorIndex % replacementColor.length];
+            const newColor = replacementColor[colorIndex % replacementColor.length];
             colorIndex++;
-            return replacementColor;
+            return newColor;
         }
         
         return color;
