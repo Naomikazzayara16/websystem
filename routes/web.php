@@ -41,6 +41,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductFeatureController;
 use App\Http\Controllers\ProductTypeFeatureController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\DashboardMarketingController;
+use App\Http\Controllers\DashboardProjectController;
 use App\Models\ProductFeature;
 use Illuminate\Support\Facades\Route;
 
@@ -49,8 +51,12 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'user.session'])->group(function () {
-
+    // Dashboard General 
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
+    // Dashboard Marketing
+    Route::get('/dashboard-marketing', [DashboardMarketingController::class, 'index'])->name('dashboard-marketing');
+    // Dashboard Project
+    Route::get('/dashboard-project', [DashboardProjectController::class, 'index'])->name('dashboard-project');
 
     /********************
      ** PROFILE ROUTES **
