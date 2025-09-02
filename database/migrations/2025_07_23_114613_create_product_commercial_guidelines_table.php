@@ -17,19 +17,12 @@ return new class extends Migration
             
             $table->string('title');
             $table->text('content');
-            $table->char('created_by')->nullable();
-            $table->char('updated_by')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
-            // Foreign key constraint
-            $table->foreign('product_commercial_guid')
-                  ->references('guid')
-                  ->on('product_commercials')
-                  ->onDelete('cascade');
-
-            $table->timestamps(); 
-                  
-            $table->foreign('created_by')->references('guid')->on('users')->onDelete('set null');
-            $table->foreign('updated_by')->references('guid')->on('users')->onDelete('set null');
+            $table->foreign('product_commercial_guid')->references('guid')->on('product_commercials')->onDelete('cascade');
         });
     }
 

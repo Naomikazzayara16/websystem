@@ -29,8 +29,8 @@ class EditProductCommercialRequest extends FormRequest
             'code' => 'required|string|max:255',
             'status_product_id' => 'required|exists:parameter_details,id',
             'description' => 'nullable|string',
-            'top_price' => 'required',
-            'bottom_price' => 'required',
+            'top_price'    => 'required|numeric|min:0|gte:bottom_price_edit',
+            'bottom_price' => 'required|numeric|min:0|lte:top_price_edit',
             'version' => 'nullable|string|max:50',
             'pic_guid' => 'required|uuid|exists:users,guid',
             'publish_date' => 'nullable|date',
@@ -73,13 +73,58 @@ class EditProductCommercialRequest extends FormRequest
             'deck_file_edit' => 'deck file',
             'product_owner_guid_edit' => 'product owner',
             'pic_guid_edit  ' => 'pic',
+            'top_price_edit' => 'top price',
+            'bottom_price_edit' => 'bottom price'
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'top_price_edit' => $this->normalizePrice($this->top_price_edit),
+            'bottom_price_edit' => $this->normalizePrice($this->bottom_price_edit),
+        ]);
+    }
+
+    private function normalizePrice($value)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        $value = str_replace('.', '', $value);
+        $value = str_replace(',', '.', $value);
+
+        return is_numeric($value) ? $value : null;
+    }
+
+    private function formatPrice($value)
+    {
+        if ($value === null || $value === '') {
+            return $value;
+        }
+
+        $number = floatval($value);
+
+        return number_format($number, 2, ',', '.');
+    }
+
+    protected function passedValidation()
+    {
+        $this->merge([
+            'top_price_edit' => $this->formatPrice($this->top_price_edit),
+            'bottom_price_edit' => $this->formatPrice($this->bottom_price_edit),
+        ]);
     }
 
     protected function failedValidation($validator)
     {
         $exception = new ValidationException($validator);
-        session()->flash('data_failed_edit_product', $this->input());
+
+        $data['top_price_edit'] = $this->formatPrice($this->top_price_edit);
+        $data['bottom_price_edit'] = $this->formatPrice($this->bottom_price_edit);
+
+        session()->flash('data_failed_edit_product', $data);
         $exception->redirectTo = url()->previous();
 
         throw $exception;

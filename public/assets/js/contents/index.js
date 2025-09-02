@@ -82,34 +82,15 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
 
 function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = []}) {
     //LIST FILTER
+    let listFilter = [];
+
     if (isFilter) {
         if (filters.length > 0) {
-            let listFilter = [];
-
             filters.forEach(id => {
                 if ($(`#${id}_filter`).val()) {
                     listFilter.push($(`#${id}_filter option:selected`).text());
                 }
-            })
-
-            if (listFilter.length > 0) {
-                $("#listFilterBtnWrapper").html(`
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
-                            </div>
-                        `);
-
-                listFilter.forEach(function (item) {
-                    $("#listFilterContainer").append(`
-                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                    ${item}
-                                </span>
-                            `);
-                });
-                $('#listFilterBtnWrapper').addClass('mb-2');
-            } else {
-                $("#listFilterBtnWrapper").html('');
-                $('#listFilterBtnWrapper').removeClass('mb-2');
-            }
+            });
         }
     }
     //END
@@ -145,7 +126,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
         drawCallback: function () {
             lucide.createIcons();
         },
-        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterButtonWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
         buttons:button,
         initComplete: function () {
             $(tableId + 'thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
@@ -165,18 +146,32 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                                 </div>
                             `);
 
-            // let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            // $('.table-data').wrap(wrapper);
+            if(isFilter){
+                $('#filterButtonWrapper').html('<button id="filterBtnWrapper" class="btn-filter ml-3 transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>');
 
-            // function updateOverflow() {
-            //     if (window.innerWidth >= 1024) {
-            //         $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-            //     } else if (window.innerWidth >= 640) {
-            //         $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-            //     }
-            // }
+                $('#filterBtnWrapper').on('click', function () {
+                    openModalFilter();
+                });
 
-            // updateOverflow();
+                if (listFilter.length > 0) {
+                    $("#listFilterBtnWrapper").html(`
+                                <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-3 p-2 border border-purple-200 bg-white rounded-md">
+                                </div>
+                            `);
+
+                    listFilter.forEach(function (item) {
+                        $("#listFilterContainer").append(`
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                        ${item}
+                                    </span>
+                                `);
+                    });
+                    $('#listFilterBtnWrapper').addClass('mb-2');
+                } else {
+                    $("#listFilterBtnWrapper").html('');
+                    $('#listFilterBtnWrapper').removeClass('mb-2');
+                }
+            }
 
             $('#excelWrapper').addClass('relative dropdown')
             $(".btn-excel").appendTo("#excelWrapper");

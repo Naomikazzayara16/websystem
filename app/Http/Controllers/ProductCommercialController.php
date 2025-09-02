@@ -53,7 +53,7 @@ class ProductCommercialController extends Controller
 
     public function getDatatable(SearchRequest $request)
     {
-        $products = ProductCommercial::with(['pic', 'category', 'creator', 'status', 'updater'])->select('product_commercials.*');
+        $products = ProductCommercial::with(['pic', 'category', 'creator', 'status', 'updater', 'pic.position']);
 
         if($request->input('search')){
             $products = $products->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($request->input('search')) . '%']);
@@ -75,53 +75,43 @@ class ProductCommercialController extends Controller
             $products = $products->where('product_owner_guid', $request->input('product_owner'));
         }
 
+        $products = $products->orderBy('created_at', 'desc');
+
         return DataTables::of($products)
             ->addIndexColumn()
-            ->addColumn('category_name', function ($product) {
-                return $product->category?->value1 ?? 'N/A';
-            })
-            ->addColumn('status_name', function ($product) {
-                return $product->status?->value1 ?? 'N/A';
-            })
-            ->addColumn('price', function ($product) {
-                return 'Rp ' . number_format($product->bottom_price) . ' - ' . 'Rp ' . number_format($product->top_price);
-            })
-            ->addColumn('pic_name', function ($product) {
-                return $product->pic->name ?? 'N/A';
-            })
-            ->addColumn('created_by_name', function ($product) {
-                return $product->creator->name ?? 'N/A';
-            })
-            ->addColumn('updated_by_name', function($product) {
-                return $product->updater->name ?? 'N/A';
-            })
             ->make(true);
     }
 
     public function create(InsertProductCommercialRequest $request)
     {
-        $validated = $request->validated();
-
-        $this->validatePrice($request->input('bottom_price'), $request->input('top_price'), $request, 'data_failed_insert_product');
-
         $bottom_price = str_replace('.', '', $request->input('bottom_price'));
-        $bottom_price = preg_replace('/,00$/', '', $bottom_price);
         $bottom_price = str_replace(',', '.', $bottom_price);
 
         $top_price = str_replace('.', '', $request->input('top_price'));
-        $top_price = preg_replace('/,00$/', '', $top_price);
         $top_price = str_replace(',', '.', $top_price);
 
-        $validated['bottom_price'] = (float)$bottom_price;
-        $validated['top_price'] = (float)$top_price;
-
-        $product = new ProductCommercial();
-        
-        $product->fill($validated);
-        $product->created_by = auth()->user()->guid;
+        $product = ProductCommercial::create([
+            'code' => $request->input('code'),
+            'name' => $request->input('name'),
+            'category_product_id' => $request->input('category_product_id'),
+            'status_product_id' => $request->input('status_product_id'),
+            'pic_guid' => $request->input('pic_guid'),
+            'product_owner_guid' => $request->input('product_owner_guid'),
+            'publish_date' => $request->input('publish_date'),
+            'url_demo' => $request->input('url_demo'),
+            'url_image' => $request->input('url_image'),
+            'url_video' => $request->input('url_video'),
+            'username_demo' => $request->input('username_demo'),
+            'password_demo' => $request->input('password_demo'),
+            'bottom_price' => $bottom_price,
+            'top_price' => $top_price,
+            'version' => $request->input('version'),
+            'description' => $request->input('description'),
+            'created_by' => $request->user()->guid
+        ]);
 
         if($request->has('team_members')) {
-            $product->teamMembers()->sync($validated['team_members']);
+            $product->teamMembers()->sync($request->input('team_members'));
         } else {
             $product->teamMembers()->sync([]);
         }
@@ -129,7 +119,7 @@ class ProductCommercialController extends Controller
         if ($request->hasFile('deck_file')) {
             $document = $request->file('deck_file');
             $source_name = $document->hashName();
-            $path = 'files/products/decks/';
+            $path = 'files/product commercials/decks/';
 
             $name = substr($product->name, 0, 20);
             $save_name = 'Deck-' . $name . '-' . time() . '.' . $document->extension();
@@ -144,14 +134,13 @@ class ProductCommercialController extends Controller
                 'extension' => $document->extension(),
                 'references_guid' => $product->guid,
                 'url' => $url, 
-                'created_by' => auth()->user()->guid
+                'created_by' => $request->user()->guid
             ]);
 
             $document->storeAs($path, $save_name, 'public');
-            $product->deck_file_url = $url;
+            $product->url_deck_file = $url;
+            $product->save();
         }
-        
-        $product->save();
         
         return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Created Product']);
     }
@@ -209,45 +198,40 @@ class ProductCommercialController extends Controller
 
     public function update(EditProductCommercialRequest $request)
     {
-        // The validated data already contains clean floats for prices
-        $suffixedData = $request->validated();
-
-        // Remove _edit from the rules
-        $validated = [];
-        foreach ($suffixedData as $key => $value) {
-            $cleanKey = str_replace('_edit', '', $key);
-            $validated[$cleanKey] = $value;
-        }                
-
-        // Price Validation
-        $this->validatePrice($request->input('bottom_price_edit'), $request->input('top_price_edit'), $request, 'data_failed_edit_product');
-        
         $bottom_price = str_replace('.', '', $request->input('bottom_price_edit'));
-        $bottom_price = preg_replace('/,00$/', '', $bottom_price);
         $bottom_price = str_replace(',', '.', $bottom_price);
 
         $top_price = str_replace('.', '', $request->input('top_price_edit'));
-        $top_price = preg_replace('/,00$/', '', $top_price);
         $top_price = str_replace(',', '.', $top_price);
-
-        $validated['bottom_price'] = (float)$bottom_price;
-        $validated['top_price'] = (float)$top_price;
         
-        $product = ProductCommercial::where('guid', $validated['guid'])->firstOrFail();
-        
-        $validated['updated_by'] = auth()->user()->guid;
+        $data = ProductCommercial::where('guid', $request->input('guid_edit'))->firstOrFail();
 
-        // Update the product with the validated data
-        $product->update($validated);
+        $data->code = $request->input('code_edit');
+        $data->name = $request->input('name_edit');
+        $data->category_product_id = $request->input('category_product_id_edit');
+        $data->status_product_id = $request->input('status_product_id_edit');
+        $data->pic_guid = $request->input('pic_guid_edit');
+        $data->product_owner_guid = $request->input('product_owner_guid_edit');
+        $data->top_price = $top_price;
+        $data->bottom_price = $bottom_price;
+        $data->publish_date = $request->input('publish_date_edit');
+        $data->url_demo = $request->input('url_demo_edit');
+        $data->url_image = $request->input('url_image_edit');
+        $data->url_video = $request->input('url_video_edit');
+        $data->username_demo = $request->input('username_demo_edit');
+        $data->password_demo = $request->input('password_demo_edit');
+        $data->description = $request->input('description_edit');
+        $data->updated_by = $request->user()->guid;
 
-        $product->teamMembers()->sync($validated['team_members'] ?? []);
+        $data->teamMembers()->sync($request->input('team_members') ?? []);
 
-        // Handle the file upload using the new method in the model
-        if ($request->hasFile('deck_file')) {
-            $product->handleDeckFileUpload($request->file('deck_file'));
+        if ($request->file('deck_file')) {
+            $data->handleDeckFileUpload($request->file('deck_file'));
         }
 
-        return redirect()->back()->with(['success' => 'Successfully Updated Data']);
+        $data->save();
+
+        return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Updated Data']);
     }
     public function destroy($guid)
     {

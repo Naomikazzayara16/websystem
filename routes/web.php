@@ -430,7 +430,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     // Product Commercial
-    Route::prefix('marketing-commercial-product')->middleware('permission:marketing-commercial-product')->group(function(){
+    Route::prefix('product-commercial')->middleware('permission:marketing-commercial-product')->group(function(){
         Route::get('/', [ProductCommercialController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/datatable', [ProductCommercialController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/data/{guid}', [ProductCommercialController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');

@@ -1,8 +1,8 @@
 <x-app-layout>
     @section('title', 'Product')
 
-       @push('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css') }}">    
+    @push('page-css')
+    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css') }}">
     @endpush
 
     <style>
@@ -27,16 +27,14 @@
             margin-bottom: 0 !important;
         }
 
-        .clamp-1{            
+        .clamp-1 {
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 1;
         }
 
-        .category-card{
+        .category-card {
             margin-bottom: 0;
         }
-
-
     </style>
 
     <div class="grid grid-cols-12 gap-6">
@@ -61,13 +59,13 @@
                         <h6 class="font-semibold text-lg bg-slate-100 rounded-md py-0.5 pl-2">Most Dealing Product</h6>
                         <ul class="space-y-4 pl-2 text-sm font-semibold gap-4 flex flex-col overflow-hidden">
                             @forelse($stats['most_dealing'] as $product)
-                                  <li class="flex justify-between items-center gap-4">
-        
-                                    <span class="truncate min-w-0">{{ $product->name }}</span>
+                            <li class="flex justify-between items-center gap-4">
 
-                                    <p class="texts-sm text-slate-500 whitespace-nowrap">{{ $product->deal_count }} Deals</p>
+                                <span class="truncate min-w-0">{{ $product->name }}</span>
 
-                                </li>
+                                <p class="texts-sm text-slate-500 whitespace-nowrap">{{ $product->deal_count }} Deals</p>
+
+                            </li>
                             @empty
                             <li class="text-center text-slate-400">No data available.</li>
                             @endforelse
@@ -101,11 +99,11 @@
                                 <th style="width: 5%;">No</th>
                                 <th style="width: 12%;">Product</th>
                                 <th style="width: 10%;" class="text-center">Category</th>
-                                <th style="width: 10%;" class="text-center">Status</th>                
+                                <th style="width: 10%;" class="text-center">Status</th>
                                 <th style="width: 8%;" class="text-center">Version</th>
                                 <th style="width: 12%;" class="text-center">Price</th>
                                 <th style="width: 10%;">PIC</th>
-                                <th style="width: 10%;">Created by</th>                           
+                                <th style="width: 10%;">Created by</th>
                                 <th style="width: 10%;">Updated by</th>
                                 <th style="width: 8%;">Action</th>
                             </tr>
@@ -153,10 +151,10 @@
                     <div class="md:col-span-1">
                         <label for="category_add" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400">*</span></label>
                         <select name="category_product_id" id="category_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select category</option>
                             @foreach ($allCategories as $category)
                             <option value="{{ $category->id }}" {{ old('category_product_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->value1 }}</option>
+                                {{ $category->value1 }}
+                            </option>
                             @endforeach
                         </select>
                         @error('category_product_id')
@@ -166,7 +164,6 @@
                     <div class="md:col-span-1">
                         <label for="status_add" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
                         <select name="status_product_id" id="status_add" class="form-input border-slate-200 dark:border-zink-500">
-                            <option value="">Select status</option>
                             @foreach ($allStatuses as $status)
                             <option value="{{ $status->id }}" {{ old('status_product_id') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}
                             </option>
@@ -181,7 +178,7 @@
                         <label for="bottom_price_add" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('bottom_price') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price') }}">
+                            <input type="text" id="bottom_price_add" name="bottom_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00">
                         </div>
                         @error('bottom_price')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -191,7 +188,7 @@
                         <label for="top_price_add" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('top_price') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price') }}">
+                            <input type="text" id="top_price_add" name="top_price" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00">
                         </div>
                         @error('top_price')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -201,7 +198,6 @@
                     <div class="md:col-span-1">
                         <label for="pic_guid_add" class="inline-block mb-2 text-base font-medium">PIC <span class="text-red-400">*</span></label>
                         <select name="pic_guid" id="pic_guid_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select PIC</option>
                             @foreach ($users as $user)
                             <option value="{{ $user->guid }}" {{ old('pic_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
                             </option>
@@ -214,7 +210,6 @@
                     <div class="md:col-span-1">
                         <label for="product_owner_add" class="inline-block mb-2 text-base font-medium">Product Owner <span class="text-red-400">*</span></label>
                         <select name="product_owner_guid" id="product_owner_add" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select Product Owner</option>
                             @foreach ($users as $user)
                             <option value="{{ $user->guid }}" {{ old('product_owner_guid') == $user->guid ? 'selected' : '' }}>{{ $user->name }}
                             </option>
@@ -230,7 +225,8 @@
                         <select name="team_members[]" id="team_members_add" multiple class="form-input border-slate-200 dark:border-zink-500">
                             @foreach ($users as $user)
                             <option value="{{ $user->guid }}" {{ is_array(old('team_members')) && in_array($user->guid, old('team_members')) ? 'selected' : '' }}>
-                                {{ $user->name }}</option>
+                                {{ $user->name }}
+                            </option>
                             @endforeach
                         </select>
                         @error('team_members')
@@ -316,12 +312,12 @@
             </div>
         </form>
     </div>
-    
+
     <div id="drawer-edit" drawer-end class="fixed inset-y-0 flex flex-col w-full md:w-2/3 lg:w-1/2 xl:w-2/5 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer dark:bg-zink-600 hidden">
         <form id="formEdit" class="flex flex-col h-full" method="POST" action="{{ route('commercial-product-edit-data') }}" enctype="multipart/form-data" data-action-form-class="edit">
             @csrf
             @method('PUT')
-            
+
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h4 id="drawer-edit-title-drawer">Edit Product</h4>
                 <button type="button" class="text-slate-500 hover:text-slate-700" data-drawer-close="drawer-edit"><i data-lucide="x" class="size-4"></i></button>
@@ -353,7 +349,6 @@
                     <div class="md:col-span-1">
                         <label for="category_edit" class="inline-block text-base font-medium">Category <span class="text-red-400">*</span></label>
                         <select name="category_product_id_edit" id="category_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select a category</option>
                             @foreach($allCategories as $category)
                             <option value="{{ $category->id }}" {{ old('category_product_id_edit') == $category->id ? 'selected' : '' }}>{{ $category->value1 }}</option>
                             @endforeach
@@ -365,7 +360,6 @@
                     <div class="md:col-span-1">
                         <label for="status_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400">*</span></label>
                         <select name="status_product_id_edit" id="status_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select a status</option>
                             @foreach($allStatuses as $status)
                             <option value="{{ $status->id }}" {{ old('status_product_id_edit') == $status->id ? 'selected' : '' }}>{{ $status->value1 }}</option>
                             @endforeach
@@ -378,7 +372,7 @@
                         <label for="bottom_price_edit" class="inline-block mb-2 text-base font-medium">Bottom Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="bottom_price_edit" name="bottom_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('bottom_price_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('bottom_price_edit') }}">
+                            <input type="text" id="bottom_price_edit" name="bottom_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00">
                         </div>
                         @error('bottom_price_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -388,7 +382,7 @@
                         <label for="top_price_edit" class="inline-block mb-2 text-base font-medium">Top Price <span class="text-red-400">*</span></label>
                         <div class="flex items-center">
                             <span class="inline-block px-3 py-2 border ltr:border-r-0 rtl:border-l-0 border-slate-200 dark:border-zink-500 ltr:rounded-l-md rtl:rounded-r-md">Rp</span>
-                            <input type="text" id="top_price_edit" name="top_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input mb-1 {{ $errors->has('top_price_edit') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00" value="{{ old('top_price_edit') }}">
+                            <input type="text" id="top_price_edit" name="top_price_edit" class="ltr:rounded-l-none rtl:rounded-r-none form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="00.00">
                         </div>
                         @error('top_price_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
@@ -560,7 +554,7 @@
                                 @endforeach
                             </select>
                         </div>
-                    </div>                    
+                    </div>
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
@@ -571,124 +565,121 @@
     </div>
 
     @push('page-js')
-        <script src="{{ asset('assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
-        <script src="{{ asset('assets/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
-        <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
+    <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 
-        <script>
-            $(document).ready(function() {
+    <script>
+        $(document).ready(function() {
+            // Variables
+            var access = <?php echo json_encode(session('permission_access')); ?>;
+            const urlParams = new URLSearchParams(window.location.search);
+            const addDatePicker = flatpickr("#publish_date_add", {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d"
+            });
+            const editDatePicker = flatpickr("#publish_date_edit", {
+                altInput: true,
+                altFormat: "d M Y",
+                dateFormat: "Y-m-d"
+            });
+            const failedDataInsert = <?php echo json_encode(session('data_failed_insert_product')); ?>;
+            const failedDataEdit = <?php echo json_encode(session('data_failed_edit_product')); ?>;
 
-                // Variables
-                var access = <?php echo json_encode(session('permission_access')); ?>;
-                const urlParams = new URLSearchParams(window.location.search);                
-                const addDatePicker = flatpickr("#publish_date_add", {   altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d", });
-                const editDatePicker = flatpickr("#publish_date_edit", {       altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d", });
-                
-                const failedDataInsert = <?php echo json_encode(session('data_failed_insert_product')); ?>;
-                const failedDataEdit = <?php echo json_encode(session('data_failed_edit_product')); ?>;
+            // Initiate Table
+            initialDataTable(true);
+            actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
+            actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('commercial-product-view-data') }}");
 
-                // Initiate Table
-                initialDataTable(true);                
-                actionButtonDatatableClick('basic_tables', 'edit-data', 'edit', null, null);
-                actionButtonDatatableClick('basic_tables', 'delete-data', 'delete', "{{ route('commercial-product-view-data') }}");
-                
-                
-                // Formatting and Decoration            
-                inputDecimal('bottom_price_add')
-                inputDecimal('bottom_price_edit')
-                inputDecimal('top_price_add')
-                inputDecimal('top_price_edit')
+            inputDecimal('bottom_price_add')
+            inputDecimal('bottom_price_edit')
+            inputDecimal('top_price_add')
+            inputDecimal('top_price_edit')
 
-                coloringCategory();
+            coloringCategory();
 
-                // Url action based
-                if (urlParams.has("delete")) {
-                    const guid = urlParams.get("delete");
-                    swal("{{ route('commercial-product-view-data') }}", guid);
-                }
+            // Url action based
+            if (urlParams.has("delete")) {
+                const guid = urlParams.get("delete");
+                swal("{{ route('commercial-product-view-data') }}", guid);
+            }
 
-                if (urlParams.has("add")) {
-                    openDrawerAdd();
-                }
+            if (urlParams.has("add")) {
+                openDrawerAdd();
+            }
 
-                if(urlParams.has("edit")){
-                    const guid = urlParams.get("edit");
-                    editData(guid);
-                }
-                    
-                // Populate Form input with the old value
-                failedEdit();
-                failedInsert();
+            if (urlParams.has("edit")) {
+                const guid = urlParams.get("edit");
+                editData(guid);
+            }
 
-                // Submit button on Filter modal
-                $('#apply-filter').on('click', function(e) {
-                    toggleElementState('filter-modal', false, null);
-                    initialDataTable(true);
-                });
+            // Populate Form input with the old value
+            failedEdit();
+            failedInsert();
 
-                // Reset all the filter choices but not closing the modal
-                $('#reset-filter').on('click', function(e) {
-                    e.preventDefault();
-                    renderChoices('pic_filter', 'Select PIC', true, null);
-                    renderChoices('category_filter', 'Select Category', true, null);
-                    renderChoices('product_owner_filter', 'Select Project Owner', true, null);
-                    renderChoices('status_filter', 'Select Status', true, null)
-                });
+            // Submit button on Filter modal
+            $('#apply-filter').on('click', function(e) {
+                toggleElementState('filter-modal', false, null);
+                initialDataTable(true);
+            });
+
+            // Reset all the filter choices but not closing the modal
+            $('#reset-filter').on('click', function(e) {
+                e.preventDefault();
+                renderChoices('pic_filter', 'Select PIC', true, null);
+                renderChoices('category_filter', 'Select Category', true, null);
+                renderChoices('product_owner_filter', 'Select Project Owner', true, null);
+                renderChoices('status_filter', 'Select Status', true, null)
+            });
 
 
-                //Initilize function                
-                function initialDataTable(isFilter) {
-                    const url = "{{ route('commercial-product-datatable-data') }}";
-                    const filters = ['pic', 'category', 'status', 'product_owner'];
-                    const columns = [
-                    {
+            //Initilize function                
+            function initialDataTable(isFilter) {
+                const url = "{{ route('commercial-product-datatable-data') }}";
+                const filters = ['pic', 'category', 'status', 'product_owner'];
+                const columns = [{
                         data: 'DT_RowIndex',
                         searchable: false,
                         orderable: false,
                         className: "text-center"
-                    }, 	
+                    },
                     {
                         data: 'name',
                         name: 'name',
                         orderable: false,
-                        searchable: false,                    
-                        render: function(data, type,row) {
+                        searchable: false,
+                        render: function(data, type, row) {
                             let html = '<div class="grow">';
                             html += '<h6 class="truncate">' + row.name + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200">' + row.code + '</p>'; 
+                            html += '<p class="text-slate-400 dark:text-slate-200">' + row.code + '</p>';
                             html += '</div>';
                             return html;
                         }
-                    }, 
+                    },
                     {
-                        data: null,                        
+                        data: null,
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
-                            const categoryData =  data['category'];
+                            const categoryData = data['category'];
                             const iconData = categoryData['icon'];
                             const nameData = categoryData['value1'];
                             const textColorData = categoryData['value2'];
                             const backgroundColorData = categoryData['value3'];
                             let html = `<div class="flex w-full items-center justify-center">`
 
-                            html +=  (!backgroundColorData && iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex flex-shrink items-center status"><i data-lucide="' + iconData + '" class="size-3 mr-1.5"></i>' + nameData + '</span>' : (!backgroundColorData && !iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + nameData + '</span>' : (backgroundColorData && iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + backgroundColorData + '; color:' + textColorData + '"><i data-lucide="' + iconData + '" class="size-3 mr-1.5"></i>' + nameData + '</span>' : (backgroundColorData && !iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + backgroundColorData + '; color:' + textColorData + '">' + nameData + '</span>' : '-';
+                            html += (!backgroundColorData && iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex flex-shrink items-center status"><i data-lucide="' + iconData + '" class="size-3 mr-1.5"></i>' + nameData + '</span>' : (!backgroundColorData && !iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + nameData + '</span>' : (backgroundColorData && iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + backgroundColorData + '; color:' + textColorData + '"><i data-lucide="' + iconData + '" class="size-3 mr-1.5"></i>' + nameData + '</span>' : (backgroundColorData && !iconData) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + backgroundColorData + '; color:' + textColorData + '">' + nameData + '</span>' : '-';
 
                             html += "</div>"
 
                             return html
                         }
-                    }, 
+                    },
                     {
                         data: null,
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
-                             const statusData =  data['status'];
+                            const statusData = data['status'];
                             const iconData = statusData['icon'];
                             const nameData = statusData['value1'];
                             const textColorData = statusData['value2'];
@@ -701,31 +692,31 @@
                             html += "</div>"
                             return html;
                         }
-                    }, 
+                    },
                     {
                         data: 'version',
                         name: 'version',
                         orderable: false,
                         searchable: false
-                    }, 
+                    },
                     {
                         data: 'price',
                         name: 'price',
                         orderable: false,
                         searchable: false,
-                          render: function(data, type, row) {
+                        render: function(data, type, row) {
                             const formatPrice = (value) => {
                                 const number = parseFloat(value);
 
                                 if (isNaN(number)) {
-                                    return '0,00'; 
+                                    return '0,00';
                                 }
 
                                 return number.toLocaleString('id-ID', {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2
                                 });
-                            };                                              
+                            };
                             return `
                                 <div class="flex flex-col gap-2 items-center">
                                     <span>Rp. ${row.bottom_price ? formatPrice(row.bottom_price) : 0}</span>
@@ -734,41 +725,50 @@
                                 </div>
                             `;
                         }
-                    }, 
+                    },
                     {
-                        data: 'pic_name',
-                        name: 'pic.name',
-                        orderable: false,
-                        searchable: false
-                    }, 
-                    {
-                        data: 'created_by_name',
-                        name: 'created_by',
+                        data: null,
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
                             let html = '<div class="grow">';
-                            html += '<p class="truncate">' + data + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200 whitespace-normal break-words">' + formatDate(row.created_at) + '</p>'; 
+                            html += '<p class="truncate">' + data['pic']['name'] + '</h6>';
                             html += '</div>';
 
                             return html;
                         }
-                    }, 
+                    },
                     {
-                        data: 'updated_by_name',
-                        name: 'updated_at',
+                        data: null,
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
                             let html = '<div class="grow">';
-                            html += '<p class="truncate">' + row.updated_by_name + '</h6>';
-                            html += '<p class="text-slate-400 dark:text-slate-200 whitespace-normal break-words">' + formatDate(row.updated_at) + '</p>'; 
+                            html += '<p class="truncate">' + data['creator']['name'] + '</h6>';
+                            html += '<p class="text-slate-400 dark:text-slate-200 whitespace-normal break-words">' + formatDate(row.created_at) + '</p>';
                             html += '</div>';
 
                             return html;
                         }
-                    }, 
+                    },
+                    {
+                        data: null,
+                        className: 'text-center',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            if(data['updated']){
+                                let html = '<div class="grow">';
+                                html += '<p class="truncate">' + data['updated']['name'] + '</h6>';
+                                html += '<p class="text-slate-400 dark:text-slate-200 whitespace-normal break-words">' + formatDate(row.updated_at) + '</p>';
+                                html += '</div>';
+
+                                return html;
+                            }
+                            else
+                                return '-';
+                        }
+                    },
 
                     {
                         data: 'action',
@@ -782,7 +782,7 @@
                                     <i data-lucide="more-horizontal" class="size-3"></i>
                                 </button>
                                 <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
-                            
+
                             if (access["marketing-commercial-product"].is_read) {
                                 html += `<li><a href="${detailUrl}" class="block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview</a></li>`;
                             }
@@ -795,408 +795,246 @@
                             html += `</ul></div>`;
                             return html;
                         }
-                    }];
+                    }
+                ];
 
-                    let button = [];
-                    if (access["marketing-commercial-product"].is_create) {
-                        button.push({
-                            text: `<a href="#" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
-                            className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                            action: function(e, dt, node, config) {
-                                openDrawerAdd();
-                            }
+                let button = [];
+                if (access["marketing-commercial-product"].is_create) {
+                    button.push({
+                        text: `<a href="#" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
+                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                        action: function(e, dt, node, config) {
+                            openDrawerAdd();
+                        }
+                    });
+                }
+
+                let toolButtons = [];
+                toolButtons.push({
+                    text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
+                    className: "btn-dt-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
+                    action: function() {
+                        openFilterModal();
+                    }
+                });
+
+                loadDataTableWithButton({
+                    tableId: '#basic_tables',
+                    ajaxUrl: url,
+                    columns: columns,
+                    filters: filters,
+                    button: button,
+                    toolButtons: toolButtons,
+                    isFilter: isFilter,
+                });
+            }
+
+            // Error function
+            function failedInsert() {
+                if (failedDataInsert) {
+                    $('#code_add').val(failedDataInsert['code']);
+                    $('#name_add').val(failedDataInsert['name']);
+                    $('#version_add').val(failedDataInsert['version']);
+                    $('#bottom_price_add').val(failedDataInsert['bottom_price']);
+                    $('#top_price_add').val(failedDataInsert['top_price']);
+                    $('#description_add').val(failedDataInsert['description']);
+                    $('#url_demo_add').val(failedDataInsert['url_demo']);
+                    $('#username_demo_add').val(failedDataInsert['username_demo']);
+                    $('#password_demo_add').val(failedDataInsert['password_demo']);
+                    $('#url_image_add').val(failedDataInsert['url_image']);
+                    $('#url_video_add').val(failedDataInsert['url_video']);
+
+                    $('#deck_file_add').val(failedDataInsert['deck_file']);
+
+                    renderChoices('category_add', 'Select Category', false, failedDataInsert['category_product_id']);
+                    renderChoices('status_add', 'Select Status', false, failedDataInsert['status_product_id']);
+                    renderChoices('pic_guid_add', 'Select PIC', false, failedDataInsert['pic_guid']);
+                    renderChoices('product_owner_add', 'Select Product Owner', false, failedDataInsert['product_owner_guid']);
+                    renderChoices('team_members_add', 'Select Team Members', true, failedDataInsert['team_members']);
+
+                    if (failedDataInsert['publish_date']) {
+                        const addDatePicker = flatpickr("#publish_date_add", {
+                            altInput: true,
+                            altFormat: "d M Y",
+                            dateFormat: "Y-m-d"
                         });
+                        addDatePicker.setDate(failedDataInsert['publish_date']);
                     }
 
-                    let toolButtons = [];
-                    toolButtons.push({
-                        text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                        className: "btn-dt-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300",
-                        action: function() {
-                            openFilterModal();
-                        }
-                    });
-
-                    loadDataTableWithFilter({
-                        tableId: '#basic_tables',
-                        ajaxUrl: url,
-                        columns: columns,
-                        filters: filters,
-                        button: button,
-                        toolButtons: toolButtons,
-                        isFilter: isFilter,
-                    });
+                    // Open the drawer
+                    toggleElementState('drawer-add', true, 0);
                 }
-                
-                function loadDataTableWithFilter({
-                    tableId = '#basic_tables',
-                    ajaxUrl,
-                    filters = [],
-                    columns = [],
-                    toolButtons = [],
-                    button = [],
-                    guid,
-                    isFilter
-                }) {
-                    if ($.fn.DataTable.isDataTable(tableId)) {
-                        $(tableId).DataTable().destroy();
-                    }
+            }
 
-                    const controlsContainer = $('#datatable-controls-container');
-                    controlsContainer.empty().html(`
-                        <div class="dt-controls-wrapper flex flex-col md:flex-row justify-between items-center mb-4">
-                            <div class="dt-left-actions flex items-center gap-2"></div>
-                            <div class="dt-right-actions flex items-center gap-2"></div>
-                        </div>
-                    `);
+            function failedEdit() {
+                if (failedDataEdit) {
+                    $('#guid_edit').val(failedDataEdit['guid_edit']);
+                    $('#code_edit').val(failedDataEdit['code_edit']);
+                    $('#name_edit').val(failedDataEdit['name_edit']);
+                    $('#version_edit').val(failedDataEdit['version_edit']);
+                    $('#bottom_price_edit').val(failedDataEdit['bottom_price_edit']);
+                    $('#top_price_edit').val(failedDataEdit['top_price_edit']);
+                    $('#description_edit').val(failedDataEdit['description_edit']);
+                    $('#url_demo_edit').val(failedDataEdit['url_demo_edit']);
+                    $('#username_demo_edit').val(failedDataEdit['username_demo_edit']);
+                    $('#password_demo_edit').val(failedDataEdit['password_demo_edit']);
+                    $('#url_image_edit').val(failedDataEdit['url_image_edit']);
+                    $('#url_video_edit').val(failedDataEdit['url_video_edit']);
+                    $('#deck_file_edit').val(failedDataEdit['deck_file_edit']);
 
-                    $(tableId).DataTable({
-                    destroy: true,
-                        processing: true,
-                        serverSide: true,
-                        paging: true,
-                        order: [],
-                        autoWidth: true,
-                        scrollCollapse: true,
-                        paging : true,
-                        autoHeight : true,
-                        info : false,
-                        ajax: {
-                            url: ajaxUrl,
-                            type: 'GET',
-                            data: function (d) {
-                                const filterData = {};
-                                
-                                filters.forEach(id => {
-                                    filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
-                                });
-                                return Object.assign({}, d, filterData, {
-                                    search: d.search.value,
-                                    id: guid,
-                                    draw: d.draw,
-                                    start: d.start,
-                                    length: d.length,
-                                });
-                            },
-                            dataSrc: function (json) {
-                                return json.data;
-                            }
-                        },
-                        columns: columns,
-                        drawCallback: function () {
-                            lucide.createIcons();
-                        },
-                        dom:'<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
-                        buttons:button,
-                        initComplete: function () {
-                            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
-                            
-                            const tableWrapper = $(this.api().table().container());
-                            const searchContainer = tableWrapper.find('.dataTables_filter');
+                    renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_product_id_edit']);
+                    renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_product_id_edit']);
+                    renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
+                    renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid_edit']);
+                    renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members_edit']);
 
-                            searchContainer.find('.dt-tool-btn').remove();
-                            
-                            toolButtons.forEach(btnDef => {
-                                const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
-                                btn.on('click', (e) => {
-                                    e.preventDefault();
-                                    btnDef.action(e, this, btn, btnDef);
-                                });
-                                searchContainer.addClass('flex items-center gap-2').append(btn);
-                            });
-
-                            const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
-                            searchContainer.append(filterWrapper);
-
-                            $('.dataTables_filter label').contents().filter(function () {
-                                return this.nodeType === 3;
-                            }).remove();
-
-
-                            $('.dataTables_filter input')
-                                .wrap('<div class="relative xl:w-3/6"></div>')
-                                .attr('placeholder', 'Search')
-                                .addClass('pl-12 pr-8 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500')
-                                .before(`
-                                    <div class="absolute inset-y-0 left-0 flex items-center pl-4">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="size-5 text-slate-500 dark:text-zink-200">
-                                            <circle cx="11" cy="11" r="8"></circle>
-                                            <path d="m21 21-4.3-4.3"></path>
-                                        </svg>
-                                    </div>
-                                `);
-                            
-                            function updateOverflow() {
-                                if (window.innerWidth >= 1024) {
-                                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                                } else if (window.innerWidth >= 640) {
-                                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
-                                }
-                            }
-
-                            updateOverflow();
-
-                            $('#excelWrapper').addClass('relative dropdown')
-                            $(".btn-excel").appendTo("#excelWrapper");
-
-                            handleFilter();
-                        
-                        },
-                        displayLength: 10,
-                        lengthChange: false
-                    });
-
-                    $('.dataTables_filter input').css({
-                        'display': 'flex',
-                        'align-items': 'center',
-                        'margin-left': '0rem',
-                        'margin-right': '0rem',
-                        'margin-bottom': '1rem',
-                        'padding-left': '2.5rem',
-                        'padding-right': '2.5rem',
-                    });
-
-                    function handleFilter(){
-                        if (isFilter) {
-                            if (filters.length > 0) {
-                                let listFilter = [];
-
-                                filters.forEach(id => {
-                                    if ($(`#${id}_filter`).length) {
-                                    }
-                                    if ($(`#${id}_filter`).val()) {
-                                        listFilter.push($(`#${id}_filter option:selected`).text());
-                                    }
-                                })
-
-                                if (listFilter.length > 0) {
-                                    
-                                    $("#listFilterBtnWrapper").html(`
-                                        <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
-                                        </div>
-                                    `);
-
-                                    listFilter.forEach(function (item) {
-                                        $("#listFilterContainer").append(`
-                                            <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                                ${item}
-                                            </span>
-                                        `);
-                                    });
-                                    $('#listFilterBtnWrapper').addClass('mb-4 inline-block');
-                                } else {
-                                    $("#listFilterBtnWrapper").html('');
-                                    $('#listFilterBtnWrapper').removeClass('mb-4');
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Error function
-                function failedInsert(){
-                    if(failedDataInsert){
-                        $('#code_add').val(failedDataInsert['code']);
-                        $('#name_add').val(failedDataInsert['name']);
-                        $('#version_add').val(failedDataInsert['version']);
-                        $('#bottom_price_add').val(failedDataInsert['bottom_price']);
-                        $('#top_price_add').val(failedDataInsert['top_price']);
-                        $('#description_add').val(failedDataInsert['description']);
-                        $('#url_demo_add').val(failedDataInsert['url_demo']);
-                        $('#username_demo_add').val(failedDataInsert['username_demo']);
-                        $('#password_demo_add').val(failedDataInsert['password_demo']);
-                        $('#url_image_add').val(failedDataInsert['url_image']);
-                        $('#url_video_add').val(failedDataInsert['url_video']);
-                        
-                        $('#deck_file_add').val(failedDataInsert['deck_file']);
-
-                        renderChoices('category_add', 'Select Category', false, failedDataInsert['category_product_id']);
-                        renderChoices('status_add', 'Select Status', false, failedDataInsert['status_product_id']);
-                        renderChoices('pic_guid_add', 'Select PIC', false, failedDataInsert['pic_guid']);
-                        renderChoices('product_owner_add', 'Select Product Owner', false, failedDataInsert['product_owner_guid']);
-                        renderChoices('team_members_add', 'Select Team Members', true, failedDataInsert['team_members']);
-
-                        if (failedDataInsert['publish_date']) {
-                            const addDatePicker = flatpickr("#publish_date_add", {
-                                altInput: true,
-                                altFormat: "d M Y",
-                                dateFormat: "Y-m-d"
-                            });
-                            addDatePicker.setDate(failedDataInsert['publish_date']);
-                        }
-
-                        // Open the drawer
-                        toggleElementState('drawer-add', true, 0);
-                    }
-                }
-
-                function failedEdit(){
-                    if(failedDataEdit){
-                        $('#guid_edit').val(failedDataEdit['guid_edit']);
-                        $('#code_edit').val(failedDataEdit['code_edit']);
-                        $('#name_edit').val(failedDataEdit['name_edit']);
-                        $('#version_edit').val(failedDataEdit['version_edit']);
-                        $('#bottom_price_edit').val(failedDataEdit['bottom_price_edit']);
-                        $('#top_price_edit').val(failedDataEdit['top_price_edit']);
-                        $('#description_edit').val(failedDataEdit['description_edit']);
-                        $('#url_demo_edit').val(failedDataEdit['url_demo_edit']);
-                        $('#username_demo_edit').val(failedDataEdit['username_demo_edit']);
-                        $('#password_demo_edit').val(failedDataEdit['password_demo_edit']);
-                        $('#url_image_edit').val(failedDataEdit['url_image_edit']);
-                        $('#url_video_edit').val(failedDataEdit['url_video_edit']);                        
-                        $('#deck_file_edit').val(failedDataEdit['deck_file_edit']);
-
-                        renderChoices("category_edit", 'Select Category', false, failedDataEdit['category_product_id_edit']);
-                        renderChoices("status_edit", 'Select Status', false, failedDataEdit['status_product_id_edit']);
-                        renderChoices("pic_guid_edit", 'Select PIC', false, failedDataEdit['pic_guid_edit']);
-                        renderChoices("product_owner_edit", 'Select Product Owner', false, failedDataEdit['product_owner_guid_edit']);
-                        renderChoices("team_members_edit", 'Select Team Members', true, failedDataEdit['team_members_edit']);
-                        
-                        if (failedDataEdit['publish_date_edit']) {
-                            const editDatePicker = flatpickr("#publish_date_edit", {
-                                altInput: true,
-                                altFormat: "d M Y",
-                                dateFormat: "Y-m-d"
-                            });
-                            editDatePicker.setDate(failedDataEdit['publish_date_edit']);
-                        }
-                
-                        // Open the drawer
-                        toggleElementState('drawer-edit', true, 0);
-                    }
-                }
-
-                // Open Drawer function
-                // Create Drawer
-                function openDrawerAdd() {
-                    $('#formAdd')[0].reset();
-                    $('#drawer-add-title').text('Add New Product');
-                    renderChoices("pic_guid_add", "Select PIC", false, null);
-                    renderChoices("category_add", "Select Category", false, null);
-                    renderChoices("status_add", 'Select Status', false, null)
-                    renderChoices("product_owner_add", "Select Product Owner", false, null);
-                    renderChoices("team_members_add", 'Select Team Members', true, null);
-                    addDatePicker.clear();      
-                    toggleElementState('drawer-add', true);
-                }
-
-                // Edit Drawer                
-                function editData(guid) {
-                    const url = `{{ route('commercial-product-data', ['guid' => ':guid']) }}`.replace(':guid', guid);
-                    $.get(url, function(response) {
-                        const data = response.data || response;
-
-                        console.log("Data:" , data);
-                        
-                        $('#guid_edit').val(data.guid);
-                        $('#name_edit').val(data.name);
-                        $('#code_edit').val(data.code);
-                        $('#version_edit').val(data.version);
-
-                        $('#bottom_price_edit').val(formatDecimal(data.bottom_price));
-                        $('#top_price_edit').val(formatDecimal(data.top_price));
-
-                        if (data.publish_date) { 
-                            editDatePicker.setDate(data.publish_date); } 
-                        else {
-                             editDatePicker.clear(); 
-                        }
-
-                        $('#description_edit').val(data.description);
-                        $('#url_demo_edit').val(data.url_demo);
-                        $('#username_demo_edit').val(data.username_demo);
-                        $('#password_demo_edit').val(data.password_demo);
-                        $('#url_video_edit').val(data.url_video);
-                        $('#url_image_edit').val(data.url_image);
-
-                        if(data.deck_file_url) {                            
-                            const fileName = data.deck_file_url.split('/').pop();
-                            const extension = data.deck_file_url.split('.').pop().toLowerCase();
-
-                            $('#deck-preview-wrapper-edit').show();
-                            $('#deck-preview-link-edit').attr('href', data.deck_file_url)
-                            $('#file-name').text(fileName);                        
-                            if (extension == 'pdf') {
-                                $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
-                            } else if (extension == 'xlsx') {
-                                $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
-                            } else if (extension == 'doc' || extension == 'docx') {
-                                $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
-                            }
-
-                        } else {                        
-                            $('#deck-preview-wrapper-edit').hide()                            
-                        }
-
-                        renderChoices("pic_guid_edit", 'Select PIC', false, data.pic_guid);
-                        renderChoices("category_edit", 'Select Category', false, data.category_product_id);
-                        renderChoices("status_edit", 'Select Status', false, data.status_product_id);
-                        renderChoices("product_owner_edit", 'Select Product Owner', false, data.product_owner_guid);
-                        renderChoices("team_members_edit", 'Select Team Members', true, data.team_member_guid);
-
-                        toggleElementState('drawer-edit', true, 0);
-                    });
-                }
-
-                // Filter Drawer                        
-                function openFilterModal() {
-                    renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
-                    renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
-                    renderChoices('product_owner_filter', 'Select Project Owner', true, $('#product_owner_filter').val());
-                    renderChoices('status_filter', 'Select Status', true, $('#status_filter').val());
-                    toggleElementState('filter-modal', true, 0);
-                }
-
-                // Helper function
-
-                // Format decimal into shape of {x.xxx.xxx,00}, example : 23.600.000,00
-                function formatDecimal(numberValue) {
-                    if (numberValue === null || numberValue === undefined || numberValue === '') {
-                        return '';
-                    }
-
-                    let valueStr = String(numberValue).replace('.', ',');
-
-                    let parts = valueStr.split(',');
-                    let integerPart = parts[0];
-                    let decimalPart = parts[1] || '';
-
-                    integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-                    if (decimalPart.length === 0) {
-                        decimalPart = '00';
-                    } else if (decimalPart.length === 1) {
-                        decimalPart += '0';
-                    }
-
-                    return `${integerPart},${decimalPart}`;
-                }
-
-                // Generate a light color for Category on the left section                
-                function coloringCategory() {
-                    const cards = document.querySelectorAll('.category-card');
-                    if (cards.length > 0) {
-                        const colors = generateLightColor(cards.length);
-                        cards.forEach((card, index) => {
-                            card.style.backgroundColor = colors[index];
+                    if (failedDataEdit['publish_date_edit']) {
+                        const editDatePicker = flatpickr("#publish_date_edit", {
+                            altInput: true,
+                            altFormat: "d M Y",
+                            dateFormat: "Y-m-d"
                         });
+                        editDatePicker.setDate(failedDataEdit['publish_date_edit']);
                     }
+
+                    // Open the drawer
+                    toggleElementState('drawer-edit', true, 0);
                 }
-                
-                // Format Date into {DD MMM YYYY}, example: 26 Aug 2025
-                function formatDate(dateString) {
-                    if (!dateString) return '—';
-                    const date = new Date(dateString);
-                    const day = String(date.getDate()).padStart(2, '0');
-                    const month = date.toLocaleString('default', { month: 'short' });
-                    const year = date.getFullYear();
-                    return `${day} ${month} ${year}`;
+            }
+
+            // Open Drawer function
+            // Create Drawer
+            function openDrawerAdd() {
+                $('#drawer-add-title').text('Add New Product');
+                renderChoices("pic_guid_add", "Select PIC", false, null);
+                renderChoices("category_add", "Select Category", false, null);
+                renderChoices("status_add", 'Select Status', false, null)
+                renderChoices("product_owner_add", "Select Product Owner", false, null);
+                renderChoices("team_members_add", 'Select Team Members', true, null);
+                addDatePicker.clear();
+                toggleElementState('drawer-add', true);
+            }
+
+            // Edit Drawer                
+            function editData(guid) {
+                const url = `{{ route('commercial-product-data', ['guid' => ':guid']) }}`.replace(':guid', guid);
+                $.get(url, function(response) {
+                    const data = response.data || response;
+
+                    console.log("Data:", data);
+
+                    $('#guid_edit').val(data.guid);
+                    $('#name_edit').val(data.name);
+                    $('#code_edit').val(data.code);
+                    $('#version_edit').val(data.version);
+
+                    $('#bottom_price_edit').val(formatDecimal(data.bottom_price));
+                    $('#top_price_edit').val(formatDecimal(data.top_price));
+
+                    if (data.publish_date) {
+                        editDatePicker.setDate(data.publish_date);
+                    } else {
+                        editDatePicker.clear();
+                    }
+
+                    $('#description_edit').val(data.description);
+                    $('#url_demo_edit').val(data.url_demo);
+                    $('#username_demo_edit').val(data.username_demo);
+                    $('#password_demo_edit').val(data.password_demo);
+                    $('#url_video_edit').val(data.url_video);
+                    $('#url_image_edit').val(data.url_image);
+
+                    if (data.deck_file_url) {
+                        const fileName = data.deck_file_url.split('/').pop();
+                        const extension = data.deck_file_url.split('.').pop().toLowerCase();
+
+                        $('#deck-preview-wrapper-edit').show();
+                        $('#deck-preview-link-edit').attr('href', data.deck_file_url)
+                        $('#file-name').text(fileName);
+                        if (extension == 'pdf') {
+                            $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');
+                        } else if (extension == 'xlsx') {
+                            $('#file-icon').addClass('ri-file-excel-2-line leading-none align-middle');
+                        } else if (extension == 'doc' || extension == 'docx') {
+                            $('#file-icon').addClass('ri-file-word-2-line leading-none align-middle');
+                        }
+
+                    } else {
+                        $('#deck-preview-wrapper-edit').hide()
+                    }
+
+                    renderChoices("pic_guid_edit", 'Select PIC', false, data.pic_guid);
+                    renderChoices("category_edit", 'Select Category', false, data.category_product_id);
+                    renderChoices("status_edit", 'Select Status', false, data.status_product_id);
+                    renderChoices("product_owner_edit", 'Select Product Owner', false, data.product_owner_guid);
+                    renderChoices("team_members_edit", 'Select Team Members', true, data.team_member_guid);
+
+                    toggleElementState('drawer-edit', true, 0);
+                });
+            }
+
+            // Filter Drawer                        
+            function openModalFilter() {
+                renderChoices("pic_filter", 'Select PIC', true, $('#pic_filter').val());
+                renderChoices("category_filter", 'Select Category', true, $('#category_filter').val());
+                renderChoices('product_owner_filter', 'Select Project Owner', true, $('#product_owner_filter').val());
+                renderChoices('status_filter', 'Select Status', true, $('#status_filter').val());
+                toggleElementState('filter-modal', true, 0);
+            }
+
+            // Helper function
+
+            // Format decimal into shape of {x.xxx.xxx,00}, example : 23.600.000,00
+            function formatDecimal(numberValue) {
+                if (numberValue === null || numberValue === undefined || numberValue === '') {
+                    return '';
                 }
 
+                let valueStr = String(numberValue).replace('.', ',');
+
+                let parts = valueStr.split(',');
+                let integerPart = parts[0];
+                let decimalPart = parts[1] || '';
+
+                integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+                if (decimalPart.length === 0) {
+                    decimalPart = '00';
+                } else if (decimalPart.length === 1) {
+                    decimalPart += '0';
+                }
+
+                return `${integerPart},${decimalPart}`;
+            }
+
+            // Generate a light color for Category on the left section                
+            function coloringCategory() {
+                const cards = document.querySelectorAll('.category-card');
+                if (cards.length > 0) {
+                    const colors = generateLightColor(cards.length);
+                    cards.forEach((card, index) => {
+                        card.style.backgroundColor = colors[index];
+                    });
+                }
+            }
+
+            // Format Date into {DD MMM YYYY}, example: 26 Aug 2025
+            function formatDate(dateString) {
+                if (!dateString) return '—';
+                const date = new Date(dateString);
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = date.toLocaleString('default', {
+                    month: 'short'
+                });
+                const year = date.getFullYear();
+                return `${day} ${month} ${year}`;
+            }
 
 
-                window.editData = editData;
-            });
-        </script>
+
+            window.editData = editData;
+            window.openModalFilter = openModalFilter;
+        });
+    </script>
     @endpush
 </x-app-layout>

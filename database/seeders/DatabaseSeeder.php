@@ -24,15 +24,11 @@ class DatabaseSeeder extends Seeder
         $this->call(RoleSeeder::class);
         $this->call(PermissionSeeder::class);
 
-        //EMPLOYEE
-        
         //PARAMETER
         $this->call(ParameterMasterSeeder::class);
         $this->call(ParameterDetailSeeder::class);
-        $this->call(UserSeeder::class);
 
-        $this->call(TaskSeeder::class);
-        $this->call(ProjectActivitySeeder::class);
-        $this->call(LeadsParameterSeeder::class);
+        //EMPLOYEE
+        $this->call(UserSeeder::class);
     }
 }

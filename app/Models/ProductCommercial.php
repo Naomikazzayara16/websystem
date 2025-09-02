@@ -2,23 +2,17 @@
 
 namespace App\Models;
 
+use App\Traits\Uuid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductCommercial extends Model
 {
-    use HasFactory;
-
-    /**
-     * The table associated with the model.
-     * Laravel would correctly guess "product_commercials", but it's good practice to be explicit.
-     *
-     * @var string
-     */
-    protected $table = 'product_commercials';
+    use HasFactory, Uuid, SoftDeletes;
 
     /**
      * The primary key associated with the table.
@@ -28,13 +22,6 @@ class ProductCommercial extends Model
     protected $primaryKey = 'guid';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the auto-incrementing ID.
      *
      * @var string
@@ -42,36 +29,18 @@ class ProductCommercial extends Model
     protected $keyType = 'string';
 
     /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
-    protected static function boot()
-    {
-        parent::boot();
-
-        // Automatically create a UUID for new records
-        static::creating(function ($model) {
-            if (empty($model->guid)) {
-                $model->guid = (string) Str::uuid();
-            }
-        });
-    }
-
-    /**
      * The attributes that are mass assignable.
      * This now perfectly matches your migration file.
      *
-     * @var array<int, string>
+     * @var array<string, string>
      */
     protected $fillable = [
-        'guid',
         'name',
         'category_product_id', 
         'code',
         'status_product_id',   
         'description',
-        'deck_file_url',
+        'url_deck_file',
         'top_price',
         'bottom_price',
         'version',
@@ -111,13 +80,11 @@ class ProductCommercial extends Model
 
     public function category()
     {
-        // Corrected the foreign key to match the migration
         return $this->belongsTo(ParameterDetail::class, 'category_product_id');
     }
 
     public function status()
     {
-        // Corrected the foreign key to match the migration
         return $this->belongsTo(ParameterDetail::class, 'status_product_id');
     }
 
@@ -148,14 +115,7 @@ class ProductCommercial extends Model
 
     public function teamMembers()
     {    
-        return $this->belongsToMany(
-            User::class, 
-            'product_commercial_members', 
-            'product_commercial_guid', 
-            'user_guid', 
-            'guid', 
-            'guid'
-        );
+        return $this->belongsToMany(User::class, 'product_commercial_members', 'product_commercial_guid', 'member_product_guid', 'guid', 'guid');
     }
 
     /**

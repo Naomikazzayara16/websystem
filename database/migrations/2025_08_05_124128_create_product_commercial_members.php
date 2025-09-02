@@ -15,32 +15,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('product_commercial_members', function (Blueprint $table) {
-            $table->id();
-            $table->uuid('product_commercial_guid');
-            $table->uuid('user_guid');
+            $table->increments('id');
+            $table->char('product_commercial_guid');
+            $table->char('member_product_guid');
 
-            $table->char('created_by')->nullable();
-            $table->char('updated_by')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
 
-        $table->timestamps();
+            $table->timestamps();
+            $table->softDeletes();
 
-            $table->foreign('product_commercial_guid')
-                  ->references('guid')
-                  ->on('product_commercials')
-                  ->onDelete('cascade');
-
-            $table->foreign('user_guid')
-                  ->references('guid')
-                  ->on('users')
-                  ->onDelete('cascade');
-
-            $table->unique(
-                ['product_commercial_guid', 'user_guid'],
-                'prod_comm_members_guids_unique'
-            );
-
-            $table->foreign('created_by')->references('guid')->on('users')->onDelete('set null');
-            $table->foreign('updated_by')->references('guid')->on('users')->onDelete('set null');
+            $table->foreign('product_commercial_guid')->references('guid')->on('product_commercials')->onDelete('cascade');
+            $table->foreign('member_product_guid')->references('guid')->on('users')->onDelete('cascade');
+            $table->unique(['product_commercial_guid', 'member_product_guid'], 'product_commercial_member_guid_unique');
         });
     }
 

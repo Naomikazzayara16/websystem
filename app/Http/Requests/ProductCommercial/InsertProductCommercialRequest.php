@@ -20,6 +20,7 @@ class InsertProductCommercialRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+
     public function rules(): array
     {
         return [
@@ -29,8 +30,8 @@ class InsertProductCommercialRequest extends FormRequest
             'status_product_id' => 'required|exists:parameter_details,id',
             'description' => 'nullable|string',
             'deck_file' => 'required|file|mimes:pdf|max:10240',
-            'top_price' => 'required',
-            'bottom_price' => 'required',
+            'top_price'    => 'required|numeric|min:0|gte:bottom_price',
+            'bottom_price' => 'required|numeric|min:0|lte:top_price',
             'version' => 'nullable|string|max:50',
             'pic_guid' => 'required|uuid|exists:users,guid',
             'publish_date' => 'nullable|date',
@@ -43,6 +44,37 @@ class InsertProductCommercialRequest extends FormRequest
             'team_members' => 'nullable|array',
             'team_members.*' => 'uuid|exists:users,guid',
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'top_price' => $this->normalizePrice($this->top_price),
+            'bottom_price' => $this->normalizePrice($this->bottom_price),
+        ]);
+    }
+
+    private function normalizePrice($value)
+    {
+        if (!$value) {
+            return null;
+        }
+
+        $value = str_replace('.', '', $value);
+        $value = str_replace(',', '.', $value);
+
+        return is_numeric($value) ? $value : null;
+    }
+
+    private function formatPrice($value)
+    {
+        if ($value === null || $value === '') {
+            return $value;
+        }
+
+        $number = floatval($value);
+
+        return number_format($number, 2, ',', '.');
     }
 
     public function attributes()
@@ -62,9 +94,30 @@ class InsertProductCommercialRequest extends FormRequest
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'bottom_price.lte' => 'The :attribute must be less than or equal to top price.',
+            'top_price.gte'    => 'The :attribute must be greater than or equal to bottom price.',
+        ];
+    }
+    
+    protected function passedValidation()
+    {
+        $this->merge([
+            'top_price' => $this->formatPrice($this->top_price),
+            'bottom_price' => $this->formatPrice($this->bottom_price),
+        ]);
+    }
+
     protected function failedValidation($validator)
     {
-        session()->flash('data_failed_insert_product', $this->input());
+        //Reformat price
+        $data = $this->input();
+        $data['top_price'] = $this->formatPrice($this->top_price);
+        $data['bottom_price'] = $this->formatPrice($this->bottom_price);
+
+        session()->flash('data_failed_insert_product', $data);
 
         $exception = new ValidationException($validator);
         $exception->redirectTo = url()->previous();

@@ -111,35 +111,23 @@ class ParameterMasterSeeder extends Seeder
         ]);
         
         ParameterMaster::create([
-            'id' => 18,
-           'parameter_master_name' => 'Task Type'
-        ]);
-        ParameterMaster::create([
-            'id' => 19,
-            'parameter_master_name' => 'Taks Level'
-        ]);
-        ParameterMaster::create([
-            'id' => 20,
-            'parameter_master_name' => 'Task Category'
-        ]);
-        ParameterMaster::create([
-            'id' => 21,
-            'parameter_master_name' => 'Task Priority'
-        ]);
-        ParameterMaster::create([
-            'id' => 22,
-            'parameter_master_name' => 'Task Status'
-        ]);
-
-        ParameterMaster::create([
-            'id' => 23,
+            'id' => 27,
             'parameter_master_name' => 'Product Category'
         ]);
 
         ParameterMaster::create([
-            'id' => 24,
-            'parameter_master_name' => 'Product Status'
+            'id' => 28,
+            'parameter_master_name' => 'Product Type'
         ]);
-        
+
+        ParameterMaster::create([
+            'id' => 29,
+            'parameter_master_name' => 'Product Commercial Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 30,
+            'parameter_master_name' => 'Product Commercial Status'
+        ]);
     }
 }
