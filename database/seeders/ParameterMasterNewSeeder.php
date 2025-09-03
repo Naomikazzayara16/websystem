@@ -69,5 +69,15 @@ class ParameterMasterNewSeeder extends Seeder
             'id' => 28,
             'parameter_master_name' => 'Product Type'
         ]);
+
+        ParameterMaster::create([
+            'id' => 29,
+            'parameter_master_name' => 'Product Commercial Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 30,
+            'parameter_master_name' => 'Product Commercial Status'
+        ]);
     }
 }

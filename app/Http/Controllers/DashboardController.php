@@ -35,7 +35,7 @@ class DashboardController extends Controller
         // Total Tasks KPI
         $activeTasks = Task::where('assignee_guid', $currentUser->guid)
             ->whereDoesntHave('taskStatus', function($query) {
-                $query->where('value1', config('constant.task_status_done'));
+                $query->where('value1', 'Done');
             })->count();
             
         $totalTasks = Task::where('assignee_guid', $currentUser->guid)->count();

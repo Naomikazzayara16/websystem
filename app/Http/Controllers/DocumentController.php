@@ -106,7 +106,7 @@ class DocumentController extends Controller
                 $filesQuery->whereHas('folders', function ($q) use ($folderScopeIds) {
                                 $q->whereIn('folders.id', $folderScopeIds);
                             })
-                        ->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%'])->where('type','document');
+                        ->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%'])->wher('type','document');
             } else {
                 // Search only top-level items when at the root
                 $foldersQuery->whereRaw('LOWER(name) LIKE ?', ['%' . $searchTermLower . '%']);

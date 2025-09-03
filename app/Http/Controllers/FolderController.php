@@ -23,7 +23,7 @@ class FolderController extends Controller
      * @param InsertFolderRequest $request The validated form request.
      * @return RedirectResponse
      */
-    public function create(InsertFolderRequest $request): RedirectResponse
+public function create(InsertFolderRequest $request): RedirectResponse
     {
         $validated = $request->validated();
         $validated['created_by'] = Auth::id();

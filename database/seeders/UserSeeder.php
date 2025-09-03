@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
      * Run the database seeds.
      *
      * @return void
-     */
+    */
     public function run()
     {
         $Admin = User::create([
@@ -24,8 +24,8 @@ class UserSeeder extends Seeder
             'name' => 'WIT.ID Admin',
             'email' => 'admindemo@wit.id',
             'password' => Hash::make('admindemo123*#'),
-            'status_user_id' => 59,
-            'status_type_id' => 62,
+            'status_user_id' => 49,
+            'status_type_id' => 52,
             'gender' => 'Laki-Laki'
         ]);
         

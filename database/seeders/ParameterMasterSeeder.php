@@ -15,14 +15,14 @@ class ParameterMasterSeeder extends Seeder
     public function run(): void
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('parameter_details')->truncate();
+        // DB::table('parameter_details')->truncate();
         DB::table('parameter_masters')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         ParameterMaster::create([
             'id' => 3,
             'parameter_master_name' => 'Project Level'
-        ]);
+    ]);
         ParameterMaster::create([
             'id' => 4,
             'parameter_master_name' => 'Project Status'
@@ -108,6 +108,26 @@ class ParameterMasterSeeder extends Seeder
         ParameterMaster::create([
             'id' => 26,
             'parameter_master_name' => 'Leads Notes Status'
+        ]);
+        
+        ParameterMaster::create([
+            'id' => 27,
+            'parameter_master_name' => 'Product Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 28,
+            'parameter_master_name' => 'Product Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 29,
+            'parameter_master_name' => 'Product Commercial Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 30,
+            'parameter_master_name' => 'Product Commercial Status'
         ]);
     }
 }
