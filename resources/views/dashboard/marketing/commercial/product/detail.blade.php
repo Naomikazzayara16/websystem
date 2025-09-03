@@ -443,9 +443,9 @@
             
                 <div id="div-dashboard" class="card-body h-full flex flex-col gap-5">
                     <div class="w-full bg-slate-200 dark:bg-zink-600 rounded" style="height: 100%;">
-                        @if($product->deck_file_url)
+                        @if($product->url_deck_file)
                             
-                            <iframe id="view-preview-iframe" src="{{ asset('assets/libs/pdfjs/web/viewer.html') }}?file={{ urlencode($product->deck_file_url) }}" class="w-full h-full border-0 aspect-video"></iframe>
+                            <iframe id="view-preview-iframe" src="{{ asset('assets/libs/pdfjs/web/viewer.html') }}?file={{ urlencode($product->url_deck_file) }}" class="w-full h-full border-0 aspect-video"></iframe>
                         @else
                             <p id="view-preview-none" class="flex items-center justify-center h-full text-slate-500">No preview available.</p>
                         @endif

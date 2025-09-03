@@ -80,7 +80,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
     });
 }
 
-function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = []}) {
+function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid = null, isFilter = false, button = []}) {
     //LIST FILTER
     let listFilter = [];
 
@@ -1276,9 +1276,6 @@ function getColor(count) {
     return colors;
 }
 
-<<<<<<< HEAD
-
-//GENERATE RANDOM LIGHT COLOR
 function generateLightColor(count, saturation = 90, lightness = 96) {
     const colors = [];
     if (count <= 0) return colors;
@@ -1292,7 +1289,8 @@ function generateLightColor(count, saturation = 90, lightness = 96) {
     }
 
     return colors;
-=======
+}
+
 // VALIDATE AND REPLACE WHITE COLORS
 function replaceWhiteColor(colors) {
     if (!colors || !Array.isArray(colors)) {
@@ -1319,5 +1317,4 @@ function replaceWhiteColor(colors) {
         
         return color;
     });
->>>>>>> 1d2a39251c165f79fa645bd0341307a765ed9a46
 }

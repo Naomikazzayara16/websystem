@@ -119,7 +119,7 @@ class ProductCommercialController extends Controller
         if ($request->hasFile('deck_file')) {
             $document = $request->file('deck_file');
             $source_name = $document->hashName();
-            $path = 'files/product commercials/decks/';
+            $path = 'product_commercials/files/decks/';
 
             $name = substr($product->name, 0, 20);
             $save_name = 'Deck-' . $name . '-' . time() . '.' . $document->extension();

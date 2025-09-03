@@ -391,7 +391,6 @@
                     <div class="md:col-span-1">
                         <label for="pic_guid_edit" class="inline-block mb-2 text-base font-medium">PIC</label>
                         <select name="pic_guid_edit" id="pic_guid_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select a PIC</option>
                             @foreach($users as $user)
                             <option value="{{ $user->guid }}" {{ old('pic_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                             @endforeach
@@ -403,7 +402,6 @@
                     <div class="md:col-span-1">
                         <label for="product_owner_edit" class="inline-block mb-2 text-base font-medium">Product Owner</label>
                         <select name="product_owner_guid_edit" id="product_owner_edit" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50">
-                            <option value="">Select Product Owner</option>
                             @foreach($users as $user)
                             <option value="{{ $user->guid }}" {{ old('product_owner_guid_edit') == $user->guid ? 'selected' : '' }}>{{ $user->name }}</option>
                             @endforeach
@@ -821,11 +819,10 @@
                 loadDataTableWithButton({
                     tableId: '#basic_tables',
                     ajaxUrl: url,
-                    columns: columns,
                     filters: filters,
-                    button: button,
-                    toolButtons: toolButtons,
+                    columns: columns,
                     isFilter: isFilter,
+                    button: button,
                 });
             }
 
