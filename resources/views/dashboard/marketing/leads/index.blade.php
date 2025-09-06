@@ -682,7 +682,6 @@
             var categorySelected = null;
             var categoryLabels = @json($categoryLabels);
             var categoryData = @json($categoryData);
-            var categoryColors = @json($categoryColors);
             var statusLabels = @json($statusLabels);
             var statusData = @json($statusData);
             var statusColors = @json($statusColors);
@@ -699,7 +698,7 @@
             //END
 
             //CHART DASHBOARD
-            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads', categoryColors);
+            pieChart('categoryChart', categoryData, categoryLabels, 300, 250, 'leads');
             barChart('statusChart', statusData, statusLabels, 350, statusColors);
             //END
 
@@ -784,7 +783,7 @@
 
             // ENABLE DEAL DATE 
             $('#leads_status').on('change', function() {
-                if($(this).val() == 64){
+                if($(this).find("option:selected").text() == 'Deal'){
                     $('#deal_date').prop('disabled', false);
 
                     flatpickr(document.getElementById("deal_date"), {
@@ -806,7 +805,7 @@
             });
 
             $('#leads_status_edit').on('change', function() {
-                if($(this).val() == 64){
+                if($(this).find("option:selected").text() == 'Deal'){
                     $('#deal_date_edit').prop('disabled', false);
 
                     flatpickr(document.getElementById("deal_date_edit"), {
@@ -951,6 +950,7 @@
                         url: route,
                         method: 'GET',
                         success: function(response) {
+                            console.log(response.data);
                             $('#leads_name_edit').val(response.data.leads_name);
                             $('#leads_number_edit').val(response.data.leads_number);
                             $('#guid').val(response.data.guid);
@@ -996,6 +996,7 @@
                             }
 
                             if(response.data.deal_date){
+                                console.log('masuk');
                                 let date = response.data.deal_date;
 
                                 $('#deal_date_edit').prop('disabled', false);
