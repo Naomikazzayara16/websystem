@@ -439,7 +439,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::prefix('product-commercial')->middleware('permission:marketing-commercial-product')->group(function(){
         Route::get('/', [ProductCommercialController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/datatable', [ProductCommercialController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/data/{guid}', [ProductCommercialController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/data/{guid}', [ProductCommercialController::class, 'viewData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/{guid}/detail', [ProductCommercialController::class , 'viewPage'])->name('commercial-product-view-page')->middleware('permission:marketing-commercial-product,is_read');
         Route::put('/edit', [ProductCommercialController::class, 'update'])->name('commercial-product-edit-data')->middleware('permission:marketing-commercial-product,is_update');
         Route::put('/edit/detail', [ProductCommercialController::class, 'updateDetail'])->name('commercial-product-edit-detail-data')->middleware('permission:marketing-commercial-product,is_update');

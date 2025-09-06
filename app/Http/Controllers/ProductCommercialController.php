@@ -165,7 +165,7 @@ class ProductCommercialController extends Controller
         return view('dashboard.marketing.commercial.product.detail', compact('product', 'users', 'allCategories', 'allStatuses'));
     }
 
-    public function getProductData($guid){
+    public function viewData($guid){
         $product = ProductCommercial::where('guid', $guid)->with(['teamMembers'])->firstOrFail();
 
         $product->team_member_guid = $product->teamMembers->pluck('guid');
