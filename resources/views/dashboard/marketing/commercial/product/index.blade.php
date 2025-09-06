@@ -547,6 +547,8 @@
     </div>
 
     @push('page-js')
+    <!-- Sweet Alerts js -->
+    <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
     <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 
     <script>
@@ -772,7 +774,11 @@
                                 html += `<li><a href="{{ route('commercial-product-view-data')}}?edit=${row['guid']}" data-guid="${row['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
                             }
                             if (access["marketing-commercial-product"].is_delete) {
-                                html += `<li><a href="{{ route('commercial-product-view-data')}}?delete=${row['guid']}" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete</a></li>`;
+                                html += `<li>
+                                            <a href="{{ route('commercial-product-view-data') }}?delete=${row['guid']}" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
+                                                <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                            </a>
+                                        </li>`;
                             }
                             html += `</ul></div>`;
                             return html;

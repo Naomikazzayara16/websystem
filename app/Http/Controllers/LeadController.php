@@ -44,9 +44,6 @@ class LeadController extends Controller
 
         $categoryLabels = $leads_category->pluck('value1');
         $categoryData = $leads_category->pluck('leads_category_count');
-        $categoryColors = $leads_category->map(function ($item) {
-                            return $item->value3 ?: sprintf('#%06X', mt_rand(0, 0xFFFFFF));
-                        });
         //END
         
         //DATA CHART STATUS
@@ -54,9 +51,7 @@ class LeadController extends Controller
 
         $statusLabels = $leads_status->pluck('value1');
         $statusData = $leads_status->pluck('leads_status_count');
-        $statusColors = $leads_status->map(function ($item) {
-                            return $item->value3 ?: sprintf('#%06X', mt_rand(0, 0xFFFFFF));
-                        });
+        $statusColors = $leads_status->pluck('value3');
         //END
 
         //DATA FOR DROPDOWN
@@ -70,7 +65,7 @@ class LeadController extends Controller
         $networks = Network::select('network_name', 'guid')->orderBy('network_name', 'asc')->get();
         //END
 
-        return view('dashboard.marketing.leads.index', compact('total', 'summaryOffices', 'categoryLabels', 'categoryData', 'categoryColors', 'statusLabels', 'statusData', 'statusColors', 'categories', 'status', 'offices', 'companies', 'clients', 'users', 'networks'));
+        return view('dashboard.marketing.leads.index', compact('total', 'summaryOffices', 'categoryLabels', 'categoryData', 'statusLabels', 'statusData', 'statusColors', 'categories', 'status', 'offices', 'companies', 'clients', 'users', 'networks'));
     }
 
     public function getDataTable(SearchRequest $request)

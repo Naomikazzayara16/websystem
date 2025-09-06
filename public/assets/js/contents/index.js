@@ -269,7 +269,7 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
              if (Array.isArray(selectedData)) {
                 selectedData.forEach(val => choicesInstance.setChoiceByValue(val));
             } else {
-                choicesInstance.setChoiceByValue(selectedData);
+                choicesInstance.setChoiceByValue(selectedData.toString());
             }
         }
     }
@@ -414,7 +414,21 @@ function hideShowCard(header, type) {
 
 //PIE CHART
 function pieChart(id, seriesData, labels, heightChart, widthChart, denomination, colors = null) {
-    const validatedColors = replaceWhiteColor(colors ?? getColor(seriesData.length));
+    let validatedColors = null;
+
+    if(colors != null){
+        const generated = generateLightColor(colors.length);
+
+        validatedColors = colors.map((color, index) => {
+            return color || generated[index];
+        });
+
+        validatedColors = colors;
+    }
+    else
+    {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
+    }
     
     var options = {
         series: seriesData,
@@ -444,9 +458,23 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, denomination,
         },
         colors: validatedColors,
         fill: {
-            opacity: 1
+            type: 'solid',
+            opacity: 1,
+            gradient: {
+                shade: 'light',
+                shadeIntensity: 0,
+                inverseColors: false,
+                opacityFrom: 1,
+                opacityTo: 1,
+                stops: [0, 100]
+            }
         },
         states: {
+             normal: {
+                filter: {
+                    type: 'none', // hilangkan efek normal shading
+                }
+            },
             hover: {
                 filter: {
                     type: 'none'
@@ -497,20 +525,23 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, denomination,
     });
 }
 
-function barChart(id, seriesData, labelData, heightChart, statusColors) {
-    console.log(statusColors);
+function barChart(id, seriesData, labelData, heightChart, colors) {
     
-    let processedColors = statusColors;
-    if (statusColors && Array.isArray(statusColors)) {
-        const fallbackColors = getColor(statusColors.length);
-        processedColors = statusColors.map((color, index) => {
-            return color !== null && color !== undefined ? color : fallbackColors[index];
+    let validatedColors = null;
+
+    if(colors != null){
+        const generated = generateLightColor(colors.length);
+
+        validatedColors = colors.map((color, index) => {
+            return color || generated[index];
         });
-    } else {
-        processedColors = getColor(seriesData.length);
+    }
+    else
+    {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
     }
     
-    processedColors = replaceWhiteColor(processedColors);
+    validatedColors = replaceWhiteColor(validatedColors);
     
     var options = {
         series: [{
@@ -527,7 +558,7 @@ function barChart(id, seriesData, labelData, heightChart, statusColors) {
                 distributed: true
             }
         },
-        colors: processedColors,
+        colors: validatedColors,
         dataLabels: {
             enabled: false
         },
@@ -989,6 +1020,87 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
     return chart;
 }
 
+function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart = 250, barColor = '#FF4560') {
+    var options = {
+        series: [{
+            name: seriesName,
+            data: seriesData
+        }],
+        chart: {
+            height: heightChart,
+            type: 'bar',
+             toolbar: {
+                show: false
+            }
+        },
+        colors: [barColor],
+        plotOptions: {
+            bar: {
+                borderRadius: 10,
+                columnWidth: '50%',
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            width: 2
+        },
+        xaxis: {
+            labels: {
+                rotate: -45,
+            },
+            categories: labelData,
+            tickPlacement: 'on'
+        },
+        yaxis: {
+            title: {
+                text: seriesName,
+            },
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function(val) { return val; }
+            },
+            forceNiceScale: true,
+            min: 0
+        },
+       tooltip: {
+            enabled: true,
+            shared: false,
+            y: {
+                formatter: function (val) {
+                    return val; 
+                },
+                style: {
+                    textAlign: 'center'
+                }
+            },
+            style: {
+                textAlign: 'center'
+            }
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shade: 'light',
+                type: "horizontal",
+                shadeIntensity: 0.25,
+                gradientToColors: undefined,
+                inverseColors: true,
+                opacityFrom: 0.85,
+                opacityTo: 0.85,
+                stops: [50, 0, 100]
+            },
+        },
+        legend: {
+            show: false
+        },
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
 //FORMAT RUPIAH
 function inputDecimal(id) {
     const priceInput = document.getElementById(id);
@@ -1283,19 +1395,44 @@ function getColor(count) {
     return colors;
 }
 
-function generateLightColor(count, saturation = 90, lightness = 96) {
-    const colors = [];
-    if (count <= 0) return colors;
+function generateLightColor(count) {
 
-    // We calculate the step between each hue in the 360-degree color wheel.
-    const hueStep = 360 / count;
+    const result = [];
+    if (count <= 0) return result;
+
+    const listColor = [
+        "#fecaca", "#fed7d7", "#fed7aa", "#fde68a", "#fef08a",
+        "#d9f99d", "#bbf7d0", "#a7f3d0", "#99f6e4", "#a5f3fc",
+        "#bae6fd", "#bfdbfe", "#c7d2fe", "#ddd6fe", "#e9d5ff",
+        "#f5d0fe", "#fbcfe8", "#fbcfe8", "#e5e7eb", "#e5e7eb",
+        "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4", "#ccfbf1",
+        "#bae6fd", "#fef3c7", "#fecdd3", "#e9d5ff", "#ede9fe",
+        "#e0f2fe", "#fde68a", "#fed7aa", "#fecdd3", "#dbeafe",
+        "#ddd6fe", "#f5d0fe", "#fee2e2", "#fecaca", "#fde2e2",
+        "#fef3c7", "#dcfce7", "#bbf7d0", "#a7f3d0", "#99f6e4",
+        "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe", "#ddd6fe",
+        "#e9d5ff", "#f5d0fe", "#fbcfe8", "#fbcfe8", "#e5e7eb",
+        "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4",
+        "#d9f99d", "#fde68a", "#fecaca", "#fed7d7", "#fed7aa",
+        "#fde68a", "#fef08a", "#d9f99d", "#bbf7d0", "#a7f3d0",
+        "#99f6e4", "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe",
+        "#ddd6fe", "#e9d5ff", "#f5d0fe", "#fbcfe8", "#fbcfe8",
+        "#e5e7eb", "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4",
+        "#f5f5f4", "#d9f99d", "#fde68a", "#fecaca", "#fed7d7",
+        "#fed7aa", "#fde68a", "#fef08a", "#d9f99d", "#bbf7d0",
+        "#a7f3d0", "#99f6e4", "#a5f3fc", "#bae6fd", "#bfdbfe"
+    ];
+
+     const pool = [...new Set(listColor)];
 
     for (let i = 0; i < count; i++) {
-        const hue = Math.round(i * hueStep);
-        colors.push(`hsl(${hue}, ${saturation}%, ${lightness}%)`);
+        if (pool.length === 0) pool.push(...listColor);
+        const index = Math.floor(Math.random() * pool.length);
+        result.push(pool[index]);
+        pool.splice(index, 1);
     }
 
-    return colors;
+    return result;
 }
 
 // VALIDATE AND REPLACE WHITE COLORS
