@@ -24,9 +24,8 @@ class ProductCommercialGuidelineController extends Controller
             'content' => $validate['content'],             
         ]);
 
-        $redirectUrl = route('commercial-product-detail-data', ['guid' => $product->guid]);
-
-        return redirect($redirectUrl)->with('success', 'Successfully Create Data')->with('section', 'guidelines');
+        $redirectUrl = route('commercial-product-view-page', ['guid' => $product->guid]);
+        return redirect($redirectUrl)->with('success', 'Create data successfully')->with('section', 'guideline');
     }
 
     /**
@@ -52,24 +51,24 @@ class ProductCommercialGuidelineController extends Controller
             'content' => $validated['content'],
         ]);
 
-        $redirectUrl = route('commercial-product-detail-data', ['guid' => $guideline->product_commercial_guid]);
+        $redirectUrl = route('commercial-product-view-page', ['guid' => $guideline->product_commercial_guid]);
 
-        return redirect($redirectUrl)->with('success', 'Successfully Update Data')->with('section', 'guidelines');
+        return redirect($redirectUrl)->with('success', 'Update data successfully')->with('section', 'guideline');
     }
 
     /**
      * Remove the specified guideline from storage.
      */
-    public function destroy($id)
+    public function destroy($guid)
     {
-        $guideline = ProductCommercialGuideline::findOrFail($id);
+        $guideline = ProductCommercialGuideline::findOrFail($guid);
 
         $productGuid = $guideline->product_commercial_guid;
 
         $guideline->delete();
 
-        $redirectUrl = route('commercial-product-detail-data', ['guid' => $productGuid]);
+        $redirectUrl = route('commercial-product-view-page', ['guid' => $productGuid]);
 
-        return redirect($redirectUrl)->with('success', 'Successfully Delete Data')->with('section', 'guidelines');
+        return redirect($redirectUrl)->with('success', 'Delete data successfully')->with('section', 'guideline');
     }
 }

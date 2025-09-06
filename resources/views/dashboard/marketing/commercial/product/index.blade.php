@@ -2,23 +2,7 @@
     @section('title', 'Product')
 
     @push('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css') }}">
-    @endpush
-
     <style>
-        /* .choices__inner {
-            padding-left: 4px !important;
-        } */
-        .form-input {
-            padding-left: 15px;
-        }
-
-        .truncate {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
         .choices__list {
             padding-left: 0px;
         }
@@ -27,27 +11,27 @@
             margin-bottom: 0 !important;
         }
 
-        .clamp-1 {
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 1;
-        }
-
-        .category-card {
-            margin-bottom: 0;
+        table.dataTable thead th {
+            height: auto !important;
+            padding-top: 0.60rem;
+            padding-bottom: 0.60rem;
+            white-space: normal;
         }
     </style>
-
+    @endpush
     <div class="grid grid-cols-12 gap-6">
         <div id="div-stats" class="col-span-12 xl:col-span-3">
             <div class="sticky top-[calc(theme('spacing.header')_*_1.3)] card">
                 <div class="card-body p-3 flex flex-col ">
-                    <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-4 mb-6">
 
                         @foreach ($categories as $stat)
-                        <div class="card rounded-lg category-card">
-                            <div class="card-body">
-                                <h2 class="text-3xl font-bold text-slate-800">{{ $stat['amount'] }}</h2>
-                                <p class="font-bold text-slate-600">{{ $stat['name'] }}</p>
+                        <div class="xl:col-span-2 md:col-span-2">
+                            <div class="card rounded-lg mb-0 category-card">
+                                <div class="card-body">
+                                    <h2 class="text-3xl font-bold text-slate-800">{{ $stat['amount'] }}</h2>
+                                    <p class="font-bold text-slate-600">{{ $stat['name'] }}</p>
+                                </div>
                             </div>
                         </div>
                         @endforeach
@@ -93,7 +77,7 @@
         <div id="div-list" class="col-span-12 xl:col-span-9">
             <div class="card">
                 <div class="card-body">
-                    <table id="basic_tables" class="w-full display table-fixed">
+                    <table id="basic_tables" class="table-data w-full display hover group table-fixed">
                         <thead>
                             <tr>
                                 <th style="width: 5%;">No</th>
@@ -474,7 +458,7 @@
                         <label for="deck_file_edit" class="inline-block mb-2 text-base font-medium">Deck<span class="text-red-400">*</span></label>
                         <input id="deck_file_edit" type="file" name="deck_file_edit" class="form-file border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500" accept=".pdf" placeholder="Input Deck" value="{{ old('deck_file_edit') }}">
                         <div class="flex items-center gap-3" id="deck-preview-wrapper-edit" style="display: none;">
-                            <a href="#" id="deck-preview-link-edit" target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
+                            <a href="#" id="deck-preview-link-edit" download target="_blank" class="flex flex-col items-center text-blue-600 text-sm leading-none">
                                 <i id="file-icon" class="mt-2 block text-2xl leading-none mb-0"></i>
                                 <p id="file-name" class="mt-1 block text-center text-sm leading-none break-all mt-0"></p>
                             </a>
@@ -774,7 +758,7 @@
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
-                            let detailUrl = `{{ route('commercial-product-detail-data', ['guid' => ':guid']) }}`.replace(':guid', row['guid']);
+                            let detailUrl = `{{ route('commercial-product-view-page', ['guid' => ':guid']) }}`.replace(':guid', row['guid']);
                             let html = `<div class="relative dropdown">
                                 <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i data-lucide="more-horizontal" class="size-3"></i>
@@ -785,10 +769,10 @@
                                 html += `<li><a href="${detailUrl}" class="block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview</a></li>`;
                             }
                             if (access["marketing-commercial-product"].is_update) {
-                                html += `<li><a href="#" data-guid="${row['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
+                                html += `<li><a href="{{ route('commercial-product-view-data')}}?edit=${row['guid']}" data-guid="${row['guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit</a></li>`;
                             }
                             if (access["marketing-commercial-product"].is_delete) {
-                                html += `<li><a href="#" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete</a></li>`;
+                                html += `<li><a href="{{ route('commercial-product-view-data')}}?delete=${row['guid']}" data-guid="${row['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500"><i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete</a></li>`;
                             }
                             html += `</ul></div>`;
                             return html;
@@ -917,9 +901,6 @@
                 const url = `{{ route('commercial-product-data', ['guid' => ':guid']) }}`.replace(':guid', guid);
                 $.get(url, function(response) {
                     const data = response.data || response;
-
-                    console.log("Data:", data);
-
                     $('#guid_edit').val(data.guid);
                     $('#name_edit').val(data.name);
                     $('#code_edit').val(data.code);
@@ -941,12 +922,12 @@
                     $('#url_video_edit').val(data.url_video);
                     $('#url_image_edit').val(data.url_image);
 
-                    if (data.deck_file_url) {
-                        const fileName = data.deck_file_url.split('/').pop();
-                        const extension = data.deck_file_url.split('.').pop().toLowerCase();
+                    if (data.url_deck_file) {
+                        const fileName = data.url_deck_file.split('/').pop();
+                        const extension = data.url_deck_file.split('.').pop().toLowerCase();
 
                         $('#deck-preview-wrapper-edit').show();
-                        $('#deck-preview-link-edit').attr('href', data.deck_file_url)
+                        $('#deck-preview-link-edit').attr('href', data.url_deck_file)
                         $('#file-name').text(fileName);
                         if (extension == 'pdf') {
                             $('#file-icon').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');

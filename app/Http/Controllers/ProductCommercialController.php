@@ -142,10 +142,10 @@ class ProductCommercialController extends Controller
             $product->save();
         }
         
-        return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Created Product']);
+        return redirect()->route('commercial-product-view-data')->with(['success' => 'Created data successfully']);
     }
 
-   public function viewData($guid)
+   public function viewPage($guid)
     {
         $product = ProductCommercial::where('guid', $guid)
             ->with(['pic', 'category', 'status', 'teamMembers', 'guidelines', 'product_owner'])
@@ -158,6 +158,10 @@ class ProductCommercialController extends Controller
         $allCategories = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_category_master'))->get();
         $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_status_master'))->get();
 
+        if(session('section') == null || session('section') == 'overview'){
+            session()->flash('section', 'overview');
+        }
+
         return view('dashboard.marketing.commercial.product.detail', compact('product', 'users', 'allCategories', 'allStatuses'));
     }
 
@@ -167,33 +171,6 @@ class ProductCommercialController extends Controller
         $product->team_member_guid = $product->teamMembers->pluck('guid');
 
         return response()->json($product);
-    }
-
-    private function validatePrice($bottom_price, $top_price, $request, $session_key){
-        $bottom_price = (float) str_replace(['.', ','], ['', '.'], $bottom_price);
-        $top_price = (float) str_replace(['.', ','], ['', '.'], $top_price);
-
-        $errors = [];
-
-        if((int)$top_price == 0){
-            $errors['top_price'] = 'The top price cannot be zero.';
-        }
-
-        if ($bottom_price < 0) {
-            $errors['bottom_price'] = 'The bottom price cannot be negative.';
-        }
-        if ($top_price < 0) {
-            $errors['top_price'] = 'The top price cannot be negative.';
-        }
-        if ($top_price < $bottom_price) {
-            $errors['top_price'] = 'The top price must be greater than or equal to the bottom price.';
-        }
-
-        if (!empty($errors)) {
-            session()->flash($session_key, $request->input());
-
-            throw ValidationException::withMessages($errors);
-        }
     }
 
     public function update(EditProductCommercialRequest $request)
@@ -223,7 +200,7 @@ class ProductCommercialController extends Controller
         $data->description = $request->input('description_edit');
         $data->updated_by = $request->user()->guid;
 
-        $data->teamMembers()->sync($request->input('team_members') ?? []);
+        $data->teamMembers()->sync($request->input('team_members_edit') ?? []);
 
         if ($request->file('deck_file')) {
             $data->handleDeckFileUpload($request->file('deck_file'));
@@ -231,8 +208,49 @@ class ProductCommercialController extends Controller
 
         $data->save();
 
-        return redirect()->route('commercial-product-view-data')->with(['success' => 'Successfully Updated Data']);
+        return redirect()->route('commercial-product-view-data')->with(['success' => 'Updated data successfully']);
     }
+
+    public function updateDetail(EditProductCommercialRequest $request)
+    {
+        $data = ProductCommercial::where('guid', $request->input('guid_edit'))->firstOrFail();
+
+        $data->category_product_id = $request->input('category_product_id_edit');
+        $data->status_product_id = $request->input('status_product_id_edit');
+        $data->pic_guid = $request->input('pic_guid_edit');
+        $data->product_owner_guid = $request->input('product_owner_guid_edit');
+        $data->publish_date = $request->input('publish_date_edit');
+        $data->url_demo = $request->input('url_demo_edit');
+        $data->url_image = $request->input('url_image_edit');
+        $data->url_video = $request->input('url_video_edit');
+        $data->username_demo = $request->input('username_demo_edit');
+        $data->password_demo = $request->input('password_demo_edit');
+        $data->description = $request->input('description_edit');
+        $data->updated_by = $request->user()->guid;
+
+        $data->teamMembers()->sync($request->input('team_members_edit') ?? []);
+
+        $data->save();
+
+        return redirect()->route('commercial-product-view-page', ['guid' => $data->guid])->with('success', 'Updated data successfully');
+    }
+
+    public function previewFile($file_name)
+    {
+        $path = storage_path("app/public/product_commercials/files/decks/{$file_name}");
+
+        if (!file_exists($path)) {
+            abort(404, "File not found: {$file_name}");
+        }
+
+        return response()->stream(function () use ($path) {
+            readfile($path);
+        }, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.basename($file_name).'"'
+        ]);
+    }
+
     public function destroy($guid)
     {
         $product = ProductCommercial::where('guid', $guid)->firstOrFail();
@@ -242,6 +260,6 @@ class ProductCommercialController extends Controller
         }
         $product->delete();
 
-        return redirect()->back()->with(['success' => 'Product deleted successfully!']);
+        return redirect()->back()->with(['success' => 'Deleted data successfully!']);
     }
 }
