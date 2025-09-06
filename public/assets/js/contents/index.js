@@ -266,7 +266,11 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
     if (selectedData) {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
-            choicesInstance.setChoiceByValue(selectedData.toString());
+             if (Array.isArray(selectedData)) {
+                selectedData.forEach(val => choicesInstance.setChoiceByValue(val));
+            } else {
+                choicesInstance.setChoiceByValue(selectedData);
+            }
         }
     }
     else {
@@ -1077,10 +1081,13 @@ function actionButtonDatatableClick(id, className, type, route) {
         else if (type == "delete") {
             swal(route, guid);
         }
-
-        $('.dropdown-menu-action').addClass('hidden');
     });
 }
+
+//HIDE DROPDOWN ACTION AFTER CLICK
+$(document).on('click', '.dropdown-menu-action', function (e) {
+    $(this).addClass('hidden');
+});
 
 //ACTION BUTTON
 $(document).on('click', '[data-action-class]', function (e) {

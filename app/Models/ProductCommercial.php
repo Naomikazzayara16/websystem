@@ -108,7 +108,7 @@ class ProductCommercial extends Model
         return $this->belongsTo(User::class, 'updated_by', 'guid');
     }
 
-    public function deckFile()
+    public function deck_file()
     {
         return $this->hasOne(File::class, 'references_guid', 'guid');
     }

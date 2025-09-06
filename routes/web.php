@@ -439,11 +439,13 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::prefix('product-commercial')->middleware('permission:marketing-commercial-product')->group(function(){
         Route::get('/', [ProductCommercialController::class, 'index'])->name('commercial-product-view-data')->middleware('permission:marketing-commercial-product,is_read');
         Route::get('/datatable', [ProductCommercialController::class, 'getDataTable'])->name('commercial-product-datatable-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/data/{guid}', [ProductCommercialController::class, 'getProductData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
-        Route::get('/view/{guid}', [ProductCommercialController::class , 'viewData'])->name('commercial-product-detail-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/data/{guid}', [ProductCommercialController::class, 'viewData'])->name('commercial-product-data')->middleware('permission:marketing-commercial-product,is_read');
+        Route::get('/{guid}/detail', [ProductCommercialController::class , 'viewPage'])->name('commercial-product-view-page')->middleware('permission:marketing-commercial-product,is_read');
         Route::put('/edit', [ProductCommercialController::class, 'update'])->name('commercial-product-edit-data')->middleware('permission:marketing-commercial-product,is_update');
+        Route::put('/edit/detail', [ProductCommercialController::class, 'updateDetail'])->name('commercial-product-edit-detail-data')->middleware('permission:marketing-commercial-product,is_update');
         Route::delete('/{guid}', [ProductCommercialController::class, 'destroy'])->name('commercial-product-delete-data')->middleware('permission:marketing-commercial-product,is_delete');
         Route::post('/insert', [ProductCommercialController::class, 'create'])->name('commercial-product-add-data')->middleware('permission:marketing-commercial-product,is_create');
+        Route::get('/preview/deck/{file_name}', [ProductCommercialController::class, 'previewFile'])->name('commercial-product-view-file')->middleware('permission:marketing-commercial-product,is_read');
 
         //Guidelines
         Route::prefix('/guideline')->middleware('permission:marketing-commercial-product')->group(function(){
