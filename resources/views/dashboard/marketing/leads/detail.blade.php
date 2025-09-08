@@ -1638,23 +1638,47 @@
 
             /** ENABLE DATE */
             $('#sender_guid').on('change', function() {
-                $('#send_date').prop('disabled', false);
+                if($(this).val() != null && $(this).val() != ""){
+                    $('#send_date').prop('disabled', false);
 
-                flatpickr(document.getElementById("send_date"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
+                    flatpickr(document.getElementById("send_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#send_date').val("");
+                    $('#send_date').prop('disabled', true);
+                    
+                    flatpickr(document.getElementById("send_date"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
             });
 
             $('#sender_guid_edit').on('change', function() {
-                $('#send_date_edit').prop('disabled', false);
+                if($(this).val() != null && $(this).val() != ""){
+                    $('#send_date_edit').prop('disabled', false);
 
-                flatpickr(document.getElementById("send_date_edit"), {
-                    altInput: true,
-                    altFormat: "d M Y",
-                    dateFormat: "Y-m-d"
-                });
+                    flatpickr(document.getElementById("send_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
+                else{
+                    $('#send_date_edit').val("");
+                    $('#send_date_edit').prop('disabled', true);
+                    
+                    flatpickr(document.getElementById("send_date_edit"), {
+                        altInput: true,
+                        altFormat: "d M Y",
+                        dateFormat: "Y-m-d"
+                    });
+                }
             });
             //END
 
