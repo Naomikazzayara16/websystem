@@ -465,7 +465,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::post('/office', [ImportController::class, 'importOffice'])->name('import-office-data')->middleware('permission:configuration-masterdata,is_create');
         Route::post('/department', [ImportController::class, 'importDepartment'])->name('import-department-data')->middleware('permission:configuration-masterdata,is_create');
         Route::post('/division', [ImportController::class, 'importDivision'])->name('import-division-data')->middleware('permission:configuration-masterdata,is_create');
-        Route::post('/user', [ImportController::class, 'importUser'])->name('import-user-data')->middleware('permission:user,is_create');
+        Route::post('/user', [ImportController::class, 'importUser'])->name('import-user-data')->middleware('permission:human-resource-employee,is_create');
         Route::post('/company', [ImportController::class, 'importCompany'])->name('import-company-data')->middleware('permission:marketing-company,is_create');
         Route::post('/client', [ImportController::class, 'importClient'])->name('import-client-data')->middleware('permission:marketing-client,is_create');
         Route::post('/network', [ImportController::class, 'importNetwork'])->name('import-network-data')->middleware('permission:marketing-network,is_create');
@@ -483,7 +483,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/office', [ExportController::class, 'exportOffice'])->name('export-office-data')->middleware('permission:configuration-masterdata,is_read');
         Route::get('/department', [ExportController::class, 'exportDepartment'])->name('export-department-data')->middleware('permission:configuration-masterdata,is_read');
         Route::get('/division', [ExportController::class, 'exportDivision'])->name('export-division-data')->middleware('permission:configuration-masterdata,is_read');
-        Route::get('/user', [ExportController::class, 'exportUser'])->name('export-user-data')->middleware('permission:user,is_read');
+        Route::get('/user', [ExportController::class, 'exportUser'])->name('export-user-data')->middleware('permission:human-resource-employee,is_read');
         Route::get('/company', [ExportController::class, 'exportCompany'])->name('export-company-data')->middleware('permission:marketing-company,is_read');
         Route::get('/client', [ExportController::class, 'exportClient'])->name('export-client-data')->middleware('permission:marketing-company,is_read');
         Route::get('/network', [ExportController::class, 'exportNetwork'])->name('export-network-data')->middleware('permission:marketing-network,is_read');
