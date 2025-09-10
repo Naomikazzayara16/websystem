@@ -6,12 +6,12 @@
         <div class="flex flex-col w-full h-full">
             <div class="my-auto">
                 <div class="lg:w-[25rem] mx-auto">
-                    <div class="mb-8">
+                    <div class="mb-0">
+                        <img src="assets/images/logo-dark.png" alt="" class="block mx-auto mb-8 h-[39px]">
                         <h2 class="text-2xl font-semibold text-gray-800 dark:text-white">Welcome Back!</h2>
-                        <p class="mt-2 text-md text-gray-500 dark:text-zink-300">Sign in to unlock your potential and
-                            seize new opportunities.</p>
+                        <p class="mt-2 text-md text-gray-500 dark:text-zink-300">Let's get started</p>
                     </div>
-                    <div class="mt-5 tab-content">
+                    <div class="tab-content">
                         <div class="block tab-pane" id="emailLogin">
                             <form action="{{ route('login') }}" method="POST" class="mt-10" id="signInForm">
                                 @csrf
@@ -79,16 +79,12 @@
     </div>
     <div class="relative z-10 flex items-center justify-center min-h-screen px-10 text-center grow py-14">
         <div>
-            <a href="#!"><img src="assets/images/logo-light.png" alt=""
-                    class="block mx-auto mb-14 h-7"></a>
-            <img src="assets/images/auth-modern.png" alt=""
-                class="block object-cover mx-auto shadow-lg md:max-w-md rounded-xl shadow-custom-800">
-            <div class="mt-10 text-center">
-                <h3 class="mt-4 mb-3 capitalize text-custom-50">Tools for crafting your business's brand identity
-                </h3>
-                <p class="max-w-2xl text-custom-300 text-16">Unlock the potential of our versatile branding tools,
-                    designed to empower your business in shaping a distinctive and impactful brand. Elevate your
-                    business's image and leave a lasting impression with our comprehensive branding solutions.</p>
+            <img src="assets/images/icon-login.png" alt="" class="block object-cover mx-auto lg:w-[40rem] rounded-xl">
+            <div class="text-center">
+                <h3 class="mt-4 mb-3 capitalize text-custom-50 text-3xl">W SYSTEM - Integrated Internal Data Application</h3>
+                <p class="max-w-2xl text-custom-300 text-16">This application serves as a stratagic platform that integrates task management,
+                    client management, human resource, marketing, operations, reporting, and analytics dashboard into a single system.
+                </p>
             </div>
         </div>
     </div>
