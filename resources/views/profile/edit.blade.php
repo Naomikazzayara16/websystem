@@ -71,13 +71,13 @@
                                     $phone = preg_replace('/[^0-9]/', '', $phone);
 
                                     if (str_starts_with($phone, '0')) {
-                                        $formatted = '+62 ' . substr($phone, 1, 3) . '-' . substr($phone, 4, 4) . '-' . substr($phone, 8);
+                                    $formatted = '+62 ' . substr($phone, 1, 3) . '-' . substr($phone, 4, 4) . '-' . substr($phone, 8);
                                     } elseif (str_starts_with($phone, '8')) {
-                                        $formatted = '+62 ' . substr($phone, 0, 3) . '-' . substr($phone, 3, 4) . '-' . substr($phone, 7);
+                                    $formatted = '+62 ' . substr($phone, 0, 3) . '-' . substr($phone, 3, 4) . '-' . substr($phone, 7);
                                     } elseif (str_starts_with($phone, '62')) {
-                                        $formatted = '+62 ' . substr($phone, 2, 3) . '-' . substr($phone, 5, 4) . '-' . substr($phone, 9);
+                                    $formatted = '+62 ' . substr($phone, 2, 3) . '-' . substr($phone, 5, 4) . '-' . substr($phone, 9);
                                     } else {
-                                        $formatted = $phone; // fallback tanpa format
+                                    $formatted = $phone; // fallback tanpa format
                                     }
                                     @endphp
                                     {{ $formatted }}
@@ -114,6 +114,74 @@
                 <!-- </div> -->
             </div>
             <div class="col-span-12 md:col-span-12 xl:col-span-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                            <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium mt-4">
+                                Personal Information
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">NIP</div>
+                                <label id="phone_view">{{ $user->nik ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Email</div>
+                                <label id="email_view">{{ $user->email ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Birth Date</div>
+                                <label id="birth_date_view">{{ $user->birth_date != null ? \Carbon\Carbon::parse($user->birth_date)->format('d M Y') : '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Gender</div>
+                                <label id="gender_view">{{ $user->gender ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Religion</div>
+                                <label id="religion_view">{{ $user->religion ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">NPWP</div>
+                                <label id="npwp_view">{{ $user->npwp ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Main Address</div>
+                                <label id="is_address_view">{{ $user->address != null ? $user->is_main_address ? 'True' : 'false' : '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-8 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Address</div>
+                                <label id="address_view">{{ $user->address ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Type</div>
+                                <label id="type_view">{{ $user->status_type->value1  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Department</div>
+                                <label id="division_view">{{ $user->department != null ? $user->department->department_name : '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-4 md:col-span-3 flex flex-col">
+                                <div class="text-slate-400 text-xs">Division</div>
+                                <label id="division_view">{{ $user->division != null ? $user->division->division_name : '-'  }}</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mt-8">
+                            <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
+                                Account Information
+                            </div>
+                            <div class="xl:col-span-6 flex flex-col">
+                                <div class="text-slate-400 text-xs">Bank</div>
+                                <label id="bank_view">{{ $user->bank_account ?? '-'  }}</label>
+                            </div>
+                            <div class="xl:col-span-6 flex flex-col">
+                                <div class="text-slate-400 text-xs">Account Number</div>
+                                <label id="account_view">{{ $user->account_number ?? '-'  }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-12 xl:col-span-12 hidden">
                 <div class="card">
                     <div class="card-body">
                         <form id="formEdit" class="flex flex-col h-full" action="{{ route('profile-edit-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="edit">
