@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Http\Controllers\MailController;
 use App\Models\Department;
 use App\Models\Division;
 use App\Models\Office;
@@ -223,6 +224,15 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation, SkipsEmptyR
         ]);
 
         $data->assignRole($role->name);
+
+        $content = '<div style="color:black; font-family: Arial, sans-serif; font-size: 14px;">' .
+           'Here are your account details:<br><br>' .
+           'Email: ' . $data->email . '<br>' .
+           'Password: 12345 <br><br>' .
+           'For security reasons, we recommend changing your password after your first login.' .
+           '</div>';
+
+        MailController::sendMail(config('constant.mailjet_template_id'), config('constant.mailjet_email'), config('constant.mailjet_name'), $data->email, $data->name, "Account Information", "Account Information", $content);
 
         return $data;
     }

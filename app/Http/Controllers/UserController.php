@@ -222,46 +222,13 @@ class UserController extends Controller
         }
 
         // SEND EMAIL
-        $firstname = strtok($request->input('name'), " ");
-        $mj = new Client(
-            env('MAILJET_API_KEY'),
-            env('MAILJET_SECRET_KEY'),
-            true,
-            ['version' => 'v3.1']
-        );
-        $mj->setConnectionTimeout(10);
-        $mj->setTimeout(20); 
-        $body = [
-            'Messages' => [
-                [
-                    'From' => [
-                        'Email' => config('constant.mailjet_email'),
-                        'Name' => config('constant.mailjet_name')
-                    ],
-                    'To' => [
-                        [
-                            'Email' => $request->input('email'),
-                            'Name' => $request->input('name')
-                        ]
-                    ],
-                    'TemplateID' => config('constant.mailjet_template_id'),
-                    'TemplateLanguage' => config('constant.mailjet_template_language'),
-                    'Subject' => "W. System Account Registration",
-                    'Variables' => json_decode('{
-                                "title": "W. System Account Registration",
-                                "firstname": "' . $firstname . '",
-                                "content": "Password Anda untuk masuk kedalam aplikasi adalah: 12345"
-                            }', true)
-                ]
-            ]
-        ];
-        
-        try {
-            $response = $mj->post(Resources::$Email, ['body' => $body]);
-        } catch (\Exception $e) {
-            Log::error('Mailjet send failed: '.$e->getMessage());
-        }
+        $content = 'Here are your account details:<br><br>' .
+           'Email: ' . $data->email . '<br>' .
+           'Password: 12345 <br><br>' .
+           'For security reasons, we recommend changing your password after your first login.';
 
+        MailController::sendMail(config('constant.mailjet_template_id'), config('constant.mailjet_email'), config('constant.mailjet_name'), $data->email, $data->name, "Account Information", "Account Information", $content);
+        
         return redirect()->route('employee-view-data')->with('success', 'created data successfully');
     }
 

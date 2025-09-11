@@ -139,7 +139,7 @@ class ImportController extends Controller
         try {
             Excel::import(new MainUserImport, $request->file('file'));
 
-            return redirect()->route('hr.user.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('employee-view-data')->with('success', 'Import data successfully');
 
         } catch (ExcelValidationException $e) {
             $failures = $e->failures();
