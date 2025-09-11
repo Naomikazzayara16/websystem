@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ResetPassword\IndexResetPasswordRequest;
+use App\Http\Requests\ResetPassword\InsertResetPasswordRequest;
+use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +23,20 @@ class NewPasswordController extends Controller
     public function create(Request $request): View
     {
         return view('auth.reset-password', ['request' => $request]);
+    }
+
+    /**
+     * For Reset With OTP
+     */
+    public function viewPage(): View
+    {
+        $otpData = session()->pull('otp_data');
+        $email = $otpData['email'] ?? null;
+        $otp   = $otpData['otp'] ?? null;
+
+
+
+        return view('auth.otp-reset-password', compact('email', 'otp'));
     }
 
     /**
@@ -57,5 +74,15 @@ class NewPasswordController extends Controller
                     ? redirect()->route('login')->with('status', __($status))
                     : back()->withInput($request->only('email'))
                         ->withErrors(['email' => __($status)]);
+    }
+
+    public function storeOtp(InsertResetPasswordRequest $request): RedirectResponse
+    {
+        $user = User::where('email', $request->input('email'))->first();
+
+        $user->password = Hash::make($request->input('password'));
+        $user->save();
+        
+        return redirect()->route('login');
     }
 }
