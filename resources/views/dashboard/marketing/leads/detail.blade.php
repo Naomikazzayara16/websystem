@@ -1220,10 +1220,10 @@
                                                             ` : ''}
                                                             <div class="flex justify-between mt-2">
                                                                 <div class="flex justify-start space-x-2">
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status
-                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '}
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
+                                                                        ${item.type.value3 != null ? '' : 'bg-slate-100 dark:bg-slate-500/20 '}
                                                                         ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
-                                                                        ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
+                                                                        ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>
                                                                         ${item.type.icon != null ? `<i data-lucide="${item.type.icon}" class="size-3 mr-1.5"></i>` : ''}
                                                                         ${item.type.value1}
                                                                     </span>
@@ -1961,14 +1961,16 @@
                     $('#title_document').val(failedDataDocument['title_document']);
                     $('#url_document').val(failedDataDocument['url_document']);
 
-                    if (failedDataDocument['send_date']) {
-                        let date = failedDataDocument['send_date'];
 
+                    if (failedDataDocument['sender_guid']) {
+                        let date = failedDataDocument['send_date'];
+                        $('#send_date').prop('disabled', false);
                         const datePicker = document.getElementById("send_date");
                         datePicker.value = date;
 
                         flatpickr(datePicker, {
                             enableTime: true,
+                            altInput: true,   
                             altFormat: "d M Y",
                             dateFormat: "Y-m-d",
                             defaultDate: date,
