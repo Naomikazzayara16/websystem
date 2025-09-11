@@ -38,7 +38,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('pic_guid')->references('guid')->on('users')->onDelete('set null');
+            $table->foreign('pic_guid')->references('guid')->on('users')->onDelete('cascade');
+            $table->foreign('product_owner_guid')->references('guid')->on('users')->onDelete('cascade');
             $table->foreign('category_product_id')->references('id')->on('parameter_details')->onDelete('cascade');
             $table->foreign('status_product_id')->references('id')->on('parameter_details')->onDelete('cascade');
         });

@@ -27703,6 +27703,10 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     font-size: 12px
 }
 
+.text-\[14px\] {
+    font-size: 14px
+}
+
 .text-\[16px\] {
     font-size: 16px
 }

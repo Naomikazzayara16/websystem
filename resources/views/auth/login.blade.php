@@ -61,7 +61,7 @@
 
                             </form>
                             <div class="mt-10 text-center">
-                                <p class="mb-0 text-slate-500 dark:text-zink-200">Forgot your passoword ? <a href="{{ route('password.request') }}" class="font-semibold underline transition-all duration-150 ease-linear text-slate-500 dark:text-zink-200 hover:text-custom-500"> Reset Password</a> </p>
+                                <p class="mb-0 text-slate-500 dark:text-zink-200">Forgot your passoword ? <a href="{{ route('password-request') }}" class="font-semibold underline transition-all duration-150 ease-linear text-slate-500 dark:text-zink-200 hover:text-custom-500"> Reset Password</a> </p>
                             </div>
                         </div>
                     </div>

@@ -195,8 +195,8 @@ return [
     | MAILJET CONFIGURATION
     |--------------------------------------------------------------------------
     */
-    'mailjet_email' => 'albyariahari@wit.id',
-    'mailjet_name' => 'WIT.ID',
+    'mailjet_email' => 'projectadmin@wit.id',
+    'mailjet_name' => 'W. System',
     'mailjet_template_id' => 4451740,
     'mailjet_template_language' => true
     
