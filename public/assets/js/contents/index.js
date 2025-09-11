@@ -729,7 +729,7 @@ function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) 
 
 // TREEMAP CHART FUNCTION
 function treemapChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
-    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+    const colors = replaceWhiteColor(statusColors || generateLightColor(seriesData.length));
     
     let formattedData = [];
     if (Array.isArray(seriesData) && Array.isArray(labelData)) {
@@ -895,7 +895,21 @@ function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, s
 
 // STACKED BAR CHART FUNCTION
 function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors, isHorizontal = true, xAxisTitle = null, yAxisTitle = null) {
-    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+    // const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+
+    let validatedColors = null;
+
+    if(statusColors != null){
+        const generated = generateLightColor(statusColors.length);
+
+        validatedColors = statusColors.map((color, index) => {
+            return color || generated[index];
+        });
+    } else {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
+    }
+    
+    let hoverColors = validatedColors.map(c => validateHoverColor(c));
     
     const defaultXTitle = isHorizontal ? 'Number of Tasks' : 'Categories';
     const defaultYTitle = isHorizontal ? 'Categories' : 'Number of Tasks';
@@ -915,7 +929,7 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
                 speed: 800
             }
         },
-        colors: colors,
+        colors: validatedColors,
         plotOptions: {
             bar: {
                 horizontal: isHorizontal,
@@ -923,6 +937,13 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
                 endingShape: 'rounded',
                 borderRadius: 4
             },
+        },
+        states: {
+            hover: {
+                filter: {
+                    type: 'none' // matikan efek hover
+                }
+            }
         },
         dataLabels: {
             enabled: true,
@@ -932,7 +953,7 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
             style: {
                 fontSize: '11px',
                 fontWeight: 'normal',
-                colors: ['#fff']
+                colors: ['#64748b']
             }
         },
         stroke: {
@@ -1461,4 +1482,22 @@ function replaceWhiteColor(colors) {
         
         return color;
     });
+}
+
+function lightenColor(hex, percent) {
+    const num = parseInt(hex.replace('#',''),16),
+          amt = Math.round(2.55 * percent),
+          R = (num >> 16) + amt,
+          G = (num >> 8 & 0x00FF) + amt,
+          B = (num & 0x0000FF) + amt;
+          
+    const newR = Math.min(255, Math.max(0, R));
+    const newG = Math.min(255, Math.max(0, G));
+    const newB = Math.min(255, Math.max(0, B));
+    return "#" + (0x1000000 + (newR<<16) + (newG<<8) + newB).toString(16).slice(1);
+}
+
+function validateHoverColor(hex) {
+    const lightened = lightenColor(hex, 30);
+    return lightened.toUpperCase() === '#FFFFFF' ? '#F0F0F0' : lightened;
 }

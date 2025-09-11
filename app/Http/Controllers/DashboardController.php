@@ -43,7 +43,7 @@ class DashboardController extends Controller
         // Task Distribution Stack Bar Chart Data
         $taskStatusMaster = config('constant.task_status_master'); 
         $taskStatuses = ParameterDetail::where('parameter_master_id', $taskStatusMaster)
-            ->orderBy('id')
+            ->orderBy('order_number')
             ->get();
 
         $taskUserData = Task::where('assignee_guid', $currentUser->guid)
@@ -83,12 +83,14 @@ class DashboardController extends Controller
             
             $seriesData[] = $seriesItem;
 
-            if (!empty($status->value2) && $status->value2 !== null) {
-                $statusColors[] = $status->value2;
+            if (!empty($status->value3) && $status->value3 !== null) {
+                $statusColors[] = $status->value3;
             } else {
                 $statusColors = []; 
             }
         }
+
+        $statusColors = $taskStatuses->pluck('value3');
 
         $projectNames = $projects->pluck('name')->toArray();
 
@@ -126,15 +128,15 @@ class DashboardController extends Controller
                 'project_name' => $task->board->project->project_name ?? 'N/A',
                 'feature_name' => $task->feature ?? 'N/A',
                 'task_name' => $task->task ?? 'N/A',
-                'type' => $task->taskType->value1 ?? 'N/A',
-                'level' => $task->taskLevel->value1 ?? 'N/A',
-                'category' => $task->taskCategory->value1 ?? 'N/A',
+                'type' => $task->taskType,
+                'level' => $task->taskLevel,
+                'category' => $task->taskCategory,
                 'start_date' => $task->start_date ? $task->start_date->format('d M Y') : 'N/A',
                 'due_date' => $task->due_date ? $task->due_date->format('d M Y') : 'N/A',
                 'assignee_name' => $currentUser->name,
-                'priority' => $task->taskPriority->value1 ?? 'N/A',
+                'priority' => $task->taskPriority,
                 'progress' => ($task->percentage_progress ?? 0) . '%',
-                'status' => $task->taskStatus->value1 ?? 'N/A',
+                'status' => $task->taskStatus,
                 'requester_name' => $task->requester ?? 'N/A',
                 'request_date' => $task->created_at ? $task->created_at->format('d M Y') : 'N/A'
             ];

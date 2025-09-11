@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Dashboard')
+    @section('title', 'My Dashboard')
 
     @push('page-css')
         <style>
@@ -981,9 +981,9 @@
                         var taskDistributionCategories = {!! $taskDistributionData['categoriesJson'] !!};
                         var taskDistributionColors = {!! $taskDistributionData['colorsJson'] !!};
                         
-                        if (!taskDistributionColors || taskDistributionColors.length === 0) {
-                            taskDistributionColors = ['rgba(0,143,251,1)', 'rgba(255,69,96,1)', 'rgba(254,176,25,1)', 'rgba(0,227,150,1)'];
-                        }
+                        // if (!taskDistributionColors || taskDistributionColors.length === 0) {
+                        //     taskDistributionColors = ['rgba(0,143,251,1)', 'rgba(255,69,96,1)', 'rgba(254,176,25,1)', 'rgba(0,227,150,1)'];
+                        // }
 
                         stackedBarChart(
                             'taskDistributionChart',
@@ -1075,17 +1075,17 @@
                             { data: 'task_name', title: 'Task' },
                             { data: 'type', title: 'Type',
                                 render: function(data, type, row) {
-                                    return renderBadge(data, row.type_color, 'type');
+                                    return (!row.type.value3 && row.type.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + row.type.icon + '" class="size-3 mr-1.5"></i>' + row.type.value1 + '</span>' : (!row.type.value3 && !row.type.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + row.type.value1 + '</span>' : (row.type.value3 && row.type.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.type.value3 + '; color:' + row.type.value2 + '"><i data-lucide="' + row.type.icon + '" class="size-3 mr-1.5"></i>' + row.type.value1 + '</span>' : (row.type.value3 && !row.type.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.type.value3 + '; color:' + row.type.value2 + '">' + row.type.value1 + '</span>' : '-';
                                 } 
                             },
                             { data: 'level', title: 'Level',
                                 render: function(data, type, row) {
-                                    return renderBadge(data, row.level_color, 'level');
+                                    return (!row.level.value3 && row.level.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + row.level.icon + '" class="size-3 mr-1.5"></i>' + row.level.value1 + '</span>' : (!row.level.value3 && !row.level.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + row.level.value1 + '</span>' : (row.level.value3 && row.level.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.level.value3 + '; color:' + row.level.value2 + '"><i data-lucide="' + row.level.icon + '" class="size-3 mr-1.5"></i>' + row.level.value1 + '</span>' : (row.level.value3 && !row.level.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.level.value3 + '; color:' + row.level.value2 + '">' + row.level.value1 + '</span>' : '-';
                                 } 
                             },
                             { data: 'category', title: 'Category',
                                 render: function(data, type, row) {
-                                    return renderBadge(data, row.category_color, 'category');
+                                    return (!row.category.value3 && row.category.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + row.category.icon + '" class="size-3 mr-1.5"></i>' + row.category.value1 + '</span>' : (!row.category.value3 && !row.category.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + row.category.value1 + '</span>' : (row.category.value3 && row.category.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.category.value3 + '; color:' + row.category.value2 + '"><i data-lucide="' + row.category.icon + '" class="size-3 mr-1.5"></i>' + row.category.value1 + '</span>' : (row.category.value3 && !row.category.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.category.value3 + '; color:' + row.category.value2 + '">' + row.category.value1 + '</span>' : '-';
                                 } 
                             },
                             { data: 'start_date', title: 'Start Date' },
@@ -1093,7 +1093,7 @@
                             { data: 'assignee_name', title: 'Assignee' },
                             { data: 'priority', title: 'Priority',
                                 render: function(data, type, row) {
-                                    return renderBadge(data, row.priority_color, 'priority');
+                                    return (!row.priority.value3 && row.priority.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + row.priority.icon + '" class="size-3 mr-1.5"></i>' + row.priority.value1 + '</span>' : (!row.priority.value3 && !row.priority.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + row.priority.value1 + '</span>' : (row.priority.value3 && row.priority.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.priority.value3 + '; color:' + row.priority.value2 + '"><i data-lucide="' + row.priority.icon + '" class="size-3 mr-1.5"></i>' + row.priority.value1 + '</span>' : (row.priority.value3 && !row.priority.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.priority.value3 + '; color:' + row.priority.value2 + '">' + row.priority.value1 + '</span>' : '-';
                                 }  
                             },
                             { 
@@ -1126,7 +1126,7 @@
                             },
                             { data: 'status', title: 'Status',
                                 render: function(data, type, row) {
-                                    return renderBadge(data, row.status_color, 'status');
+                                    return (!row.status.value3 && row.status.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + row.status.icon + '" class="size-3 mr-1.5"></i>' + row.status.value1 + '</span>' : (!row.status.value3 && !row.status.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + row.status.value1 + '</span>' : (row.status.value3 && row.status.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.status.value3 + '; color:' + row.status.value1 + '"><i data-lucide="' + row.status.icon + '" class="size-3 mr-1.5"></i>' + row.status.value1 + '</span>' : (row.status.value3 && !row.status.icon) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + row.status.value3 + '; color:' + row.status.value1 + '">' + row.status.value1 + '</span>' : '-';
                                 } 
                             },
                             { data: 'requester_name', title: 'Requested By' },
