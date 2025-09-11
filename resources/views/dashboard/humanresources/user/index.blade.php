@@ -607,11 +607,11 @@
                                         Personal Information
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">Phone Number:</div>
+                                        <div class="text-slate-400 text-xs">Phone Number</div>
                                         <label id="phone_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">Email:</div>
+                                        <div class="text-slate-400 text-xs">Email</div>
                                         <label id="email_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
@@ -631,7 +631,7 @@
                                         <label id="npwp_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">MAIN ADDRESS</div>
+                                        <div class="text-slate-400 text-xs">Main Address</div>
                                         <label id="is_address_view">-</label>
                                     </div>
                                     <div class="xl:col-span-8 md:col-span-3 flex flex-col">
@@ -728,7 +728,7 @@
                     </div>
                     <div class="xl:col-span-12">
                         <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Employee</label>
                             <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($listUsers as $item)

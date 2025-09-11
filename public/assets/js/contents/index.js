@@ -14,7 +14,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
 
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 dark:border-purple-500/20 rounded-md">
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ">
                             </div>
                         `);
 
@@ -155,7 +155,7 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
 
                 if (listFilter.length > 0) {
                     $("#listFilterBtnWrapper").html(`
-                                <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-3 p-2 border border-purple-200 bg-white rounded-md">
+                                <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-3">
                                 </div>
                             `);
 
