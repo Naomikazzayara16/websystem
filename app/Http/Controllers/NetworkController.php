@@ -86,14 +86,14 @@ class NetworkController extends Controller
          $data->updated_by = $request->user()->guid;
          $data->save();
  
-         return redirect()->route('network-view-data')->with('success', 'updated data successfully');
+         return redirect()->route('network-view-data')->with('success', 'Updated data successfully');
      }
  
      public function destroy($guid){
          $data = Network::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('network-view-data')->with('errors', 'data not found');
+             return redirect()->route('network-view-data')->with('errors', 'Data not found');
          }
  
          $data->delete();

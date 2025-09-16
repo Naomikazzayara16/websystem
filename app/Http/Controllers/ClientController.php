@@ -108,7 +108,7 @@ class ClientController extends Controller
        }
        $data->save();
                 
-        return redirect()->route('client-view-data')->with('success', 'created data successfully');
+        return redirect()->route('client-view-data')->with('success', 'Created data successfully');
      }
  
      public function viewData($guid)
@@ -183,18 +183,18 @@ class ClientController extends Controller
 
          $data->save();
  
-         return redirect()->route('client-view-data')->with('success', 'updated data successfully');
+         return redirect()->route('client-view-data')->with('success', 'Updated data successfully');
      }
  
      public function destroy($guid){
          $data = Client::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('client-view-data')->with('errors', 'data not found');
+             return redirect()->route('client-view-data')->with('errors', 'Data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('client-view-data')->with('success', 'deleted data successfully');
+         return redirect()->route('client-view-data')->with('success', 'Deleted data successfully');
      }
 }

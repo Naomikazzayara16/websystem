@@ -91,7 +91,7 @@ class OfficeController extends Controller
             $data->save();
         }
 
-        return redirect()->route(route: 'office-view-data')->with('success', 'created data successfully');
+        return redirect()->route(route: 'office-view-data')->with('success', 'Created data successfully');
     }
 
     public function viewData($guid)
@@ -106,7 +106,7 @@ class OfficeController extends Controller
         $data = Office::where('guid', $request->input('guid_edit'))->first();
 
         if (!$data) {
-            return redirect()->route('office-view-data')->with('errors', 'data not found');
+            return redirect()->route('office-view-data')->with('errors', 'Data not found');
         }
 
         $data->office_name = $request->input('office_name_edit');
@@ -173,7 +173,7 @@ class OfficeController extends Controller
 
         $data->save();
 
-        return redirect()->route('office-view-data')->with('success', 'updated data successfully');
+        return redirect()->route('office-view-data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -181,11 +181,11 @@ class OfficeController extends Controller
         $data = Office::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('office-view-data')->with('errors', 'data not found');
+            return redirect()->route('office-view-data')->with('errors', 'Data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('office-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('office-view-data')->with('success', 'Deleted data successfully');
     }
 }

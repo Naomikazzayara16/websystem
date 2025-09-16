@@ -56,7 +56,7 @@ class DepartmentController extends Controller
         ]);
  
         session()->flash('success', 'created data successfully');
-         return redirect()->route('department-view-data')->with('success', 'created data successfully');
+         return redirect()->route('department-view-data')->with('success', 'Created data successfully');
      }
  
      public function viewData($guid)
@@ -71,7 +71,7 @@ class DepartmentController extends Controller
          $data = Department::where('guid', $request->input('guid'))->first();
  
          if (!$data) {
-             return redirect()->route('department-view-data')->with('errors', 'data not found');
+             return redirect()->route('department-view-data')->with('errors', 'Data not found');
          }
  
          $data->code = $request->input('code_edit');
@@ -81,18 +81,18 @@ class DepartmentController extends Controller
  
          $data->save();
  
-         return redirect()->route('department-view-data')->with('success', 'updated data successfully');
+         return redirect()->route('department-view-data')->with('success', 'Updated data successfully');
      }
  
      public function destroy($guid){
          $data = Department::where('guid', $guid)->first();
  
          if(!$data){
-             return redirect()->route('department-view-data')->with('errors', 'data not found');
+             return redirect()->route('department-view-data')->with('errors', 'Data not found');
          }
  
          $data->delete();
  
-         return redirect()->route('department-view-data')->with('success', 'deleted data successfully');
+         return redirect()->route('department-view-data')->with('success', 'Deleted data successfully');
      }
 }

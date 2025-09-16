@@ -174,7 +174,7 @@ class LeadsActivityController extends Controller
         $data = LeadsActivity::where('guid', $guid)->first();
 
         if(!$data){
-            return redirect()->route('leads-view-page', ['guid' => $guid])->with('errors', 'data not found');
+            return redirect()->route('leads-view-page', ['guid' => $guid])->with('errors', 'Data not found');
         }
 
         $data->delete();
