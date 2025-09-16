@@ -141,7 +141,6 @@ function updateHorizontalMenus() {
 
 function handleDropdownMenu() {
     const dropdownToggleButtons = document.querySelector("#scrollbar")?.querySelectorAll('.dropdown-button');
-    console.log('masuk');
     dropdownToggleButtons.forEach((button, index) => {
         const content = button.nextElementSibling;
         button.addEventListener('click', () => {

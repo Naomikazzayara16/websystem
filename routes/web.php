@@ -430,6 +430,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/', [BoardController::class, 'index'])->name('board-view-data')->middleware('permission:project-board,is_read');
         Route::get('/task', [TaskController::class, 'index'])->name('task-view-data')->middleware('permission:project-board,is_read');
         Route::get('/task/data', [TaskController::class, 'getDataTable'])->name('task-datatable-data')->middleware('permission:project-board,is_read');
+        Route::get('/task/datatablev2', [TaskController::class, 'getDataTableV2'])->name('task-datatablev2-data')->middleware('permission:project-board,is_read');
         Route::post('/task/insert', [TaskController::class, 'create'])->name('task-add-data')->middleware('permission:project-board,is_create');
         Route::put('/task/{guid}', [TaskController::class, 'update'])->name('task-edit-data')->middleware('permission:project-board,is_update');
         Route::delete('/task/{guid}', [TaskController::class, 'destroy'])->name('task-delete-data')->middleware('permission:project-board,is_delete');

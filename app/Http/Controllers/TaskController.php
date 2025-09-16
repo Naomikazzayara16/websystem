@@ -59,7 +59,7 @@ class TaskController extends Controller
         $search = $request->input('search');
         $groupBy = $request->input('groupBy');
 
-        $query = Task::with(['assignee', 'taskType', 'taskLevel', 'taskCategory', 'taskPriority', 'taskStatus'])
+        $query = Task::with(['assignee', 'task_type', 'task_level', 'task_category', 'task_priority', 'task_status'])
             ->where('board_guid', $boardGuid) 
             ->whereNull('parent_task_guid')
             ->orderBy('created_at', 'desc');
@@ -154,6 +154,62 @@ class TaskController extends Controller
             })
             ->make(true);
     }
+
+    //FOR DASHBOARD
+    public function getDataTableV2(SearchRequest $request){
+        $userTasks = Task::where('assignee_guid', $request->input('guid'))->with(['assignee', 'board.project', 'task_status', 'task_type', 'task_level', 'task_category', 'task_priority'])
+            ->whereHas('task_status', function ($query) {
+                $query->where('value1', 'In Progress');
+            })
+            ->orderBy('due_date', 'asc')
+            ->take(10);
+
+        if($request->input('project')){
+            $projectGuids = $request->input('project');
+
+            $userTasks = $userTasks->whereHas('board.project', function ($q) use ($projectGuids) {
+                $q->whereIn('guid', $projectGuids);
+            });
+        }
+
+        $userTasks = $userTasks->get();
+
+        //SORT BY
+        $sortColumn = $request->input('column');
+        $sortDirection = $request->input('direction');
+
+         if ($sortColumn) {
+            if ($sortColumn === 'project_name') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->board->project->project_name);
+            } elseif ($sortColumn === 'assignee_name') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->assignee->name);
+            } elseif ($sortColumn === 'status') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->task_status->value1);
+            } elseif ($sortColumn === 'priority') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->task_priority->value1);
+            }elseif ($sortColumn === 'type') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->task_type->value1);
+            }elseif ($sortColumn === 'category') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->task_category->value1);
+            }elseif ($sortColumn === 'level') {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->task_level->value1);
+            }else {
+                $userTasks = $userTasks->sortBy(fn($task) => $task->$sortColumn);
+            }
+
+            if ($sortDirection === 'desc') {
+                $userTasks = $userTasks->reverse()->values();
+            } else {
+                $userTasks = $userTasks->values();
+            }
+        }
+        //END
+
+        $data = DataTables::of($userTasks)->addIndexColumn()->make(true);
+
+        return $data;
+    }
+    //END
 
     private function getGroupedData($query, $groupBy)
     {

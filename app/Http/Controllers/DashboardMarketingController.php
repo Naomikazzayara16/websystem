@@ -44,8 +44,8 @@ class DashboardMarketingController extends Controller
         $officeCounts = $leadsDistribution->pluck('total')->toArray();
         $officeCounts = array_map('intval', $officeCounts);
  
-        $officeNamesJson = json_encode($officeNames);
-        $officeCountsJson = json_encode($officeCounts);
+        $officeNamesJson = $officeNames;
+        $officeCountsJson = $officeCounts;
         
         // Lead Status Distribution
         $allLeadStatuses = DB::table('parameter_details')
@@ -78,9 +78,9 @@ class DashboardMarketingController extends Controller
         
         $statusCounts = array_map('intval', $statusCounts);
 
-        $statusNamesJson = json_encode($statusNames);
-        $statusColorsJson = json_encode($statusColors);
-        $statusCountsJson = json_encode($statusCounts);
+        $statusNamesJson = $statusNames;
+        $statusColorsJson = $statusColors;
+        $statusCountsJson = $statusCounts;
         
         for ($i = 0; $i < count($statusNames); $i++) {
             $percentage = $totalLeads > 0 ? round(($statusCounts[$i] / $totalLeads) * 100, 2) : 0;
@@ -130,8 +130,8 @@ class DashboardMarketingController extends Controller
             }
         }
 
-        $categoryDataJson = json_encode($categoryData);
-        $categoryColorsJson = json_encode($categoryColors);
+        $categoryDataJson = $categoryData;
+        $categoryColorsJson = $categoryColors;
 
         // Leads Report
         $totalLeadsData = Lead::select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as total'))
@@ -162,9 +162,9 @@ class DashboardMarketingController extends Controller
         
         $monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-        $totalLeadsDataJson = json_encode($monthlyTotalLeads);
-        $dealsDataJson = json_encode($monthlyDeals);
-        $monthLabelsJson = json_encode($monthLabels);
+        $totalLeadsDataJson = $monthlyTotalLeads;
+        $dealsDataJson = $monthlyDeals;
+        $monthLabelsJson = $monthLabels;
 
 
         // Top 10 Valuable Clients DataTable by Total Income from leads price 
@@ -193,7 +193,7 @@ class DashboardMarketingController extends Controller
                 ];
             }
         }
-        $topClientsDataJson = json_encode($topClientsData);
+        $topClientsDataJson = $topClientsData;
         
         // Top 10 PIC Performance DataTable by Total Leads
         $topPics = Lead::select(
@@ -235,7 +235,7 @@ class DashboardMarketingController extends Controller
                 ];
             }
         }
-        $topPicsDataJson = json_encode($topPicsData); 
+        $topPicsDataJson = $topPicsData; 
 
         return view('dashboard.dashboard-marketing.index', compact(
             'totalClients', 

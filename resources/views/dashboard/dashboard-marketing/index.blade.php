@@ -168,7 +168,7 @@
                     <!-- Most Valuable Clients Table -->
                     <div class="order-9 col-span-12 lg:col-span-6 card">
                         <div class="card-body">
-                            <div class="grid items-center grid-cols-1 gap-3 xl:grid-cols-12">
+                            <div class="grid items-center grid-cols-1 gap-3 xl:grid-cols-12 mb-4">
                                 <div class="xl:col-span-12">
                                     <h6 class="text-15">Top 10 Valuable Clients</h6>
                                 </div><!--end col-->
@@ -194,7 +194,7 @@
                     <!-- PIC Performance Report Table -->
                     <div class="order-10 col-span-12 lg:col-span-6 card">
                         <div class="card-body">
-                            <div class="grid items-center grid-cols-1 gap-3 xl:grid-cols-12">
+                            <div class="grid items-center grid-cols-1 gap-3 xl:grid-cols-12 mb-4">
                                 <div class="xl:col-span-12">
                                     <h6 class="text-15">Top 10 PIC Performance</h6>
                                 </div><!--end col-->
@@ -230,156 +230,103 @@
         <script src="assets/js/contents/index.js"></script>
         
         <script>
-            // Leads Status Funnel Chart
-            document.addEventListener('DOMContentLoaded', function() {
-                const waitForApexCharts = setInterval(function() {
-                    if (typeof ApexCharts !== 'undefined' && typeof donutChart === 'function' && typeof barChart === 'function' && typeof doubleLineChart === 'function' && typeof treemapChart === 'function') {
-                        clearInterval(waitForApexCharts);
-                        
-                        // Leads Status
-                        var statusNames = {!! $statusNamesJson !!};
-                        var statusCounts = {!! $statusCountsJson !!};
-                        var statusColors = {!! $statusColorsJson !!};
-
-                        barChart(
-                            'leadsStatusFunnel', 
-                            statusCounts, 
-                            statusNames, 
-                            400, 
-                            statusColors
-                        );
-
-                        // Leads Distribution
-                        var seriesData = {!! $officeCountsJson !!};
-                        var labelsData = {!! $officeNamesJson !!};
-
-                        donutChart(
-                            'leadsDistributionChart', 
-                            seriesData, 
-                            labelsData, 
-                            400, 
-                            [],
-                            'leads'
-                        );
-
-                        // Leads Report Chart
-                        var totalLeadsData = {!! $totalLeadsDataJson !!};
-                        var dealsData = {!! $dealsDataJson !!};
-                        var monthLabels = {!! $monthLabelsJson !!};
-                        var chartColors = ['#8f1537', '#10b981']; 
-
-                        doubleLineChart(
-                            'leadsReportChart',
-                            totalLeadsData,
-                            dealsData, 
-                            monthLabels,
-                            235,
-                            chartColors,
-                            'Total Leads',
-                            'Deals'
-                        );
-
-                        // Leads Category
-                        var categoryData = {!! $categoryDataJson !!};
-                        var categoryColors = {!! $categoryColorsJson !!};
-
-
-                        treemapChart(
-                            'leadsCategory', 
-                            categoryData,  
-                            null,          
-                            270, 
-                            categoryColors,
-                            'leads'
-                        );
-                    }
-                }, 100);
-            });
-
-            // DataTables Initialization Script
             $(document).ready(function() {
-                // Top 10 Valuable Clients Data
-                let valuableClientsData = {!! $topClientsDataJson !!};
+                var statusNamesLeads = @json($statusNamesJson);
+                var statusCountsLeads = @json($statusCountsJson);
+                var statusColorsLeads = @json($statusColorsJson);
+                var seriedDataLeads = @json($officeCountsJson);
+                var labelsDataLeads = @json($officeNamesJson);
+                var seriesDataSummaryLeads = @json($totalLeadsDataJson);
+                var seriesDataSummaryLeadsDeals = @json($dealsDataJson);
+                var labelsDataSummaryLeads = @json($monthLabelsJson);
+                var seriesDataCategoryLeads = @json($categoryDataJson);
+                var colorsDataCategoryLeads = @json($categoryColorsJson);
+                var valuableClientsData = @json($topClientsDataJson);
+                let picPerformanceData = @json($topPicsDataJson);
 
-                let valuableClientsColumns = [
-                    {
-                        data: null,
-                        name: 'no',
-                        title: 'No',
-                        orderable: false,
-                        searchable: false,
-                        render: function (data, type, row, meta) {
-                            return meta.row + 1;
-                        }
-                    },
-                    {
-                        data: 'client_name',
-                        name: 'client_name',
-                        title: 'Name',
-                        render: function(data, type, row) {
-                            return `
-                                <div class="grow">
-                                    <h6>${data}</h6>
-                                    <p class="text-slate-400 dark:text-slate-200">${row.company_name || 'N/A'}</p>
-                                </div>
-                            `;
-                        }
-                    },
-                    {
-                        data: 'total_leads',
-                        name: 'total_leads',
-                        title: 'Total Leads',
-                        render: function(data, type, row) {
-                            return parseInt(data).toLocaleString();
-                        }
-                    },
-                    {
-                        data: 'total_deals',
-                        name: 'total_deals',
-                        title: 'Total Deals',
-                        render: function(data, type, row) {
-                            return parseInt(data).toLocaleString();
-                        }
-                    },
-                    {
-                        data: 'total_income',
-                        name: 'total_income',
-                        title: 'Total Income',
-                        render: function(data, type, row) {
-                            return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                            });
-                        }
-                    }
-                ];
+                //CHART BAR STATUS LEADS
+                barChart('leadsStatusFunnel', statusCountsLeads, statusNamesLeads, 400, statusColorsLeads);
 
-                // Initialize Valuable Clients DataTable
-                const valuableClientsTable = $('#valuable_clients_table').DataTable({
-                    data: valuableClientsData,
-                    columns: valuableClientsColumns,
-                    pageLength: 10,
-                    ordering: false, 
-                    searching: false,
-                    lengthChange: false,
-                    info: false,
-                    paging: false,
-                    responsive: true,
-                    autoWidth: false,
-                    language: {
-                        emptyTable: "No valuable clients data available"
-                    }
-                });
+                //CHART DONUT LEADS BY OFFICE
+                donutChart('leadsDistributionChart', seriedDataLeads, labelsDataLeads, 400, [], 'leads');
 
-                // PIC Performance Data from Database
-                let picPerformanceData = {!! $topPicsDataJson !!};
-                
-                const picPerformanceTable = $('#pic_performance_table').DataTable({
-                    data: picPerformanceData,
-                    columns: [
+                //CHART COMPARE TOTAL LEADS AND DEALS LEADS
+                doubleLineChart('leadsReportChart', seriesDataSummaryLeads, seriesDataSummaryLeadsDeals, labelsDataSummaryLeads, 235, ['#8f1537', '#10b981'], 'Total Leads', 'Deals');
+
+                //CHART COMPARE TOTAL LEADS AND DEALS LEADS
+                treemapChart('leadsCategory', seriesDataCategoryLeads, null, 270, colorsDataCategoryLeads, 'leads');
+
+                initialDataTablePICPerformance();
+                initialDataTableValueableClient();
+
+                //FUNCTION
+                function initialDataTableValueableClient(){
+                    let columns = [
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            render: function (data, type, row, meta) {
+                                return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: null,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return `
+                                    <div class="grow">
+                                        <h6>${data.client_name}</h6>
+                                        <p class="text-slate-400 dark:text-slate-200">${row.company_name || 'N/A'}</p>
+                                    </div>
+                                `;
+                            }
+                        },
+                        {
+                            data: 'total_leads',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return parseInt(data).toLocaleString();
+                            }
+                        },
+                        {
+                            data: 'total_deals',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return parseInt(data).toLocaleString();
+                            }
+                        },
+                        {
+                            data: 'total_income',
+                            orderable: false,
+                            render: function(data, type, row) {
+                                return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+                            }
+                        }
+                    ];
+
+                    loadDataTable({
+                        tableId: '#valuable_clients_table',
+                        isData: true,
+                        dataSource: valuableClientsData,
+                        ajaxUrl: null,
+                        filters: [],
+                        sorts: [],
+                        isSort: false,
+                        columns: columns,
+                        guid: null,
+                        isFilter: true,
+                        overFlow:false
+                    });
+                }
+
+                function initialDataTablePICPerformance(){
+                    let columns = [
                         { 
                             data: null, 
-                            title: 'No', 
                             orderable: false, 
                             searchable: false, 
                             render: function (data, type, row, meta) { 
@@ -388,7 +335,7 @@
                         },
                         { 
                             data: 'pic_name',
-                            title: 'Name',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 let html = '';
 
@@ -412,63 +359,63 @@
                         },
                         { 
                             data: 'total_leads', 
-                            title: 'Total Leads',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'hot_call', 
-                            title: 'Hot Call',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'warm_call', 
-                            title: 'Warm Call',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'cold_call', 
-                            title: 'Cold Call',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'not_started', 
-                            title: 'Not Started',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'pitching', 
-                            title: 'Pitching',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'follow_up', 
-                            title: 'Follow Up',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'total_deals', 
-                            title: 'Deals',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return parseInt(data).toLocaleString();
                             }
                         },
                         { 
                             data: 'total_price', 
-                            title: 'Price',
+                            orderable: false, 
                             render: function(data, type, row) {
                                 return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
                                     minimumFractionDigits: 2,
@@ -476,19 +423,22 @@
                                 });
                             }
                         }
-                    ],
-                    pageLength: 10,
-                    ordering: false, 
-                    searching: false,
-                    lengthChange: false,
-                    info: false,
-                    paging: false,
-                    responsive: true,
-                    autoWidth: false,
-                    language: {
-                        emptyTable: "No PIC performance data available"
-                    }
-                });
+                    ];
+
+                    loadDataTable({
+                        tableId: '#pic_performance_table',
+                        isData: true,
+                        dataSource: picPerformanceData,
+                        ajaxUrl: null,
+                        filters: [],
+                        sorts: [],
+                        isSort: false,
+                        columns: columns,
+                        guid: null,
+                        isFilter: true,
+                        overFlow: true
+                    });
+                }
             });
         </script>
     @endpush
