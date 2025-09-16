@@ -24,10 +24,7 @@ class InsertResetPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required | exists:users,email',
-            'otp' => 'required | exists:otps,otp',
-            'password' => 'required | string | min:8',
-            'confirmed'
+            'password' => 'required | string | min:8 | confirmed'
         ];
     }
 
@@ -38,7 +35,7 @@ class InsertResetPasswordRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('otp-reset-password-view-page');
+        $exception->redirectTo = route('reset-password-view-page');
 
         throw $exception;
     }

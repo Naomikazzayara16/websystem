@@ -7,7 +7,7 @@
                 <div class="lg:w-[25rem] mx-auto">
                     <div class="mb-8 text-center">
                         <h4 class="text-2xl">Set a New Password</h4>
-                        <p class="mb-8 text-slate-500 dark:text-zink-200 text-[14px]">Your new password should be distinct from any of your prior passwords</p>
+                        <p class="mb-8 text-slate-500 dark:text-zink-200 text-[14px]">Enter your new password below to regain access to your account</p>
                     </div>
                     @if (session('status'))
                     <div class="alert alert-success">
@@ -19,12 +19,8 @@
                         <div class="block tab-pane" id="emailReset">
                             <form action="{{ route('reset-password-otp') }}" method="POST" class="mt-10" id="resetForm">
                                 @csrf
-
-                                <input type="hidden" name="email" value="{{ $email }}">
-                                <input type="hidden" name="otp" value="{{ $otp }}">
-
                                 <div class="mb-3">
-                                    <label for="passwordInput" class="inline-block mb-2 text-base font-medium">Password</label>
+                                    <label for="passwordInput" class="inline-block mb-2 text-base font-medium">New Password</label>
                                     <div class="relative">
                                         <input type="password" id="password" name="password"
                                             class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
@@ -88,29 +84,32 @@
 
     @push('page-js')
         <script>
-            // Toggle visibility for password
-            $('#togglePassword1').click(function() {
-                var passwordInput = $('#password');
-                var icon = $(this).find('i');
-                if (passwordInput.attr('type') === 'password') {
-                    passwordInput.attr('type', 'text');
-                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
-                } else {
-                    passwordInput.attr('type', 'password');
-                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
-                }
-            });
+            $(document).ready(function() {
 
-            $('#togglePassword2').click(function() {
-                var passwordInput = $('#passwordConfirmInput');
-                var icon = $(this).find('i');
-                if (passwordInput.attr('type') === 'password') {
-                    passwordInput.attr('type', 'text');
-                    icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
-                } else {
-                    passwordInput.attr('type', 'password');
-                    icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
-                }
+                // Toggle visibility for password
+                $('#togglePassword1').click(function() {
+                    var passwordInput = $('#password');
+                    var icon = $(this).find('i');
+                    if (passwordInput.attr('type') === 'password') {
+                        passwordInput.attr('type', 'text');
+                        icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                    } else {
+                        passwordInput.attr('type', 'password');
+                        icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                    }
+                });
+
+                $('#togglePassword2').click(function() {
+                    var passwordInput = $('#passwordConfirmInput');
+                    var icon = $(this).find('i');
+                    if (passwordInput.attr('type') === 'password') {
+                        passwordInput.attr('type', 'text');
+                        icon.removeClass('ri-eye-fill').addClass('ri-eye-off-fill');
+                    } else {
+                        passwordInput.attr('type', 'password');
+                        icon.removeClass('ri-eye-off-fill').addClass('ri-eye-fill');
+                    }
+                });
             });
         </script>
     @endpush

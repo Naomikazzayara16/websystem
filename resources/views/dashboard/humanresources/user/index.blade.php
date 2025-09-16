@@ -189,7 +189,7 @@
                                         <div class="xl:col-span-6">
                                             <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">NIP <span class="text-red-400 ">*</span></label>
-                                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mb-1 {{ $errors->has('nik') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
                                                 @error('nik')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
@@ -1113,13 +1113,13 @@
                     method: 'GET',
                     success: function(response) {
                         if (response.data.url_photo != null) {
-                            $('.profile-user').removeClass('hidden');
+                            $('.profile-user-edit').removeClass('hidden');
                             $('.user-profile-image').removeClass('hidden');
                             $('.div-inisial').addClass('hidden');
                             $('.user-profile-image').attr('src', response.data.url_photo);
                         } else {
                             let inisialName = inisial(response.data.name);
-                            $('.profile-user').addClass('hidden');
+                            $('.profile-user-edit').addClass('hidden');
                             if (response.data.gender == "Laki-Laki") {
                                 $('.user-profile-image').addClass('hidden');
                                 $('.div-inisial').removeClass('hidden flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
