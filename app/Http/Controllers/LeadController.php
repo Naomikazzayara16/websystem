@@ -211,6 +211,11 @@ class LeadController extends Controller
         $data->deal_date = $request->input('deal_date') ?? $data->deal_date;
         $data->description = $request->input('description') ?? $data->description;
 
+        $isDeal = ParameterDetail::where('id', $request->input('leads_status'))->first();
+        if($isDeal->value1 != 'Deal' && $data->deal_date != null){
+            $data->deal_date = null;
+        }
+
 
         $data->updated_by = $request->user()->guid;
         $data->save();

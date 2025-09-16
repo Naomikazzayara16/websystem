@@ -4,6 +4,7 @@ namespace App\Http\Requests\Company;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EditCompanyRequest extends FormRequest
@@ -24,11 +25,19 @@ class EditCompanyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code_edit' => 'required|string',
+            'code_edit' => [
+                            'required',
+                            'string',
+                            Rule::unique('companies', 'code')->ignore($this->guid, 'guid'), 
+                        ],
             'company_name_edit' => 'required|string',
             'institute_edit' => 'required|string',
             'address_edit' => 'required',
-            'email_edit' => 'nullable |email',
+            'email_edit'        => [
+                                    'nullable',
+                                    'email',
+                                    Rule::unique('companies', 'email')->ignore($this->guid, 'guid'),
+                                ],
             'phone_number_edit' => 'nullable',
             'url_image_edit' => 'nullable|image|mimes:jpeg,png,svg,jpg|max:2048',
             'city_edit' => 'required | exists:regions,id',

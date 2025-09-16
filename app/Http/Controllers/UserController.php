@@ -229,7 +229,7 @@ class UserController extends Controller
 
         MailController::sendMail(config('constant.mailjet_template_id'), config('constant.mailjet_email'), config('constant.mailjet_name'), $data->email, $data->name, "Account Information", "Account Information", $content);
         
-        return redirect()->route('employee-view-data')->with('success', 'created data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'Created data successfully');
     }
 
     public function update(EditUserRequest $request)
@@ -415,7 +415,7 @@ class UserController extends Controller
         $data->updated_by = Auth::user()->guid;
         $data->save();
 
-        return redirect()->route('employee-view-data')->with('success', 'updated data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -427,6 +427,6 @@ class UserController extends Controller
         }
 
         $user->delete();
-        return redirect()->route('employee-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'Deleted data successfully');
     }
 }

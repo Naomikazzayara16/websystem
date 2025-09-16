@@ -176,6 +176,6 @@ class RoleController extends Controller
 
         $role->delete();
 
-        return redirect()->route('role-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('role-view-data')->with('success', 'Deleted data successfully');
     }
 }
