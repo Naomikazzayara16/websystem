@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\Lead;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\ParameterDetail;
 use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\Facades\DataTables;
 
 class DashboardController extends Controller
 {
@@ -27,27 +29,27 @@ class DashboardController extends Controller
         // Total Projects KPI
         $activeProjects = Project::where('pic_guid', $currentUser->guid)
             ->whereDoesntHave('project_status', function($query) {
-                $query->whereIn('id', [config('constant.project_status_maintenance'), config('constant.project_status_complate'), config('constant.project_status_hold')]);
+                $query->whereIn('value1', ['Maintenance', 'Complate', 'Hold']);
             })->count();
             
         $totalProjects = Project::where('pic_guid', $currentUser->guid)->count();
 
         // Total Tasks KPI
         $activeTasks = Task::where('assignee_guid', $currentUser->guid)
-            ->whereDoesntHave('taskStatus', function($query) {
+            ->whereDoesntHave('task_status', function($query) {
                 $query->where('value1', 'Done');
             })->count();
             
         $totalTasks = Task::where('assignee_guid', $currentUser->guid)->count();
 
         // Task Distribution Stack Bar Chart Data
-        $taskStatusMaster = config('constant.task_status_master'); 
-        $taskStatuses = ParameterDetail::where('parameter_master_id', $taskStatusMaster)
+        $task_statusMaster = config('constant.task_status_master'); 
+        $task_statuses = ParameterDetail::where('parameter_master_id', $task_statusMaster)
             ->orderBy('order_number')
             ->get();
 
         $taskUserData = Task::where('assignee_guid', $currentUser->guid)
-            ->with(['board.project', 'taskStatus'])
+            ->with(['board.project', 'task_status'])
             ->get();
 
         $projects = $taskUserData->groupBy('board.project.guid')
@@ -63,7 +65,7 @@ class DashboardController extends Controller
         $seriesData = [];
         $statusColors = [];
 
-        foreach ($taskStatuses as $status) {
+        foreach ($task_statuses as $status) {
             $seriesItem = [
                 'name' => $status->value1,
                 'data' => []
@@ -90,7 +92,7 @@ class DashboardController extends Controller
             }
         }
 
-        $statusColors = $taskStatuses->pluck('value3');
+        $statusColors = $task_statuses->pluck('value3');
 
         $projectNames = $projects->pluck('name')->toArray();
 
@@ -106,41 +108,16 @@ class DashboardController extends Controller
         ];
 
         // Task Data for Table
-        $userTasks = Task::where('assignee_guid', $currentUser->guid)
-            ->with([
-                'board.project', 
-                'taskStatus',
-                'taskType',
-                'taskLevel',
-                'taskCategory',
-                'taskPriority'
-            ])
-            ->whereHas('taskStatus', function($query) {
-                $query->where('value1', 'In Progress');
-            })
-            ->orderBy('due_date', 'asc')
-            ->take(10)
-            ->get();
+        $userTasks = Task::where('assignee_guid', $currentUser->guid)->with(['assignee', 'board.project', 'task_status','task_type','task_level','task_category','task_priority'])
+                    ->whereHas('task_status', function($query) {
+                        $query->where('value1', 'In Progress');
+                    })
+                    ->orderBy('due_date', 'asc')
+                    ->take(10)
+                    ->get();
 
-        $tasksTableData = $userTasks->map(function ($task) use ($currentUser) {
-            return [
-                'id' => $task->id,
-                'project_name' => $task->board->project->project_name ?? 'N/A',
-                'feature_name' => $task->feature ?? 'N/A',
-                'task_name' => $task->task ?? 'N/A',
-                'type' => $task->taskType,
-                'level' => $task->taskLevel,
-                'category' => $task->taskCategory,
-                'start_date' => $task->start_date ? $task->start_date->format('d M Y') : 'N/A',
-                'due_date' => $task->due_date ? $task->due_date->format('d M Y') : 'N/A',
-                'assignee_name' => $currentUser->name,
-                'priority' => $task->taskPriority,
-                'progress' => ($task->percentage_progress ?? 0) . '%',
-                'status' => $task->taskStatus,
-                'requester_name' => $task->requester ?? 'N/A',
-                'request_date' => $task->created_at ? $task->created_at->format('d M Y') : 'N/A'
-            ];
-        })->toArray();
+        //Project Data for Dropdown
+        $projects = $userTasks->pluck('board.project')->unique('guid')->values();
 
         return view('dashboard.index', compact(
             'totalLeads', 
@@ -150,7 +127,8 @@ class DashboardController extends Controller
             'activeTasks', 
             'totalTasks',
             'taskDistributionData',
-            'tasksTableData'
+            'userTasks',
+            'projects'
         ));
     }
 }

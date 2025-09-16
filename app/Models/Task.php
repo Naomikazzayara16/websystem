@@ -60,27 +60,27 @@ class Task extends Model
         return $this->belongsTo(User::class, 'assignee_guid', 'guid');
     }
 
-    public function taskType()
+    public function task_type()
     {
         return $this->belongsTo(ParameterDetail::class, 'type_id', 'id');
     }
 
-    public function taskLevel()
+    public function task_level()
     {
         return $this->belongsTo(ParameterDetail::class, 'level_id', 'id');
     }
 
-    public function taskPriority()
+    public function task_priority()
     {
         return $this->belongsTo(ParameterDetail::class, 'priority_id', 'id');
     }
 
-    public function taskStatus()
+    public function task_status()
     {
         return $this->belongsTo(ParameterDetail::class, 'status_id', 'id');
     }
 
-    public function taskCategory()
+    public function task_category()
     {
         return $this->belongsTo(ParameterDetail::class, 'category_id', 'id');
     }
@@ -90,28 +90,4 @@ class Task extends Model
         return $this->subtasks()->count() > 0;
     }
 
-    public function getTypeAttribute()
-    {
-        return $this->taskType ? $this->taskType->value1 : null;
-    }
-
-    public function getLevelAttribute()
-    {
-        return $this->taskLevel ? $this->taskLevel->value1 : null;
-    }
-
-    public function getCategoryAttribute()
-    {
-        return $this->taskCategory ? $this->taskCategory->value1 : null;
-    }
-
-    public function getPriorityAttribute()
-    {
-        return $this->taskPriority ? $this->taskPriority->value1 : null;
-    }
-
-    public function getStatusAttribute()
-    {
-        return $this->taskStatus ? $this->taskStatus->value1 : null;
-    }
 }

@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
+function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource = null, ajaxUrl, filters = [], sorts = [], isSort = false, columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -7,10 +7,12 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
             let listFilter = [];
 
             filters.forEach(id => {
-                if ($(`#${id}_filter`).val()) {
+                const val = $(`#${id}_filter`).val();
+
+                if ($(`#${id}_filter`).val() && !Array.isArray(val)) {
                     listFilter.push($(`#${id}_filter option:selected`).text());
                 }
-            })
+            });
 
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
@@ -28,7 +30,6 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                 $('#listFilterBtnWrapper').addClass('mb-2');
             } else {
                 $("#listFilterBtnWrapper").html('');
-                $('#listFilterBtnWrapper').removeClass('mb-2');
             }
         }
     }
@@ -41,15 +42,23 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         paging: true,
         order: [],
         autoWidth: false,
-        ajax: {
+        data: isData ? dataSource : null,
+        ajax: !isData  ? {
             url: ajaxUrl,
             type: 'GET',
             data: function (d) {
                 const filterData = {};
+                const sortData = {};
+
                 filters.forEach(id => {
                     filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                 });
-                return Object.assign({}, d, filterData, {
+
+                sorts.forEach(id => {
+                    sortData[id] = isSort ? $(`#${id}_sort`).val() : null;
+                });
+
+                return Object.assign({}, d, filterData, sortData, {
                     search: searchID != null ? $(`#${searchID}`).val() : $('#customSearch').val(),
                     guid: guid,
                     draw: d.draw,
@@ -58,10 +67,9 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                 });
             },
             dataSrc: function (json) {
-                console.log(json.data);
                 return json.data;
             }
-        },
+        } : null,
         columns: columns,
         drawCallback: function () {
             lucide.createIcons();
