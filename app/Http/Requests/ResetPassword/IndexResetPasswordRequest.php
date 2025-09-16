@@ -36,7 +36,7 @@ class IndexResetPasswordRequest extends FormRequest
         // Simpan input lama secara manual
         session()->flash('data_failed', request()->input());
 
-        $exception->redirectTo = route('otp-reset-password-view-page');
+        $exception->redirectTo = route('reset-password-view-page');
 
         throw $exception;
     }

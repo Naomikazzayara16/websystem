@@ -1431,7 +1431,7 @@ function generateLightColor(count) {
 
     const listColor = [
         "#fecaca", "#fed7d7", "#fed7aa", "#fde68a", "#fef08a",
-        "#d9f99d", "#bbf7d0", "#a7f3d0", "#99f6e4", "#a5f3fc",
+        "#d9f99d", "#bbf7d0", "#a7f3d0", "#a5f3fc",
         "#bae6fd", "#bfdbfe", "#c7d2fe", "#ddd6fe", "#e9d5ff",
         "#f5d0fe", "#fbcfe8", "#fbcfe8", "#e5e7eb", "#e5e7eb",
         "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4", "#ccfbf1",
@@ -1444,11 +1444,11 @@ function generateLightColor(count) {
         "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4",
         "#d9f99d", "#fde68a", "#fecaca", "#fed7d7", "#fed7aa",
         "#fde68a", "#fef08a", "#d9f99d", "#bbf7d0", "#a7f3d0",
-        "#99f6e4", "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe",
+        "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe",
         "#ddd6fe", "#e9d5ff", "#f5d0fe", "#fbcfe8", "#fbcfe8",
         "#e5e7eb", "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4",
-        "#f5f5f4", "#d9f99d", "#fde68a", "#fecaca", "#fed7d7",
-        "#fed7aa", "#fde68a", "#fef08a", "#d9f99d", "#bbf7d0",
+        "#f5f5f4", "#fde68a", "#fecaca", "#fed7d7",
+        "#fed7aa", "#fde68a", "#fef08a", "#bbf7d0",
         "#a7f3d0", "#99f6e4", "#a5f3fc", "#bae6fd", "#bfdbfe"
     ];
 

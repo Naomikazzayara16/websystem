@@ -77,10 +77,12 @@ class PasswordResetLinkController extends Controller
         $data = $verify->getData(true);
 
         if (isset($data['code']) && $data['code'] === 200) {
-            return redirect()->route('reset-password-view-page')->with('otp_data', [
+            session()->put('otp_data', [
                      'email' => $email,
                      'otp'   => $otp,
-                 ]);
+            ]);
+
+            return redirect()->route('reset-password-view-page');
         } else {
             return redirect()->route('otp-view-page', ['guid' => $user->guid])->withErrors("Invalid OTP");
         }

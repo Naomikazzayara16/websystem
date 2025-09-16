@@ -18,6 +18,15 @@ class OtpController extends Controller
 
     public static function generateOTP($email, $type, $title){
         $user = User::where('email', $email)->first();
+        
+        //CHECK CURRENT OTP
+        $currentOTP = Otp::where('user_guid', $user->guid)->where('is_used', false)->first();
+
+        if($currentOTP){
+            $currentOTP->is_used = true;
+            $currentOTP->save();
+        }
+        //END
 
         if($user != null){
             $otp = random_int(100000, 999999);
@@ -43,11 +52,16 @@ class OtpController extends Controller
         $dataOtp = Otp::where('user_guid', $user->guid)->where('otp', $otp)->first();
 
         if($dataOtp != null){
-            if (!$dataOtp->is_used && $dataOtp->expired_at->gt(now())) {
-                $dataOtp->is_used = true;
-                $dataOtp->save();
+            if (!$dataOtp->is_used) {
+                if($dataOtp->expired_at->gt(now())){
+                    $dataOtp->is_used = true;
+                    $dataOtp->save();
 
-                return ResponseController::getResponse(null, 200, 'Success');
+                    return ResponseController::getResponse(null, 200, 'Success');
+                }
+                else{
+                    return ResponseController::getResponse(null, 404, 'invalid OTP');
+                }
             }
             else{
                 return ResponseController::getResponse(null, 404, 'invalid OTP');

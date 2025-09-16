@@ -27,12 +27,12 @@ class DashboardProjectController extends Controller
         })->count();
 
         // Active Tasks 
-        $activeTasks = Task::whereHas('taskStatus', function($query) {
+        $activeTasks = Task::whereHas('task_status', function($query) {
             $query->where('value1', '!=', 'Done');
         })->count();
 
         // Finished Tasks 
-        $finishedTasks = Task::whereHas('taskStatus', function($query) {
+        $finishedTasks = Task::whereHas('task_status', function($query) {
             $query->where('value1', 'Done');
         })->count();
 
@@ -167,7 +167,7 @@ class DashboardProjectController extends Controller
         
         foreach ($allUsers as $user) {
             $taskCount = Task::where('assignee_guid', $user->guid)
-                ->whereHas('taskStatus', function($query) {
+                ->whereHas('task_status', function($query) {
                     $query->where('value1', '!=', 'Done');
                 })
                 ->count();

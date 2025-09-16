@@ -30,13 +30,7 @@ class NewPasswordController extends Controller
      */
     public function viewPage(): View
     {
-        $otpData = session()->pull('otp_data');
-        $email = $otpData['email'] ?? null;
-        $otp   = $otpData['otp'] ?? null;
-
-
-
-        return view('auth.otp-reset-password', compact('email', 'otp'));
+        return view('auth.otp-reset-password');
     }
 
     /**
@@ -78,7 +72,9 @@ class NewPasswordController extends Controller
 
     public function storeOtp(InsertResetPasswordRequest $request): RedirectResponse
     {
-        $user = User::where('email', $request->input('email'))->first();
+        $otpData = session()->pull('otp_data');
+
+        $user = User::where('email', $otpData['email'])->first();
 
         $user->password = Hash::make($request->input('password'));
         $user->save();
