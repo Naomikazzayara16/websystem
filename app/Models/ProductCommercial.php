@@ -131,7 +131,7 @@ class ProductCommercial extends Model
             $this->deckFile->delete();
         }
 
-        $path = 'product_commercials/files/decks/';
+        $path = 'files/product_commercials/decks/';
         $save_name = 'Deck-' . $this->name . '-' . time() . '.' . $document->extension();
         
         $document->storeAs($path, $save_name, 'public');
