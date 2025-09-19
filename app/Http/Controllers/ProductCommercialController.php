@@ -119,7 +119,7 @@ class ProductCommercialController extends Controller
         if ($request->hasFile('deck_file')) {
             $document = $request->file('deck_file');
             $source_name = $document->hashName();
-            $path = 'product_commercials/files/decks/';
+            $path = 'files/product_commercials/decks/';
 
             $name = substr($product->name, 0, 20);
             $save_name = 'Deck-' . $name . '-' . time() . '.' . $document->extension();
@@ -237,7 +237,7 @@ class ProductCommercialController extends Controller
 
     public function previewFile($file_name)
     {
-        $path = storage_path("app/public/product_commercials/files/decks/{$file_name}");
+        $path = storage_path("app/public/files/product_commercials/decks/{$file_name}");
 
         if (!file_exists($path)) {
             abort(404, "File not found: {$file_name}");
