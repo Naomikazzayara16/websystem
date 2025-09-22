@@ -11,10 +11,8 @@ use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\FolderController;
-use App\Http\Controllers\GuidelineController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LeadController;
-use App\Http\Controllers\LeadDetailController;
 use App\Http\Controllers\LeadsActivityController;
 use App\Http\Controllers\LeadsDocumentController;
 use App\Http\Controllers\LeadsNotesController;
@@ -25,12 +23,9 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProductCommercialController;
 use App\Http\Controllers\ProductCommercialGuidelineController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ReportProductController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\PositionController;
-use App\Http\Controllers\ProductTagController;
 use App\Http\Controllers\ProjectActivityController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectIntegrationController;
@@ -45,10 +40,9 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductFeatureController;
 use App\Http\Controllers\ProductTypeFeatureController;
 use App\Http\Controllers\TaskController;
-use App\Models\ProductCommercialGuideline;
 use App\Http\Controllers\DashboardMarketingController;
 use App\Http\Controllers\DashboardProjectController;
-use App\Models\ProductFeature;
+use App\Http\Controllers\LeadsMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -350,7 +344,16 @@ Route::middleware(['auth', 'user.session'])->group(function () {
             Route::get('/view/{guid}', [LeadsNotesController::class, 'viewData'])->name('leads-note-detail-data')->middleware('permission:marketing-leads,is_read');
             Route::delete('/{guid}', [LeadsNotesController::class, 'destroy'])->name('leads-note-delete-data')->middleware('permission:marketing-leads,is_delete');
         });
-    }); 
+
+        //MEMBER
+        Route::prefix('member')->group(function () {
+            Route::get('/datatable', [LeadsMemberController::class, 'getDataTable'])->name('leads-member-datatable-data')->middleware('permission:marketing-leads,is_read');
+            Route::post('/insert', [LeadsMemberController::class, 'create'])->name('leads-member-add-data')->middleware('permission:marketing-leads,is_create');
+            Route::put('/edit', [LeadsMemberController::class, 'update'])->name('leads-member-edit-data')->middleware('permission:marketing-leads,is_update');
+            Route::get('/view/{leads_guid}/{pic_guid}', [LeadsMemberController::class, 'viewData'])->name('leads-member-detail-data')->middleware('permission:marketing-leads,is_read');
+            Route::delete('/{leads_guid}/{pic_guid}', [LeadsMemberController::class, 'destroy'])->name('leads-member-delete-data')->middleware('permission:marketing-leads,is_delete');
+        });
+    });
     
     //ACTIVITY
     Route::prefix('activity')->group(function () {
