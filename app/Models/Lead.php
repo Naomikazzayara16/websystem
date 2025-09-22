@@ -148,12 +148,4 @@ class Lead extends Model
     {
         return $this->hasMany(LeadsNote::class, 'leads_guid');
     }
-
-     /**
-     * BOARD OBJECT
-     */
-    public function board()
-    {
-        return $this->hasOne(LeadsBoard::class, 'leads_guid', 'guid');
-    }
 }
