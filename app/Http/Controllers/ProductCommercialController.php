@@ -46,7 +46,7 @@ class ProductCommercialController extends Controller
             'newest' => ProductCommercial::latest()->take(2)->get(),
         ];
 
-        $users = User::all(); 
+        $users = User::where('status_user_id', config('constant.employee_status_active') )->get(); 
         
         return view('dashboard.marketing.commercial.product.index', compact('stats', 'users', 'categories', 'allCategories', 'allStatuses'));
     }
@@ -154,7 +154,7 @@ class ProductCommercialController extends Controller
         $product->increment('view_count');
 
         // Fetch data needed for the dropdowns
-        $users = User::all();
+        $users = User::where('status_user_id', config('constant.employee_status_active') )->get();
         $allCategories = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_category_master'))->get();
         $allStatuses = ParameterDetail::where('parameter_master_id', config('constant.product_commercial_status_master'))->get();
 
@@ -202,8 +202,8 @@ class ProductCommercialController extends Controller
 
         $data->teamMembers()->sync($request->input('team_members_edit') ?? []);
 
-        if ($request->file('deck_file')) {
-            $data->handleDeckFileUpload($request->file('deck_file'));
+        if ($request->file('deck_file_edit')) {
+            $data->handleDeckFileUpload($request->file('deck_file_edit'));
         }
 
         $data->save();

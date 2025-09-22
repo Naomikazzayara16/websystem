@@ -126,9 +126,9 @@ class ProductCommercial extends Model
     public function handleDeckFileUpload(UploadedFile $document): void
     {
         // Delete the old file if it exists
-        if ($this->deckFile) {
-            Storage::disk('public')->delete($this->deckFile->path . $this->deckFile->save_name);
-            $this->deckFile->delete();
+        if ($this->deck_file) {
+            Storage::disk('public')->delete($this->deck_file->path . $this->deck_file->save_name);
+            $this->deck_file->delete();
         }
 
         $path = 'files/product_commercials/decks/';
@@ -139,7 +139,7 @@ class ProductCommercial extends Model
 
         File::create([
             'type' => 'commercial-product',
-            'source_name' => $document->hashName(),
+            'source_name' => $document->getClientOriginalName(),
             'save_name' => $save_name,
             'path' => $path,
             'size' => $document->getSize(),
@@ -149,7 +149,7 @@ class ProductCommercial extends Model
             'created_by' => auth()->user()->guid,        
         ]);
 
-        $this->deck_file_url = $url;
+        $this->url_deck_file = $url;
         $this->save();
     }
 
