@@ -340,6 +340,9 @@
                                     <li id="tab-activities" class="group {{  session('section') == 'activity' ? 'active' : ''}}">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="activity_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Activity</a>
                                     </li>
+                                    <li id="tab-member" class="group {{  session('section') == 'member' ? 'active' : ''}}">
+                                        <a href="javascript:void(0);" data-tab-toggle data-target="member_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Member</a>
+                                    </li>
                                     <li id="tab-document" class="group {{  session('section') == 'document' ? 'active' : ''}}">
                                         <a href="javascript:void(0);" data-tab-toggle data-target="document_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]">Document</a>
                                     </li>
@@ -558,6 +561,137 @@
                                             </button>
                                         </div>
                                     </form>
+                                </div>
+                            </div>
+
+                            <!-- TAB MEMBER -->
+                            <div id="member_tab" class="{{ session('section') == 'member' ? 'block' : 'hidden'}} tab-pane">
+                                <div id="main-member">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-2">
+                                        <div class="xl:col-span-4 md:col-span-4">
+                                            <div class="relative group-data-[layout=horizontal]:hidden group-data-[layout=horizontal]:lg:block">
+                                                <input id="search-member" type="text" class="w-full py-2 pr-4 text-sm text-topbar-item bg-topbar border border-topbar-border rounded pl-8 placeholder:text-slate-400 form-control focus-visible:outline-0 focus:border-blue-400 group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-border-dark group-data-[topbar=dark]:placeholder:text-slate-500 group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-border-brand group-data-[topbar=brand]:placeholder:text-blue-300 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-500 group-data-[topbar=dark]:dark:text-zink-100"
+                                                    placeholder="Search" autocomplete="off">
+                                                <i data-lucide="search"
+                                                    class="inline-block size-4 absolute left-2.5 top-2.5 text-topbar-item fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:text-zink-200 group-data-[topbar=dark]:dark:fill-zink-600"></i>
+                                            </div>
+                                        </div>
+                                        <div class="xl:col-span-5 md:col-span-5">
+                                        </div>
+                                        <div class="xl:col-span-3 md:col-span-3 flex justify-end">
+                                            @php
+                                            $access = session('permission_access');
+                                            @endphp
+                                            @if ($access['marketing-leads']['is_create'])
+                                            <button id="button-add-member" class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12">
+                                        <div class="xl:col-span-12 md:col-span-12">
+                                            <table id="member_tables" class="table-data w-full display hover group">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th style="width: 50px;">NO</th>
+                                                        <th>MEMBER</th>
+                                                        <th style="width: 5%;">ACTION</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-slate-200 dark:divide-zink-500">
+                                                </tbody>
+                                            </table>
+                                            <div class="noresult" style="display: none">
+                                                <div class="text-center p-7">
+                                                    <h5 class="mb-2">Sorry! No Result Found</h5>
+                                                    <p class="mb-0 text-slate-500 dark:text-zink-200">We've searched more than 150+ Orders We did not find any orders for you search.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="add-member" class="hidden">
+                                    <form id="formAddMember" class="flex flex-col h-full" action="{{ route('leads-member-add-data') }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                            <input value="{{ $data->guid }}" id="leads_guid_member" type="hidden" name="leads_guid_member" class="form-input mt-1 mb-1 {{ $errors->has('leads_guid_member') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                            <div class="xl:col-span-12">
+                                                <div>
+                                                    <label for="pic_guid" class="inline-block mb-2 text-base font-medium">Member<span class="text-red-400 ">*</span></label>
+                                                    <select value="{{ old('pic_member') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_member" id="pic_member">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('pic_member')
+                                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @endError
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+
+                                            <button id="button-save-member" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                <div id="loading-save-member" class="hidden">
+                                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                    </svg>
+                                                </div>
+                                                Save
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div id="edit-member" class="hidden">
+                                    <form id="formEditMember" class="flex flex-col h-full" action="{{ route('leads-member-edit-data') }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                                            <input value="{{ $data->guid }}" id="leads_guid_member_edit" type="hidden" name="leads_guid_member_edit" class="form-input mt-1 mb-1 {{ $errors->has('leads_guid_member') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input Number">
+                                            <div class="xl:col-span-12">
+                                                <div>
+                                                    <label for="pic_guid" class="inline-block mb-2 text-base font-medium">Member<span class="text-red-400 ">*</span></label>
+                                                    <select value="{{ old('pic_member_edit') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input" name="pic_member_edit" id="pic_member_edit">
+                                                        @foreach($users as $item)
+                                                        <option value="{{ $item->guid }}">{{ $item->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <input type="hidden" name="pic_member_past" id="pic_member_past" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Project Name">
+                                                    @error('pic_member_edit')
+                                                    <span class="text-sm text-red-400">{{ $message }}</span>
+                                                    @endError
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-right justify-end gap-2 mt-4">
+                                            <button type="reset" id="btn-cancel-member-edit" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+
+                                            <button id="button-edit-member" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                                                <div id="loading-edit-member" class="hidden">
+                                                    <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                    </svg>
+                                                </div>
+                                                Save
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div id="view-member" class="hidden">
+                                    <div class="grid grid-cols-1 gap-5 md:grid-cols-12 xl:grid-cols-12 mb-9">
+                                        <div class="col-span-12 flex flex-col bg-slate-50 dark:bg-slate-500/20 p-2 rounded-md font-medium">
+                                            General Information
+                                        </div>
+                                        <div class="xl:col-span-4 md:col-span-4 flex flex-col">
+                                            <div class="text-slate-400 text-xs">Member</div>
+                                            <label id="pic_member_view">-</label>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-right justify-end gap-2 mt-4">
+                                        <button type="reset" class="w-auto text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50" data-cancel-tab-class="member">Cancel</button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -977,12 +1111,15 @@
             var failedDataEditDocument = <?php echo json_encode(session('data_failed_edit_document')); ?>;
             var failedDataNotes = <?php echo json_encode(session('data_failed_notes')); ?>;
             var failedDataEditNotes = <?php echo json_encode(session('data_failed_edit_notes')); ?>;
+            var failedDataMember = <?php echo json_encode(session('data_failed_member')); ?>;
+            var failedDataEditMember = <?php echo json_encode(session('data_failed_edit_member')); ?>;
             var picActivitySelected = null;
             var jobActivitySelected = null;
             var statusActivitySelected = null;
             var typeDocumentSelected = null;
             var senderSelected = null;
             var statusNotesSelected = null;
+            var picMemberSelected = null;
             let editorInstance;
             let editorInstanceNotes;
 
@@ -990,6 +1127,7 @@
             failedEdit();
             initialDataActivity();
             initialDataTableDocument()
+            initialDataTableMember();
 
             //UPDATE MENJADI INPUT SAAT EDIT
             $('#button-edit').on('click', function(e) {
@@ -1150,7 +1288,7 @@
                 }
             });
 
-            //PROJECT ACTIVITY
+            //LEADS ACTIVITY
             /** SHOW LIST DATA */
             function initialDataActivity(picSelected = null, statusSelected = null, jobSelected = null) {
                 $('#list-activity').empty();
@@ -1528,6 +1666,177 @@
             });
             //END
 
+            //LEADS MEMBER
+            /** SHOW DATATABLE */
+            function initialDataTableMember() {
+
+                let url = "{{ route('leads-member-datatable-data') }}";
+                let access_list = access['marketing-leads'];
+                let columns = [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        className: "text-center"
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function(data, type, row) {
+                            return data['leads_member'] != null ? data['leads_member']['name'] : '-';
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        render: function(data) {
+                            let html = `<div class="relative dropdown">
+                                                        <button class="flex items-center justify-center size-[30px] dropdown-toggle-action p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <i data-lucide="more-horizontal" class="size-3"></i>
+                                                        </button>
+                                                        <ul class="absolute z-50 hidden py-2 mt-1 list-none bg-white rounded-md shadow-md dropdown-menu-action min-w-[10rem] dark:bg-zink-600 right-0">`;
+
+                            if (access['marketing-leads']['is_read']) {
+                                html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="view-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                                <i data-lucide="eye" class="inline-block size-3 mr-1"></i> Overview
+                                                            </a>
+                                                    </li>`;
+                            }
+
+
+                            if (access['marketing-leads']['is_update']) {
+                                html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="edit-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
+                                                        </a>
+                                                    </li>`;
+                            }
+
+                            if (access['marketing-leads']['is_delete']) {
+                                html += `<li>
+                                                        <a data-guid="${data['pic_guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500 cursor-pointer">
+                                                            <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
+                                                        </a>
+                                                    </li>`;
+                            }
+
+                            html += `</ul></div>`;
+                            return html;
+                        }
+                    }
+                ];
+
+                loadDataTable({
+                    tableId: '#member_tables',
+                    ajaxUrl: url,
+                    filters: [],
+                    columns: columns,
+                    guid: "{{ $data->guid }}",
+                    searchID: 'search-member'
+                });
+            }
+
+            /** SHOW DIV ADD */
+            function openAddMember() {
+                renderChoices('pic_member', 'Select Member', false, picMemberSelected);
+
+                $('#main-member').addClass('hidden');
+                $('#add-member').removeClass('hidden');
+            }
+
+            $('#button-add-member').on('click', function(e) {
+                e.preventDefault();
+                openAddMember();
+            });
+
+            /** LOAD EDIT DATA */
+            $("#member_tables").on('click', '.edit-data', function(e) {
+                e.preventDefault();
+                const guid = $(this).data('guid');
+                var route = "{{ route('leads-member-detail-data', ['leads_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+
+                $.ajax({
+                    url: route,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#pic_member_past').val(response.data.pic_guid);
+                        renderChoices('pic_member_edit', 'Select Member', false, response.data.pic_guid);
+
+                        $('#main-member').addClass('hidden');
+                        $('#edit-member').removeClass('hidden');
+
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            });
+
+            /** LOAD DELETE DATA */
+            $("#member_tables").on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                const guid = $(this).data('guid');
+                var route = "{{ route('leads-member-delete-data', ['leads_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+
+                var routeDelete = "{{ route('leads-member-delete-data', ['leads_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+                var redirectRoute = "{{  route('leads-view-page', ['guid' => $data->guid]) }}";
+
+                swalV2(routeDelete, redirectRoute);
+            });
+
+            /** LOAD VIEW DATA */
+            $("#member_tables").on('click', '.view-data', function(e) {
+                e.preventDefault();
+                const guid = $(this).data('guid');
+                var route = "{{ route('leads-member-detail-data', ['leads_guid' => $data->guid, 'pic_guid' => 'PIC']) }}".replace('PIC', guid);
+
+                $.ajax({
+                    url: route,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#pic_member_view').text(response.data.leads_member.name);
+
+                        $('#main-member').addClass('hidden');
+                        $('#view-member').removeClass('hidden');
+
+                    },
+                    error: function(xhr) {
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            });
+
+            /** LOADING DISABLED BUTTON */
+            $('#formAddMember').on('submit', function(e) {
+                e.preventDefault();
+
+                document.getElementById('loading-save-member').classList.remove('hidden');
+                $('#button-save-member').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            $('#formEditMember').on('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('loading-edit-member').classList.remove('hidden');
+                $('#button-edit-member').prop('disabled', true).removeClass('bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600').addClass('bg-custom-400 border-custom-400');
+
+                setTimeout(function() {
+                    e.target.submit();
+                }, 500);
+            });
+
+            /** SEARCH BUTTON */
+            $('#search-member').on('change', function(e) {
+                e.preventDefault();
+
+                initialDataTableMember();
+            });
+            //END
+
             //LEADS DOCUMENT
             /** SHOW DATATABLE */
             function initialDataTableDocument() {
@@ -1836,7 +2145,6 @@
             $('.button-edit-notes').on('click', function(e) {
                 e.preventDefault();
                 const guid = $(this).data('guid');
-                console.log(guid);
                 var route = "{{ route('leads-note-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
                 $.ajax({
@@ -1988,6 +2296,13 @@
 
                     openAddNotes();
                 }
+                else if (failedDataMember) {
+                    $('#leads_guid_member').val(failedDataMember['leads_guid_member']);
+
+                    picMemberSelected = failedDataMember['[pic_member]'];
+
+                    openAddMember();
+                }
             }
 
             function failedEdit() {
@@ -2094,6 +2409,13 @@
 
                     $('#main-notes').addClass('hidden');
                     $('#edit-notes').removeClass('hidden');
+                }
+                else if(failedDataEditMember){
+                    $('#pic_member_past').val(failedDataEditMember["pic_member_past"]);
+                    renderChoices('pic_member_edit', 'Select Member', false, failedDataEditMember["pic_member_edit"]);
+
+                    $('#main-member').addClass('hidden');
+                    $('#edit-member').removeClass('hidden');
                 }
             }
 
