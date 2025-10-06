@@ -18,6 +18,8 @@ class Board extends Model
     protected $fillable = [
         'name',
         'project_guid',
+        'updated_by',
+        'created_by'
     ];
 
     public function getRouteKeyName()

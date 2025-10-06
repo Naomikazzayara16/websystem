@@ -36,7 +36,7 @@ class DashboardController extends Controller
 
         // Total Tasks KPI
         $activeTasks = Task::where('assignee_guid', $currentUser->guid)
-            ->whereDoesntHave('task_status', function($query) {
+            ->whereDoesntHave('status', function($query) {
                 $query->where('value1', 'Done');
             })->count();
             
@@ -49,7 +49,7 @@ class DashboardController extends Controller
             ->get();
 
         $taskUserData = Task::where('assignee_guid', $currentUser->guid)
-            ->with(['board.project', 'task_status'])
+            ->with(['board.project', 'status'])
             ->get();
 
         $projects = $taskUserData->groupBy('board.project.guid')
@@ -108,8 +108,8 @@ class DashboardController extends Controller
         ];
 
         // Task Data for Table
-        $userTasks = Task::where('assignee_guid', $currentUser->guid)->with(['assignee', 'board.project', 'task_status','task_type','task_level','task_category','task_priority'])
-                    ->whereHas('task_status', function($query) {
+        $userTasks = Task::where('assignee_guid', $currentUser->guid)->with(['assignee', 'board.project', 'status','type','level','category','priority'])
+                    ->whereHas('status', function($query) {
                         $query->where('value1', 'In Progress');
                     })
                     ->orderBy('due_date', 'asc')

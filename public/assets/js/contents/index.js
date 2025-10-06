@@ -1291,6 +1291,34 @@ $(document).on('submit', '[data-action-form-class]', function (e) {
     }, 500);
 });
 
+//GENERATE BADGE
+function generateBadge(){
+    $('.badge').each(function() {
+        const icon = $(this).data('icon');
+        const value1 = $(this).data('value1');
+        const value2 = $(this).data('value2');
+        const value3 = $(this).data('value3');
+
+        if (!value3 && icon) {
+            // Ada icon, tapi gak ada warna (value3)
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + icon + '" class="size-3 mr-1.5"></i>' + value1 + '</span>');
+        } else if (!value3 && !icon) {
+            // Gak ada icon, gak ada warna
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + value1 + '</span>');
+        } else if (value3 && icon) {
+            // Ada icon + ada warna
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + value3 + '; color:' + value2 + '"><i data-lucide="' + icon + '" class="size-3 mr-1.5"></i>' + value1 + '</span>');
+        } else if (value3 && !icon) {
+            // Ada warna tapi gak ada icon
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + value3 + '; color:' + value2 + '">' + value1 + '</span>');
+        } else {
+            $(this).html('');
+        }
+    });
+
+    lucide.createIcons();
+}
+
 //SWAL
 function swal(route, guid) {
     Swal.fire({

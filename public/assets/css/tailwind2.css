@@ -24096,6 +24096,11 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: 30px
 }
 
+.size-\[32px\] {
+    width: 32px;
+    height: 32px
+}
+
 .size-\[37\.5px\] {
     width: 37.5px;
     height: 37.5px
@@ -24260,6 +24265,14 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     height: 500px
 }
 
+.h-\[550px\] {
+    height: 550px
+}
+
+.h-\[80rem\] {
+    height: 80rem
+}
+
 .h-\[calc\(100vh_-_320px\)\] {
     height: calc(100vh - 320px)
 }
@@ -24324,6 +24337,18 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-height: 100px
 }
 
+.max-h-\[400px\] {
+    max-height: 400px
+}
+
+.max-h-\[500px\] {
+    max-height: 500px
+}
+
+.max-h-\[540px\] {
+    max-height: 540px
+}
+
 .max-h-\[600px\] {
     max-height: 600px
 }
@@ -24332,7 +24357,17 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     max-height: 700px
 }
 
+.max-h-\[20rem\] {
+    max-height: 20rem
+}
 
+.max-h-\[40rem\] {
+    max-height: 40rem
+}
+
+.max-h-\[80rem\] {
+    max-height: 80rem
+}
 
 .max-h-\[calc\(100vh_-_250px\)\] {
     max-height: calc(100vh - 250px)
@@ -24490,6 +24525,18 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     width: 170px
 }
 
+.w-\[300px\] {
+    width: 300px
+}
+
+.w-\[400px\] {
+    width: 400px
+}
+
+.w-\[500px\] {
+    width: 500px
+}
+
 .w-\[26px\] {
     width: 26px
 }
@@ -24574,6 +24621,13 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
     min-width: 300px
 }
 
+.min-w-\[400px\] {
+    min-width: 400px
+}
+
+.min-w-\[500px\] {
+    min-width: 500px
+}
 
 .min-w-\[9rem\] {
     min-width: 9rem
@@ -27717,6 +27771,11 @@ div.flatpickr-day.dataTables_scrollBody>table.dataTable>:is(thead>tr>th, thead>t
 
 .text-base {
     font-size: .875rem
+}
+
+.text-md {
+    font-size: 1rem;
+    line-height: 1.25rem
 }
 
 .text-lg {

@@ -16,14 +16,13 @@ class IndexTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'guid' => 'required|uuid|exists:boards,guid',
+            'group_by' => 'nullable'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'guid' => 'board identifier',
         ];
     }
 

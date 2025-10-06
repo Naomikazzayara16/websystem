@@ -18,17 +18,17 @@ class Task extends Model
     protected $fillable = [
         'board_guid',
         'parent_task_guid',
-        'type_id',
-        'level_id',
+        'type_task_id',
+        'level_task_id',
         'feature',
         'task',
-        'category_id',
+        'category_task_id',
         'start_date',
         'due_date',
         'assignee_guid',
-        'priority_id',
+        'priority_task_id',
         'percentage_progress',
-        'status_id',
+        'status_task_id',
         'requester',
         'request_date'
     ];
@@ -60,29 +60,29 @@ class Task extends Model
         return $this->belongsTo(User::class, 'assignee_guid', 'guid');
     }
 
-    public function task_type()
+    public function type()
     {
-        return $this->belongsTo(ParameterDetail::class, 'type_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'type_task_id', 'id');
     }
 
-    public function task_level()
+    public function level()
     {
-        return $this->belongsTo(ParameterDetail::class, 'level_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'level_task_id', 'id');
     }
 
-    public function task_priority()
+    public function priority()
     {
-        return $this->belongsTo(ParameterDetail::class, 'priority_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'priority_task_id', 'id');
     }
 
-    public function task_status()
+    public function status()
     {
-        return $this->belongsTo(ParameterDetail::class, 'status_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'status_task_id', 'id');
     }
 
-    public function task_category()
+    public function category()
     {
-        return $this->belongsTo(ParameterDetail::class, 'category_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'category_task_id', 'id');
     }
 
     public function hasSubtasks()
