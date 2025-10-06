@@ -3,10 +3,6 @@
 
     @push('page-css')
     <style>
-        .form-input {
-            padding-left: 15px;
-        }
-
         .choices__list {
             padding-left: 0px;
         }
@@ -15,44 +11,9 @@
             margin-bottom: 0 !important;
         }
 
-        .wrap-div {
-            white-space: normal !important;
-            word-wrap: break-word;
-            word-break: break-word;
-            max-width: 100%;
-        }
-
-        #drawerEnd {
-            width: 100%;
-        }
-
         #drawer-add,
         #drawer-edit {
             width: 35%;
-        }
-
-        #warpper-scrollbar {
-            overflow: visible;
-        }
-
-        #listFilterBtnWrapper {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        #listFilterBtnWrapper .dt-buttons {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        #listFilterBtnWrapper .dt-button {
-            white-space: nowrap;
-            min-width: fit-content;
         }
 
         #taskProgress {
@@ -527,10 +488,119 @@
             overflow: visible !important;
             text-overflow: unset !important;
         }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+        }
     </style>
     @endpush
     <!-- Content Start -->
     <div>
+        <!-- TAB HEADER ACTION -->
+        <div class="card rounded-lg">
+            <div class="card-body rounded-lg">
+                <div class="flex justify-between">
+                    <div class="flex justify-start">
+                        <div class="flex justify-center items-center gap-3">
+                            <ul id="tab-menu" class="flex flex-wrap w-full text-sm font-medium text-center dark:border-zink-500 nav-tabs">
+                                <li id="tab-list" class="group active">
+                                    <a href="{{ route('task-view-data', ['board_guid' => $board->guid]) }}?view=list" data-tab-toggle data-target="list_tab" class="flex items-center inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]"><i data-lucide="list" class="inline-block size-4 mr-1"></i> <span>List</span></a>
+                                </li>
+                                <li id="tab-kanban" class="group">
+                                    <a href="{{ route('task-view-data', ['board_guid' => $board->guid]) }}?view=kanban" data-tab-toggle data-target="kanban_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]"><i data-lucide="kanban-square" class="inline-block size-4 mr-1"></i>Kanban</a>
+                                </li>
+                                <li id="tab-gallery" class="group">
+                                    <a href="{{ route('task-view-data', ['board_guid' => $board->guid]) }}?view=gallery" data-tab-toggle data-target="gallery_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]"><i data-lucide="grid" class="inline-block size-4 mr-1"></i>Gallery</a>
+                                </li>
+                                <li id="tab-ganttchart" class="group">
+                                    <a href="{{ route('task-view-data', ['board_guid' => $board->guid]) }}?view=ganttchart" data-tab-toggle data-target="ganttchart_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]"><i data-lucide="align-start-vertical" class="inline-block size-4 mr-1"></i>Gantt chart</a>
+                                </li>
+                                <li id="tab-calendar" class="group">
+                                    <a href="{{ route('task-view-data', ['board_guid' => $board->guid]) }}?view=calendar" data-tab-toggle data-target="calendar_tab" class="inline-block px-4 py-2 text-base transition-all duration-300 ease-linear rounded-md text-slate-500 dark:text-zink-200 border border-transparent group-[.active]:bg-custom-100 group-[.active]:text-custom-500 hover:text-custom-500 active:text-custom-500 dark:hover:text-custom-500 dark:active:text-custom-500 dark:group-[.active]:hover:text-white -mb-[1px]"><i data-lucide="calendar" class="inline-block size-4 mr-1"></i>Calendar</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+
+                        <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center"></div>
+
+                        <!-- BUTTON FILTER -->
+                        <button id="filterBtnWrapper" class="btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>
+                        <!-- END BUTTON FILTER -->
+
+                        <!-- BUTTON GROUP BY -->
+                        <form id="formGroupBy" class="flex flex-col h-full" action="{{ route('task-view-data', ['board_guid' => $board->guid]) }}" method="GET">
+                            <div class="relative dropdown">
+                                <button type="button" class="text-white dropdown-toggle btn flex items-center text-white btn bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10" id="dropdownGroupByButton" data-bs-toggle="dropdown"><i data-lucide="menu-square" class="inline-block size-4 mr-2"></i><span class="d-none d-sm-inline-block">Group By</span> <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i></button>
+
+                                <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="dropdownGroupByButton">
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="type" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Type
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="level" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Level
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="category" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Category
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="assignee" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Assignee
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="priority" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Priority
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="status" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Status
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="start_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Start Date
+                                        </button>
+                                    </li>
+                                    <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
+                                        <button type="button" data-group-by="due_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Due Date
+                                        </button>
+                                    </li>
+                                    <li class="mt-2 border-t border-slate-200 dark:text-zink-200 hover:bg-slate-100 dark:border-zink-500">
+                                        <button type="button" data-group-by="" class="group-by-option px-4 py-1.5 w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
+                                            Reset
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </form>
+                        <!-- END BUTTON GROUP BY -->
+
+                        <!-- BUTTON ADD -->
+                        @php
+                        $access = session('permission_access');
+                        @endphp
+                        @if ($access['project-board']['is_create'])
+                        <a id="btnAddData" data-action-class="add" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20" href="{{ url()->current() }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>
+                        @endif
+                        <!-- END BUTTON ADD -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END TAB HEADER ACTION -->
+        <div class="max-h-[40rem] overflow-x-auto">
         <div class="card">
             <div class="card-body">
                 <table id="basic_tables" class="table-data display hover group w-full min-w-full" style="width:100%">
@@ -558,32 +628,32 @@
                 </table>
             </div>
         </div>
+        </div>
     </div>
 
-    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 z-drawer show dark:bg-zink-600">
+    <div id="drawer-add" drawer-end class="fixed inset-y-0 flex flex-col md:w-1/2 lg:w-1/2 transition-transform duration-300 ease-in-out transform bg-white shadow ltr:right-0 rtl:left-0 md:w-1/2 lg:w-1/2 xl:w-1/3 2xl:w-1/4 z-drawer show dark:bg-zink-600">
         <div class="flex items-center justify-between p-4 border-b card-body border-slate-200 dark:border-zink-500">
             <h5 class="text-16">Add Task</h5>
             <button type="button" data-drawer-close="drawer-add">
                 <i data-lucide="x" class="size-5"></i>
             </button>
         </div>
-        <form id="addTaskForm" action="{{ route('task-add-data') }}" method="POST" class="flex-grow overflow-y-auto" data-action-form-class="add">
+        <form id="addTaskForm" action="{{ route('task-add-data') }}" method="POST" class="flex flex-col h-full" data-action-form-class="add">
             @csrf
             <input type="hidden" name="board_guid" value="{{ $board->guid }}">
-            <div class="p-4">
-                <div class="grid grid-cols-1 gap-4">
-                    <div class="hidden">
-                        <label for="parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task <span class="text-sm text-gray-500">(Optional)</span></label>
-                        <select name="parent_task_guid" id="parent_task_guid" class="form-input">
-                            <option value="">None (Main Task)</option>
-                            @foreach($tasks as $task)
-                            <option value="{{ $task->guid }}">{{ $task->task }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
+            <div class="h-full p-4 overflow-y-auto">
+                <div class="card-body">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+                        <div class="hidden">
+                            <label for="parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task <span class="text-sm text-gray-500">(Optional)</span></label>
+                            <select name="parent_task_guid" id="parent_task_guid" class="form-input">
+
+                            </select>
+                        </div>
+                        <div class="xl:col-span-6">
                             <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
+                            <input type="hidden" name="type_ui" id="type_ui" value="card" class="form-input border-slate-200 dark:border-zink-500 focus:border-custom-500 focus:outline-none">
+                            <input id="view" type="hidden" name="view" value="list" class="form-input mt-1 mb-1 {{ $errors->has('view') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                             <select name="type_id" id="type" class="form-input">
                                 <option value="">- No selected -</option>
                                 @foreach($taskType as $type)
@@ -594,7 +664,33 @@
                             <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                        <div>
+                        <div class="xl:col-span-6">
+                            <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
+                            <select name="category_id" id="category" class="form-input choices__input">
+                                <option value="">- No selected -</option>
+                                @foreach($taskCategory as $category)
+                                <option value="{{ $category->id }}">{{ $category->value1 }}</option>
+                                @endforeach
+                            </select>
+                            @error('category_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                        <div class="xl:col-span-12">
+                            <label for="feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
+                            <input name="feature" id="feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
+                            @error('feature')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                        <div class="xl:col-span-12">
+                            <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
+                            <input name="task" id="task" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
+                            @error('task')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                        <div class="xl:col-span-6">
                             <label for="level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
                             <select name="level_id" id="level" class="form-input">
                                 <option value="">- No selected -</option>
@@ -606,51 +702,33 @@
                             <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                    </div>
-                    <div>
-                        <label for="feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
-                        <input name="feature" id="feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
-                        @error('feature')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
-                    </div>
-                    <div>
-                        <label for="task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
-                        <input name="task" id="task" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
-                        @error('task')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
-                    </div>
-                    <div>
-                        <label for="category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <select name="category_id" id="category" class="form-input choices__input">
-                            <option value="">- No selected -</option>
-                            @foreach($taskCategory as $category)
-                            <option value="{{ $category->id }}">{{ $category->value1 }}</option>
-                            @endforeach
-                        </select>
-                        @error('category_id')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
+                        <div class="xl:col-span-6">
+                            <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
+                            <select name="priority_id" id="priority" class="form-input">
+                                <option value="">- No selected -</option>
+                                @foreach($taskPriority as $priority)
+                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                                @endforeach
+                            </select>
+                            @error('priority_id')
+                            <span class="text-sm text-red-400">{{ $message }}</span>
+                            @endError
+                        </div>
+                        <div class="xl:col-span-6">
                             <label for="start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="start_date" id="start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('start_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                        <div>
+                        <div class="xl:col-span-6">
                             <label for="due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="due_date" id="due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('due_date')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
+                        <div class="xl:col-span-12">
                             <label for="assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
                             <select name="assignee_guid" id="assignee_guid" class="form-input">
                                 @foreach($projectRelationMembers as $prm)
@@ -662,24 +740,10 @@
                                 @endforeach
                             </select>
                             @error('assignee_guid')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                        <div>
-                            <label for="priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
-                            <select name="priority_id" id="priority" class="form-input">
-                                <option value="">- No selected -</option>
-                                @foreach($taskPriority as $priority)
-                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('priority_id')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
+                        <div class="xl:col-span-6">
                             <label for="status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
                             <select name="status_id" id="status" class="form-input">
                                 <option value="">- No selected -</option>
@@ -688,10 +752,10 @@
                                 @endforeach
                             </select>
                             @error('status_id')
-                                <span class="text-sm text-red-400">{{ $message }}</span>
+                            <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                        <div>
+                        <div class="xl:col-span-6">
                             <label for="percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
                             <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
                                 <input type="range" id="taskProgress" min="0" max="100" value="0" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full" style="--value: 0%;">
@@ -699,16 +763,14 @@
                                 <input id="percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
                             </div>
                         </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
+                        <div class="xl:col-span-6">
                             <label for="requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
                             <input name="requester" id="requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
                             @error('requester')
                             <span class="text-sm text-red-400">{{ $message }}</span>
                             @endError
                         </div>
-                        <div>
+                        <div class="xl:col-span-6">
                             <label for="request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
                             <input type="text" name="request_date" id="request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
                             @error('request_date')
@@ -716,18 +778,19 @@
                             @endError
                         </div>
                     </div>
-                </div>
-                <div class="flex items-center justify-end gap-2 p-4 mt-4 border-t border-slate-200 dark:border-zink-500">
-                    <button type="button" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
-                    <button type="submit" id="buttonAdd" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
-                        <div id="loadingAdd" class="hidden">
-                            <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </div>
-                        Save
-                    </button>
+                    <div class="flex items-right justify-end gap-2 mt-4">
+                        <button type="reset" id="close-drawer" data-drawer-close="drawer-add" class="text-slate-500 btn bg-slate-200 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300 focus:text-slate-600 focus:bg-slate-300 focus:border-slate-300 focus:ring focus:ring-slate-100 active:text-slate-600 active:bg-slate-300 active:border-slate-300 active:ring active:ring-slate-100 dark:bg-zink-600 dark:hover:bg-zink-500 dark:border-zink-600 dark:hover:border-zink-500 dark:text-zink-200 dark:ring-zink-400/50">Cancel</button>
+
+                        <button id="buttonAdd" type="submit" class="flex items-center justify-center gap-2 text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">
+                            <div id="loadingAdd" class="hidden">
+                                <svg class="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                            Save
+                        </button>
+                    </div>
                 </div>
             </div>
         </form>
@@ -741,155 +804,141 @@
             </button>
         </div>
         <div class="h-full p-4 overflow-y-auto">
-            <form id="editTaskForm" action="{{ route('task-edit-data', ['guid' => ':guid']) }}" method="POST" data-action-form-class="edit">
+            <form id="editTaskForm" action="{{ route('task-edit-data') }}" method="POST" data-action-form-class="edit">
                 @csrf
                 @method('PUT')
-                <input type="hidden" name="guid" id="edit_guid">
-                <div class="grid grid-cols-1 gap-4">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                     <div class="hidden">
                         <label for="edit_parent_task_guid" class="inline-block mb-2 text-base font-medium">Parent Task <span class="text-sm text-gray-500">(Optional)</span></label>
-                        <select name="parent_task_guid" id="edit_parent_task_guid" class="form-input">
-                            <option value="">None (Main Task)</option>
-                            @foreach($tasks as $task)
-                            <option value="{{ $task->guid }}">{{ $task->task }}</option>
-                            @endforeach
+                        <input id="view" type="hidden" name="view" value="list" class="form-input mt-1 mb-1 {{ $errors->has('view') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
+                        <input type="hidden" name="guid" id="guid" class="form-input {{ $errors->has('guid') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none">
+                        <select name="parent_task_guid_edit" id="edit_parent_task_guid" class="form-input">
+
                         </select>
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
-                            <select name="type_id" id="edit_type" class="form-input">
-                                @foreach($taskType as $type)
-                                <option value="{{ $type->id }}">{{ $type->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('type_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                        <div>
-                            <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
-                            <select name="level_id" id="edit_level" class="form-input">
-                                @foreach($taskLevel as $level)
-                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('level_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                    </div>
-                    <div>
-                        <label for="edit_feature" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
-                        <input type="text" name="feature" id="edit_feature" class="form-input {{ $errors->has('feature') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
-                        @error('feature')
+                    <div class="xl:col-span-6">
+                        <label for="edit_type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
+                        <select name="type_id_edit" id="type_edit" class="form-input">
+                            @foreach($taskType as $type)
+                            <option value="{{ $type->id }}">{{ $type->value1 }}</option>
+                            @endforeach
+                        </select>
+                        @error('type_id_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
-                    <div>
-                        <label for="edit_task" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
-                        <input name="task" id="edit_task" rows="3" class="form-input {{ $errors->has('task') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
-                        @error('task')
-                        <span class="text-sm text-red-400">{{ $message }}</span>
-                        @endError
-                    </div>
-                    <div>
-                        <label for="edit_category" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
-                        <select name="category_id" id="edit_category" class="form-input choices__input">
+                    <div class="xl:col-span-6">
+                        <label for="category_edit" class="inline-block mb-2 text-base font-medium">Category <span class="text-red-400 ">*</span></label>
+                        <select name="category_id_edit" id="category_edit" class="form-input choices__input">
                             <option value="">- No selected -</option>
                             @foreach($taskCategory as $category)
                             <option value="{{ $category->id }}">{{ $category->value1 }}</option>
                             @endforeach
                         </select>
-                        @error('category_id')
+                        @error('category_id_edit')
                         <span class="text-sm text-red-400">{{ $message }}</span>
                         @endError
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="edit_start_date" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="start_date" id="edit_start_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('start_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                        <div>
-                            <label for="edit_due_date" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="due_date" id="edit_due_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('due_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
+                    <div class="xl:col-span-12">
+                        <label for="feature_edit" class="inline-block mb-2 text-base font-medium">Feature <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="feature_edit" id="feature_edit" class="form-input {{ $errors->has('feature_edit') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Feature" value="{{ old('feature') }}">
+                        @error('feature_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="edit_assignee_guid" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
-                            <select name="assignee_guid" id="edit_assignee_guid" class="form-input">
-                                @foreach($projectRelationMembers as $prm)
-                                @if($prm->project_member)
-                                <option value="{{ $prm->project_member->guid }}">
-                                    {{ $prm->project_member->name }}
-                                </option>
-                                @endif
-                                @endforeach
-                            </select>
-                            @error('assignee_guid')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                        <div>
-                            <label for="edit_priority" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
-                            <select name="priority_id" id="edit_priority" class="form-input">
-                                @foreach($taskPriority as $priority)
-                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('priority_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
+                    <div class="xl:col-span-12">
+                        <label for="task_edit" class="inline-block mb-2 text-base font-medium">Task <span class="text-red-400 ">*</span></label>
+                        <input name="task_edit" id="task_edit" rows="3" class="form-input {{ $errors->has('task_edit') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Task" value="{{ old('task') }}">
+                        @error('task_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-
-                        <div>
-                            <label for="edit_status" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
-                            <select name="status_id" id="edit_status" class="form-input">
-                                @foreach($taskStatus as $status)
-                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
-                                @endforeach
-                            </select>
-                            @error('status_id')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
-                        <div>
-                            <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
-                            <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
-                                <input type="range" id="editTaskProgress" min="0" max="100" value="0" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full" style="--value: 0%;">
-                                <small id="editProgressValue" class="text-muted">0</small><span class="text-muted">%</span>
-                                <input id="edit_percentage_progress" type="hidden" name="percentage_progress" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
-                            </div>
-                            @error('percentage_progress')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
+                    <div class="xl:col-span-6">
+                        <label for="edit_level" class="inline-block mb-2 text-base font-medium">Level <span class="text-red-400 ">*</span></label>
+                        <select name="level_id_edit" id="level_edit" class="form-input">
+                            @foreach($taskLevel as $level)
+                            <option value="{{ $level->id }}">{{ $level->value1 }}</option>
+                            @endforeach
+                        </select>
+                        @error('level_id_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-
-                        <div>
-                            <label for="edit_requester" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
-                            <input name="requester" id="edit_requester" class="form-input {{ $errors->has('requester') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
-                            @error('requester')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
+                    <div class="xl:col-span-6">
+                        <label for="priority_id_edit" class="inline-block mb-2 text-base font-medium">Priority <span class="text-red-400 ">*</span></label>
+                        <select name="priority_id_edit" id="priority_edit" class="form-input">
+                            @foreach($taskPriority as $priority)
+                            <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                            @endforeach
+                        </select>
+                        @error('priority_id_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="start_date_edit" class="inline-block mb-2 text-base font-medium">Start Date <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="start_date_edit" id="start_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                        @error('start_date_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="due_date_edit" class="inline-block mb-2 text-base font-medium">Due Date <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="due_date_edit" id="due_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                        @error('due_date_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-12">
+                        <label for="assignee_guid_edit" class="inline-block mb-2 text-base font-medium">Assignee <span class="text-red-400 ">*</span></label>
+                        <select name="assignee_guid_edit" id="assignee_guid_edit" class="form-input">
+                            @foreach($projectRelationMembers as $prm)
+                            @if($prm->project_member)
+                            <option value="{{ $prm->project_member->guid }}">
+                                {{ $prm->project_member->name }}
+                            </option>
+                            @endif
+                            @endforeach
+                        </select>
+                        @error('assignee_guid_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="status_id_edit" class="inline-block mb-2 text-base font-medium">Status <span class="text-red-400 ">*</span></label>
+                        <select name="status_id_edit" id="status_edit" class="form-input">
+                            @foreach($taskStatus as $status)
+                            <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                            @endforeach
+                        </select>
+                        @error('status_id_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="edit_percentage_progress" class="inline-block mb-2 text-base font-medium">Progress <span class="text-red-400 ">*</span></label>
+                        <div class="text-sm font-medium text-custom-500 dark:text-custom-300">
+                            <input type="range" id="editTaskProgress" min="0" max="100" value="0" class="form-input border-slate-100 dark:border-zink-500 focus:outline-none focus:border-orange-300 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200 w-full" style="--value: 0%;">
+                            <small id="editProgressValue" class="text-muted">0</small><span class="text-muted">%</span>
+                            <input id="edit_percentage_progress" type="hidden" name="percentage_progress_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-500 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Task Progress" value="0">
                         </div>
-                        <div>
-                            <label for="edit_request_date" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
-                            <input type="text" name="request_date" id="edit_request_date" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
-                            @error('request_date')
-                            <span class="text-sm text-red-400">{{ $message }}</span>
-                            @endError
-                        </div>
+                        @error('percentage_progress_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="requester_edit" class="inline-block mb-2 text-base font-medium">Requester <span class="text-red-400 ">*</span></label>
+                        <input name="requester_edit" id="requester_edit" class="form-input {{ $errors->has('requester_edit') ? 'border-red-400 focus:border-red-400 dark:border-red-400' : 'border-slate-200 dark:border-zink-500 focus:border-custom-500' }} focus:outline-none" placeholder="Input Requester" value="{{ old('requester') }}">
+                        @error('requester_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
+                    </div>
+                    <div class="xl:col-span-6">
+                        <label for="requester_date_edit" class="inline-block mb-2 text-base font-medium">Request Date <span class="text-red-400 ">*</span></label>
+                        <input type="text" name="request_date_edit" id="request_date_edit" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" data-provider="flatpickr" data-date-format="d M Y" data-altFormat="d M Y" data-altInput="true" placeholder="Select Date" readonly>
+                        @error('request_date_edit')
+                        <span class="text-sm text-red-400">{{ $message }}</span>
+                        @endError
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 mt-4">
@@ -908,7 +957,6 @@
         </div>
     </div>
 
-    <!-- MODAL FILTER -->
     <div id="filterModal" modal-center class="fixed flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
         <div class="w-screen md:w-[30rem] bg-white shadow rounded-md dark:bg-zink-600 flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
@@ -917,7 +965,7 @@
             </div>
             <div class="max-h-[calc(theme('height.screen')_-_180px)] p-4">
                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="xl:col-span-12">
+                    <div class="xl:col-span-6">
                         <div>
                             <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
                             <select value="{{ old('type_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="type_filter" id="type_filter">
@@ -928,18 +976,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="level_filter" class="inline-block mb-2 text-base font-medium">Level</label>
-                            <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($taskLevel as $level)
-                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
+                    <div class="xl:col-span-6">
                         <div>
                             <label for="category_filter" class="inline-block mb-2 text-base font-medium">Category</label>
                             <select value="{{ old('category_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="category_filter" id="category_filter">
@@ -950,7 +987,40 @@
                             </select>
                         </div>
                     </div>
-                    <div class="xl:col-span-12">
+                    <div class="xl:col-span-6">
+                        <div>
+                            <label for="level_filter" class="inline-block mb-2 text-base font-medium">Level</label>
+                            <select value="{{ old('level_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="level_filter" id="level_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($taskLevel as $level)
+                                <option value="{{ $level->id }}">{{ $level->value1 }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-6">
+                        <div>
+                            <label for="priority_filter" class="inline-block mb-2 text-base font-medium">Priority</label>
+                            <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($taskPriority as $priority)
+                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-6">
+                        <div>
+                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
+                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
+                                <option value="">- No selected -</option>
+                                @foreach($taskStatus as $status)
+                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="xl:col-span-6">
                         <div>
                             <label for="assignee_filter" class="inline-block mb-2 text-base font-medium">Assignee</label>
                             <select value="{{ old('assignee_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="assignee_filter" id="assignee_filter">
@@ -965,34 +1035,6 @@
                             </select>
                         </div>
                     </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="priority_filter" class="inline-block mb-2 text-base font-medium">Priority</label>
-                            <select value="{{ old('priority_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="priority_filter" id="priority_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($taskPriority as $priority)
-                                <option value="{{ $priority->id }}">{{ $priority->value1 }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="status_filter" class="inline-block mb-2 text-base font-medium">Status</label>
-                            <select value="{{ old('status_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="status_filter" id="status_filter">
-                                <option value="">- No selected -</option>
-                                @foreach($taskStatus as $status)
-                                <option value="{{ $status->id }}">{{ $status->value1 }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="xl:col-span-12">
-                        <div>
-                            <label for="requester_filter" class="inline-block mb-2 text-base font-medium">Requester</label>
-                            <input type="text" value="{{ old('requester_filter') }}" class="form-input border-slate-200 dark:border-zink-500" name="requester_filter" id="requester_filter" placeholder="Enter requester name">
-                        </div>
-                    </div>
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 p-4 mt-auto dark:border-zink-500">
@@ -1001,41 +1043,41 @@
             </div>
         </div>
     </div>
-
     <!-- Content End -->
-    </div>
 
     @push('page-js')
     <script src="{{ asset('assets/js/contents/index.js') }}"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <script src="{{ asset('./assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
     <script>
-        var access = @json(session('permission_access'));
-        var failedData = @json(session('data_failed'));
-        var failedDataEdit = @json(session('data_failed_edit'));
         $(document).ready(function() {
-            let button = access['project-board'] && access['project-board']['is_create'] == 1 ? (
-                $('#btnAddTask').removeClass('hidden').addClass('flex')
-            ) : (
-                $('#btnAddTask').addClass('hidden')
-            );
+            var access = @json(session('permission_access'));
+            var failedData = @json(session('data_failed'));
+            var failedDataEdit = @json(session('data_failed_edit'));
+            const urlParams = new URLSearchParams(window.location.search);
+            window.taskTable = $('#basic_tables').DataTable();
+            window.currentGroupBy = getCookie('taskGroupBy') || null;
 
             initializeProgressBars();
-
             initialDataTable(false);
-            
-            setTimeout(() => {
-                failedInsert();
-                failedEdit();
-            }, 100);
-
-            window.taskTable = $('#basic_tables').DataTable();
-
-            const urlParams = new URLSearchParams(window.location.search);
+            failedInsert();
+            failedEdit();
 
             if (urlParams.has("add")) {
                 openDrawerAdd();
+            }
+
+            if (urlParams.has("edit")) {
+                const guid = urlParams.get("edit");
+                editData(guid);
+            }
+
+            if (urlParams.has("delete")) {
+                const guid = urlParams.get("delete");
+
+                var routeDelete = "{{  route('task-delete-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+                var redirectRoute = "{{  route('task-view-data', ['board_guid' => $board->guid]) }}?view=list";
+
+                swalV2(routeDelete, redirectRoute);
             }
 
             //FILTERING
@@ -1051,82 +1093,73 @@
             });
 
             $(document).on('click', '#apply-filter', function(e) {
-                if (($('#type_filter').val() != '') || ($('#level_filter').val() != '') || ($('#category_filter').val() != '') || ($('#assignee_filter').val() != '') || ($('#priority_filter').val() != '') || ($('#status_filter').val() != '') || ($('#requester_filter').val() != '')) {
-                    initialDataTable(true);
-                    toggleElementState('filterModal', false, 0);
-                } else {
-                    initialDataTable(true);
-                    toggleElementState('filterModal', false, 0);
-                }
+                initialDataTable(true);
+                toggleElementState('filterModal', false, 0);
             });
+            //END
 
-            //MODAL CLOSE HANDLER
-            document.querySelectorAll('[data-modal-close]').forEach(element => {
-                const modalId = element.getAttribute('data-modal-close');
-                if (modalId) {
-                    element.addEventListener('click', function() {
-                        toggleElementState(modalId, false, 0);
-                    });
-                }
-            });
-
-            //GROUPBY DROPDOWN HANDLING
+            //GROUPBY DROPDOWN HANDLING CHEVRON
             $(document).on('click', '.group-by-option', function(e) {
                 e.preventDefault();
-                
+
                 const selectedColumn = $(this).data('group-by');
-                
+
                 // Update the dropdown button text to show selected option
                 const buttonText = selectedColumn ? $(this).text() : 'Group By';
-                $('#groupByDropdownButton').html(`
-                    <i class="align-bottom ri-group-line me-1"></i>
+                $('#dropdownGroupByButton').html(`
+                    <i data-lucide="menu-square" class="inline-block size-4 mr-2"></i>
                     <span class="d-none d-sm-inline-block">${buttonText}</span> 
                     <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>
                 `);
-                
+
                 // Close dropdown
                 $('.dropdown-menu').addClass('hidden');
-                
+
                 if (selectedColumn) {
-                    // Save selected column to sessionStorage
-                    sessionStorage.setItem('taskGroupBy', selectedColumn);
+                    // Save selected column to cookie
+                    const expireDate = new Date();
+                    expireDate.setFullYear(expireDate.getFullYear() + 10);
+                    document.cookie = `taskGroupBy=${selectedColumn}; path=/; expires=${expireDate.toUTCString()}; SameSite=Strict`;
                     window.currentGroupBy = selectedColumn;
                 } else {
                     // Reset grouping
-                    sessionStorage.removeItem('taskGroupBy');
+                    const expireDate = new Date();
+                    expireDate.setFullYear(expireDate.getFullYear() + 10);
+                    document.cookie = `taskGroupBy=; path=/; expires=${expireDate.toUTCString()}; SameSite=Strict`;
                     window.currentGroupBy = null;
                 }
-                
+
                 // Refresh datatable with/without grouping
                 initialDataTable(true);
-                
+
                 // Re-initialize lucide icons
                 if (typeof lucide !== 'undefined') {
                     lucide.createIcons();
                 }
             });
+            
+            if (window.currentGroupBy) {
+                const rawText = window.currentGroupBy;
+                const formattedText = rawText
+                    .replace(/_/g, ' ')
+                    .split(' ')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ');
 
-            // Dropdown toggle functionality
-            $(document).on('click', '#groupByDropdownButton', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                $(this).siblings('.dropdown-menu').toggleClass('hidden');
-            });
-
-            // Close dropdown when clicking outside
-            $(document).on('click', function(e) {
-                if (!$(e.target).closest('.dropdown').length) {
-                    $('.dropdown-menu').addClass('hidden');
-                }
-            });
+                $('#dropdownGroupByButton').html(`
+                    <i data-lucide="menu-square" class="inline-block size-4 mr-2"></i>
+                    <span class="d-none d-sm-inline-block">${formattedText}</span> 
+                    <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>
+                `);
+            }
+            //END
 
             //FUNCTION
             function initialDataTable(isFilter) {
                 let url = "{{ route('task-datatable-data') }}";
                 let listFilter = ['type', 'level', 'category', 'assignee', 'priority', 'status', 'requester'];
 
-                const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
-
+                const currentGroupBy = window.currentGroupBy;
                 const baseColumns = [{
                         data: 'type',
                         name: 'type',
@@ -1275,9 +1308,10 @@
                             `;
 
                             if (access['project-board']['is_update'] == true) {
+                                let route = "{{ route('task-view-data', ['board_guid' => $board->guid]) }}" + `?view=list&edit=${data.guid}`;
                                 html += `
                                     <li>
-                                        <a href="#" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
+                                        <a href="${route}" data-guid="${data.guid}" class="edit-task block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}" data-drawer-target="drawer-edit" data-drawer-show="drawer-edit">
                                             <i data-lucide="file-edit" class="inline-block size-3 mr-1"></i> Edit
                                         </a>
                                     </li>
@@ -1285,9 +1319,10 @@
                             }
 
                             if (access['project-board'] && access['project-board']['is_delete'] == 1) {
+                                let route = "{{ route('task-view-data', ['board_guid' => $board->guid]) }}" + `?view=list&delete=${data.guid}`;
                                 html += `
                                     <li>
-                                        <a href="#" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}">
+                                        <a href="${route}" data-guid="${data.guid}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500" data-guid="${row.guid}">
                                             <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
                                         </a>
                                     </li>
@@ -1341,103 +1376,15 @@
                     });
                 });
 
-                let button = [];
-
-                // Add New Task Button
-                if (access['project-board']['is_create']) {
-                    button.push({
-                        text: `<a href="{{ route('task-add-data', ['guid' => $board->guid]) }}?add" target="_blank" id="btnAddTask"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
-                        className: "mr-2 text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
-                        }
-                    });
-                }
-
-                // Group By Dropdown Button
-                button.push({
-                    text: `
-                        <div class="relative dropdown">
-                            <button type="button" class="dropdown-toggle btn flex items-center text-white bg-slate-500 border-slate-500 hover:text-white hover:bg-slate-600 hover:border-slate-600 focus:text-white focus:bg-slate-600 focus:border-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:border-slate-600 active:ring active:ring-slate-100 dark:ring-slate-400/10" id="groupByDropdownButton">
-                                <i class="align-bottom ri-group-line me-1"></i>
-                                <span class="d-none d-sm-inline-block">Group By</span> 
-                                <i data-lucide="chevron-down" class="inline-block size-4 ltr:ml-1 rtl:mr-1"></i>
-                            </button>
-
-                            <ul class="absolute z-50 hidden p-2 mt-1 list-none bg-white rounded-md shadow-md ltr:text-left rtl:text-right dropdown-menu min-w-max dark:bg-zink-600" aria-labelledby="groupByDropdownButton">
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="type" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Type
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="level" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Level
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="category" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Category
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="assignee" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Assignee
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="priority" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Priority
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="status" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Status
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="start_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Start Date
-                                    </button>
-                                </li>
-                                <li class="px-2 py-1 pl-4 pr-4 text-sm truncate text-slate-500 dark:text-zink-200 hover:bg-slate-100">
-                                    <button type="button" data-group-by="due_date" class="group-by-option w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Due Date
-                                    </button>
-                                </li>
-                                <li class="mt-2 border-t border-slate-200 dark:text-zink-200 hover:bg-slate-100 dark:border-zink-500">
-                                    <button type="button" data-group-by="" class="group-by-option px-4 py-1.5 w-full text-left text-sm truncate text-slate-500 dark:text-zink-200 cursor-pointer">
-                                        Reset
-                                    </button>
-                                </li>
-                            </ul>
-                        </div>
-                    `,
-                    className: "mr-2",
-                    action: function(e, dt, node, config) {
-                    }
-                });
-
-                let groupByButton = []
-
-                // Filter Button
-                let toolButtons = [{
-                    text: '<i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span>',
-                    className: "btn-filter transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-600 hover:bg-slate-300 hover:border-slate-300",
-                    action: function(e, dt, node, config) {
-                        openModalFilter();
-                    }
-                }]
-
                 loadDataTableWithFilter({
                     tableId: '#basic_tables',
                     ajaxUrl: url,
                     filters: listFilter,
                     columns: columns,
                     guid: '{{ $board->guid }}',
-                    toolButtons: toolButtons,
+                    toolButtons: [],
                     isFilter: isFilter,
-                    button: button,
+                    button: [],
                     groupBy: currentGroupBy
                 });
             }
@@ -1538,6 +1485,7 @@
                                         });
                                     }
                                 });
+
                                 return flatData;
                             }
 
@@ -1575,7 +1523,7 @@
                         }, 100);
                     },
                     dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>> t<"flex justify-between items-center"ip>>',
-                    buttons: button,
+                    buttons: [],
                     initComplete: function() {
                         $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
 
@@ -1584,7 +1532,7 @@
                         api.columns.adjust();
 
                         // Update table headers based on grouping
-                        const currentGroupBy = window.currentGroupBy || sessionStorage.getItem('taskGroupBy');
+                        const currentGroupBy = window.currentGroupBy;
                         if (currentGroupBy) {
                             const headerMap = {
                                 'type': 'TYPE',
@@ -1619,21 +1567,6 @@
                         }
 
                         const tableWrapper = $(this.api().table().container());
-                        const searchContainer = tableWrapper.find('.dataTables_filter');
-
-                        searchContainer.find('.dt-tool-btn').remove();
-
-                        toolButtons.forEach(btnDef => {
-                            const btn = $(`<button class="${btnDef.className} mb-4 dt-tool-btn">${btnDef.text}</button>`);
-                            btn.on('click', (e) => {
-                                e.preventDefault();
-                                btnDef.action(e, this, btn, btnDef);
-                            });
-                            searchContainer.addClass('flex items-center gap-2').append(btn);
-                        });
-
-                        const filterWrapper = $(`<div id="listFilterBtnWrapper"></div>`);
-                        searchContainer.append(filterWrapper);
 
                         $('.dataTables_filter label').contents().filter(function() {
                             return this.nodeType === 3;
@@ -1704,12 +1637,8 @@
 
                             console.log("List Filter: ", listFilter);
 
+                            $("#listFilterContainer").empty();
                             if (listFilter.length > 0) {
-
-                                $("#listFilterBtnWrapper").html(`
-                                        <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center p-2 border border-purple-200 bg-white rounded-md">
-                                        </div>
-                                    `);
 
                                 listFilter.forEach(function(item) {
                                     $("#listFilterContainer").append(`
@@ -1740,75 +1669,164 @@
                 toggleElementState('filterModal', true, 0);
             }
 
-            window.openModalFilter = openModalFilter;
-            window.initialDataTable = initialDataTable;
-
             // Edit
-            $(document).on('click', '.edit-task', function() {
-                const taskId = $(this).data('guid');
-                const row = window.taskTable.row($(this).closest('tr')).data();
+            $(document).on('click', '.edit-task', function(e) {
+                e.preventDefault();
+                const guid = $(this).data('guid');
 
-                if (row) {
-                    const form = $('#editTaskForm');
-                    form.attr('action', `/board/task/${row.guid}`);
-                    form.find('input[name="guid"]').val(row.guid);
-                    form.find('input[name="feature"]').val(row.feature);
-                    form.find('input[name="task"]').val(row.task);
-                    form.find('input[name="category"]').val(row.category);
+                var route = "{{ route('task-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
 
-                    const formatDateForFlatpickr = (dateString) => {
-                        if (!dateString) return '';
-                        const date = new Date(dateString);
-                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                    };
+                $.ajax({
+                    url: route,
+                    method: 'GET',
+                    success: function(response) {
+                        console.log(response.data);
+                        $('#task_edit').val(response.data.task);
+                        $('#feature_edit').val(response.data.feature);
+                        $('#project_guid_edit').val(response.data.board.project_guid);
+                        $('#requester_edit').val(response.data.requester);
+                        $('#guid').val(response.data.guid);
 
-                    if (row.start_date) {
-                        const startDatePicker = document.getElementById('edit_start_date')._flatpickr;
-                        if (startDatePicker) {
-                            startDatePicker.setDate(row.start_date);
+                        const progressValue = parseInt(response.data.percentage_progress) || 0;
+                        $('#editTaskProgress').val(progressValue);
+                        $('#edit_percentage_progress').val(progressValue);
+                        $('#editProgressValue').text(progressValue);
+                        $('#editTaskProgress').css('--value', progressValue + '%');
+
+                        renderChoices('type_edit', 'Select Type', false, response.data.type_task_id);
+                        renderChoices('level_edit', 'Select Level', false, response.data.level_task_id);
+                        renderChoices('category_edit', 'Select Category', false, response.data.category_task_id);
+                        renderChoices('priority_edit', 'Select Priority', false, response.data.priority_task_id);
+                        renderChoices('status_edit', 'Select Status', false, response.data.status_task_id);
+                        renderChoices('assignee_guid_edit', 'Select Assignee', false, response.data.assignee_guid);
+
+                        if (response.data.start_date) {
+                            let date = response.data.start_date;
+
+                            const datePicker = document.getElementById("start_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
                         }
-                    }
 
-                    if (row.due_date) {
-                        const dueDatePicker = document.getElementById('edit_due_date')._flatpickr;
-                        if (dueDatePicker) {
-                            dueDatePicker.setDate(row.due_date);
+                        if (response.data.due_date) {
+                            let date = response.data.due_date;
+
+                            const datePicker = document.getElementById("due_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
                         }
-                    }
 
-                    if (row.request_date) {
-                        const requestDatePicker = document.getElementById('edit_request_date')._flatpickr;
-                        if (requestDatePicker) {
-                            requestDatePicker.setDate(row.request_date);
+                        if (response.data.request_date) {
+                            let date = response.data.request_date;
+
+                            const datePicker = document.getElementById("request_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
                         }
+
+                        toggleElementState('drawer-edit', true, 0);
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
                     }
-
-                    form.find('input[name="percentage_progress"]').val(row.percentage_progress);
-                    form.find('input[name="requester"]').val(row.requester);
-
-                    const progressValue = parseInt(row.percentage_progress) || 0;
-                    $('#editTaskProgress').val(progressValue);
-                    $('#edit_percentage_progress').val(progressValue);
-                    $('#editProgressValue').text(progressValue);
-                    $('#editTaskProgress').css('--value', progressValue + '%');
-                    renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, row.parent_task_guid || '');
-                    renderChoices('edit_type', 'Select Type', false, row.type_id);
-                    renderChoices('edit_level', 'Select Level', false, row.level_id);
-                    renderChoices('edit_category', 'Select Category', false, row.category_id);
-                    renderChoices('edit_assignee_guid', 'Select Assignee', false, row.assignee_guid);
-                    renderChoices('edit_priority', 'Select Priority', false, row.priority_id);
-                    renderChoices('edit_status', 'Select Status', false, row.status_id);
-
-                    toggleElementState('drawer-edit', true, 0);
-                } else {
-                    Swal.fire({
-                        title: 'Error!',
-                        text: 'Failed to load task data',
-                        icon: 'error'
-                    });
-                }
+                });
             });
+
+            function editData(guid){
+                var route = "{{ route('task-detail-data', ['guid' => 'GUID']) }}".replace('GUID', guid);
+
+                $.ajax({
+                    url: route,
+                    method: 'GET',
+                    success: function(response) {
+                        $('#task_edit').val(response.data.task);
+                        $('#feature_edit').val(response.data.feature);
+                        $('#project_guid_edit').val(response.data.board.project_guid);
+                        $('#requester_edit').val(response.data.requester);
+                        $('#guid').val(response.data.guid);
+
+                        const progressValue = parseInt(response.data.percentage_progress) || 0;
+                        $('#editTaskProgress').val(progressValue);
+                        $('#edit_percentage_progress').val(progressValue);
+                        $('#editProgressValue').text(progressValue);
+                        $('#editTaskProgress').css('--value', progressValue + '%');
+
+                        renderChoices('type_edit', 'Select Type', false, response.data.type_task_id);
+                        renderChoices('level_edit', 'Select Level', false, response.data.level_task_id);
+                        renderChoices('category_edit', 'Select Category', false, response.data.category_task_id);
+                        renderChoices('priority_edit', 'Select Priority', false, response.data.priority_task_id);
+                        renderChoices('status_edit', 'Select Status', false, response.data.status_task_id);
+                        renderChoices('assignee_guid_edit', 'Select Assignee', false, response.data.assignee_guid);
+
+                        if (response.data.start_date) {
+                            let date = response.data.start_date;
+
+                            const datePicker = document.getElementById("start_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        if (response.data.due_date) {
+                            let date = response.data.due_date;
+
+                            const datePicker = document.getElementById("due_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        if (response.data.request_date) {
+                            let date = response.data.request_date;
+
+                            const datePicker = document.getElementById("request_date_edit");
+                            datePicker.value = date;
+
+                            flatpickr(datePicker, {
+                                altInput: true,
+                                altFormat: "d M Y",
+                                dateFormat: "Y-m-d",
+                                defaultDate: date,
+                            });
+                        }
+
+                        toggleElementState('drawer-edit', true, 0);
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching data", xhr);
+                        alert('Failed to fetch data. Please try again.');
+                    }
+                });
+            }
 
             let openDrawerId = null;
             let openModalId = null;
@@ -1844,12 +1862,12 @@
                             $('#editProgressValue').text('0');
                             $('#editTaskProgress').css('--value', '0%');
                             renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, null);
-                            renderChoices('edit_type', 'Select Type', false, null);
-                            renderChoices('edit_level', 'Select Level', false, null);
-                            renderChoices('edit_category', 'Select Category', false, null);
-                            renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
-                            renderChoices('edit_priority', 'Select Priority', false, null);
-                            renderChoices('edit_status', 'Select Status', false, null);
+                            renderChoices('type_id_edit', 'Select Type', false, null);
+                            renderChoices('level_id_edit', 'Select Level', false, null);
+                            renderChoices('category_edit', 'Select Category', false, null);
+                            renderChoices('assignee_guid_edit', 'Select Assignee', false, null);
+                            renderChoices('priority_id_edit', 'Select Priority', false, null);
+                            renderChoices('status_id_edit', 'Select Status', false, null);
                         }
 
                         toggleElementState(drawerId, false, 0);
@@ -1861,7 +1879,7 @@
             $(document).on('click', '.delete-data', function(e) {
                 e.preventDefault();
                 const guid = $(this).data('guid');
-                const route = "{{ route('task-delete-data', ':id') }}".replace(':id', guid);
+                const route = "{{ route('task-delete-data', ['guid' => 'GUID' ]) }}".replace('GUID', guid);
 
                 Swal.fire({
                     title: 'Are you sure?',
@@ -1953,205 +1971,191 @@
                     });
                 }
             });
-        });
 
-        function openDrawerAdd() {
-            if (!failedData) {
-                $('#addTaskForm')[0].reset();
-                $('#taskProgress').val(0);
-                $('#percentage_progress').val(0);
-                $('#progressValue').text('0');
-                $('#taskProgress').css('--value', '0%');
-                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
-                renderChoices('type', 'Select Type', false, null);
-                renderChoices('level', 'Select Level', false, null);
-                renderChoices('category', 'Select Category', false, null);
-                renderChoices('assignee_guid', 'Select Assignee', false, null);
-                renderChoices('priority', 'Select Priority', false, null);
-                renderChoices('status', 'Select Status', false, null);
-            }
-            toggleElementState('drawer-add', true, 0);
-        }
-
-
-        function setDateFieldValue(fieldId, dateValue, retryCount = 0) {
-            const maxRetries = 5;
-            const retryDelay = 200;
-            
-            const datePicker = document.getElementById(fieldId)?._flatpickr;
-            
-            if (datePicker) {
-                datePicker.setDate(dateValue);
-            } else if (retryCount < maxRetries) {
-                // If Flatpickr not ready, retry after a short delay
-                setTimeout(() => {
-                    setDateFieldValue(fieldId, dateValue, retryCount + 1);
-                }, retryDelay);
-            } else {
-                // Final fallback - set value directly on input
-                $(`#${fieldId}`).val(dateValue);
-            }
-        }
-
-        function failedInsert() {
-            if (failedData) {
-                $('#feature').val(failedData['feature'] || '');
-                $('#task').val(failedData['task'] || '');
-                $('#percentage_progress').val(failedData['percentage_progress'] || '');
-                $('#requester').val(failedData['requester'] || '');
-                if (failedData['start_date']) {
-                    setDateFieldValue('start_date', failedData['start_date']);
-                }
-                if (failedData['due_date']) {
-                    setDateFieldValue('due_date', failedData['due_date']);
-                }
-                if (failedData['request_date']) {
-                    setDateFieldValue('request_date', failedData['request_date']);
-                }
-
-                const progressValue = parseInt(failedData['percentage_progress']) || 0;
-                $('#taskProgress').val(progressValue);
-                $('#progressValue').text(progressValue);
-                $('#taskProgress').css('--value', progressValue + '%');
-
-                renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid'] || null);
-                if (failedData['type_id']) {
-                    renderChoices('type', 'Select Type', false, failedData['type_id']);
-                } else {
+            function openDrawerAdd() {
+                if (!failedData) {
+                    $('#addTaskForm')[0].reset();
+                    $('#taskProgress').val(0);
+                    $('#percentage_progress').val(0);
+                    $('#progressValue').text('0');
+                    $('#taskProgress').css('--value', '0%');
+                    renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, null);
                     renderChoices('type', 'Select Type', false, null);
-                }               
-                if (failedData['level_id']) {
-                    renderChoices('level', 'Select Level', false, failedData['level_id']);
-                } else {
                     renderChoices('level', 'Select Level', false, null);
-                }                
-                if (failedData['category_id']) {
-                    renderChoices('category', 'Select Category', false, failedData['category_id']);
-                } else {
                     renderChoices('category', 'Select Category', false, null);
-                }                
-                if (failedData['assignee_guid']) {
-                    renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
-                } else {
                     renderChoices('assignee_guid', 'Select Assignee', false, null);
-                }                
-                if (failedData['priority_id']) {
-                    renderChoices('priority', 'Select Priority', false, failedData['priority_id']);
-                } else {
                     renderChoices('priority', 'Select Priority', false, null);
-                }               
-                if (failedData['status_id']) {
-                    renderChoices('status', 'Select Status', false, failedData['status_id']);
-                } else {
                     renderChoices('status', 'Select Status', false, null);
                 }
-
-                openDrawerAdd();
+                toggleElementState('drawer-add', true, 0);
             }
-        }
 
-        function failedEdit() {
-            if (failedDataEdit) {
-                $('#edit_feature').val(failedDataEdit['feature'] || '');
-                $('#edit_task').val(failedDataEdit['task'] || '');
-                $('#edit_percentage_progress').val(failedDataEdit['percentage_progress'] || '');
-                $('#edit_requester').val(failedDataEdit['requester'] || '');
-                if (failedDataEdit['start_date']) {
-                    setDateFieldValue('edit_start_date', failedDataEdit['start_date']);
-                }              
-                if (failedDataEdit['due_date']) {
-                    setDateFieldValue('edit_due_date', failedDataEdit['due_date']);
-                }   
-                if (failedDataEdit['request_date']) {
-                    setDateFieldValue('edit_request_date', failedDataEdit['request_date']);
-                }
 
-                const progressValue = parseInt(failedDataEdit['percentage_progress']) || 0;
-                $('#editTaskProgress').val(progressValue);
-                $('#editProgressValue').text(progressValue);
-                $('#editTaskProgress').css('--value', progressValue + '%');
+            function setDateFieldValue(fieldId, dateValue, retryCount = 0) {
+                const maxRetries = 5;
+                const retryDelay = 200;
 
-                renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid'] || null);
-                if (failedDataEdit['type_id']) {
-                    renderChoices('edit_type', 'Select Type', false, failedDataEdit['type_id']);
-                } else {
-                    renderChoices('edit_type', 'Select Type', false, null);
-                }
-                if (failedDataEdit['level_id']) {
-                    renderChoices('edit_level', 'Select Level', false, failedDataEdit['level_id']);
-                } else {
-                    renderChoices('edit_level', 'Select Level', false, null);
-                }
-                if (failedDataEdit['category_id']) {
-                    renderChoices('edit_category', 'Select Category', false, failedDataEdit['category_id']);
-                } else {
-                    renderChoices('edit_category', 'Select Category', false, null);
-                }
-                if (failedDataEdit['assignee_guid']) {
-                    renderChoices('edit_assignee_guid', 'Select Assignee', false, failedDataEdit['assignee_guid']);
-                } else {
-                    renderChoices('edit_assignee_guid', 'Select Assignee', false, null);
-                }   
-                if (failedDataEdit['priority_id']) {
-                    renderChoices('edit_priority', 'Select Priority', false, failedDataEdit['priority_id']);
-                } else {
-                    renderChoices('edit_priority', 'Select Priority', false, null);
-                }
-                if (failedDataEdit['status_id']) {
-                    renderChoices('edit_status', 'Select Status', false, failedDataEdit['status_id']);
-                } else {
-                    renderChoices('edit_status', 'Select Status', false, null);
-                }
+                const datePicker = document.getElementById(fieldId)?._flatpickr;
 
-                toggleElementState('drawer-edit', true, 0);
+                if (datePicker) {
+                    datePicker.setDate(dateValue);
+                } else if (retryCount < maxRetries) {
+                    // If Flatpickr not ready, retry after a short delay
+                    setTimeout(() => {
+                        setDateFieldValue(fieldId, dateValue, retryCount + 1);
+                    }, retryDelay);
+                } else {
+                    // Final fallback - set value directly on input
+                    $(`#${fieldId}`).val(dateValue);
+                }
             }
-        }
 
-        window.openDrawerAdd = openDrawerAdd;
+            function failedInsert() {
+                if (failedData) {
+                    $('#feature').val(failedData['feature'] || '');
+                    $('#type_ui').val(failedData['type_ui'] || '');
+                    $('#task').val(failedData['task'] || '');
+                    $('#percentage_progress').val(failedData['percentage_progress'] || '');
+                    $('#requester').val(failedData['requester'] || '');
+                    if (failedData['start_date']) {
+                        setDateFieldValue('start_date', failedData['start_date']);
+                    }
+                    if (failedData['due_date']) {
+                        setDateFieldValue('due_date', failedData['due_date']);
+                    }
+                    if (failedData['request_date']) {
+                        setDateFieldValue('request_date', failedData['request_date']);
+                    }
 
-        function initializeProgressBars() {
-            $('#taskProgress').on('input', function() {
-                const value = $(this).val();
-                $('#percentage_progress').val(value);
-                $('#progressValue').text(value);
-                $(this).css('--value', value + '%');
-            });
+                    const progressValue = parseInt(failedData['percentage_progress']) || 0;
+                    $('#taskProgress').val(progressValue);
+                    $('#progressValue').text(progressValue);
+                    $('#taskProgress').css('--value', progressValue + '%');
 
-            $('#editTaskProgress').on('input', function() {
-                const value = $(this).val();
-                $('#edit_percentage_progress').val(value);
-                $('#editProgressValue').text(value);
-                $(this).css('--value', value + '%');
-            });
+                    renderChoices('parent_task_guid', 'Select Parent Task (Optional)', false, failedData['parent_task_guid'] || null);
+                    if (failedData['type_id']) {
+                        renderChoices('type', 'Select Type', false, failedData['type_id']);
+                    } else {
+                        renderChoices('type', 'Select Type', false, null);
+                    }
+                    if (failedData['level_id']) {
+                        renderChoices('level', 'Select Level', false, failedData['level_id']);
+                    } else {
+                        renderChoices('level', 'Select Level', false, null);
+                    }
+                    if (failedData['category_id']) {
+                        renderChoices('category', 'Select Category', false, failedData['category_id']);
+                    } else {
+                        renderChoices('category', 'Select Category', false, null);
+                    }
+                    if (failedData['assignee_guid']) {
+                        renderChoices('assignee_guid', 'Select Assignee', false, failedData['assignee_guid']);
+                    } else {
+                        renderChoices('assignee_guid', 'Select Assignee', false, null);
+                    }
+                    if (failedData['priority_id']) {
+                        renderChoices('priority', 'Select Priority', false, failedData['priority_id']);
+                    } else {
+                        renderChoices('priority', 'Select Priority', false, null);
+                    }
+                    if (failedData['status_id']) {
+                        renderChoices('status', 'Select Status', false, failedData['status_id']);
+                    } else {
+                        renderChoices('status', 'Select Status', false, null);
+                    }
 
-            const initialProgress = $('#taskProgress').val() || 0;
-            $('#progressValue').text(initialProgress);
-            $('#taskProgress').css('--value', initialProgress + '%');
-
-            const initialEditProgress = $('#editTaskProgress').val() || 0;
-            $('#editProgressValue').text(initialEditProgress);
-            $('#editTaskProgress').css('--value', initialEditProgress + '%');
-
-            // Group toggle functionality
-            $(document).on('click', '.group-toggle-btn', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const groupId = $(this).data('group-id');
-                const icon = $(this).find('.group-toggle-icon');
-                const childRows = $(`.group-child-row[data-group-id="${groupId}"]`);
-
-                if (childRows.hasClass('group-collapsed')) {
-                    childRows.removeClass('group-collapsed');
-                    icon.removeClass('collapsed');
-                } else {
-                    childRows.addClass('group-collapsed');
-                    icon.addClass('collapsed');
+                    openDrawerAdd();
                 }
+            }
 
-                lucide.createIcons();
-            });
-        }
+            function failedEdit() {
+                if (failedDataEdit) {
+                    $('#guid').val(failedDataEdit['guid'] || '');
+                    $('#feature_edit').val(failedDataEdit['feature_edit'] || '');
+                    $('#task_edit').val(failedDataEdit['task_edit'] || '');
+                    $('#edit_percentage_progress').val(failedDataEdit['percentage_progress_edit'] || '');
+                    $('#requester_edit').val(failedDataEdit['requester_edit'] || '');
+                    if (failedDataEdit['start_date_edit']) {
+                        setDateFieldValue('start_date_edit', failedDataEdit['start_date_edit']);
+                    }
+                    if (failedDataEdit['due_date_edit']) {
+                        setDateFieldValue('due_date_edit', failedDataEdit['due_date_edit']);
+                    }
+                    if (failedDataEdit['request_date_edit']) {
+                        setDateFieldValue('request_date_edit', failedDataEdit['request_date_edit']);
+                    }
+
+                    const progressValue = parseInt(failedDataEdit['percentage_progress_edit']) || 0;
+                    $('#editTaskProgress').val(progressValue);
+                    $('#editProgressValue').text(progressValue);
+                    $('#editTaskProgress').css('--value', progressValue + '%');
+
+                    renderChoices('edit_parent_task_guid', 'Select Parent Task (Optional)', false, failedDataEdit['parent_task_guid'] || null);
+                    renderChoices('type_edit', 'Select Type', false, failedDataEdit['type_id_edit']);
+                    renderChoices('level_edit', 'Select Level', false, failedDataEdit['level_id_edit']);
+                    renderChoices('category_edit', 'Select Category', false, failedDataEdit['category_id_edit']);
+                    renderChoices('assignee_guid_edit', 'Select Assignee', false, failedDataEdit['assignee_guid_edit']);
+                    renderChoices('priority_edit', 'Select Priority', false, failedDataEdit['priority_id_edit']);
+                    renderChoices('status_edit', 'Select Status', false, failedDataEdit['status_id_edit']);
+                    toggleElementState('drawer-edit', true, 0);
+                }
+            }
+
+            window.openDrawerAdd = openDrawerAdd;
+
+            function initializeProgressBars() {
+                $('#taskProgress').on('input', function() {
+                    const value = $(this).val();
+                    $('#percentage_progress').val(value);
+                    $('#progressValue').text(value);
+                    $(this).css('--value', value + '%');
+                });
+
+                $('#editTaskProgress').on('input', function() {
+                    const value = $(this).val();
+                    $('#edit_percentage_progress').val(value);
+                    $('#editProgressValue').text(value);
+                    $(this).css('--value', value + '%');
+                });
+
+                const initialProgress = $('#taskProgress').val() || 0;
+                $('#progressValue').text(initialProgress);
+                $('#taskProgress').css('--value', initialProgress + '%');
+
+                const initialEditProgress = $('#editTaskProgress').val() || 0;
+                $('#editProgressValue').text(initialEditProgress);
+                $('#editTaskProgress').css('--value', initialEditProgress + '%');
+
+                // Group toggle functionality
+                $(document).on('click', '.group-toggle-btn', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const groupId = $(this).data('group-id');
+                    const icon = $(this).find('.group-toggle-icon');
+                    const childRows = $(`.group-child-row[data-group-id="${groupId}"]`);
+
+                    if (childRows.hasClass('group-collapsed')) {
+                        childRows.removeClass('group-collapsed');
+                        icon.removeClass('collapsed');
+                    } else {
+                        childRows.addClass('group-collapsed');
+                        icon.addClass('collapsed');
+                    }
+
+                    lucide.createIcons();
+                });
+            }
+
+            function getCookie(name) {
+                const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+                if (match) return match[2];
+                return null;
+            }
+
+            window.openModalFilter = openModalFilter;
+            window.initialDataTable = initialDataTable;
+        });
     </script>
     @endpush
 </x-app-layout>
