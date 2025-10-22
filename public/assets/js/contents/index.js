@@ -6,11 +6,18 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         if (filters.length > 0) {
             let listFilter = [];
 
-            filters.forEach(id => {
-                if ($(`#${id}_filter`).val()) {
-                    listFilter.push($(`#${id}_filter option:selected`).text());
+        filters.forEach(id => {
+            const el = $(`#${id}_filter`);
+            const val = el.val();
+
+            if (val) {
+                if (el.is('select')) {
+                    listFilter.push(el.find('option:selected').text());
+                } else {
+                    listFilter.push(val);
                 }
-            })
+            }
+        });
 
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
@@ -37,7 +44,6 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
     $(tableId).DataTable({
         destroy: true,
         processing: true,
-        serverSide: false,
         paging: true,
         order: [],
         autoWidth: false,
@@ -55,6 +61,8 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                     draw: d.draw,
                     start: d.start,
                     length: d.length,
+                    start_date: $('#start_date').val(),
+                    end_date: $('#end_date').val()
                 });
             },
             dataSrc: function (json) {
@@ -528,6 +536,136 @@ function barChart(id, seriesData, labelData, heightChart) {
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
     chart.render();
 }
+
+function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart = 250, barColor = '#FF4560') {
+    var options = {
+        series: [{
+            name: seriesName,
+            data: seriesData
+        }],
+        chart: {
+            height: heightChart,
+            type: 'bar',
+             toolbar: {
+                show: false
+            }
+        },
+        colors: [barColor],
+        plotOptions: {
+            bar: {
+                borderRadius: 10,
+                columnWidth: '50%',
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            width: 2
+        },
+        xaxis: {
+            labels: {
+                rotate: -45,
+            },
+            categories: labelData,
+            tickPlacement: 'on'
+        },
+        yaxis: {
+            title: {
+                text: seriesName,
+            },
+            tickAmount: Math.max(...seriesData.map(v => Math.round(v))),
+            labels: {
+                formatter: function(val) { return val; }
+            },
+            forceNiceScale: true,
+            min: 0
+        },
+       tooltip: {
+            enabled: true,
+            shared: false,
+            y: {
+                formatter: function (val) {
+                    return val; 
+                },
+                style: {
+                    textAlign: 'center'
+                }
+            },
+            style: {
+                textAlign: 'center'
+            }
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shade: 'light',
+                type: "horizontal",
+                shadeIntensity: 0.25,
+                gradientToColors: undefined,
+                inverseColors: true,
+                opacityFrom: 0.85,
+                opacityTo: 0.85,
+                stops: [50, 0, 100]
+            },
+        },
+        legend: {
+            show: false
+        },
+    };
+
+    var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+    chart.render();
+}
+
+function multipleSeriesBarChart(id, seriesData, categories, heightChart = 350) {
+  var options = {
+    series: seriesData,
+    chart: {
+      type: 'bar',
+      height: heightChart
+    },
+    colors: ['#22C55E', '#A855F7'],
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        columnWidth: '55%',
+        borderRadius: 5,
+        borderRadiusApplication: 'end'
+      },
+    },
+    dataLabels: {
+      enabled: false
+    },
+    stroke: {
+      show: true,
+      width: 2,
+      colors: ['transparent']
+    },
+    xaxis: {
+      categories: categories
+    },
+    yaxis: {
+      title: {
+        text: 'Data'
+      }
+    },
+    fill: {
+      opacity: 1
+    },
+    tooltip: {
+      y: {
+        formatter: function (val) {
+          return  val + " Data";
+        }
+      }
+    }
+  };
+
+  var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+  chart.render();
+}
+
 
 //FORMAT RUPIAH
 function inputDecimal(id) {

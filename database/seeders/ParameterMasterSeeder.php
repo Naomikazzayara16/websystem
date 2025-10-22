@@ -67,5 +67,17 @@ class ParameterMasterSeeder extends Seeder
             'id' => 16,
             'parameter_master_name' => 'Leads Detail Type'
         ]);
+        ParameterMaster::create([
+            'id' => 25,
+            'parameter_master_name' => 'Leave Type'
+        ]);
+        ParameterMaster::create([
+            'id' => 26,
+            'parameter_master_name' => 'Leave Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 27,
+            'parameter_master_name' => 'Configuration Type'
+        ]);
     }
 }

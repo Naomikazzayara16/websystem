@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Attendance;
+use App\Models\LeaveRequest;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -25,7 +27,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PermissionSeeder::class);
 
         //EMPLOYEE
-        $this->call(UserSeeder::class);
         
         //PARAMETER
         $this->call(ParameterMasterSeeder::class);
@@ -33,5 +34,9 @@ class DatabaseSeeder extends Seeder
         $this->call(TaskSeeder::class);
         $this->call(ProjectActivitySeeder::class);
         $this->call(LeadsParameterSeeder::class);
+        
+        $this->call(UserSeeder::class);
+        $this->call(AttendanceSeeder::class);
+        $this->call(LeaveRequestSeeder::class);
     }
 }
