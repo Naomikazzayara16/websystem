@@ -201,6 +201,20 @@ class ParameterDetailSeeder extends Seeder
             ['id' => 137, 'parameter_master_id' => 30, 'parent_id' => null, 'value1' => 'Basic', 'value2' => null, 'description' => null, 'order_number' => 1],
             ['id' => 138, 'parameter_master_id' => 30, 'parent_id' => null, 'value1' => 'Advance', 'value2' => null, 'description' => null, 'order_number' => 2],
             ['id' => 139, 'parameter_master_id' => 30, 'parent_id' => null, 'value1' => 'Enterprise', 'value2' => null, 'description' => null, 'order_number' => 3],
+
+            // Leave Request Type
+            ['id' => 93, 'parameter_master_id' => 31, 'parent_id'=> null, 'value1' => 'Personal Issue', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 1],
+            ['id' => 94, 'parameter_master_id' => 31, 'parent_id'=> null, 'value1' => 'Cuti Menikah', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 2],
+            ['id' => 95, 'parameter_master_id' => 31, 'parent_id'=> null, 'value1' => 'Cuti Sakit', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 3],
+            
+            //Leave Request Status
+            ['id' => 96, 'parameter_master_id' => 32, 'parent_id'=> null, 'value1' => 'Draft', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 1],
+            ['id' => 97, 'parameter_master_id' => 32, 'parent_id'=> null, 'value1' => 'Waiting', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 2],
+            ['id' => 98, 'parameter_master_id' => 32, 'parent_id'=> null, 'value1' => 'Finish', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 3],
+            ['id' => 99, 'parameter_master_id' => 32, 'parent_id'=> null, 'value1' => 'Rejected', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 4],
+        
+            //Employee Config Type
+            ['id' => 100, 'parameter_master_id' => 33, 'parent_id'=> null, 'value1' => 'Maximum Leave Days', 'value2'=>null,'value3'=>null, 'description'=> null, 'order_number' => 4],
         ];
 
         foreach ($parameterDetails as $parameterDetail) {

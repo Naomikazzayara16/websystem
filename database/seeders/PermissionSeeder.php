@@ -172,6 +172,31 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
+                'name' => 'dashboard-humanresources',
+                'id' => 48,
+                'code' => 'MENU-048',
+                'text_sidebar' => 'Human Resource',
+                'icon' => 'circle-user',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/dashboard-humanresources',
+                'slug' => 'dashboard-humanresources',
+                'level_sidebar' => 2,
+                'order_number' => 6,
+                'parent_id' => 1,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
                 'name' => 'human-resources',
                 'id' => 7,
                 'code' => 'MENU-007',
@@ -247,7 +272,7 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
-                'name' => 'attendance',
+                'name' => 'human-resource-attendance',
                 'id' => 45,
                 'code' => 'MENU-045',
                 'text_sidebar' => 'Attendance',
@@ -259,6 +284,81 @@ class PermissionSeeder extends Seeder
                 'level_sidebar' => 2,
                 'order_number' => 3,
                 'parent_id' => 7,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => false,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+                [
+                'name' => 'human-resource-leave',
+                'id' => 49,
+                'code' => 'MENU-049',
+                'text_sidebar' => 'Leave',
+                'icon' => 'check',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => null,
+                'slug' => 'leave',
+                'level_sidebar' => 2,
+                'order_number' => 5,
+                'parent_id' => 7,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => false,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+                            [
+                'name' => 'human-resource-leave-request',
+                'id' => 50,
+                'code' => 'MENU-049',
+                'text_sidebar' => 'Leave Request',
+                'icon' => 'check',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/leave-request',
+                'slug' => 'leave-request',
+                'level_sidebar' => 3,
+                'order_number' => 1,
+                'parent_id' => 49,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+                            [
+                'name' => 'human-resource-leave-approval',
+                'id' => 51,
+                'code' => 'MENU-049',
+                'text_sidebar' => 'Leave Approval',
+                'icon' => 'check',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/leave-approval',
+                'slug' => 'leave-approval',
+                'level_sidebar' => 3,
+                'order_number' => 2,
+                'parent_id' => 49,
                 'has_create' => true,
                 'has_read' => true,
                 'has_update' => true,
@@ -1250,32 +1350,40 @@ class PermissionSeeder extends Seeder
 
         $currentTime = Carbon::now();
 
-        foreach ($permissions as $permissionData) {
-            $permission = Permission::updateOrCreate(
-                ['name' => $permissionData['name']],
-                array_merge($permissionData, [
-                    'created_at' => $currentTime,
-                    'updated_at' => $currentTime,
-                ])
-            );
-            // Assign permissions to Admin role
-            $roleAdmin = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
+        $roleGuids = [
+    'bd7f61fa-3e93-4373-a988-4b0e84864944', // Admin
+    '2c2ce088-92f3-4ffa-b81d-9a1dd17a9076' // Role baru yang mau ditambah permission
+];
 
-            if ($permission && $roleAdmin) {
-                DB::table('role_has_permissions')->insert([
-                    'permission_id' => $permission->id,
-                    'role_guid' => $roleAdmin->guid,
-                    'is_create' => true,
-                    'is_read' => true,
-                    'is_update' => true,
-                    'is_delete' => true,
-                    'is_custom1' => true,
-                    'is_custom2' => true,
-                    'is_custom3' => true,
-                    'is_custom4' => true,
-                    'is_custom5' => true,
-                ]);
-            }
+foreach ($permissions as $permissionData) {
+    $permission = Permission::updateOrCreate(
+        ['name' => $permissionData['name']],
+        array_merge($permissionData, [
+            'created_at' => $currentTime,
+            'updated_at' => $currentTime,
+        ])
+    );
+
+    foreach ($roleGuids as $roleGuid) {
+        $role = Role::where('guid', $roleGuid)->first();
+
+        if ($permission && $role) {
+            DB::table('role_has_permissions')->insert([
+                'permission_id' => $permission->id,
+                'role_guid'     => $role->guid,
+                'is_create'     => true,
+                'is_read'       => true,
+                'is_update'     => true,
+                'is_delete'     => true,
+                'is_custom1'    => true,
+                'is_custom2'    => true,
+                'is_custom3'    => true,
+                'is_custom4'    => true,
+                'is_custom5'    => true,
+            ]);
         }
+    }
+}
+
     }
 }

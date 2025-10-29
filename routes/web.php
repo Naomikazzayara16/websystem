@@ -36,10 +36,15 @@ use App\Http\Controllers\ProjectServiceController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\BoardController;
+use App\Http\Controllers\LeaveApprovalController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\LeaveRequestController;
+use App\Http\controllers\PublicHolidayController;
+use App\Http\controllers\EmployeeConfigurationController;
+use App\Http\controllers\HumanResourcesController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductFeatureController;
 use App\Http\Controllers\ProductTypeFeatureController;
-use App\Http\Controllers\TaskController;
 use App\Http\Controllers\DashboardMarketingController;
 use App\Http\Controllers\DashboardProjectController;
 use App\Http\Controllers\LeadsMemberController;
@@ -56,6 +61,10 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     Route::get('/dashboard-marketing', [DashboardMarketingController::class, 'index'])->name('dashboard-marketing');
     // Dashboard Project
     Route::get('/dashboard-project', [DashboardProjectController::class, 'index'])->name('dashboard-project');
+
+    // Route::get('/dashboard-humanresources', [HumanResourcesController::class, 'index'])->name('dashboard-humanresources');
+
+    // Route::get('/dashboard-humanresources/attendance-details/{guid}', [HumanResourcesController::class, 'attendanceDetails'])->name('dashboard-humanresources.attendance-details');
 
     /********************
      ** PROFILE ROUTES **
@@ -148,8 +157,8 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         });
 
         //PARAMETER DETAIL
-        Route::prefix('parameter-detail')->group(function () {
-            Route::get('/master/{id}', [ParameterDetailController::class, 'index'])->name('parameter-detail-view-data')->middleware('permission:configuration-masterdata,is_read');
+        Route::prefix('parameter')->group(function () {
+            Route::get('/detail/{id}', [ParameterDetailController::class, 'index'])->name('parameter-detail-view-data')->middleware('permission:configuration-masterdata,is_read');
             Route::get('/datatable', [ParameterDetailController::class, 'getDataTable'])->name('parameter-detail-datatable-data')->middleware('permission:configuration-masterdata,is_read');
             Route::get('/list/{id}', [ParameterDetailController::class, 'dropDownData'])->name('parameter-detail-dropdown-data')->middleware('permission:marketing-company,is_read');
             Route::put('/edit', [ParameterDetailController::class, 'update'])->name('parameter-detail-edit-data')->middleware('permission:configuration-masterdata,is_update');
@@ -162,6 +171,28 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         //REGION
         Route::prefix('region')->group(function () {
             Route::get('/list/{type}', [RegionController::class, 'dropDownData'])->name('region-dropdown-data');
+        });
+
+        //PUBLIC HOLIDAY
+        Route::prefix('public-holiday')->group(function () {
+            Route::get('/', [PublicHolidayController::class, 'index'])->name('public-holiday-view-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/datatable', [PublicHolidayController::class, 'getDataTable'])->name('public-holiday-datatable-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/list', [PublicHolidayController::class, 'dropDownData'])->name('public-holiday-dropdown-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::post('/insert', [PublicHolidayController::class, 'create'])->name('public-holiday-add-data')->middleware('permission:configuration-masterdata,is_create');
+            Route::put('/edit', [PublicHolidayController::class, 'update'])->name('public-holiday-edit-data')->middleware('permission:configuration-masterdata,is_update');
+            Route::get('/view/{guid}', [PublicHolidayController::class, 'viewData'])->name('public-holiday-detail-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::delete('/{guid}', [PublicHolidayController::class, 'destroy'])->name('public-holiday-delete-data')->middleware('permission:configuration-masterdata,is_delete');
+        });
+
+        // EMPLOYEE CONFIGURATION
+        Route::prefix('employee-configuration')->group(function () {
+            Route::get('/', [EmployeeConfigurationController::class, 'index'])->name('employee-configuration-view-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/datatable', [EmployeeConfigurationController::class, 'getDataTable'])->name('employee-configuration-datatable-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/list', [EmployeeConfigurationController::class, 'dropDownData'])->name('employee-configuration-dropdown-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::post('/insert', [EmployeeConfigurationController::class, 'create'])->name('employee-configuration-add-data')->middleware('permission:configuration-masterdata,is_create');
+            Route::put('/edit', [EmployeeConfigurationController::class, 'update'])->name('employee-configuration-edit-data')->middleware('permission:configuration-masterdata,is_update');
+            Route::get('/view/{guid}', [EmployeeConfigurationController::class, 'viewData'])->name('employee-configuration-detail-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::delete('/{guid}', [EmployeeConfigurationController::class, 'destroy'])->name('employee-configuration-delete-data')->middleware('permission:configuration-masterdata,is_delete');
         });
     });
 
@@ -190,13 +221,43 @@ Route::middleware(['auth', 'user.session'])->group(function () {
     });
 
     //ATTENDANCE
-    Route::prefix('attendance-list')->group(function () {
-        Route::get('/', [AttendanceController::class, 'index'])->name('hr.attendance.view.data')->middleware('permission:attendance,is_read');
-        Route::get('/datatable', [AttendanceController::class, 'filterData'])->name('hr.attendance.get.data')->middleware('permission:attendance,is_read');
-        Route::post('/insert', [AttendanceController::class, 'create'])->name('hr.attendance.add.data')->middleware('permission:attendance,is_create');
-        Route::put('/{guid}', [AttendanceController::class, 'update'])->name('hr.attendance.edit.data')->middleware('permission:attendance,is_update');
-        Route::get('/view/{guid}', [AttendanceController::class, 'viewData'])->name('hr.attendance.view')->middleware('permission:attendance,is_read');
+    Route::prefix('attendance')->middleware('permission:human-resource-attendance')->group(function () {
+        Route::get('/', [AttendanceController::class, 'index'])->name('attendance-view-data')->middleware('permission:human-resource-attendance,is_read');
+        Route::get('/list', [AttendanceController::class, 'dropDownData'])->name('attendance-dropdown-data')->middleware('permission:human-resource-attendance,is_read');
+        Route::get('/datatable', [AttendanceController::class, 'getDataTable'])->name('attendance-datatable-data')->middleware('permission:human-resource-attendance,is_read');
+        Route::post('/insert', [AttendanceController::class, 'create'])->name('attendance-add-data')->middleware('permission:human-resource-attendance,is_create');
+        Route::put('/edit', [AttendanceController::class, 'update'])->name('attendance-edit-data')->middleware('permission:human-resource-attendance,is_update');
+        Route::get('/{guid}', [AttendanceController::class, 'viewData'])->name('attendance-detail-data')->middleware('permission:human-resource-attendance,is_read');
+        Route::delete('/{guid}', [AttendanceController::class, 'destroy'])->name('attendance-delete-data')->middleware('permission:human-resource-attendance,is_delete');
     });
+
+
+    //LEAVE REQUEST
+    Route::prefix('leave-request')->middleware('permission:human-resource-leave-request')->group(function(){
+        Route::get('/', [LeaveRequestController::class, 'index'])->name('leave-request-view-data')->middleware('permission:human-resource-leave-request,is_read');
+        Route::get('/list', [LeaveRequestController::class, 'dropDownData'])->name('leave-request-dropdown-data')->middleware('permission:human-resource-leave-request,is_read');
+        Route::get('/datatable', [LeaveRequestController::class, 'getDataTable'])->name('leave-request-datatable-data')->middleware('permission:human-resource-leave-request,is_read');
+        Route::post('/insert', [LeaveRequestController::class, 'create'])->name('leave-request-add-data')->middleware('permission:human-resource-leave-request,is_create');
+        Route::put('/edit', [LeaveRequestController::class, 'update'])->name('leave-request-edit-data')->middleware('permission:human-resource-leave-request,is_update');
+        Route::get('/{guid}', [LeaveRequestController::class, 'viewData'])->name('leave-request-detail-data')->middleware('permission:human-resource-leave-request,is_read');
+        Route::delete('/{guid}', [LeaveRequestController::class, 'destroy'])->name('leave-request-delete-data')->middleware('permission:human-resource-leave-request,is_delete');
+    });
+
+    //LEAVE APPROVAL
+    Route::prefix('leave-approval')->middleware('permission:human-resource-leave-approval')->group(function(){
+        Route::get('/', [LeaveApprovalController::class, 'index'])->name('leave-approval-view-data')->middleware('permission:human-resource-leave-approval,is_read');
+        Route::get('/list', [LeaveApprovalController::class, 'dropDownData'])->name('leave-approval-dropdown-data')->middleware('permission:human-resource-leave-approval,is_read');
+        Route::get('/datatable', [LeaveApprovalController::class, 'getDataTable'])->name('leave-approval-datatable-data')->middleware('permission:human-resource-leave-approval,is_read');
+        Route::post('/insert', [LeaveApprovalController::class, 'create'])->name('leave-approval-add-data')->middleware('permission:human-resource-leave-approval,is_create');
+        Route::put('/edit', [LeaveApprovalController::class, 'update'])->name('leave-approval-edit-data')->middleware('permission:human-resource-leave-approval,is_update');
+        Route::get('/{guid}', [LeaveApprovalController::class, 'viewData'])->name('leave-approval-detail-data')->middleware('permission:human-resource-leave-approval,is_read');
+        Route::delete('/{guid}', [LeaveApprovalController::class, 'destroy'])->name('leave-approval-delete-data')->middleware('permission:human-resource-leave-approval,is_delete');
+    });
+
+
+    /************************
+     ** MARKETING ROUTES **
+     *************************/
 
     //PRODUCT
     Route::prefix('product')->group(function () {
@@ -498,6 +559,8 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/project', [ExportController::class, 'exportProject'])->name('export-project-data')->middleware('permission:project-project,is_read');
         Route::get('/attendance', [ExportController::class, 'exportAttendance'])->name('export-attendance-data')->middleware('permission:attendance,is_read');
         Route::get('/product-tag', [ExportController::class, 'exportProductTag'])->name('export-product-tag-data')->middleware('permission:configuration-masterdata,is_read');
+        Route::get('/public-holiday', [ExportController::class, 'exportPublicHoliday'])->name('export-public-holiday-data')->middleware('permission:configuration-masterdata,is_read');
+
     });
 
     /*****************************

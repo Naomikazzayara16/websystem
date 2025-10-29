@@ -1426,7 +1426,7 @@
                                                             ` : ''}
                                                             <div class="flex justify-between mt-2">
                                                                 <div class="flex justify-start space-x-2">
-                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border inline-flex items-center status
+                                                                    <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status
                                                                         ${item.type.value3 != null ? '' : 'bg-slate-100 border-slate-400 dark:bg-slate-500/20 '}
                                                                         ${item.type.value2 != null ? item.type.value2 : 'text-slate-500'}"
                                                                         ${item.type.value2 != null ? 'style="background-color:' + item.type.value3 + '; border-color:' + item.type.value3 + '; color:' + item.type.value2 + ';"' : ''}>

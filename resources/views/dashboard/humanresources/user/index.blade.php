@@ -97,7 +97,7 @@
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
                                     <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="users"></i>
@@ -130,7 +130,8 @@
                                         </div>
                                     </div>
                                     @endforeach
-
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Department</label>
                                         <div id="departmentChart" class="apex-charts w-full h-full" dir="ltr"></div>
@@ -1011,6 +1012,7 @@
                     positionSelected = failedData['position_guid'];
                     divisionSelected = failedData['division_guid'];
                     statusTypeSelected = failedData['status_type_id'];
+                    roleSelected = failedData['role_guid'];
                     openDrawerAdd();
                 }
             }

@@ -6,14 +6,18 @@ function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource =
         if (filters.length > 0) {
             let listFilter = [];
 
-            filters.forEach(id => {
-                const val = $(`#${id}_filter`).val();
+        filters.forEach(id => {
+            const el = $(`#${id}_filter`);
+            const val = el.val();
 
-                if ($(`#${id}_filter`).val() && !Array.isArray(val)) {
-                    listFilter.push($(`#${id}_filter option:selected`).text());
+            if (val != null && val != '') {
+                if (el.is('select')) {
+                    listFilter.push(el.find('option:selected').text());
+                } else{
+                    listFilter.push(val);
                 }
-            });
-
+            }
+        });
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
                             <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ">
@@ -27,7 +31,7 @@ function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource =
                                 </span>
                             `);
                 });
-                $('#listFilterBtnWrapper').addClass('mb-2');
+                // $('#listFilterBtnWrapper').addClass('mb-2');
             } else {
                 $("#listFilterBtnWrapper").html('');
             }
@@ -38,7 +42,6 @@ function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource =
     $(tableId).DataTable({
         destroy: true,
         processing: true,
-        serverSide: false,
         paging: true,
         order: [],
         autoWidth: false,
@@ -64,6 +67,8 @@ function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource =
                     draw: d.draw,
                     start: d.start,
                     length: d.length,
+                    start_date: $('#start_date').val(),
+                    end_date: $('#end_date').val()
                 });
             },
             dataSrc: function (json) {
@@ -1048,7 +1053,6 @@ function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors
     
     return chart;
 }
-
 function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart = 250, barColor = '#FF4560') {
     var options = {
         series: [{
@@ -1128,6 +1132,54 @@ function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart
 
     var chart = new ApexCharts(document.querySelector(`#${id}`), options);
     chart.render();
+}
+
+function multipleSeriesBarChart(id, seriesData, categories, heightChart = 350) {
+  var options = {
+    series: seriesData,
+    chart: {
+      type: 'bar',
+      height: heightChart
+    },
+    colors: ['#22C55E', '#A855F7'],
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        columnWidth: '55%',
+        borderRadius: 5,
+        borderRadiusApplication: 'end'
+      },
+    },
+    dataLabels: {
+      enabled: false
+    },
+    stroke: {
+      show: true,
+      width: 2,
+      colors: ['transparent']
+    },
+    xaxis: {
+      categories: categories
+    },
+    yaxis: {
+      title: {
+        text: 'Data'
+      }
+    },
+    fill: {
+      opacity: 1
+    },
+    tooltip: {
+      y: {
+        formatter: function (val) {
+          return  val + " Data";
+        }
+      }
+    }
+  };
+
+  var chart = new ApexCharts(document.querySelector(`#${id}`), options);
+  chart.render();
 }
 
 //FORMAT RUPIAH

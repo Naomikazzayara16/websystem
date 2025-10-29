@@ -1231,6 +1231,10 @@
                     var labels = JSON.parse(taskDistributionData['categoriesJson']);
                     var colors = JSON.parse(taskDistributionData['colorsJson']);
 
+                    seriesData = seriesData.map(s => ({
+                                    name: s.name,
+                                    data: s.data.map(d => (typeof d === 'object' ? d.y : d))
+                                }));
                     stackedBarChart('taskDistributionChart', seriesData, labels, 350, colors, true, 'Number of Tasks', 'Projects');
                 }
             }

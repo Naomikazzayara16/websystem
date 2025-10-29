@@ -6,7 +6,7 @@ use App\Models\ParameterMaster;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class ProductCommercialSeeder extends Seeder
+class ParameterMasterLeave extends Seeder
 {
     /**
      * Run the database seeds.
@@ -14,13 +14,18 @@ class ProductCommercialSeeder extends Seeder
     public function run(): void
     {
         ParameterMaster::create([
-            'id' => 29,
-            'parameter_master_name' => 'Product Commercial Category'
+            'id' => 31,
+            'parameter_master_name' => 'Leave Type'
         ]);
 
         ParameterMaster::create([
-            'id' => 30,
-            'parameter_master_name' => 'Product Commercial Status'
+            'id' => 32,
+            'parameter_master_name' => 'Leave Status'
+        ]);
+        
+        ParameterMaster::create([
+            'id' => 33,
+            'parameter_master_name' => 'Configuration Employee'
         ]);
     }
 }

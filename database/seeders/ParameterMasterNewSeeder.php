@@ -79,5 +79,20 @@ class ParameterMasterNewSeeder extends Seeder
             'id' => 30,
             'parameter_master_name' => 'Product Commercial Status'
         ]);
+
+        ParameterMaster::create([
+            'id' => 31,
+            'parameter_master_name' => 'Leave Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 32,
+            'parameter_master_name' => 'Leave Status'
+        ]);
+        
+        ParameterMaster::create([
+            'id' => 33,
+            'parameter_master_name' => 'Configuration Employee'
+        ]);
     }
 }

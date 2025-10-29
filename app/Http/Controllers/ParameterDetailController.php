@@ -17,6 +17,7 @@ class ParameterDetailController extends Controller
         $data = ParameterMaster::with('parameter_details')->get();
 
         $data_master = ParameterMaster::where('id', $id)->with('parameter_details')->first();
+
         return view('dashboard.configuration.masterdata.parameter.index', compact('data', 'data_master'));
     }
 

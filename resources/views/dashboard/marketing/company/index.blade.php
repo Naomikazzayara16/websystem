@@ -135,6 +135,8 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                @if($countryData->count() > 0 && $cityData->count() > 0 && $provinceData->count() > 0)
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Country</label>
@@ -154,6 +156,7 @@
                                         <div id="cityChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
                                 </div>
+                                @endif
                             </div>
                             <div id="div-add" class="hidden">
                                 <form id="formAdd" class="flex flex-col h-full" action="{{ route('company-add-data') }}" method="POST" enctype="multipart/form-data" data-action-form-class="add">

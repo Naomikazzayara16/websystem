@@ -77,7 +77,7 @@ class DashboardController extends Controller
                 });
                 
                 $taskCount = $tasksForThisProject->filter(function($task) use ($status) {
-                    return $task->status_id === $status->id;
+                    return $task->status_task_id === $status->id;
                 })->count();
                 
                 $seriesItem['data'][] = $taskCount;
