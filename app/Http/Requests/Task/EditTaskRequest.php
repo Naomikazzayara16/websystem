@@ -37,38 +37,38 @@ class EditTaskRequest extends FormRequest
             ->toArray();
 
         return [
-            'type_id' => 'required|integer|in:' . implode(',', $taskTypeIds),
-            'level_id' => 'required|integer|in:' . implode(',', $taskLevelIds),
-            'feature' => 'required|string',
-            'task' => 'required|string',
-            'category_id' => 'required|in:' . implode(',', $taskCategoryIds),
-            'start_date' => 'required|date',
-            'due_date' => 'required|date|after_or_equal:start_date',
-            'assignee_guid' => 'required|uuid|exists:users,guid',
-            'priority_id' => 'required|integer|in:' . implode(',', $taskPriorityIds),
-            'percentage_progress' => 'nullable|integer|min:0|max:100',
-            'status_id' => 'required|integer|in:' . implode(',', $taskStatusIds),
-            'requester' => 'required|string',
-            'request_date' => 'nullable|date'
+            'type_id_edit' => 'required|integer|in:' . implode(',', $taskTypeIds),
+            'level_id_edit' => 'required|integer|in:' . implode(',', $taskLevelIds),
+            'feature_edit' => 'required|string',
+            'task_edit' => 'required|string',
+            'category_id_edit' => 'required|in:' . implode(',', $taskCategoryIds),
+            'start_date_edit' => 'required|date',
+            'due_date_edit' => 'required|date|after_or_equal:start_date',
+            'assignee_guid_edit' => 'required|uuid|exists:users,guid',
+            'priority_id_edit' => 'required|integer|in:' . implode(',', $taskPriorityIds),
+            'percentage_progress_edit' => 'nullable|integer|min:0|max:100',
+            'status_id_edit' => 'required|integer|in:' . implode(',', $taskStatusIds),
+            'requester_edit' => 'required|string',
+            'request_date_edit' => 'nullable|date'
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'type_id' => 'type',
-            'level_id' => 'level',
-            'feature' => 'feature',
-            'task' => 'task description',
-            'category_id' => 'category',
-            'start_date' => 'start date',
-            'due_date' => 'due date',
-            'assignee_guid' => 'assignee',
-            'priority_id' => 'priority',
-            'percentage_progress' => 'progress percentage',
-            'status_id' => 'status',
-            'requester' => 'requester',
-            'request_date' => 'request date',
+            'type_id_edit' => 'type',
+            'level_id_edit' => 'level',
+            'feature_edit' => 'feature',
+            'task_edit' => 'task description',
+            'category_id_edit' => 'category',
+            'start_date_edit' => 'start date',
+            'due_date_edit' => 'due date',
+            'assignee_guid_edit' => 'assignee',
+            'priority_id_edit' => 'priority',
+            'percentage_progress_edit' => 'progress percentage',
+            'status_id_edit' => 'status',
+            'requester_edit' => 'requester',
+            'request_date_edit' => 'request date',
         ];
     }
 
@@ -76,17 +76,8 @@ class EditTaskRequest extends FormRequest
     {
         $exception = new ValidationException($validator);
         
-        if ($this->ajax() || $this->wantsJson()) {
-            throw $exception;
-        }
-        
-        $taskId = $this->route('id');
-        $task = \App\Models\Task::find($taskId);
-        
-        if ($task) {
-            session()->flash('data_failed_edit', request()->input());
-            $exception->redirectTo = route('task-view-data', ['guid' => $task->board_guid]);
-        }
+        session()->flash('data_failed_edit', request()->input());
+        $exception->redirectTo = url()->previous();
         
         throw $exception;
     }

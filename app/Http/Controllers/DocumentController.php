@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Document\MoveItemRequest;
+use App\Http\Requests\Document\MoveDocumentRequest;
 use App\Http\Requests\SearchDataTable\SearchRequest;
 use App\Models\File;
 use App\Models\Folder;
@@ -72,6 +72,9 @@ class DocumentController extends Controller
         // Handle get all the owner (created_by) of each items
         $foldersQuery = Folder::query()->with('creator:guid,name');
         $filesQuery = File::query()->with('creator:guid,name');
+
+        // Remove any files that is not a document
+        $filesQuery->where('type', 'document');
         
         // Apply Filter
         if ($ownerFilter) {
@@ -103,7 +106,7 @@ class DocumentController extends Controller
                 $filesQuery->whereHas('folders', function ($q) use ($folderScopeIds) {
                                 $q->whereIn('folders.id', $folderScopeIds);
                             })
-                        ->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%']);
+                        ->whereRaw('LOWER(source_name) LIKE ?', ['%' . $searchTermLower . '%'])->wher('type','document');
             } else {
                 // Search only top-level items when at the root
                 $foldersQuery->whereRaw('LOWER(name) LIKE ?', ['%' . $searchTermLower . '%']);
@@ -129,6 +132,7 @@ class DocumentController extends Controller
         if ($typeFilter === 'folder') {
             $filesQuery->whereRaw('1 = 0');
         }
+
         
         $folders = $foldersQuery->orderBy('name', 'asc')->get();
         $files = $filesQuery->get();
@@ -145,6 +149,63 @@ class DocumentController extends Controller
         });
 
         return DataTables::of($items)->make(true);
+    }
+
+      /**
+     * Moves a file or a folder to a new destination.
+     *
+     * @param \App\Http\Requests\Document\MoveDocumentRequest $request
+     * @return \Illuminate\Http\RedirectResponse
+    */
+    public function move(MoveDocumentRequest $request): RedirectResponse
+    {
+        // Use a standard request and validate inside the method
+        $validated = $request->validated();
+
+        $destinationId = $validated['destination_folder_id'];
+
+        // Move Folder
+        if ($validated['item_type'] === 'folder') {
+            $folderToMove = Folder::findOrFail($validated['item_id']);
+
+            if(!$folderToMove){
+                return redirect()->back()->with(['error', 'Foldeer not found']);
+            }
+
+            // Validation: Prevent moving a folder into itself
+            if ($folderToMove->id === $destinationId) {
+                return redirect()->back()->with(['error', 'Cannot Move Folder inside itself']);
+            }
+
+            if ($destinationId) {
+                $destination = Folder::find($destinationId);
+                if ($destination && $destination->isDescendantOf($folderToMove)) {
+                    return redirect()->back()->with(['error' => 'Cannot move a folder into one of its own subfolders.'], 422);
+                }
+            }
+
+            // Perform the move
+            $folderToMove->parent_id = $destinationId;
+            $folderToMove->save();
+
+        
+        } else if ($validated['item_type'] === 'file') {
+            $fileToMove = File::findOrFail($validated['item_id']);
+
+            if(!$fileToMove){
+                return redirect()->back()->with(['error' => 'File Cannot be found']);
+            }
+
+            // Detach from all previous parent folders
+            $fileToMove->folders()->detach();
+
+            // Attach to the new destination folder, if one is provided
+            if ($destinationId) {
+                Folder::findOrFail($destinationId)->files()->attach($fileToMove->guid);
+            }
+        }
+
+        return redirect()->back()->with(['success', 'Successfully Move The Items']);
     }
 
     /**
@@ -193,56 +254,6 @@ class DocumentController extends Controller
                 'created_at' => $file->created_at,
             ];
         });
-    }
-
-    /**
-     * Moves a file or a folder to a new destination.
-     *
-     * @param \App\Http\Requests\Document\MoveItemRequest $request
-     * @return \Illuminate\Http\RedirectResponse
-    */
-    public function move(MoveItemRequest $request): RedirectResponse
-    {
-        // Use a standard request and validate inside the method
-        $validated = $request->validated();
-
-        $destinationId = $validated['destination_folder_id'];
-
-        // --- Logic for moving a FOLDER ---
-        if ($validated['item_type'] === 'folder') {
-            $folderToMove = Folder::findOrFail($validated['item_id']);
-
-            // Validation: Prevent moving a folder into itself
-            if ($folderToMove->id === $destinationId) {
-                return redirect()->back()->with(['error', 'Cannot Move Folder inside itself']);
-            }
-
-            // Validation: Prevent moving a folder into its own descendant
-            if ($destinationId) {
-                $destination = Folder::find($destinationId);
-                if ($destination && $destination->isDescendantOf($folderToMove)) {
-                    return response()->json(['message' => 'Cannot move a folder into one of its own subfolders.'], 422);
-                }
-            }
-
-            // Perform the move
-            $folderToMove->parent_id = $destinationId;
-            $folderToMove->save();
-
-        // --- Logic for moving a FILE ---
-        } else if ($validated['item_type'] === 'file') {
-            $fileToMove = File::findOrFail($validated['item_id']);
-
-            // Detach from all previous parent folders
-            $fileToMove->folders()->detach();
-
-            // Attach to the new destination folder, if one is provided
-            if ($destinationId) {
-                Folder::findOrFail($destinationId)->files()->attach($fileToMove->guid);
-            }
-        }
-
-        return redirect()->back()->with(['success', 'Successfully Move The Items']);
     }
 
 }

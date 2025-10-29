@@ -28,9 +28,14 @@ class UserController extends Controller
     {
         $total = User::count();
 
-        $user = User::with('office')
-                        ->select('office_guid', DB::raw('count(*) as total'))
-                        ->groupBy('office_guid')
+        $summaryUser = DB::table('offices')
+                        ->leftJoin('users', function ($join) {
+                            $join->on('users.office_guid', '=', 'offices.guid')
+                                ->whereNull('users.deleted_at');
+                        })
+                        ->whereNull('offices.deleted_at')
+                        ->select('offices.guid as office_guid', 'offices.office_name', DB::raw('COUNT(users.guid) as total'))
+                        ->groupBy('offices.guid', 'offices.office_name')
                         ->get();
 
        $departments = User::with('department')
@@ -69,7 +74,7 @@ class UserController extends Controller
         $divisions = Division::select('division_name', 'guid')->get();
         $listUsers = User::where('status_user_id', config('constant.employee_status_active'))->select('name', 'guid')->orderBy('name', 'asc')->get();
 
-        return view('dashboard.humanresources.user.index', compact('total', 'user', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData', 'offices', 'roles', 'types', 'departments', 'divisions', 'positions', 'listUsers', 'status'));
+        return view('dashboard.humanresources.user.index', compact('total', 'summaryUser', 'departmentLabels', 'departmentData', 'departmentGenderLabels', 'departmentGenderData', 'offices', 'roles', 'types', 'departments', 'divisions', 'positions', 'listUsers', 'status'));
     }
 
     public function dropDownData()
@@ -217,47 +222,14 @@ class UserController extends Controller
         }
 
         // SEND EMAIL
-        $firstname = strtok($request->input('name'), " ");
-        $mj = new Client(
-            env('MAILJET_API_KEY'),
-            env('MAILJET_SECRET_KEY'),
-            true,
-            ['version' => 'v3.1']
-        );
-        $mj->setConnectionTimeout(10);
-        $mj->setTimeout(20); 
-        $body = [
-            'Messages' => [
-                [
-                    'From' => [
-                        'Email' => config('constant.mailjet_email'),
-                        'Name' => config('constant.mailjet_name')
-                    ],
-                    'To' => [
-                        [
-                            'Email' => $request->input('email'),
-                            'Name' => $request->input('name')
-                        ]
-                    ],
-                    'TemplateID' => config('constant.mailjet_template_id'),
-                    'TemplateLanguage' => config('constant.mailjet_template_language'),
-                    'Subject' => "W. System Account Registration",
-                    'Variables' => json_decode('{
-                                "title": "W. System Account Registration",
-                                "firstname": "' . $firstname . '",
-                                "content": "Password Anda untuk masuk kedalam aplikasi adalah: 12345"
-                            }', true)
-                ]
-            ]
-        ];
-        
-        try {
-            $response = $mj->post(Resources::$Email, ['body' => $body]);
-        } catch (\Exception $e) {
-            Log::error('Mailjet send failed: '.$e->getMessage());
-        }
+        $content = 'Here are your account details:<br><br>' .
+           'Email: ' . $data->email . '<br>' .
+           'Password: 12345 <br><br>' .
+           'For security reasons, we recommend changing your password after your first login.';
 
-        return redirect()->route('employee-view-data')->with('success', 'created data successfully');
+        MailController::sendMail(config('constant.mailjet_template_id'), config('constant.mailjet_email'), config('constant.mailjet_name'), $data->email, $data->name, "Account Information", "Account Information", $content);
+        
+        return redirect()->route('employee-view-data')->with('success', 'Created data successfully');
     }
 
     public function update(EditUserRequest $request)
@@ -443,7 +415,7 @@ class UserController extends Controller
         $data->updated_by = Auth::user()->guid;
         $data->save();
 
-        return redirect()->route('employee-view-data')->with('success', 'updated data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'Updated data successfully');
     }
 
     public function destroy($guid)
@@ -455,6 +427,6 @@ class UserController extends Controller
         }
 
         $user->delete();
-        return redirect()->route('employee-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('employee-view-data')->with('success', 'Deleted data successfully');
     }
 }

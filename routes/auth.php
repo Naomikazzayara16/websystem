@@ -9,50 +9,82 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\OtpController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
+    Route::group(['prefix' => 'register'], function () {
+        Route::get('/', [RegisteredUserController::class, 'create'])
         ->name('register');
 
-    Route::post('register', [RegisteredUserController::class, 'store']);
+        Route::post('/', [RegisteredUserController::class, 'store']);
+    });
 
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+    Route::group(['prefix' => 'login'], function () {
+        Route::get('/', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+        Route::post('/', [AuthenticatedSessionController::class, 'store']);
+    });
 
-    Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
-        ->name('password.request');
+    Route::group(['prefix' => 'forgot-password'], function () {
+        Route::get('/', [PasswordResetLinkController::class, 'create'])
+            ->name('password-request');
 
-    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
-        ->name('password.email');
+        Route::post('/', [PasswordResetLinkController::class, 'store'])
+            ->name('password-email');
+    });
 
-    Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
-        ->name('password.reset');
+    Route::group(['prefix' => 'otp'], function () { 
 
-    Route::post('reset-password', [NewPasswordController::class, 'store'])
-        ->name('password.store');
+        //GENERATE OTP
+        Route::post('/', [PasswordResetLinkController::class, 'storeOTP'])
+        ->name('otp-add-data');
+
+        //VERIFY OTP
+        Route::post('/verify', [PasswordResetLinkController::class, 'verifyOTP'])
+        ->name('otp-verify-data');
+
+        //INPUT NEW PASSWORD
+        Route::get('/reset-password', [NewPasswordController::class, 'viewPage'])
+        ->name('reset-password-view-page');
+
+        //SAVE NEW PASSWORD
+        Route::post('/reset-password', [NewPasswordController::class, 'storeOtp'])
+            ->name('reset-password-otp');
+
+        //INPUT OTP 
+        Route::get('/{guid}', [OtpController::class, 'index'])
+            ->name('otp-view-page');
+    });
+
+    Route::group(['prefix' => 'reset-password'], function () {
+        Route::get('/{token}', [NewPasswordController::class, 'create'])
+        ->name('password-reset');
+
+        Route::post('/', [NewPasswordController::class, 'store'])
+            ->name('password-store');
+    });
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('verify-email', EmailVerificationPromptController::class)
-        ->name('verification.notice');
+        ->name('verification-notice');
 
     Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
         ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify');
+        ->name('verification-verify');
 
     Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')
-        ->name('verification.send');
+        ->name('verification-send');
 
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
-        ->name('password.confirm');
+        ->name('password-confirm');
 
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 
-    Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+    Route::put('password', [PasswordController::class, 'update'])->name('password-update');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');

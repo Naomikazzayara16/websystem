@@ -8,6 +8,7 @@ use App\Imports\MainCompanyImport;
 use App\Imports\MainDepartmentImport;
 use App\Imports\MainDivisionImport;
 use App\Imports\MainImportAttendance;
+use App\Imports\MainImportProduct;
 use App\Imports\MainLeadsImport;
 use App\Imports\MainNetworkImport;
 use App\Imports\MainOfficeImport;
@@ -138,7 +139,7 @@ class ImportController extends Controller
         try {
             Excel::import(new MainUserImport, $request->file('file'));
 
-            return redirect()->route('hr.user.view.data')->with('success', 'Import data successfully');
+            return redirect()->route('employee-view-data')->with('success', 'Import data successfully');
 
         } catch (ExcelValidationException $e) {
             $failures = $e->failures();
@@ -300,6 +301,32 @@ class ImportController extends Controller
             Excel::import(new MainImportAttendance, $request->file('file'));
 
             return redirect()->route('hr.attendance.view.data')->with('success', 'Import data successfully');
+        }catch (ExcelValidationException $e) {
+            $failures = $e->failures();
+
+            $errorMessages = [];
+
+            foreach ($failures as $failure) {
+                $row = $failure->row();
+                $attribute = $failure->attribute();
+                $errors = implode(', ', $failure->errors());
+
+                $errorMessages[] = "Baris {$row}, Kolom {$attribute}: {$errors}";
+            }
+
+             return redirect()->back()->with('errors_import', $errorMessages)->withInput();
+        }
+    }
+
+    /************
+     ** PRODUCT **
+     ************/
+    public function importProduct(ImportRequest $request)
+    {
+        try {
+            Excel::import(new MainImportProduct, $request->file('file'));
+
+            return redirect()->route('product-view-data')->with('success', 'Import data successfully');
         }catch (ExcelValidationException $e) {
             $failures = $e->failures();
 

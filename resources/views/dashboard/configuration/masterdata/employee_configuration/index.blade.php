@@ -57,80 +57,166 @@
         <div class="col-span-12 lg:col-span-3 2xl:col-span-2 shrink-0 card">
             <div class="card-body flex-1 overflow-auto">
                 <ul>
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                    <!-- STRUCTURE -->
+                    <li data-index="1" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
                         <span data-key="t-menu">STRUCTURE</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
                     </li>
-                    <li class="group" id="office-tab">
-                        <a href="{{ route('office-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Office</span></a>
-                    </li>
-                    <li class="group" id="department-tab">
-                        <a href="{{ route('department-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Department</span></a>
-                    </li>
-                    <li class="group" id="division-tab">
-                        <a href="{{ route('division-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
-                    </li>
-                    <li class="group" id="position-tab">
-                        <a href="{{ route('position-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
-                    </li>
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
-                        <span data-key="t-menu">PROJECT</span>
-                    </li>
-                    @foreach($data as $item)
-                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Project '))
-                    <li class="group">
-                        <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
-                    </li>
-                    @endif
-                    @endforeach
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
-                        <span data-key="t-menu">LEADS</span>
-                    </li>
-                    @foreach($data as $item)
-                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Leads '))
-                    <li class="group">
-                        <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Leads ') }}</span></a>
-                    </li>
-                    @endif
-                    @endforeach
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
-                        <span data-key="t-menu">TASK</span>
-                    </li>
-                    @foreach($data as $item)
-                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Task '))
-                    <li class="group">
-                        <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Task ') }}</span></a>
-                    </li>
-                    @endif
-                    @endforeach
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                    <ul id="list-1">
+                        <li class="active" id="office-tab">
+                            <a href="{{ route('office-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Office</span></a>
+                        </li>
+                        <li class="group" id="department-tab">
+                            <a href="{{ route('department-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Department</span></a>
+                        </li>
+                        <li class="group" id="division-tab">
+                            <a href="{{ route('division-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Division</span></a>
+                        </li>
+                        <li class="group" id="position-tab">
+                            <a href="{{ route('position-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Position</span></a>
+                        </li>
+                    </ul>
+                    <!-- END STRUCTURE -->
+
+                    <!-- EMPLOYEE -->
+                    <li data-index="2" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
                         <span data-key="t-menu">EMPLOYEE</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
                     </li>
-                    @foreach($data as $item)
-                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Employee '))
-                    <li class="group">
-                        <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
-                    </li>
-                    @endif
-                    @endforeach
-                    <li class="group active" id="employee-configuration-tab">
-                        <a href="{{ route('employee-configuration-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2 active"><span class="align-middle">Configuration</span></a>
-                    </li>
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
-                        <span data-key="t-menu">PRODUCT</span>
-                    </li>
-                    <li class="group">
-                        <a href="{{ route('product-tag-view-data') }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Tag</span></a>
-                    </li>
-                    <li class="text-[11px] text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                    <ul id="list-2" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Employee '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Employee ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END EMPLOYEE -->
+
+                    <!-- LEAVE -->
+                    <li data-index="3" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
                         <span data-key="t-menu">LEAVE</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
                     </li>
-                    @foreach($data as $item)
-                    @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Leave '))
-                    <li class="group">
-                        <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="{{ Route::current()->parameter('id') == $item->id ? 'active' : '' }} transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Leave ') }}</span></a>
+                    <ul id="list-3" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Leave '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Leave ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END LEAVE -->
+
+                    <!-- PUBLIC HOLIDAY -->
+                    <li data-index="4" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">PUBLIC HOLIDAY</span>
+                        <i data-lucide="chevron-down" class="icon size-5"></i>
                     </li>
-                    @endif
-                    @endforeach
+                    <ul id="list-4">
+                        <li class="active" id="public-tab">
+                            <a href="{{ route('public-holiday-view-data') }}" class="active transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">Public Holiday</span></a>
+                        </li>
+                    </ul>
+                    <!-- END PUBLIC HOLIDAY -->
+
+                    <!-- PROJECT -->
+                    <li data-index="5" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">PROJECT</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-5" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Project '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Project ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END PROJECT -->
+
+                    <!-- LEADS -->
+                    <li data-index="6" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">LEADS</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-6" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Leads '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Leads ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END LEADS -->
+
+                    <!-- TASK -->
+                    <li data-index="7" class=" toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">Task</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-7" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Task '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Task ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END TASK -->
+
+                    <!-- PRODUCT -->
+                    <li data-index="8" class=" toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">PRODUCT</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-8" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Product ') && !Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Product Commercial'))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Product ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END PRODUCT -->
+
+                    <!-- PRODUCT COMMERCIAL -->
+                    <li data-index="8" class=" toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">PRODUCT COMMERCIAL</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-8" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Product Commercial'))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Product Commercial ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END PRODUCT COMMERCIAL-->
+
+                    <!-- CONFIGURATION -->
+                    <li data-index="9" class="toggle-button text-[12px] flex justify-between cursor-pointer mt-4 text-vertical-menu-item group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern uppercase font-medium text-[11px] cursor-default tracking-wider inline-block group-data-[sidebar-size=md]:block group-data-[sidebar-size=md]:underline group-data-[sidebar-size=md]:text-center group-data-[sidebar=dark]:dark:text-zink-200">
+                        <span data-key="t-menu">CONFIGURATION</span>
+                        <i data-lucide="chevron-right" class="icon size-5"></i>
+                    </li>
+                    <ul id="list-9" class="hidden">
+                        @foreach($data as $item)
+                        @if(Illuminate\Support\Str::startsWith($item->parameter_master_name, 'Configuration '))
+                        <li class="group">
+                            <a href="{{ route('parameter-detail-view-data', [ 'id' => $item->id]) }}" class="transition-all duration-300 ease-linear text-slate-500 dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-2.5 pl-3 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2"><span class="align-middle">{{ Illuminate\Support\Str::after($item->parameter_master_name, 'Configuration ') }}</span></a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                    <!-- END CONFIGURATION -->
                 </ul>
             </div>
         </div>
@@ -167,8 +253,8 @@
                             <div>
                                 <label for="type" class="inline-block mb-2 text-base font-medium">Type <span class="text-red-400 ">*</span></label>
                                 <select class="form-input border-slate-200 dark:border-zink-500 choices__input" name="type" id="type">
-                                    @foreach($types  as $item)
-                                        <option value="{{ $item->id }}">{{ $item->value1 }}</option>
+                                    @foreach($types as $item)
+                                    <option value="{{ $item->id }}">{{ $item->value1 }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -370,11 +456,11 @@
                         data: null,
                         orderable: false,
                         render: function(data, type, row) {
-                            
-console.log(data);
-                        return (!data['type']['value3'] && data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['type']['icon'] + '" class="size-3 mr-1.5"></i>' + data['type']['value1'] + '</span>' : (!data['type']['value3'] && !data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['type']['value1'] + '</span>' : (data['type']['value3'] && data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['type']['value3'] + '; color:' + data['type']['value2'] + '"><i data-lucide="' + data['type']['icon'] + '" class="size-3 mr-1.5"></i>' + data['type']['value1'] + '</span>' : (data['type']['value3'] && !data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['type']['value3'] + '; color:' + data['type']['value2'] + '">' + data['type']['value1'] + '</span>' : '-';
 
-}
+                            console.log(data);
+                            return (!data['type']['value3'] && data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + data['type']['icon'] + '" class="size-3 mr-1.5"></i>' + data['type']['value1'] + '</span>' : (!data['type']['value3'] && !data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + data['type']['value1'] + '</span>' : (data['type']['value3'] && data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['type']['value3'] + '; color:' + data['type']['value2'] + '"><i data-lucide="' + data['type']['icon'] + '" class="size-3 mr-1.5"></i>' + data['type']['value1'] + '</span>' : (data['type']['value3'] && !data['type']['icon']) ? '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-transparent inline-flex items-center status" style="background-color:' + data['type']['value3'] + '; color:' + data['type']['value2'] + '">' + data['type']['value1'] + '</span>' : '-';
+
+                        }
                     },
                     {
                         data: 'value1',
@@ -453,15 +539,13 @@ console.log(data);
                     }
                 ];
 
-                let button = access['configuration-masterdata']['is_create'] ? [
-                    {
-                        text: `<a href="{{ route('employee-configuration-view-data') }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
-                        className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
-                        action: function(e, dt, node, config) {
-                            openDrawerAdd();
-                        }
+                let button = access['configuration-masterdata']['is_create'] ? [{
+                    text: `<a href="{{ route('employee-configuration-view-data') }}?add" target="_blank" id="btnAddData"><i class="align-bottom ri-add-line me-1"></i> <span class="d-none d-sm-inline-block">Add Data</span></a>`,
+                    className: "text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100",
+                    action: function(e, dt, node, config) {
+                        openDrawerAdd();
                     }
-                ] : [];
+                }] : [];
 
                 loadDataTableWithButton({
                     tableId: '#basic_tables',

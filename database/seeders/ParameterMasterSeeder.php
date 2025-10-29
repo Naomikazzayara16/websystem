@@ -15,14 +15,14 @@ class ParameterMasterSeeder extends Seeder
     public function run(): void
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('parameter_details')->truncate();
+        // DB::table('parameter_details')->truncate();
         DB::table('parameter_masters')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         ParameterMaster::create([
             'id' => 3,
             'parameter_master_name' => 'Project Level'
-        ]);
+    ]);
         ParameterMaster::create([
             'id' => 4,
             'parameter_master_name' => 'Project Status'
@@ -45,7 +45,7 @@ class ParameterMasterSeeder extends Seeder
         ]);
         ParameterMaster::create([
             'id' => 9,
-            'parameter_master_name' => 'Project Platform'
+            'parameter_master_name' => 'Project Service'
         ]);
         ParameterMaster::create([
             'id' => 10,
@@ -65,19 +65,81 @@ class ParameterMasterSeeder extends Seeder
         ]);
         ParameterMaster::create([
             'id' => 16,
-            'parameter_master_name' => 'Leads Detail Type'
+            'parameter_master_name' => 'Leads Category'
+        ]);
+        ParameterMaster::create([
+            'id' => 17,
+            'parameter_master_name' => 'Project Activity Type'
+        ]);
+        ParameterMaster::create([
+            'id' => 18,
+            'parameter_master_name' => 'Leads Activity Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 19,
+            'parameter_master_name' => 'Leads Activity Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 20,
+            'parameter_master_name' => 'Task Type'
+        ]);
+        ParameterMaster::create([
+            'id' => 21,
+            'parameter_master_name' => 'Task Level'
+        ]);
+        ParameterMaster::create([
+            'id' => 22,
+            'parameter_master_name' => 'Task Category'
+        ]);
+        ParameterMaster::create([
+            'id' => 23,
+            'parameter_master_name' => 'Task Priority'
+        ]);
+        ParameterMaster::create([
+            'id' => 24,
+            'parameter_master_name' => 'Task Status'
         ]);
         ParameterMaster::create([
             'id' => 25,
+            'parameter_master_name' => 'Leads Document Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 26,
+            'parameter_master_name' => 'Leads Notes Status'
+        ]);
+        
+        ParameterMaster::create([
+            'id' => 27,
+            'parameter_master_name' => 'Product Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 28,
+            'parameter_master_name' => 'Product Type'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 29,
+            'parameter_master_name' => 'Product Commercial Category'
+        ]);
+
+        ParameterMaster::create([
+            'id' => 30,
+            'parameter_master_name' => 'Product Commercial Status'
+        ]);
+        ParameterMaster::create([
+            'id' => 31,
             'parameter_master_name' => 'Leave Type'
         ]);
         ParameterMaster::create([
-            'id' => 26,
+            'id' => 32,
             'parameter_master_name' => 'Leave Status'
         ]);
         ParameterMaster::create([
-            'id' => 27,
-            'parameter_master_name' => 'Configuration Type'
+            'id' => 33,
+            'parameter_master_name' => 'Configuration Employee'
         ]);
     }
 }

@@ -85,7 +85,7 @@
         }
 
         .folder-tree-container {
-            max-height: calc(100vh - 200px); /* Adjust height as needed */
+            max-height: calc(100vh - 200px);
             overflow-y: auto;
         }
 
@@ -157,9 +157,9 @@
                         @if(!empty($initialData['pinned_folders']))
                             @foreach($initialData['pinned_folders'] as $folder)
                                 <li>
-                                    <a href="{{ route('document-folder-view-data', ['guid' => $folder['id']]) }}" class="relative flex-grow flex items-center ltr:pl-3 rtl:pr-3 py-2.5 text-vertical-menu-item-font-size font-normal  hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover text-slate-500">
+                                    <a href="{{ route('document-folder-view-data', ['guid' => $folder['id']]) }}" class="relative flex-grow flex items-center ltr:pl-1 rtl:pr-3 py-2.5 text-vertical-menu-item-font-size font-normal  hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover text-slate-500 truncate">
                                         <i data-lucide="{{ $folder['icon'] ?? 'folder' }}" class="size-4 mr-2"></i>
-                                        <span class="folder-name flex-grow">{{ $folder['name'] }}</span>
+                                        <span class="folder-name flex-grow truncate">{{ $folder['name'] }}</span>
                                         <div class="relative z-10 shrink-0 p-2 rtl:ml-1 rounded-md">
                                             <i data-lucide="pin" class="size-4 ml-2 text-gray-400"></i>
                                         </div>
@@ -217,7 +217,7 @@
                             <thead class="h-auto pt-1 pb-1">
                                 <tr>
                                     <th style="width: 30%">NAME</th>
-                                    <th style="width: 15%">OWNER</th>
+                                    <th style="width: 15%" class="text-center">OWNER</th>
                                     <th style="width: 15%">DATE CREATED</th>
                                     <th style="width: 15    %">DATE MODIFIED</th>
                                     <th style="width: 15%">FILE SIZE</th>
@@ -334,8 +334,7 @@
             <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-zink-500">
                 <h5 class="text-16">Filter Data</h5>
                 <button data-modal-close="filter-modal" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><i data-lucide="x" class="size-5"></i></button>
-            </div>
-            <!-- Use a grid with two columns for the filter inputs -->
+            </div>        
             <div class="grid grid-cols-1 gap-5 p-4">
                 <div>
                     <label for="type_filter" class="inline-block mb-2 text-base font-medium">Type</label>
@@ -361,7 +360,7 @@
                 <button type="button" id="apply-filter" class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ">Apply</button>
             </div>
         </div>
-</div>
+    </div>
     
     <!-- File Viewer Modal -->
     <div id="file-viewer-modal" modal-center class="fixed flex flex-col hidden transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4 show">
@@ -484,21 +483,20 @@
 <script src="{{ asset('./assets/js/contents/index.js') }}"></script>
 <script>
     $(document).ready(function (){
-    
+        
+
+        // Variables
         const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const PDFJS_VIEWER_URL = '{{ asset('assets/libs/pdfjs/web/viewer.html') }}'; 
-
-        // STATE
-
-        // Menyimpan current folder saat ini
+        
         let currentFolderId = null;
         let itemToMove = null;
         let moveModalCurrentFolderId = null;
         let moveModalBreadcrumbsStack = [];
 
-        
         var access = <?php echo json_encode(session('permission_access')); ?>;
         
+        // Failed Vairables
         var failedEditDocument = <?php echo json_encode(session('data_failed_edit_document'))?>;
         var failedDataCreateFolder = <?php echo json_encode(session('data_failed_create_folder')); ?>;
         var failedDataUploadFile = <?php echo json_encode(session('data_failed_upload_file')); ?>;
@@ -567,11 +565,11 @@
             }
         });
 
+        // Filter Action
         $(document).on('click', '#apply-filter', function(e){
             toggleElementState('filter-modal', false, null);
             initialDataTable(true);
         })
-
         $(document).on('click', '#reset-filter', function(e){
             e.preventDefault();
             renderChoices('type_filter', 'Select Type', true, null);
@@ -579,42 +577,38 @@
         })
 
         
+        // Move Action
         $(document).on('click', '#btn-move-back', function(e){
             if (moveModalBreadcrumbsStack.length > 1) {
-             
+
                 const parentFolder = moveModalBreadcrumbsStack[moveModalBreadcrumbsStack.length - 2];
                 loadFoldersForMoveModal(parentFolder.id);
             }
         })
-        
-        // Click Listener for each item rendered inside the Move Item Modal
+                 
         $('#move-modal-folder-list').on('click', 'li', function() {
             const folderId = $(this).data('folder-id');                        
             loadFoldersForMoveModal(folderId);
         });
-
-        // Click listener for Breadcrumb on the Move Item Modal
+        
         $('#move-modal-breadcrumbs').on('click', 'a', function(e) {
             e.preventDefault();
             const folderId = $(this).data('folder-id') === '' ? null : $(this).data('folder-id');
             loadFoldersForMoveModal(folderId);
-        });
-
-        // Replace your existing accordion click handler with this robust version
+        });                    
+        
+    
+        // Subfolder Tree Action
         $('#folder-tree').on('click', '.accordion-toggle', function(e) {
             e.preventDefault();
             e.stopPropagation();
 
             const button = $(this);
-            
-            // THIS IS THE CORRECTED LINE:
-            // It finds the parent <li> first, then looks for the dropdown within it.
-            // This is much more reliable.
             const dropdownContainer = button.closest('li').find('.dropdown-content');
             
             if (dropdownContainer.length === 0) {
                 console.error("Could not find the dropdown content for this button.");
-                return; // Stop if the element wasn't found
+                return; 
             }
 
             const subFoldersList = dropdownContainer.find('ul.sub-folders');
@@ -631,6 +625,7 @@
             }
         });
 
+        // Edit Form Action
          $('#form-edit-item').on('submit', function() {
             const nameInput = $('#edit-item-name');
             const extension = $('#edit-item-original-extension').val();
@@ -643,34 +638,11 @@
            
         });
 
-        // Initial load of top-level folders
-        
-        function loadAndRenderFolders(container, parentGuid = '') {
-            let url = parentGuid 
-                ? '{{ route('folder-tree-data', ['guid' => ':guid']) }}'.replace(':guid', parentGuid)
-                : `{{ route('folder-tree-data') }}`;
+        // Initializer Function
+        // Function done when the page initialized
 
-            container.html('<li><div class="flex items-center justify-center p-2"><i data-lucide="loader-2" class="animate-spin size-5 text-slate-400"></i></div></li>');
-            lucide.createIcons();
-
-            $.ajax({
-                url: url,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    const {folders} = data;
-                    // Pass the current level to the render function
-                    renderFolderList(folders, container);
-                },
-                error: function() {
-                    container.html('<li><p class="p-2 text-red-500">Failed to load.</p></li>');
-                }
-            });
-        }
-        
-        
-        function renderFolderList(folders, container) {
-            // These class strings are from the previous step and should be correct.
+        // Subfolder Tree
+        function renderFolderList(folders, container) {            
             const linkClasses = `relative flex-grow flex items-center  py-2.5 text-vertical-menu-item-font-size font-normal  hover:text-vertical-menu-item-hover group-data-[sidebar=dark]:text-vertical-menu-item-dark group-data-[sidebar=dark]:hover:text-vertical-menu-item-hover-dark group-data-[sidebar=dark]:dark:hover:text-custom-500 group-data-[sidebar=brand]:text-vertical-menu-item-brand group-data-[sidebar=brand]:hover:text-vertical-menu-item-hover-brand group-data-[sidebar=modern]:text-vertical-menu-item-modern group-data-[sidebar=modern]:hover:text-vertical-menu-item-hover-modern group-data-[sidebar=dark]:dark:text-zink-200 [&.active]:text-vertical-menu-item-hover`;
             const wrapperClasses = `px-3 flex items-center mx-0 my-1 rounded-md transition-all duration-75 ease-linear hover:bg-vertical-menu-item-bg-hover group-data-[sidebar=dark]:hover:bg-vertical-menu-item-bg-hover-dark group-data-[sidebar=dark]:dark:hover:bg-zink-600 group-data-[sidebar=brand]:hover:bg-vertical-menu-item-bg-hover-brand group-data-[sidebar=modern]:hover:bg-vertical-menu-item-bg-hover-modern`;
             const activeWrapperClasses = `text-slate-500 [&.active]:text-custom-500 transition-all duration-300 ease-linear  dark:text-zink-200 dark:hover:text-custom-500 rounded-md block py-1 hover:scale-105 my-1 hover:text-vertical-menu-item-hover hover:bg-vertical-menu-item-bg-hover [&.active]:text-vertical-menu-item-active! [&.active]:bg-vertical-menu-item-bg-active dark:[&.active]:text-custom-500 hover:px-2`;
@@ -685,14 +657,12 @@
 
                 html += '<li>';
                 html += `<div class="overflow-hidden ${wrapperClasses} ${activeWrapperClasses} ${isCurrentView ? 'active' : ''}">`;
-
-                // The Link for Navigation (add flex-grow)
+                
                 html += `<a href="{{ route('document-folder-view-data', ['guid' => '']) }}/${folder.id}" class="${linkClasses} w-full  min-w-0 ">
                             <span class="min-w-[1.75rem] inline-block text-start text-[16px]"><i data-lucide="${folder.icon || 'folder'}" class="h-4 text-[16px]"></i></span>
                             <span class="align-middle truncate-text">${escapeHtml(folder.name)}</span>
                         </a>`;
 
-                // The Button for Expanding (add relative z-10)
                 if (hasSubfolders) {
                     html += `<button type="button" class="accordion-toggle relative z-10 shrink-0 pl-2 items-end flex rtl:ml-1 rounded-md hover:bg-slate-500/10 ${isActiveParent ? 'open' : ''}">
                                 <i data-lucide="chevron-right" class="size-4"></i>
@@ -721,10 +691,9 @@
                 }
             });
         }
-        // Functions
-        function initialDataTable(isFilter) {
-            
 
+        // DATATABLE
+        function initialDataTable(isFilter) {
             filters = ['type', 'created_by'];
             // Handle Initial Data from controller
             let initialData = @json($initialData);
@@ -765,7 +734,11 @@
                         return `<div class="flex items-center gap-2"><i data-lucide="${icon}" class="size-4 shrink-0 ${iconColor}"></i>${linkElement}</div>`;
                     }
                 },
-                { data: 'owner', name: 'owner', orderable : false,},
+                { data: 'owner', name: 'owner', orderable : false,
+                    render : function(data, type, row) {
+                        return `<div class="w-full flex items-center justify-center"><span class="text-center">${data}</span></div>`;
+                    }
+                },
                 {
                     data: 'created_at', name : 'created_at', orderable : false, render: data => formatDate(data)
                 },
@@ -920,233 +893,9 @@
             }
         }
 
+        
 
-
-        function customActionButtonDatatableClick(id, className, type){
-            $(`#${id}`).on("click", `.${className}`, function(e){
-                e.preventDefault();
-                
-                const guid = $(this).data('guid') ;
-                if(type === "edit"){
-                    const name = $(this).data('name')
-                    const itemType = $(this).data('type')
-                    const icon = $(this).data('icon')
-                    const editAction = $(this).data('edit-action'); 
-                    
-                    openEditModal(guid, name, itemType, icon, editAction);
-                }
-                else if(type === "delete"){
-                    const itemType = $(this).data('type')
-                    
-                    deleteData(guid, itemType);
-                }
-                // View Files
-                else if(type === 'view'){
-                    
-                    const name = $(this).data('name')
-                    const url = $(this).data('url')
-                    const extension = $(this).data('extension')
-                    openFileViewer(guid, url, name, extension);
-                }
-
-                else if(type === 'move'){
-                    const name = $(this).data('name')
-                    const itemType=  $(this).data('type');     
-                    
-                    openMoveModal(guid, name, itemType);
-                }
-            })
-        }
-
-        function deleteData(guid, type){
-            
-            const route = type === 'folder' ? "{{ route('folder-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid) : "{{ route('file-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid);
-            
-            
-            customSwal(route);
-        }
-
-        function openMoveModal(guid, name, type) {
-
-            
-            itemToMove = { guid, name, type };
-
-            $('#move-item-id').val(guid);
-            $('#move-item-type').val(type);
-            $('#item-to-move-name-modal').text(truncateText(name, 30));
-            
-            toggleElementState('move-item-modal', true);
-            loadFoldersForMoveModal(currentFolderId);         
-        }
-
-
-
-        function openFilterModal(){
-            renderChoices('type_filter', 'Select Type', true, $('#type_filter').val());
-            renderChoices('created_by_filter', 'Select Owner', true, $('#created_by_filter').val());
-            
-            toggleElementState('filter-modal', true, 0);
-        }        
-
-
-        function openCreateFolderModal() {
-            const form = document.getElementById('form-create-folder');
-            form.reset();
-            const iconSelectElement = document.getElementById('choices-folder-icon-create');
-            $('#folder-parent-id').val(currentFolderId);
-            $('#folder-created-by').val({{ auth()->user()->id }});
-
-            if (iconSelectElement) {
-                renderChoicesDefault(iconSelectElement);
-                
-                // Set a default icon
-                if (iconSelectElement.choicesInstance) {
-                    iconSelectElement.choicesInstance.setChoiceByValue('folder');
-                }
-
-                setTimeout(() => {
-                    const iconsInChoice = iconSelectElement.closest('.choices').querySelectorAll('[data-lucide]');
-                    lucide.createIcons({
-                        nodes: iconsInChoice
-                    });
-                }, 10); 
-            }
-            
-
-            toggleElementState('create-folder-modal', true, 0);
-        }
-
-        // Untuk handling route yang berbeda dengan page lainnya
-        function customSwal(route){
-
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "You won't be able to revert this!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-                cancelButtonText: 'No, cancel!',
-                customClass: {
-                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
-                    cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
-                },
-                buttonsStyling: false,
-                showCloseButton: true,
-                willClose: () => {}
-            }).then(function(result) {
-                if (result.value) {
-                    Swal.fire({
-                        title: "Deleting...",
-                        text: "Please wait while we delete the data.",
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
-
-                    fetch(route, {
-                            method: 'DELETE',
-                            headers: {
-                                'contentType': 'application/x-www-form-urlencoded',
-                                'X-CSRF-TOKEN': CSRF_TOKEN
-                            }
-                        })
-                        .then(response => {
-                            console.log(response.json());
-                        })
-                        .then(data => {
-                            Swal.close();
-                            initialDataTable(false);
-                            showToast('success', 'Deleted data successfully');
-                        })
-                        .catch(error => {
-                            Swal.fire({
-                                title: 'Error!',
-                                text: 'There was a problem deleting your file.',
-                                icon: 'error',
-                                customClass: {
-                                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
-                                },
-                            });
-                        });
-                }
-            });
-        }
-
-        function renderMoveModalBreadcrumbs(breadcrumbs) {
-            const breadcrumbsNav = $('#move-modal-breadcrumbs');
-            breadcrumbsNav.empty();
-            moveModalBreadcrumbsStack.length = 0;
-
-            const homeCrumb = $('<a href="#" class="font-semibold hover:text-custom-500" data-folder-id="">Home</a>');
-            breadcrumbsNav.append(homeCrumb);
-            moveModalBreadcrumbsStack.push({ id: null, name: 'Home' });
-
-            breadcrumbs.forEach(crumb => {
-                breadcrumbsNav.append('<span class="mx-2 text-slate-300">/</span>');
-                const crumbLink = $(`<a href="#" class="hover:text-custom-500" data-folder-id="${crumb.id}">${escapeHtml(crumb.name)}</a>`);
-                breadcrumbsNav.append(crumbLink);
-                moveModalBreadcrumbsStack.push(crumb);
-            });
-            
-            $('#btn-move-back').prop('disabled', breadcrumbs.length === 0);
-        }
-
-        function loadFoldersForMoveModal(folderId) {
-            moveModalCurrentFolderId = folderId;
-            
-            // Update the hidden destination ID field every time we navigate
-            $('#move-destination-folder-id').val(folderId);
-
-            $('#move-modal-loading').show();
-            $('#move-modal-folder-list').hide().empty();
-            $('#move-modal-empty-state').hide();
-
-            const url = folderId
-                ? `{{ route('folder-tree-data', ['guid' => ':guid']) }}`.replace(':guid', folderId)
-                : `{{ route('folder-tree-data') }}`;
-
-            $.ajax({
-                url: url,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    renderMoveModalBreadcrumbs(data.breadcrumbs);
-                    const folderList = $('#move-modal-folder-list');
-
-                     folderList.empty();
-                    
-                    if (data.folders.length > 0) {
-                        data.folders.forEach(folder => {
-                            if (folder.id !== itemToMove.guid) {
-                                const listItem = `
-                                    <li class="p-2 flex gap-2 rounded-md hover:bg-slate-100 dark:hover:bg-zink-600 cursor-pointer flex items-center" data-folder-id="${folder.id}">
-                                        <i data-lucide="${folder.icon || 'folder'}" class="h-4  mr-3 text-custom-500"></i>
-                                        <span class="truncate-name flex-grow">${escapeHtml(folder.name)}</span>
-                                    </li>`;
-                                folderList.append(listItem);
-                            }
-                        });
-                    }
-
-                    console.log("Folder list: ",folderList);
-
-                    if(folderList.children().length > 0){
-                        $('#move-modal-empty-state').hide();
-                    }else{
-                        $('#move-modal-empty-state').show();
-                    }
-                },
-                error: function() {
-                    $('#move-modal-folder-list').html('<p class="text-red-500 text-center">Failed to load folders.</p>');
-                },
-                complete: function() {
-                    $('#move-modal-loading').hide();
-                    $('#move-modal-folder-list').show();
-                    lucide.createIcons();
-                }
-            });
-        }
+        // Action Function                
 
         function loadDocumentDataTable({
             tableId = '#basic_tables',
@@ -1181,9 +930,10 @@
                 paging: true,
                 order: [],
                 autoWidth: true,
-                scrollY: 'calc(100vh - 350px)',
+                
                 scrollCollapse: true,
                 paging : false,
+                autoHeight : true,
                 info : false,
                 
                 ajax: {
@@ -1327,6 +1077,8 @@
 
         }
 
+        // Action Button
+        // Edit Action
         function openEditModal(guid, name, type, icon, editAction) { 
             
             // Handle Reset Form
@@ -1392,6 +1144,66 @@
             toggleElementState('edit-modal', true, 0);
         }
 
+        // Move Item Action
+        function openMoveModal(guid, name, type) {
+            itemToMove = { guid, name, type };
+
+            $('#move-item-id').val(guid);
+            $('#move-item-type').val(type);
+            $('#item-to-move-name-modal').text(truncateText(name, 30));
+            
+            toggleElementState('move-item-modal', true);
+            loadFoldersForMoveModal(currentFolderId);         
+        }
+
+        // Open Filter Action
+        function openFilterModal(){
+            renderChoices('type_filter', 'Select Type', true, $('#type_filter').val());
+            renderChoices('created_by_filter', 'Select Owner', true, $('#created_by_filter').val());
+            
+            toggleElementState('filter-modal', true, 0);
+        }        
+
+        // Delete Item Action
+        function deleteData(guid, type){
+            const route = type === 'folder' ? "{{ route('folder-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid) : "{{ route('file-delete-data', ['guid' => ':guid']) }}".replace(':guid', guid);
+            
+            
+            customSwal(route);
+        }
+
+
+        // Create Folder Action
+        function openCreateFolderModal() {
+            const form = document.getElementById('form-create-folder');
+            form.reset();
+
+            const iconSelectElement = document.getElementById('choices-folder-icon-create');
+            $('#folder-parent-id').val(currentFolderId);
+            $('#folder-created-by').val({{ auth()->user()->id }});
+
+            if (iconSelectElement) {
+                renderChoicesDefault(iconSelectElement);
+                
+                // Set a default icon
+                if (iconSelectElement.choicesInstance) {
+                    iconSelectElement.choicesInstance.setChoiceByValue('folder');
+                }
+
+                setTimeout(() => {
+                    const iconsInChoice = iconSelectElement.closest('.choices').querySelectorAll('[data-lucide]');
+                    lucide.createIcons({
+                        nodes: iconsInChoice
+                    });
+                }, 10); 
+            }
+            
+
+            toggleElementState('create-folder-modal', true, 0);
+        }
+             
+
+        // Upload File Action
         function openUploadFileModal() {
             const form = document.getElementById('form-upload-file');
             form.reset();
@@ -1402,7 +1214,7 @@
             toggleElementState('upload-file-modal', true, 0);
         }
 
-
+        // View File Action
         function openFileViewer(guid, url, name, extension) {
             const fileViewerTitle = $('#file-viewer-title');
             const fileViewerBody = $('#file-viewer-body');
@@ -1435,14 +1247,159 @@
             toggleElementState('file-viewer-modal', true, 0);
         }
 
+
+        // HELPER FUNCTIONS
+
+        // Move Function Helper : Render Breadcrumbs
+        function renderMoveModalBreadcrumbs(breadcrumbs) {
+            const breadcrumbsNav = $('#move-modal-breadcrumbs');
+            breadcrumbsNav.empty();
+            moveModalBreadcrumbsStack.length = 0;
+
+            const homeCrumb = $('<a href="#" class="font-semibold hover:text-custom-500" data-folder-id="">Home</a>');
+            breadcrumbsNav.append(homeCrumb);
+            moveModalBreadcrumbsStack.push({ id: null, name: 'Home' });
+
+            breadcrumbs.forEach(crumb => {
+                breadcrumbsNav.append('<span class="mx-2 text-slate-300">/</span>');
+                const crumbLink = $(`<a href="#" class="hover:text-custom-500" data-folder-id="${crumb.id}">${truncateText(escapeHtml(crumb.name), 20)}</a>`);
+                breadcrumbsNav.append(crumbLink);
+                moveModalBreadcrumbsStack.push(crumb);
+            });
+            
+            $('#btn-move-back').prop('disabled', breadcrumbs.length === 0);
+        }
+
+        // Move Function Helper : Render Folder in the content
+        function loadFoldersForMoveModal(folderId) {
+            moveModalCurrentFolderId = folderId;
+            
+            $('#move-destination-folder-id').val(folderId);
+
+            $('#move-modal-loading').show();
+            $('#move-modal-folder-list').hide().empty();
+            $('#move-modal-empty-state').hide();
+
+            const url = folderId
+                ? `{{ route('folder-tree-data', ['guid' => ':guid']) }}`.replace(':guid', folderId)
+                : `{{ route('folder-tree-data') }}`;
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    renderMoveModalBreadcrumbs(data.breadcrumbs);
+                    const folderList = $('#move-modal-folder-list');
+
+                     folderList.empty();
+                    
+                    if (data.folders.length > 0) {
+                        data.folders.forEach(folder => {
+                            if (folder.id !== itemToMove.guid) {
+                                const listItem = `
+                                    <li class="p-2 flex gap-2 rounded-md hover:bg-slate-100 dark:hover:bg-zink-600 cursor-pointer flex items-center" data-folder-id="${folder.id}">
+                                        <i data-lucide="${folder.icon || 'folder'}" class="h-4  mr-3 text-custom-500"></i>
+                                        <span class="truncate-name flex-grow">${escapeHtml(folder.name)}</span>
+                                    </li>`;
+                                folderList.append(listItem);
+                            }
+                        });
+                    }
+
+                    console.log("Folder list: ",folderList);
+
+                    if(folderList.children().length > 0){
+                        $('#move-modal-empty-state').hide();
+                    }else{
+                        $('#move-modal-empty-state').show();
+                    }
+                },
+                error: function() {
+                    $('#move-modal-folder-list').html('<p class="text-red-500 text-center">Failed to load folders.</p>');
+                },
+                complete: function() {
+                    $('#move-modal-loading').hide();
+                    $('#move-modal-folder-list').show();
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        // Subfolder Tree Helper Function : Render the Subfolders of a parentGUID
+        function loadAndRenderFolders(container, parentGuid = '') {
+            let url = parentGuid 
+                ? '{{ route('folder-tree-data', ['guid' => ':guid']) }}'.replace(':guid', parentGuid)
+                : `{{ route('folder-tree-data') }}`;
+
+            container.html('<li><div class="flex items-center justify-center p-2"><i data-lucide="loader-2" class="animate-spin size-5 text-slate-400"></i></div></li>');
+            lucide.createIcons();
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    const {folders} = data;
+                    renderFolderList(folders, container);
+                },
+                error: function() {
+                    container.html('<li><p class="p-2 text-red-500">Failed to load.</p></li>');
+                }
+            });
+        }
+
+
+        // Utility Function
+
+        // Setup Datatable
+        function customActionButtonDatatableClick(id, className, type){
+            $(`#${id}`).on("click", `.${className}`, function(e){
+                e.preventDefault();
+                
+                const guid = $(this).data('guid') ;
+                if(type === "edit"){
+                    const name = $(this).data('name')
+                    const itemType = $(this).data('type')
+                    const icon = $(this).data('icon')
+                    const editAction = $(this).data('edit-action'); 
+                    
+                    openEditModal(guid, name, itemType, icon, editAction);
+                }
+                else if(type === "delete"){
+                    const itemType = $(this).data('type')
+                    
+                    deleteData(guid, itemType);
+                }
+                // View Files
+                else if(type === 'view'){
+                    
+                    const name = $(this).data('name')
+                    const url = $(this).data('url')
+                    const extension = $(this).data('extension')
+                    openFileViewer(guid, url, name, extension);
+                }
+
+                else if(type === 'move'){
+                    const name = $(this).data('name')
+                    const itemType=  $(this).data('type');     
+                    
+                    openMoveModal(guid, name, itemType);
+                }
+            })
+        }
+
+        // Check whteher an extension is considered an image
         function IsImage(extension){
             return ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(extension);
         }
 
+        // Check whether an extension is considered a pdf
         function IsPdf(extension){
             return extension === 'pdf'
         }
 
+        // Render Choices for select element
         function renderChoicesDefault(elementChoices) {
             Object.keys(lucide.icons).forEach(item => {
                 if (!elementChoices.querySelector(`option[value="${item.toLowerCase()}"]`)) {
@@ -1496,8 +1453,7 @@
                 }, 0);
             });
         }
-        
-        // Utility Function
+
 
         // Remove the extension (e.g : hi.png become hi)
         function removeExtension(filename) {
@@ -1519,6 +1475,65 @@
             if (text.length <= maxLength) return text;
             return text.slice(0, maxLength - 3) + '...';
         }
+
+
+        // Open the Swal Confirmation for deletion
+        function customSwal(route){
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'No, cancel!',
+                customClass: {
+                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20 ltr:mr-1 rtl:ml-1',
+                    cancelButton: 'text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20',
+                },
+                buttonsStyling: false,
+                showCloseButton: true,
+                willClose: () => {}
+            }).then(function(result) {
+                if (result.value) {
+                    Swal.fire({
+                        title: "Deleting...",
+                        text: "Please wait while we delete the data.",
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        },
+                    });
+
+                    fetch(route, {
+                            method: 'DELETE',
+                            headers: {
+                                'contentType': 'application/x-www-form-urlencoded',
+                                'X-CSRF-TOKEN': CSRF_TOKEN
+                            }
+                        })
+                        .then(response => {
+                            console.log(response.json());
+                        })
+                        .then(data => {
+                            Swal.close();
+                            initialDataTable(false);
+                            showToast('success', 'Deleted data successfully');
+                        })
+                        .catch(error => {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: 'There was a problem deleting your file.',
+                                icon: 'error',
+                                customClass: {
+                                    confirmButton: 'text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20',
+                                },
+                            });
+                        });
+                }
+            });
+        }
+
         
         // Used to parse bytes for Image fileType
         function formatBytes(bytes, decimals = 2){
@@ -1531,11 +1546,14 @@
         }
 
         // Formatting for Date into (MM DD, YYYY) (e.g: 18 Jul, 2025)
-        function formatDate(dateString)  { 
+        function formatDate(dateString) {
             if (!dateString) return '—';
-            const options = { year: 'numeric', month: 'short', day: 'numeric' };
-            return new Date(dateString).toLocaleDateString(undefined, options);
-        }        
+            const date = new Date(dateString);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = date.toLocaleString('default', { month: 'short' });
+            const year = date.getFullYear();
+            return `${day} ${month} ${year}`;
+        }
 
         // Get the icon for certain extension
         function getIconForFile(extension) {

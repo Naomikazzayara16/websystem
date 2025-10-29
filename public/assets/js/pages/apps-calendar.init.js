@@ -137,6 +137,10 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
             editDataActivity(clickedEvent.extendedProps.activityId);
             return;
         }
+        else if (clickedEvent.extendedProps.source === 'edit') {
+            editData(clickedEvent.extendedProps.activityId);
+            return;
+        }
         else{
             eventModal.classList.remove('hidden');
             document.getElementById("calendarBtn").click();
@@ -158,6 +162,7 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
         document.getElementById("calendarBtn").click();
         deleteEventBtn.classList.add('hidden');
     },
+    displayEventTime: false
     // events: getDefaultEvents(),
 });
 

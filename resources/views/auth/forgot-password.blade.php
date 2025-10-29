@@ -7,17 +7,12 @@
             <div class="my-auto">
                 <div class="lg:w-[25rem] mx-auto">
                     <div class="mb-8 text-center">
-                        <h4 class="text-custom-500 dark:text-custom-500">Forgot Password?</h4>
+                        <h4 class="text-2xl">Forgot Password?</h4>
                         <p class="mb-8 text-slate-500 dark:text-zink-200">No worries, we'll send you the reset link!</p>
                     </div>
-                    @if (session('status'))
-                        <div class="px-4 py-3 mb-6 text-sm text-yellow-500 border border-transparent rounded-md bg-yellow-50 dark:bg-yellow-400/20">
-                            {{ session('status') }}
-                        </div>
-                    @endif
                     <div class="mt-5 tab-content">
                         <div class="block tab-pane" id="emailReset">
-                            <form action="{{ route('password.email') }}" method="POST" class="mt-10" id="resetForm">
+                            <form action="{{ route('otp-add-data') }}" method="POST" class="mt-10" id="resetForm">
                                 @csrf
 
                                 <div class="mb-3">
@@ -28,12 +23,25 @@
                                 </div>
                                 <div class="mt-10">
                                     <button type="submit"
-                                        class="w-full text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Send Reset Link</button>
+                                        class="w-full text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Send Email</button>
                                 </div>
                             </form>
                         </div>
                     </div>
+                    @if (session('status'))
+                    <div class="px-4 py-3 mb-6 text-sm text-yellow-500 border border-transparent rounded-md bg-yellow-50 dark:bg-yellow-400/20">
+                        {{ session('status') }}
+                    </div>
+                    @endif
 
+                    @if ($errors->any())
+                    <div
+                        class=" mt-3 p-3 mb-3 text-base text-red-500 border border-red-200 rounded-md bg-red-50">
+                        @foreach ($errors->all() as $message)
+                        <p>{{ $message }}</p>
+                        @endforeach
+                    </div>
+                    @endif
                 </div>
             </div>
             <div class="mt-5">
@@ -47,22 +55,18 @@
     </div>
     <div class="relative z-10 flex items-center justify-center min-h-screen px-10 text-center grow py-14">
         <div>
-            <a href="#!"><img src="{{ asset('assets/images/logo-light.png') }}" alt=""
-                    class="block mx-auto mb-14 h-7"></a>
-            <img src="{{ asset('assets/images/auth-modern.png') }}" alt=""
-                class="block object-cover mx-auto shadow-lg md:max-w-md rounded-xl shadow-custom-800">
-            <div class="mt-10 text-center">
-                <h3 class="mt-4 mb-3 capitalize text-custom-50">Tools for crafting your business's brand identity
-                </h3>
-                <p class="max-w-2xl text-custom-300 text-16">Unlock the potential of our versatile branding tools,
-                    designed to empower your business in shaping a distinctive and impactful brand. Elevate your
-                    business's image and leave a lasting impression with our comprehensive branding solutions.</p>
+            <img src="{{ asset('./assets/images/icon-login.png') }}" alt="" class="block object-cover mx-auto lg:w-[40rem] rounded-xl">
+            <div class="text-center">
+                <h3 class="mt-4 mb-3 capitalize text-custom-50 text-3xl">W SYSTEM - Integrated Internal Data Application</h3>
+                <p class="max-w-2xl text-custom-300 text-16">This application serves as a stratagic platform that integrates task management,
+                    client management, human resource, marketing, operations, reporting, and analytics dashboard into a single system.
+                </p>
             </div>
         </div>
     </div>
 
     @push('page-js')
-        <script>
-        </script>
+    <script>
+    </script>
     @endpush
 </x-guest-layout>

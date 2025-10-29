@@ -12,7 +12,7 @@ class LeadsNotesController extends Controller
 {
     public function viewData($guid){
 
-        $data = LeadsNote::where('guid', $guid)->with('leads')->first();
+        $data = LeadsNote::where('guid', $guid)->with('leads', 'status')->first();
         return response()->json(['data' => $data]);
     }
 
@@ -20,6 +20,7 @@ class LeadsNotesController extends Controller
     {
         $data = LeadsNote::create([
                 'leads_guid' => $request->input('leads_guid_notes'),
+                'status_notes_id' => $request->input('status_notes'),
                 'notes' => $request->input('notes'),
                 'created_by' => $request->user()->guid
             ]);
@@ -32,6 +33,7 @@ class LeadsNotesController extends Controller
         $data = LeadsNote::where('guid', $request->input('notes_guid'))->first();
 
         $data->notes = $request->input('notes_edit');
+        $data->status_notes_id = $request->input('status_notes_edit');
         
         $data->updated_by = $request->user()->guid;
         $data->save();

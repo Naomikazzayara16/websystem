@@ -97,7 +97,7 @@
                     <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg">
                             <div id="div-dashboard" class="flex flex-col h-full">
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-9">
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 mb-8">
                                     <div class="xl:col-span-3 flex flex-col bg-purple-100 dark:bg-purple-500/20 rounded-md p-6">
                                         <div class="flex justify-center items-center bg-purple-500 text-white rounded-md size-10">
                                             <i data-lucide="users"></i>
@@ -108,9 +108,9 @@
                                         </div>
                                     </div>
 
-                                    @foreach ($user as $item)
+                                    @foreach ($summaryUser as $item)
                                     @php
-                                    $officeName = $item->office->office_name ?? '-';
+                                    $officeName = $item->office_name ?? '-';
                                     $colors = [
                                     'WIT Bandung' => ['bg' => 'bg-custom-100 dark:bg-custom-950', 'icon' => 'bg-custom-500'],
                                     'WIT Jakarta' => ['bg' => 'bg-orange-100 dark:bg-orange-950', 'icon' => 'bg-orange-500'],
@@ -130,7 +130,8 @@
                                         </div>
                                     </div>
                                     @endforeach
-
+                                </div>
+                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Department</label>
                                         <div id="departmentChart" class="apex-charts w-full h-full" dir="ltr"></div>
@@ -189,7 +190,7 @@
                                         <div class="xl:col-span-6">
                                             <div>
                                                 <label for="name" class="inline-block mb-2 text-base font-medium">NIP <span class="text-red-400 ">*</span></label>
-                                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mb-1 {{ $errors->has('email') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
+                                                <input value="{{ old('nik') }}" id="nik" type="text" name="nik" class="form-input mb-1 {{ $errors->has('nik') ? 'form-input border-red-400 focus:outline-none focus:border-red-400 dark:border-red-400 ' : 'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 ' }} disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Input NIP">
                                                 @error('nik')
                                                 <span class="text-sm text-red-400">{{ $message }}</span>
                                                 @endError
@@ -607,11 +608,11 @@
                                         Personal Information
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">Phone Number:</div>
+                                        <div class="text-slate-400 text-xs">Phone Number</div>
                                         <label id="phone_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">Email:</div>
+                                        <div class="text-slate-400 text-xs">Email</div>
                                         <label id="email_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
@@ -631,7 +632,7 @@
                                         <label id="npwp_view">-</label>
                                     </div>
                                     <div class="xl:col-span-4 md:col-span-3 flex flex-col">
-                                        <div class="text-slate-400 text-xs">MAIN ADDRESS</div>
+                                        <div class="text-slate-400 text-xs">Main Address</div>
                                         <label id="is_address_view">-</label>
                                     </div>
                                     <div class="xl:col-span-8 md:col-span-3 flex flex-col">
@@ -728,7 +729,7 @@
                     </div>
                     <div class="xl:col-span-12">
                         <div>
-                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Name</label>
+                            <label for="department_guid" class="inline-block mb-2 text-base font-medium">Employee</label>
                             <select value="{{ old('name_filter') }}" class="form-input border-slate-200 dark:border-zink-500 choices__input z-50" name="name_filter" id="name_filter">
                                 <option value="">- No selected -</option>
                                 @foreach($listUsers as $item)
@@ -1011,6 +1012,7 @@
                     positionSelected = failedData['position_guid'];
                     divisionSelected = failedData['division_guid'];
                     statusTypeSelected = failedData['status_type_id'];
+                    roleSelected = failedData['role_guid'];
                     openDrawerAdd();
                 }
             }
@@ -1113,13 +1115,13 @@
                     method: 'GET',
                     success: function(response) {
                         if (response.data.url_photo != null) {
-                            $('.profile-user').removeClass('hidden');
+                            $('.profile-user-edit').removeClass('hidden');
                             $('.user-profile-image').removeClass('hidden');
                             $('.div-inisial').addClass('hidden');
                             $('.user-profile-image').attr('src', response.data.url_photo);
                         } else {
                             let inisialName = inisial(response.data.name);
-                            $('.profile-user').addClass('hidden');
+                            $('.profile-user-edit').addClass('hidden');
                             if (response.data.gender == "Laki-Laki") {
                                 $('.user-profile-image').addClass('hidden');
                                 $('.div-inisial').removeClass('hidden flex items-center justify-center rounded-full size-24 text-lg bg-pink-100 text-pink-500 dark:bg-pink-950').addClass('flex items-center justify-center rounded-full size-24 text-lg bg-custom-100 text-custom-500 dark:bg-custom-950');
@@ -1218,6 +1220,7 @@
                             const url = response.data.url_document;
                             const extension = url.split('.').pop().toLowerCase();
                             const fileName = url.split('/').pop();
+
 
                             if (extension == 'pdf') {
                                 $('#file-icon-view').addClass('ri-file-pdf-2-line text-2xl leading-none align-middle');

@@ -3,9 +3,9 @@
     class="ltr:md:left-vertical-menu rtl:md:right-vertical-menu group-data-[sidebar-size=md]:ltr:md:left-vertical-menu-md group-data-[sidebar-size=md]:rtl:md:right-vertical-menu-md group-data-[sidebar-size=sm]:ltr:md:left-vertical-menu-sm group-data-[sidebar-size=sm]:rtl:md:right-vertical-menu-sm group-data-[layout=horizontal]:ltr:left-0 group-data-[layout=horizontal]:rtl:right-0 fixed right-0 z-[1000] left-0 print:hidden group-data-[navbar=bordered]:m-4 group-data-[navbar=bordered]:[&.is-sticky]:mt-0 transition-all ease-linear duration-300 group-data-[navbar=hidden]:hidden group-data-[navbar=scroll]:absolute group/topbar group-data-[layout=horizontal]:z-[1004]">
     <div class="layout-width">
         <div
-            class="flex items-center px-4 mx-auto bg-topbar border-b-2 border-topbar group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-brand shadow-md h-header shadow-slate-200/50 group-data-[navbar=bordered]:rounded-md group-data-[navbar=bordered]:group-[.is-sticky]/topbar:rounded-t-none group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-700 dark:shadow-none group-data-[topbar=dark]:group-[.is-sticky]/topbar:dark:shadow-zink-500 group-data-[topbar=dark]:group-[.is-sticky]/topbar:dark:shadow-md group-data-[navbar=bordered]:shadow-none group-data-[layout=horizontal]:group-data-[navbar=bordered]:rounded-b-none group-data-[layout=horizontal]:shadow-none group-data-[layout=horizontal]:dark:group-[.is-sticky]/topbar:shadow-none">
+            class="flex items-center !px-2.5 mx-auto bg-topbar border-b-2 border-topbar group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:border-topbar-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:border-topbar-brand shadow-md h-header shadow-slate-200/50 group-data-[navbar=bordered]:rounded-md group-data-[navbar=bordered]:group-[.is-sticky]/topbar:rounded-t-none group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:border-zink-700 dark:shadow-none group-data-[topbar=dark]:group-[.is-sticky]/topbar:dark:shadow-zink-500 group-data-[topbar=dark]:group-[.is-sticky]/topbar:dark:shadow-md group-data-[navbar=bordered]:shadow-none group-data-[layout=horizontal]:group-data-[navbar=bordered]:rounded-b-none group-data-[layout=horizontal]:shadow-none group-data-[layout=horizontal]:dark:group-[.is-sticky]/topbar:shadow-none">
             <div
-                class="flex items-center w-full group-data-[layout=horizontal]:mx-auto group-data-[layout=horizontal]:max-w-screen-2xl navbar-header group-data-[layout=horizontal]:ltr:xl:pr-3 group-data-[layout=horizontal]:rtl:xl:pl-3">
+                class="flex items-center w-full navbar-header group-data-[layout=horizontal]:ltr:xl:pr-3 group-data-[layout=horizontal]:rtl:xl:pl-3">
                 <!-- LOGO -->
                 <div
                     class="items-center justify-center hidden px-5 text-center h-header group-data-[layout=horizontal]:md:flex group-data-[layout=horizontal]:ltr::pl-0 group-data-[layout=horizontal]:rtl:pr-0">
@@ -214,22 +214,28 @@
                                 </div>
                             @else
                                 @php
-                                    $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                    $words = explode(' ', trim(auth()->user()->name));
+                                            $initials = '';
+                                            if (count($words) >= 2) {
+                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                            } elseif (count($words) === 1) {
+                                            $initials = strtoupper(substr($words[0], 0, 1));
+                                            }
                                 @endphp
                                 @if(auth()->user()->gender == 'Laki-Laki')
                                     <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
-                                        {{ $inisial }}
+                                        {{ $initials }}
                                     </div>
                                 @else
                                     <div class="flex items-center justify-center w-[37.5px] h-[37.5px] rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
-                                        {{ $inisial }}
+                                        {{ $initials }}
                                     </div>
                                 @endif
                             @endif
                         </button>
                         <div class="absolute z-50 hidden p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[14rem] dark:bg-zink-600"
                             aria-labelledby="dropdownMenuButton">
-                            <a href="{{ route('profile.edit.view') }}" class="flex gap-3 mb-3">
+                            <a href="{{ route('profile-view-data') }}" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
                                     @if(!empty(auth()->user()->url_photo))
                                         <div class="w-12 h-12 object-cover border-0 rounded-full bg-slate-100 dark:bg-zink-500">
@@ -237,15 +243,21 @@
                                         </div>
                                     @else
                                         @php
-                                            $inisial = strtoupper(substr(auth()->user()->name, 0, 2));
+                                            $words = explode(' ', trim(auth()->user()->name));
+                                            $initials = '';
+                                            if (count($words) >= 2) {
+                                            $initials = strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+                                            } elseif (count($words) === 1) {
+                                            $initials = strtoupper(substr($words[0], 0, 1));
+                                            }
                                         @endphp
                                         @if(auth()->user()->gender == 'Laki-Laki')
                                             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-custom-100 text-custom-500 dark:bg-custom-950">
-                                                {{ $inisial }}
+                                                {{ $initials }}
                                             </div>
                                         @else
                                             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 dark:bg-pink-950">
-                                                {{ $inisial }}
+                                                {{ $initials }}
                                             </div>
                                         @endif
                                     @endif
@@ -259,12 +271,12 @@
                             <ul>
                                 <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500"
-                                        href="{{ route('profile.edit.view') }}"><i data-lucide="user-2"
+                                        href="{{ route('profile-view-data') }}"><i data-lucide="user-2"
                                             class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i> Profile</a>
                                 </li>
                                 <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500"
-                                        href="{{ route('profile.change-password.view') }}"><i data-lucide="key"
+                                        href="{{ route('profile-change-password-view') }}"><i data-lucide="key"
                                             class="inline-block size-4 ltr:mr-2 rtl:ml-2"></i> Change Password</a>
                                 </li>
                                 <li class="pt-2 mt-2 border-t border-slate-200 dark:border-zink-500">

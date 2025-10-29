@@ -61,7 +61,7 @@
                         </div>
                     </div>
 
-                    <div class="card rounded-lg w-full overflow-auto">
+                    <div class="card rounded-lg w-full">
                         <div class="card-body rounded-lg w-full">
                             <div class="flex space-x-2">
                                 <div id="listFilterBtnWrapper"></div>
@@ -136,6 +136,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                @if($leaveTypeData->count() > 0 || $leaveStatusData->count() > 0)
                                 <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                                     <div class="xl:col-span-6 flex flex-col">
                                         <label class="mb-4">Leave Type</label>
@@ -148,8 +149,8 @@
                                         <div id="leaveStatusChart" class="apex-charts w-full h-full"></div>
                                         <div id="leaveStatusChartLegend" class="flex flex-wrap justify-center items-center space-x-2 mt-4"></div>
                                     </div>
-
                                 </div>
+                                @endif
                             </div>
                             <div id="div-add" class="hidden">
                                
@@ -431,7 +432,7 @@
                     </div>
                     <div class="xl:col-span-12">
                         <label for="range_filter" class="inline-block mb-2 text-base font-medium">Date</label>
-                        <input type="text" name="range_filter" id="range_filter" placeholder="Select Date" class="form-input border-slate-200 dark:border-zink-500 z-50">
+                        <input type="text" name="range_filter" id="range_filter" placeholder="Select Date" class="form-input mb-1 form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 dark:border-zink-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200">
                         <input type="hidden" name="start_date" id="start_date">
                         <input type="hidden" name="end_date" id="end_date">
                 
@@ -665,11 +666,46 @@
                 });
             }
 
-            function initializeDatePickerEdit(startDateEdit, endDateEdit) {
-                let startDate = startDateEdit ? moment(new Date(startDateEdit)) : moment();
-                let endDate   = endDateEdit ? moment(new Date(endDateEdit))   : moment();
+            function initializeDatePickerEdit(type="edit", startDateEdit, endDateEdit) {
+                let startDate = startDateEdit ? moment(startDateEdit, 'YYYY-MM-DD') : moment();
+                let endDate   = endDateEdit ? moment(endDateEdit, 'YYYY-MM-DD')   : moment();
 
-                $("#date_range_edit").daterangepicker({
+                if(type == "edit"){
+                    $("#date_range_edit").daterangepicker({
+                        locale: {
+                            format: "DD MMM YYYY"
+                        },
+                        opens: "right",
+                        startDate: startDate,
+                        endDate: endDate,
+                        minDate: moment(),
+                        maxDate: moment().add(1, 'year'),
+                        isInvalidDate: function(date) {
+                            const formatted = date.format('YYYY-MM-DD');
+                            const start = moment(startDateEdit, 'YYYY-MM-DD');
+                            const end = moment(endDateEdit, 'YYYY-MM-DD');
+
+                            // tanggal lama tetap aktif
+                            if (date.isSameOrAfter(start, 'day') && date.isSameOrBefore(end, 'day')) {
+                                return false;
+                            }
+
+                            if (publicHolidays.includes(formatted)) return true;
+                            if (blockedDates.includes(formatted)) return true;
+
+                            const day = date.day();
+                            if (day === 0 || day === 6) return true;
+
+                            return false;
+                        }
+                    }, function(start, end) {
+                        // hidden input untuk backend
+                        $('#start_date_edit').val(start.format('YYYY-MM-DD'));
+                        $('#end_date_edit').val(end.format('YYYY-MM-DD'));
+                    });
+                }
+                else{
+                    $("#date_range").daterangepicker({
                     locale: {
                         format: "DD MMM YYYY"
                     },
@@ -687,9 +723,10 @@
                     }
                 }, function(start, end) {
                     // hidden input untuk backend
-                    $('#start_date_edit').val(start.format('YYYY-MM-DD'));
-                    $('#end_date_edit').val(end.format('YYYY-MM-DD'));
+                    $('#start_date').val(start.format('YYYY-MM-DD'));
+                    $('#end_date').val(end.format('YYYY-MM-DD'));
                 });
+                }
             }
 
             
@@ -796,15 +833,6 @@
                                                     </a>
                                                 </li>`;
                                         }
-
-                                    }
-
-                                    if (access['human-resource-leave-request']['is_delete']) {
-                                        html += `<li>
-                                                    <a href="{{ route('leave-request-view-data') }}?delete=${data['guid']}" data-guid="${data['guid']}" class="delete-data block px-4 py-1.5 text-base text-slate-600 hover:bg-slate-100 dark:text-zink-100 dark:hover:bg-zink-500">
-                                                        <i data-lucide="trash-2" class="inline-block size-3 mr-1"></i> Delete
-                                                    </a>
-                                                </li>`;
 
                                     }
 
@@ -923,6 +951,7 @@
                         url: route,
                         method: 'GET',
                         success: function(response) {
+                            console.log(response.data);
                             $('#guid').val(response.data.guid);
                             $('#type_edit').val(response.data.type_leave_id);
                             $('#status_edit').val(response.data.status_leave_id);
@@ -933,7 +962,7 @@
                                 
                             let start = new Date(response.data.start_date);
                             let end = new Date(response.data.end_date);
-                            initializeDatePickerEdit(start, end);
+                            initializeDatePickerEdit("edit", response.data.start_date, response.data.end_date);
 
                             renderChoices("type_edit", 'Select Type', false, response.data.type_leave_id);
                             hideShowCard('Edit Data', 'edit');
@@ -965,6 +994,9 @@
                     $('#description').val(failedData['description']);
                     $('#reason').val(failedData['reason']);
                     typeSelected = failedData['type_leave_id'];
+
+                    initializeDatePickerEdit("add", failedData['start_date'], failedData['end_date'])
+
                     openDrawerAdd();
                 }
             }

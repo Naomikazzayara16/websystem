@@ -79,17 +79,9 @@ class InsertTaskRequest extends FormRequest
     protected function failedValidation(Validator $validator)
     {
         $exception = new ValidationException($validator);
-        
-        if ($this->ajax() || $this->wantsJson()) {
-            throw $exception;
-        }
 
         session()->flash('data_failed', request()->input());
-        
-        $boardGuid = $this->input('board_guid');
-        if ($boardGuid) {
-            $exception->redirectTo = route('task-view-data', ['guid' => $boardGuid]);
-        }
+        $exception->redirectTo = url()->previous();
         
         throw $exception;
     }

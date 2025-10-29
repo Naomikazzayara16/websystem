@@ -1,5 +1,5 @@
 //DATATABLE
-function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
+function loadDataTable({ tableId = '#basic_tables', isData = false, dataSource = null, ajaxUrl, filters = [], sorts = [], isSort = false, columns = [], guid, isFilter = false, searchID = null, overFlow=false }) {
 
     //LIST FILTER
     if (isFilter) {
@@ -10,18 +10,17 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
             const el = $(`#${id}_filter`);
             const val = el.val();
 
-            if (val) {
+            if (val != null && val != '') {
                 if (el.is('select')) {
                     listFilter.push(el.find('option:selected').text());
-                } else {
+                } else{
                     listFilter.push(val);
                 }
             }
         });
-
             if (listFilter.length > 0) {
                 $("#listFilterBtnWrapper").html(`
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 dark:border-purple-500/20 rounded-md">
+                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ">
                             </div>
                         `);
 
@@ -32,10 +31,9 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
                                 </span>
                             `);
                 });
-                $('#listFilterBtnWrapper').addClass('mb-2');
+                // $('#listFilterBtnWrapper').addClass('mb-2');
             } else {
                 $("#listFilterBtnWrapper").html('');
-                $('#listFilterBtnWrapper').removeClass('mb-2');
             }
         }
     }
@@ -47,15 +45,23 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
         paging: true,
         order: [],
         autoWidth: false,
-        ajax: {
+        data: isData ? dataSource : null,
+        ajax: !isData  ? {
             url: ajaxUrl,
             type: 'GET',
             data: function (d) {
                 const filterData = {};
+                const sortData = {};
+
                 filters.forEach(id => {
                     filterData[id] = isFilter ? $(`#${id}_filter`).val() : null;
                 });
-                return Object.assign({}, d, filterData, {
+
+                sorts.forEach(id => {
+                    sortData[id] = isSort ? $(`#${id}_sort`).val() : null;
+                });
+
+                return Object.assign({}, d, filterData, sortData, {
                     search: searchID != null ? $(`#${searchID}`).val() : $('#customSearch').val(),
                     guid: guid,
                     draw: d.draw,
@@ -68,7 +74,7 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
             dataSrc: function (json) {
                 return json.data;
             }
-        },
+        } : null,
         columns: columns,
         drawCallback: function () {
             lucide.createIcons();
@@ -87,36 +93,17 @@ function loadDataTable({ tableId = '#basic_tables', ajaxUrl, filters = [], colum
     });
 }
 
-function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid, isFilter = false, button = []}) {
+function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters = [], columns = [], guid = null, isFilter = false, button = []}) {
     //LIST FILTER
+    let listFilter = [];
+
     if (isFilter) {
         if (filters.length > 0) {
-            let listFilter = [];
-
             filters.forEach(id => {
                 if ($(`#${id}_filter`).val()) {
                     listFilter.push($(`#${id}_filter option:selected`).text());
                 }
-            })
-
-            if (listFilter.length > 0) {
-                $("#listFilterBtnWrapper").html(`
-                            <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-2 p-2 border border-purple-200 bg-white rounded-md">
-                            </div>
-                        `);
-
-                listFilter.forEach(function (item) {
-                    $("#listFilterContainer").append(`
-                                <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
-                                    ${item}
-                                </span>
-                            `);
-                });
-                $('#listFilterBtnWrapper').addClass('mb-2');
-            } else {
-                $("#listFilterBtnWrapper").html('');
-                $('#listFilterBtnWrapper').removeClass('mb-2');
-            }
+            });
         }
     }
     //END
@@ -152,10 +139,10 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
         drawCallback: function () {
             lucide.createIcons();
         },
-        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
+        dom: '<<"flex flex-col md:flex-row justify-between"l<"flex justify-start"f <"#filterButtonWrapper"> <"#listFilterBtnWrapper">><"flex justify-end" <"#excelWrapper"> B>>t<"flex justify-between items-center"ip>>',
         buttons:button,
         initComplete: function () {
-            $('#division_tables thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
+            $(tableId + 'thead th').removeClass('p-3 px-3 py-4 text-slate-900').addClass('px-3 py-2.5 text-slate-500');
             $('.dataTables_filter label').contents().filter(function () {
                 return this.nodeType === 3;
             }).remove();
@@ -172,18 +159,32 @@ function loadDataTableWithButton({ tableId = '#basic_tables', ajaxUrl, filters =
                                 </div>
                             `);
 
-            let wrapper = $('<div id="warpper-scrollbar" class="overflow-x-auto"></div>');
-            $('.table-data').wrap(wrapper);
+            if(isFilter){
+                $('#filterButtonWrapper').html('<button id="filterBtnWrapper" class="btn-filter ml-3 transition-all duration-200 ease-linear btn bg-white text-slate-500 border-slate-200 hover:text-slate-6 hover:bg-slate-300 hover:border-slate-300"><i class="align-bottom ri-filter-line me-1"></i> <span class="d-none d-sm-inline-block">Filter</span></button>');
 
-            function updateOverflow() {
-                if (window.innerWidth >= 1024) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-auto').addClass('overflow-x-hidden');
-                } else if (window.innerWidth >= 640) {
-                    $('#warpper-scrollbar').removeClass('overflow-x-hidden').addClass('overflow-x-auto');
+                $('#filterBtnWrapper').on('click', function () {
+                    openModalFilter();
+                });
+
+                if (listFilter.length > 0) {
+                    $("#listFilterBtnWrapper").html(`
+                                <div id="listFilterContainer" class="max-h-[350px] flex flex-wrap gap-2 items-center ml-3">
+                                </div>
+                            `);
+
+                    listFilter.forEach(function (item) {
+                        $("#listFilterContainer").append(`
+                                    <span class="px-2.5 py-0.5 text-xs inline-block font-medium rounded border bg-purple-100 border-purple-200 text-purple-500 dark:bg-purple-500/20 dark:border-purple-500/20">
+                                        ${item}
+                                    </span>
+                                `);
+                    });
+                    $('#listFilterBtnWrapper').addClass('mb-2');
+                } else {
+                    $("#listFilterBtnWrapper").html('');
+                    $('#listFilterBtnWrapper').removeClass('mb-2');
                 }
             }
-
-            updateOverflow();
 
             $('#excelWrapper').addClass('relative dropdown')
             $(".btn-excel").appendTo("#excelWrapper");
@@ -278,7 +279,11 @@ function renderChoices(id, placeholder, removeButton, selectedData) {
     if (selectedData) {
         const choicesInstance = $(`#${id}`).data('choices');
         if (choicesInstance) {
-            choicesInstance.setChoiceByValue(selectedData.toString());
+             if (Array.isArray(selectedData)) {
+                selectedData.forEach(val => choicesInstance.setChoiceByValue(val));
+            } else {
+                choicesInstance.setChoiceByValue(selectedData.toString());
+            }
         }
     }
     else {
@@ -421,7 +426,23 @@ function hideShowCard(header, type) {
 }
 
 //PIE CHART
-function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
+function pieChart(id, seriesData, labels, heightChart, widthChart, denomination, colors = null) {
+    let validatedColors = null;
+
+    if(colors != null){
+        const generated = generateLightColor(colors.length);
+
+        validatedColors = colors.map((color, index) => {
+            return color || generated[index];
+        });
+
+        validatedColors = colors;
+    }
+    else
+    {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
+    }
+    
     var options = {
         series: seriesData,
         labels: labels,
@@ -448,11 +469,25 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
                 fontWeight: 'bold',
             }
         },
-        colors: getColor(seriesData.length),
+        colors: validatedColors,
         fill: {
-            opacity: 1
+            type: 'solid',
+            opacity: 1,
+            gradient: {
+                shade: 'light',
+                shadeIntensity: 0,
+                inverseColors: false,
+                opacityFrom: 1,
+                opacityTo: 1,
+                stops: [0, 100]
+            }
         },
         states: {
+             normal: {
+                filter: {
+                    type: 'none', // hilangkan efek normal shading
+                }
+            },
             hover: {
                 filter: {
                     type: 'none'
@@ -474,7 +509,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
                                 border-radius: 5px; 
                                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                             ">
-                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${satuan ? satuan : ''}
+                                ${w.globals.labels[seriesIndex]}: ${w.globals.series[seriesIndex]} ${denomination ? denomination : ''}
                             </div>
                         `;
             }
@@ -493,7 +528,7 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
             <div style="
             width: 10px;
             height: 10px;
-            background: ${getColor(seriesData.length)[i]};
+            background: ${validatedColors[i]};
             border-radius: 9999px; /* BULAT */
             margin-right: 8px;
             "></div>
@@ -503,7 +538,24 @@ function pieChart(id, seriesData, labels, heightChart, widthChart, satuan) {
     });
 }
 
-function barChart(id, seriesData, labelData, heightChart) {
+function barChart(id, seriesData, labelData, heightChart, colors) {
+    
+    let validatedColors = null;
+
+    if(colors != null){
+        const generated = generateLightColor(colors.length);
+
+        validatedColors = colors.map((color, index) => {
+            return color || generated[index];
+        });
+    }
+    else
+    {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
+    }
+    
+    validatedColors = replaceWhiteColor(validatedColors);
+    
     var options = {
         series: [{
             data: seriesData
@@ -516,9 +568,10 @@ function barChart(id, seriesData, labelData, heightChart) {
             bar: {
                 borderRadius: 4,
                 horizontal: true,
+                distributed: true
             }
         },
-        colors: '#eab308',
+        colors: validatedColors,
         dataLabels: {
             enabled: false
         },
@@ -537,6 +590,469 @@ function barChart(id, seriesData, labelData, heightChart) {
     chart.render();
 }
 
+// DONUT CHART FUNCTION
+function donutChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+    
+    var options = {
+        series: seriesData,
+        labels: labelData,
+        chart: {
+            height: heightChart,
+            type: 'donut',
+        },
+        plotOptions: {
+            pie: {
+                donut: {
+                    size: '75%'
+                }
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        fill: {
+            type: 'gradient',
+        },
+        colors: colors,
+        legend: {
+            formatter: function (val, opts) {
+                return val;
+            },
+            position: 'bottom'
+        },
+        tooltip: {
+            theme: 'dark',
+            y: {
+                formatter: function (val) {
+                    return val + ' ' + denomination;
+                }
+            }
+        },
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+
+    chartElement._chart = chart;
+}
+
+// VERTICAL BAR CHART FUNCTION
+function verticalBarChart(id, seriesData, labelData, heightChart, statusColors) {
+    const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+    
+    var options = {
+        series: [{
+            name: 'Tasks Assigned',
+            data: seriesData
+        }],
+        chart: {
+            type: 'bar',
+            height: heightChart,
+            toolbar: {
+                show: false
+            }
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: false,
+                columnWidth: '60%',
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        colors: colors,
+        xaxis: {
+            categories: labelData,
+            labels: {
+                style: {
+                    fontSize: '12px'
+                },
+                rotate: -45
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Number of Tasks'
+            }
+        },
+        grid: {
+            show: true,
+            borderColor: '#e2e8f0',
+            strokeDashArray: 0,
+            position: 'back',
+            xaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            yaxis: {
+                lines: {
+                    show: true
+                }
+            }
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val + " tasks"
+                }
+            }
+        }
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+
+    chartElement._chart = chart;
+}
+
+// TREEMAP CHART FUNCTION
+function treemapChart(id, seriesData, labelData, heightChart, statusColors, denomination = '') {
+    const colors = replaceWhiteColor(statusColors || generateLightColor(seriesData.length));
+    
+    let formattedData = [];
+    if (Array.isArray(seriesData) && Array.isArray(labelData)) {
+        formattedData = seriesData.map((value, index) => ({
+            x: labelData[index] || `Item ${index + 1}`,
+            y: value
+        }));
+    } else if (Array.isArray(seriesData)) {
+        formattedData = seriesData;
+    }
+    
+    formattedData.sort((a, b) => b.y - a.y);
+    
+    var options = {
+        series: [{
+            data: formattedData
+        }],
+        legend: {
+            show: false
+        },
+        chart: {
+            height: heightChart,
+            type: 'treemap',
+            toolbar: {
+                show: false,
+            }
+        },
+        grid: {
+            show: false,
+            padding: {
+                top: -15,
+                bottom: 0,
+                right: -20
+            },
+        },
+        colors: colors,
+        dataLabels: {
+            enabled: true,
+            style: {
+                fontSize: '12px',
+                fontWeight: 'bold',
+                colors: ['#fff']
+            }
+        },
+        plotOptions: {
+            treemap: {
+                enableShades: true,
+                shadeIntensity: 0.5,
+                distributed: true,
+                reverseNegativeShade: true,
+                colorScale: {
+                    ranges: []
+                }
+            }
+        },
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+    
+    var chart = new ApexCharts(chartElement, options);
+    chart.render().then(() => {
+    }).catch((error) => {
+    });
+    
+    chartElement._chart = chart;
+    
+    return chart;
+}
+
+// DOUBLE LINE CHART FUNCTION
+function doubleLineChart(id, seriesData1, seriesData2, labelData, heightChart, statusColors, series1Name = 'Series 1', series2Name = 'Series 2') {
+    const colors = replaceWhiteColor(statusColors || getColor(2));
+    
+    var options = {
+        series: [{
+            name: series1Name,
+            data: seriesData1
+        }, {
+            name: series2Name,
+            data: seriesData2
+        }],
+        chart: {
+            height: heightChart,
+            type: 'line',
+            dropShadow: {
+                enabled: true,
+                color: '#000',
+                top: 18,
+                left: 7,
+                blur: 10,
+                opacity: 0.2
+            },
+            toolbar: {
+                show: false
+            }
+        },
+        colors: colors,
+        dataLabels: {
+            enabled: true,
+        },
+        stroke: {
+            curve: 'smooth',
+            width: 2
+        },
+        grid: {
+            xaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            yaxis: {
+                lines: {
+                    show: false
+                }
+            },
+            padding: {
+                top: -25,
+            }
+        },
+        xaxis: {
+            categories: labelData,
+            title: {
+                text: 'Month'
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Count'
+            }
+        },
+        legend: {
+            position: 'bottom'
+        },
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render().then(() => {
+    }).catch((error) => {
+    });
+    
+    chartElement._chart = chart;
+    
+    return chart;
+}
+
+// STACKED BAR CHART FUNCTION
+function stackedBarChart(id, seriesData, categoryData, heightChart, statusColors, isHorizontal = true, xAxisTitle = null, yAxisTitle = null) {
+    // const colors = replaceWhiteColor(statusColors || getColor(seriesData.length));
+
+    let validatedColors = null;
+
+    if(statusColors != null){
+        const generated = generateLightColor(statusColors.length);
+
+        validatedColors = statusColors.map((color, index) => {
+            return color || generated[index];
+        });
+    } else {
+        validatedColors = replaceWhiteColor(generateLightColor(seriesData.length));
+    }
+    
+    let hoverColors = validatedColors.map(c => validateHoverColor(c));
+    
+    const defaultXTitle = isHorizontal ? 'Number of Tasks' : 'Categories';
+    const defaultYTitle = isHorizontal ? 'Categories' : 'Number of Tasks';
+    
+    var options = {
+        series: seriesData,
+        chart: {
+            type: 'bar',
+            height: heightChart,
+            stacked: true,
+            toolbar: {
+                show: false
+            },
+            animations: {
+                enabled: true,
+                easing: 'easeinout',
+                speed: 800
+            }
+        },
+        colors: validatedColors,
+        plotOptions: {
+            bar: {
+                horizontal: isHorizontal,
+                columnWidth: isHorizontal ? '55%' : '60%',
+                endingShape: 'rounded',
+                borderRadius: 4
+            },
+        },
+        states: {
+            hover: {
+                filter: {
+                    type: 'none' // matikan efek hover
+                }
+            }
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val) {
+                return val > 0 ? val : '';
+            },
+            style: {
+                fontSize: '11px',
+                fontWeight: 'normal',
+                colors: ['#64748b']
+            }
+        },
+        stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+        },
+        xaxis: {
+            categories: categoryData,
+            labels: {
+                style: {
+                    colors: '#64748b',
+                    fontSize: '12px'
+                },
+                rotate: isHorizontal ? 0 : -45
+            },
+            title: {
+                text: xAxisTitle || defaultXTitle,
+                style: {
+                    color: '#64748b',
+                    fontSize: '12px'
+                }
+            }
+        },
+        yaxis: {
+            title: {
+                text: yAxisTitle || defaultYTitle,
+                style: {
+                    color: '#64748b',
+                    fontSize: '12px'
+                }
+            },
+            labels: {
+                style: {
+                    colors: '#64748b',
+                    fontSize: '12px'
+                }
+            }
+        },
+        fill: {
+            opacity: 1
+        },
+        grid: {
+            show: true,
+            borderColor: '#e2e8f0',
+            strokeDashArray: 3
+        },
+        legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            floating: false,
+            fontSize: '12px',
+            fontFamily: 'Inter, sans-serif',
+            markers: {
+                width: 12,
+                height: 12,
+                radius: 3
+            }
+        },
+        tooltip: {
+            theme: 'light',
+            y: {
+                formatter: function (val) {
+                    return val + ' tasks';
+                }
+            }
+        }
+    };
+
+    const chartElement = document.querySelector(`#${id}`);
+    if (!chartElement) {
+        return null;
+    }
+
+    if (chartElement._chart) {
+        chartElement._chart.destroy();
+        chartElement._chart = null;
+    }
+
+    var chart = new ApexCharts(chartElement, options);
+    chart.render();
+    
+    chartElement._chart = chart;
+    
+    return chart;
+}
 function rotatedLabelBarChart(id, seriesName, seriesData, labelData, heightChart = 250, barColor = '#FF4560') {
     var options = {
         series: [{
@@ -666,7 +1182,6 @@ function multipleSeriesBarChart(id, seriesData, categories, heightChart = 350) {
   chart.render();
 }
 
-
 //FORMAT RUPIAH
 function inputDecimal(id) {
     const priceInput = document.getElementById(id);
@@ -759,10 +1274,13 @@ function actionButtonDatatableClick(id, className, type, route) {
         else if (type == "delete") {
             swal(route, guid);
         }
-
-        $('.dropdown-menu-action').addClass('hidden');
     });
 }
+
+//HIDE DROPDOWN ACTION AFTER CLICK
+$(document).on('click', '.dropdown-menu-action', function (e) {
+    $(this).addClass('hidden');
+});
 
 //ACTION BUTTON
 $(document).on('click', '[data-action-class]', function (e) {
@@ -824,6 +1342,34 @@ $(document).on('submit', '[data-action-form-class]', function (e) {
         e.target.submit();
     }, 500);
 });
+
+//GENERATE BADGE
+function generateBadge(){
+    $('.badge').each(function() {
+        const icon = $(this).data('icon');
+        const value1 = $(this).data('value1');
+        const value2 = $(this).data('value2');
+        const value3 = $(this).data('value3');
+
+        if (!value3 && icon) {
+            // Ada icon, tapi gak ada warna (value3)
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="' + icon + '" class="size-3 mr-1.5"></i>' + value1 + '</span>');
+        } else if (!value3 && !icon) {
+            // Gak ada icon, gak ada warna
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status">' + value1 + '</span>');
+        } else if (value3 && icon) {
+            // Ada icon + ada warna
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + value3 + '; color:' + value2 + '"><i data-lucide="' + icon + '" class="size-3 mr-1.5"></i>' + value1 + '</span>');
+        } else if (value3 && !icon) {
+            // Ada warna tapi gak ada icon
+            $(this).html('<span class="px-2.5 py-0.5 text-xs font-medium rounded border border-transparent inline-flex items-center status" style="background-color:' + value3 + '; color:' + value2 + '">' + value1 + '</span>');
+        } else {
+            $(this).html('');
+        }
+    });
+
+    lucide.createIcons();
+}
 
 //SWAL
 function swal(route, guid) {
@@ -956,4 +1502,90 @@ function getColor(count) {
     }
 
     return colors;
+}
+
+function generateLightColor(count) {
+
+    const result = [];
+    if (count <= 0) return result;
+
+    const listColor = [
+        "#fecaca", "#fed7d7", "#fed7aa", "#fde68a", "#fef08a",
+        "#d9f99d", "#bbf7d0", "#a7f3d0", "#a5f3fc",
+        "#bae6fd", "#bfdbfe", "#c7d2fe", "#ddd6fe", "#e9d5ff",
+        "#f5d0fe", "#fbcfe8", "#fbcfe8", "#e5e7eb", "#e5e7eb",
+        "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4", "#ccfbf1",
+        "#bae6fd", "#fef3c7", "#fecdd3", "#e9d5ff", "#ede9fe",
+        "#e0f2fe", "#fde68a", "#fed7aa", "#fecdd3", "#dbeafe",
+        "#ddd6fe", "#f5d0fe", "#fee2e2", "#fecaca", "#fde2e2",
+        "#fef3c7", "#dcfce7", "#bbf7d0", "#a7f3d0", "#99f6e4",
+        "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe", "#ddd6fe",
+        "#e9d5ff", "#f5d0fe", "#fbcfe8", "#fbcfe8", "#e5e7eb",
+        "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4", "#f5f5f4",
+        "#d9f99d", "#fde68a", "#fecaca", "#fed7d7", "#fed7aa",
+        "#fde68a", "#fef08a", "#d9f99d", "#bbf7d0", "#a7f3d0",
+        "#a5f3fc", "#bae6fd", "#bfdbfe", "#c7d2fe",
+        "#ddd6fe", "#e9d5ff", "#f5d0fe", "#fbcfe8", "#fbcfe8",
+        "#e5e7eb", "#e5e7eb", "#e4e4e7", "#e5e7eb", "#e7e5e4",
+        "#f5f5f4", "#fde68a", "#fecaca", "#fed7d7",
+        "#fed7aa", "#fde68a", "#fef08a", "#bbf7d0",
+        "#a7f3d0", "#99f6e4", "#a5f3fc", "#bae6fd", "#bfdbfe"
+    ];
+
+     const pool = [...new Set(listColor)];
+
+    for (let i = 0; i < count; i++) {
+        if (pool.length === 0) pool.push(...listColor);
+        const index = Math.floor(Math.random() * pool.length);
+        result.push(pool[index]);
+        pool.splice(index, 1);
+    }
+
+    return result;
+}
+
+// VALIDATE AND REPLACE WHITE COLORS
+function replaceWhiteColor(colors) {
+    if (!colors || !Array.isArray(colors)) {
+        return colors;
+    }
+    
+    const replacementColor = ['#06b6d4', '#10b981', '#3b82f6', '#ef4444',  '#f59e0b', '#8b5cf6', '#ec4899', '#84cc16'];
+    let colorIndex = 0;
+    
+    return colors.map(color => {
+        const normalizedColor = color?.toString().toLowerCase().trim();
+        const isWhite = normalizedColor === '#ffffff' || 
+                       normalizedColor === '#fff' || 
+                       normalizedColor === 'white' || 
+                       normalizedColor === 'rgb(255,255,255)' || 
+                       normalizedColor === 'rgba(255,255,255,1)' ||
+                       normalizedColor === 'hsl(0,0%,100%)';
+        
+        if (isWhite) {
+            const newColor = replacementColor[colorIndex % replacementColor.length];
+            colorIndex++;
+            return newColor;
+        }
+        
+        return color;
+    });
+}
+
+function lightenColor(hex, percent) {
+    const num = parseInt(hex.replace('#',''),16),
+          amt = Math.round(2.55 * percent),
+          R = (num >> 16) + amt,
+          G = (num >> 8 & 0x00FF) + amt,
+          B = (num & 0x0000FF) + amt;
+          
+    const newR = Math.min(255, Math.max(0, R));
+    const newG = Math.min(255, Math.max(0, G));
+    const newB = Math.min(255, Math.max(0, B));
+    return "#" + (0x1000000 + (newR<<16) + (newG<<8) + newB).toString(16).slice(1);
+}
+
+function validateHoverColor(hex) {
+    const lightened = lightenColor(hex, 30);
+    return lightened.toUpperCase() === '#FFFFFF' ? '#F0F0F0' : lightened;
 }

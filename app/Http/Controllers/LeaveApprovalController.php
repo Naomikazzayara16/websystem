@@ -26,8 +26,10 @@ public function index()
     $roleAdmin  = config('constant.admin_role_guid');
     $roleUser   = config('constant.user_role_guid');
 
+        $draft = ParameterDetail::where('value1', 'like', '%Draft%')->first();
+        $waiting = ParameterDetail::where('value1', 'like', '%Waiting%')->first();
 
-        $leaveQuery = LeaveRequest::where('status_leave_id','!=', config('constant.leave_request_draft'));
+        $leaveQuery = LeaveRequest::where('status_leave_id','!=', $draft->id)->where('user_request_guid', '!=', $userGuid);
         $users      = User::select('guid', 'name')->get();
 
 
@@ -87,7 +89,7 @@ public function index()
         ->get();
 
     $statuses = ParameterDetail::where('parameter_master_id', config('constant.leave_request_status'))
-        ->where('id', '!=', config('constant.leave_request_draft')) // hapus Draft    
+        ->where('value1', 'not like', '%Draft%')
         ->select('id', 'value1')
         ->orderBy('order_number', 'asc')
         ->get();
@@ -97,8 +99,8 @@ public function index()
 
     $leaveRequests = LeaveRequest::select('start_date', 'end_date')
                      ->whereNotIn('status_leave_id', [
-                        config('constant.leave_request_draft'),
-                        config('constant.leave_request_rejected')
+                        $draft->id,
+                        $waiting->id
                     ])
         ->where('user_request_guid', $userGuid)
         ->get();
@@ -114,8 +116,8 @@ public function index()
         }
     }
 
-    $statusDraft   = config('constant.leave_request_draft');
-    $statusWaiting = config('constant.leave_request_waiting');
+    $statusDraft   = $draft->id;
+    $statusWaiting = $waiting->id;
 
     
 
@@ -139,19 +141,18 @@ public function index()
     ));
 }
 
-
-
-
-    public function getDataTable(SearchRequest $request)
+public function getDataTable(SearchRequest $request)
 {
-
-
     $user = $request->user();
     $user->load('role');
 
+    $draft = ParameterDetail::where('value1', 'like', '%Draft%')->first();
+    $waiting = ParameterDetail::where('value1', 'like', '%Waiting%')->first();
+
     // Base query LeaveRequest
     $leave = LeaveRequest::with('user_request', 'user_request.position','type_leave', 'status_leave')
-            ->where('status_leave_id', '!=', config('constant.leave_request_draft'))            
+            ->where('status_leave_id', '!=', $draft->id)            
+            ->where('user_request_guid', '!=', Auth::user()->guid) 
             ->orderBy('created_at', 'desc');
 
 

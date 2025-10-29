@@ -18,17 +18,17 @@ class Task extends Model
     protected $fillable = [
         'board_guid',
         'parent_task_guid',
-        'type_id',
-        'level_id',
+        'type_task_id',
+        'level_task_id',
         'feature',
         'task',
-        'category_id',
+        'category_task_id',
         'start_date',
         'due_date',
         'assignee_guid',
-        'priority_id',
+        'priority_task_id',
         'percentage_progress',
-        'status_id',
+        'status_task_id',
         'requester',
         'request_date'
     ];
@@ -60,29 +60,29 @@ class Task extends Model
         return $this->belongsTo(User::class, 'assignee_guid', 'guid');
     }
 
-    public function taskType()
+    public function type()
     {
-        return $this->belongsTo(ParameterDetail::class, 'type_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'type_task_id', 'id');
     }
 
-    public function taskLevel()
+    public function level()
     {
-        return $this->belongsTo(ParameterDetail::class, 'level_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'level_task_id', 'id');
     }
 
-    public function taskPriority()
+    public function priority()
     {
-        return $this->belongsTo(ParameterDetail::class, 'priority_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'priority_task_id', 'id');
     }
 
-    public function taskStatus()
+    public function status()
     {
-        return $this->belongsTo(ParameterDetail::class, 'status_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'status_task_id', 'id');
     }
 
-    public function taskCategory()
+    public function category()
     {
-        return $this->belongsTo(ParameterDetail::class, 'category_id', 'id');
+        return $this->belongsTo(ParameterDetail::class, 'category_task_id', 'id');
     }
 
     public function hasSubtasks()
@@ -90,28 +90,4 @@ class Task extends Model
         return $this->subtasks()->count() > 0;
     }
 
-    public function getTypeAttribute()
-    {
-        return $this->taskType ? $this->taskType->value1 : null;
-    }
-
-    public function getLevelAttribute()
-    {
-        return $this->taskLevel ? $this->taskLevel->value1 : null;
-    }
-
-    public function getCategoryAttribute()
-    {
-        return $this->taskCategory ? $this->taskCategory->value1 : null;
-    }
-
-    public function getPriorityAttribute()
-    {
-        return $this->taskPriority ? $this->taskPriority->value1 : null;
-    }
-
-    public function getStatusAttribute()
-    {
-        return $this->taskStatus ? $this->taskStatus->value1 : null;
-    }
 }

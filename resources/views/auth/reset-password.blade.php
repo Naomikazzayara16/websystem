@@ -17,7 +17,7 @@
 
                     <div class="mt-5 tab-content">
                         <div class="block tab-pane" id="emailReset">
-                            <form action="{{ route('password.store') }}" method="POST" class="mt-10" id="resetForm">
+                            <form action="{{ route('password-store') }}" method="POST" class="mt-10" id="resetForm">
                                 @csrf
 
                                 <input type="hidden" name="token" value="{{ $request->route('token') }}">

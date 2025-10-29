@@ -15,32 +15,18 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;      
 use Illuminate\Support\Facades\Storage;
 
-use App\Http\Requests\Document\UpdateFileRequest;
+use App\Http\Requests\Document\EditFileRequest;
 class FileController extends Controller
 {
     
-
-    /**
-     * Generates a unique filename using a UUID.
-     *
-     * @param UploadedFile $file
-     * @return string
-     */
-    private function generateRandomFilename(UploadedFile $file): string
-    {
-        $uuid = Str::uuid();
-        $extension = $file->getClientOriginalExtension();
-        return $uuid . '.' . $extension;
-    }
-
     /**
      * Update a file's details (e.g., rename it).
      *
-     * @param \App\Http\Requests\Document\UpdateFileRequest $request The validated request.
+     * @param \App\Http\Requests\Document\EditFileRequest $request The validated request.
      * @param \App\Models\File $file The file model instance from route model binding.
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(UpdateFileRequest $request, string $guid): RedirectResponse
+    public function update(EditFileRequest $request, string $guid): RedirectResponse
     {
         
         $validated = $request->validated();
@@ -96,7 +82,7 @@ class FileController extends Controller
      * @param \App\Http\Requests\Document\UploadFileRequest  $request The incoming request with the file.
      * @return RedirectResponse
      */
-    public function uploadFile(UploadFileRequest $request): RedirectResponse
+    public function create(UploadFileRequest $request): RedirectResponse
     {
         
         $request->validated();
@@ -120,18 +106,18 @@ class FileController extends Controller
         
         if (Str::startsWith($mimeType, 'image/')) {
         
-            $response = $this->saveFile($file, 'drive-image', 'files/drive/media/', $guid);
+            $response = $this->saveFile($file,  'files/drive/media/', $guid);
 
         } elseif ($mimeType === 'application/pdf') {
-            $response = $this->saveFile($file, 'drive-pdf', 'files/drive/document', $guid);
+            $response = $this->saveFile($file,'files/drive/document', $guid);
         
         } 
         elseif (Str::startsWith($mimeType, 'video/')){
-            $response = $this->saveFile($file, 'drive-video', 'files/drive/media/', $guid);
+            $response = $this->saveFile($file,'files/drive/media/', $guid);
         }
 
         elseif(in_array($mimeType, $excelMimes) || in_array($extension, $excelExtensions)) {
-            $response = $this->saveFile($file, 'drive-excel', 'files/drive/document/', $guid);
+            $response = $this->saveFile($file,'files/drive/document/', $guid);
         }
         
         return redirect()->back()->with([
@@ -150,14 +136,14 @@ class FileController extends Controller
      * @param string|null $parentFolderGuid
      * @return JsonResponse
      */
-    private function saveFile(UploadedFile $file, string $type, string $path, ?string $parentFolderGuid): JsonResponse
+    private function saveFile(UploadedFile $file, string $path, ?string $parentFolderGuid): JsonResponse
     {
         $savedName = $this->generateRandomFilename($file);
         $file->storeAs($path, $savedName, 'public');
         $url = asset('storage/' . $path . $savedName);
 
         $createdFile = File::create([
-            'type'        => $type,
+            'type'        => 'document',
             'source_name' => $file->getClientOriginalName(),
             'save_name'   => $savedName,
             'path'        => $path,
@@ -177,4 +163,19 @@ class FileController extends Controller
 
         return response()->json(['success' => 'File uploaded successfully.', 'url' => $url]);
     }
+
+
+    /**
+     * Generates a unique filename using a UUID.
+     *
+     * @param UploadedFile $file
+     * @return string
+     */
+    private function generateRandomFilename(UploadedFile $file): string
+    {
+        $uuid = Str::uuid();
+        $extension = $file->getClientOriginalExtension();
+        return $uuid . '.' . $extension;
+    }
+
 }

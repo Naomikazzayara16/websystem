@@ -321,11 +321,11 @@ class CompanyController extends Controller
         $data = Company::where('guid', $guid)->first();
 
         if (!$data) {
-            return redirect()->route('company-view-data')->with('errors', 'data not found');
+            return redirect()->route('company-view-data')->with('errors', 'Data not found');
         }
 
         $data->delete();
 
-        return redirect()->route('company-view-data')->with('success', 'deleted data successfully');
+        return redirect()->route('company-view-data')->with('success', 'Deleted data successfully');
     }
 }

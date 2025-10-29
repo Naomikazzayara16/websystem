@@ -38,17 +38,13 @@ class Lead extends Model
         'client_guid',
         'network_guid',
         'pic_guid',
-        'type_leads_id',
         'category_leads_id',
-        'top_leads_id',
         'description',
         'status_leads_id',
         'price',
-        'quotation_number',
-        'sender_guid',
-        'quotation_publish',
-        'portofolio_publish',
-        'client_email',
+        'start_date',
+        'end_date',
+        'deal_date',
         'created_by',
         'updated_by'
     ];
@@ -97,16 +93,8 @@ class Lead extends Model
         return $this->belongsTo(Client::class, 'client_guid');
     }
 
-    /**
-     * PROJECT TYPE OBJECT
-     */
-    public function type()
-    {
-        return $this->belongsTo(ParameterDetail::class, 'type_leads_id');
-    }
-
      /**
-     * PROJECT CATEGORY OBJECT
+     * LEADS CATEGORY OBJECT
      */
     public function category()
     {
@@ -114,19 +102,11 @@ class Lead extends Model
     }
 
      /**
-     * PROJECT STATUS OBJECT
+     * LEADS STATUS OBJECT
      */
     public function status()
     {
         return $this->belongsTo(ParameterDetail::class, 'status_leads_id');
-    }
-
-     /**
-     * PROJECT TOP OBJECT
-     */
-    public function top()
-    {
-        return $this->belongsTo(ParameterDetail::class, 'top_leads_id');
     }
 
     /**
@@ -145,19 +125,27 @@ class Lead extends Model
         return $this->belongsTo(User::class, 'pic_guid');
     }
 
-    /**
-     * SENDER OBJECT
+     /**
+     * ACTIVITY OBJECT
      */
-    public function sender()
+    public function activity()
     {
-        return $this->belongsTo(User::class, 'sender_guid');
+        return $this->hasMany(LeadsActivity::class, 'leads_guid');
     }
 
-    /**
-     * LEADS DETAIL OBJECT
+     /**
+     * DOCUMENT OBJECT
      */
-    // public function leads_detail()
-    // {
-    //     return $this->hasMany(LeadsDetail::class, 'leads_guid');
-    // }
+    public function document()
+    {
+        return $this->hasMany(LeadsDocument::class, 'leads_guid');
+    }
+
+     /**
+     * NOTES OBJECT
+     */
+    public function notes()
+    {
+        return $this->hasMany(LeadsNote::class, 'leads_guid');
+    }
 }

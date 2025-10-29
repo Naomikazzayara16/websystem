@@ -4,6 +4,7 @@ namespace App\Http\Requests\Client;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EditClientRequest extends FormRequest
@@ -24,7 +25,11 @@ class EditClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code_edit' => 'required',
+            'code_edit' => [
+                            'required',
+                            'string',
+                            Rule::unique('clients', 'code')->ignore($this->guid, 'guid'), 
+                        ],
             'company_edit' => 'required | exists:companies,guid',
             'client_name_edit' => 'required | string',
             'phone_number_edit' => 'nullable',

@@ -27,9 +27,9 @@ class InsertLeadsActivityRequest extends FormRequest
             'leads_guid_activity' => 'required | exists:leads,guid',
             'title' => 'required',
             'start_date_activity' => 'required',
-            'end_date_activity' => 'required',
+            'end_date_activity' => 'required |after_or_equal:start_date_activity',
             'pic_activity' => 'required | exists:users,guid',
-            'job_activity' => 'required | exists:parameter_details,id',
+            'type_activity' => 'required | exists:parameter_details,id',
             'status_activity' => 'required | exists:parameter_details,id',
         ];
     }
@@ -39,7 +39,7 @@ class InsertLeadsActivityRequest extends FormRequest
         return [
             'leads_guid_activity' => 'leads guid',
             'status_activity' => 'status',
-            'job_activity' => 'job',
+            'type_activity' => 'type',
             'pic_activity' => 'pic',
             'start_date_activity' => 'start date',
             'end_date_activity' => 'end date',
@@ -50,7 +50,6 @@ class InsertLeadsActivityRequest extends FormRequest
     {
         $exception = new ValidationException($validator);
 
-        // Simpan input lama secara manual
         session()->flash('data_failed_activity', request()->input());
 
         $exception->redirectTo = route('leads-view-page', ['guid' => request()->input('leads_guid_activity')]);
