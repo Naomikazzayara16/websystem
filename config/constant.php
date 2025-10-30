@@ -123,5 +123,25 @@ return [
     'mailjet_name' => 'WIT.ID',
     'mailjet_template_id' => 4451740,
     'mailjet_template_language' => true
+    ,
+
+    /*
+    |--------------------------------------------------------------------------
+    | REIMBURSEMENT PARAMETER MASTERS
+    |--------------------------------------------------------------------------
+    */
+    'reimbursement_category_master' => 31,
+    'reimbursement_type_master' => 32,
+    'reimbursement_status_master' => 33,
+    'reimbursement_detail_status_master' => 34,
+    
+    /*
+    |--------------------------------------------------------------------------
+    | INVENTORY PARAMETER MASTERS
+    |--------------------------------------------------------------------------
+    */
+    'inventory_status_master' => 35,
+    'inventory_category_master' => 36,
+    'inventory_vendor_master' => 37,
     
 ]?>

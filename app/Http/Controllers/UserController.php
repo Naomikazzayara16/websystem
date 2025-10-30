@@ -457,4 +457,9 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('employee-view-data')->with('success', 'deleted data successfully');
     }
+    public function employeeDropDownData()
+   {
+        $employees = User::select('guid', 'name')->where('status_user_id', config('constant.employee_status_active'))->get();
+        return response()->json(['data' => $employees]);
+   }
 }

@@ -11,11 +11,14 @@ use App\Exports\LeadsExport;
 use App\Exports\NetworkExport;
 use App\Exports\OfficeExport;
 use App\Exports\PositionExport;
+use App\Exports\RoomExport;
 use App\Exports\ProductTagExport;
 use App\Exports\ProjectExport;
 use App\Exports\UserExport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Models\User;
+
 
 class ExportController extends Controller
 {
@@ -77,5 +80,9 @@ class ExportController extends Controller
     public function exportProductTag(){
         
         return Excel::download(new ProductTagExport, 'Product Tag.xlsx');
+    }
+
+    public function exportRoom(){
+        return Excel::download(new RoomExport, 'Room.xlsx');
     }
 }

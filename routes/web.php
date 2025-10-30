@@ -4,6 +4,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DashboardFinanceController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\DocumentController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ParameterMasterController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProductTagController;
+use App\Http\Controllers\RoomController;
 use App\Http\Controllers\ProjectActivityController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectIntegrationController;
@@ -38,6 +40,13 @@ use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReimbursementTypeController; 
+use App\Http\Controllers\ReimburseRequestController;
+use App\Http\Controllers\ReimburseApprovController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\UsageHistoriesController;
+use App\Http\Controllers\DamageHistoriesController;
+use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -46,7 +55,15 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'user.session'])->group(function () {
 
+    // Legacy redirect for old inventory URL
+    Route::get('/inventory', function () {
+        return redirect()->route('finance-inventory-view-data');
+    })->name('inventory-legacy-redirect');
+
     Route::get('/home', [DashboardController::class, 'index'])->name('dashboard');
+    // Dashboard Finance
+    Route::get('/dashboard-finance', [DashboardFinanceController::class, 'index'])->name('dashboard-finance');
+    Route::get('/dashboard-finance/reimbursement-employee-summary', [DashboardFinanceController::class, 'reimbursementEmployeeSummary'])->name('dashboard-finance.reimbursement-employee-summary');
 
     /********************
      ** PROFILE ROUTES **
@@ -138,6 +155,26 @@ Route::middleware(['auth', 'user.session'])->group(function () {
             Route::delete('/{guid}', [PositionController::class, 'destroy'])->name('position-delete-data')->middleware('permission:configuration-masterdata,is_delete');
         });
 
+        //ROOM
+        Route::prefix('room')->group(function () {
+            Route::get('/', [RoomController::class, 'index'])->name('room-view-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/datatable', [RoomController::class, 'getDataTable'])->name('room-datatable-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::post('/insert', [RoomController::class, 'create'])->name('room-add-data')->middleware('permission:configuration-masterdata,is_create');
+            Route::put('/edit', [RoomController::class, 'update'])->name('room-edit-data')->middleware('permission:configuration-masterdata,is_update');
+            Route::get('/view/{guid}', [RoomController::class, 'viewData'])->name('room-detail-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::delete('/{guid}', [RoomController::class, 'destroy'])->name('room-delete-data')->middleware('permission:configuration-masterdata,is_delete');
+        });
+
+        //VENDOR
+        Route::prefix('vendor')->group(function () {
+            Route::get('/', [VendorController::class, 'index'])->name('vendor-view-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/datatable', [VendorController::class, 'getDataTable'])->name('vendor-datatable-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::post('/insert', [VendorController::class, 'create'])->name('vendor-add-data')->middleware('permission:configuration-masterdata,is_create');
+            Route::put('/edit', [VendorController::class, 'update'])->name('vendor-edit-data')->middleware('permission:configuration-masterdata,is_update');
+            Route::get('/view/{guid}', [VendorController::class, 'viewData'])->name('vendor-detail-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::delete('/{guid}', [VendorController::class, 'destroy'])->name('vendor-delete-data')->middleware('permission:configuration-masterdata,is_delete');
+        });
+
         //PARAMETER DETAIL
         Route::prefix('parameter-detail')->group(function () {
             Route::get('/master/{id}', [ParameterDetailController::class, 'index'])->name('parameter-detail-view-data')->middleware('permission:configuration-masterdata,is_read');
@@ -199,9 +236,67 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::put('/{guid}', [AttendanceController::class, 'update'])->name('hr.attendance.edit.data')->middleware('permission:attendance,is_update');
         Route::get('/view/{guid}', [AttendanceController::class, 'viewData'])->name('hr.attendance.view')->middleware('permission:attendance,is_read');
     });
-    /************************
-     ** MARKETING ROUTES **
-     *************************/
+
+    // Reimbursement Request (Submit) - visible to both Admin and User
+    Route::prefix('reimbursement/request')->middleware('permission:finance-reimbursement')->group(function () {
+        Route::get('/', [ReimburseRequestController::class, 'index'])->name('finance-reimbursement-request-view-data')->middleware('permission:finance-reimbursement,is_read');
+        Route::get('/datatable', [ReimburseRequestController::class, 'getDataTable'])->name('finance-reimbursement-request-get-data')->middleware('permission:finance-reimbursement,is_read');
+        Route::post('/insert', [ReimburseRequestController::class, 'create'])->name('finance-reimbursement-request-add-data')->middleware('permission:finance-reimbursement,is_create');
+        Route::put('/edit/{guid}', [ReimburseRequestController::class, 'update'])->name('finance-reimbursement-request-edit-data')->middleware('permission:finance-reimbursement,is_update');
+        Route::get('/view/{guid}', [ReimburseRequestController::class, 'show'])->name('finance-reimbursement-request-view')->middleware('permission:finance-reimbursement,is_read');
+        Route::delete('/{guid}', [ReimburseRequestController::class, 'destroy'])->name('finance-reimbursement-request-delete-data')->middleware('permission:finance-reimbursement,is_delete');
+        Route::patch('/detail/{guid}', [ReimburseRequestController::class, 'updateDetail'])->name('finance-reimbursement-request-edit-detail')->middleware('permission:finance-reimbursement,is_update');
+        Route::delete('/detail/{guid}', [ReimburseRequestController::class, 'destroyDetail'])->name('finance-reimbursement-request-delete-detail')->middleware('permission:finance-reimbursement,is_delete');
+    });
+
+   
+    Route::prefix('reimbursement/approval')->middleware('permission:finance-reimbursement')->group(function () {
+        Route::get('/', [ReimburseApprovController::class, 'index'])->name('finance-reimbursement-approval-view-data')->middleware('permission:finance-reimbursement,is_read');
+        Route::get('/datatable', [ReimburseApprovController::class, 'getDataTable'])->name('finance-reimbursement-approval-get-data')->middleware('permission:finance-reimbursement,is_read');
+        Route::post('/approve/{guid}', [ReimburseApprovController::class, 'approve'])->name('finance-reimbursement-approval-approve')->middleware('permission:finance-reimbursement,is_update');
+        Route::patch('/detail/{guid}', [ReimburseApprovController::class, 'updateDetail'])->name('finance-reimbursement-approval-edit-detail')->middleware('permission:finance-reimbursement,is_update');
+    });
+
+    // FINANCE - INVENTORY
+    Route::prefix('finance-inventory')->middleware('permission:finance-inventory')->group(function () {
+        // Items
+        Route::get('/', [InventoryController::class, 'index'])->name('finance-inventory-view-data')->middleware('permission:finance-inventory,is_read');
+        Route::get('/list', [InventoryController::class, 'dropDownData'])->name('finance-inventory-dropdown-data')->middleware('permission:finance-inventory,is_read');
+        Route::get('/users-list', [InventoryController::class, 'usersDropdownData'])->name('finance-inventory-users-dropdown-data')->middleware('permission:finance-inventory,is_read');
+        Route::get('/datatable', [InventoryController::class, 'getDataTable'])->name('finance-inventory-datatable-data')->middleware('permission:finance-inventory,is_read');
+        Route::post('/insert', [InventoryController::class, 'create'])->name('finance-inventory-add-data')->middleware('permission:finance-inventory,is_create');
+        Route::post('/vendor/insert', [InventoryController::class, 'addVendor'])->name('finance-inventory-vendor-add-data')->middleware('permission:finance-inventory,is_create');
+        Route::put('/edit', [InventoryController::class, 'update'])->name('finance-inventory-edit-data')->middleware('permission:finance-inventory,is_update');
+        Route::get('/{guid}', [InventoryController::class, 'viewData'])->whereUuid('guid')->name('finance-inventory-detail-data')->middleware('permission:finance-inventory,is_read');
+        Route::delete('/{guid}', [InventoryController::class, 'destroy'])->whereUuid('guid')->name('finance-inventory-delete-data')->middleware('permission:finance-inventory,is_delete');
+        
+        // Depreciation routes
+        Route::get('/{guid}/depreciation', [InventoryController::class, 'getDepreciationData'])->whereUuid('guid')->name('finance-inventory-depreciation-data')->middleware('permission:finance-inventory,is_read');
+        Route::post('/{guid}/depreciation/regenerate', [InventoryController::class, 'regenerateDepreciation'])->whereUuid('guid')->name('finance-inventory-depreciation-regenerate')->middleware('permission:finance-inventory,is_update');
+
+        // Usage Histories - separated
+        Route::prefix('usage-histories')->group(function () {
+            Route::get('/', [UsageHistoriesController::class, 'index'])->name('finance-inventory-usage-histories-index')->middleware('permission:finance-inventory,is_read');
+            Route::get('/{guid}', [UsageHistoriesController::class, 'listByInventory'])->name('finance-inventory-usage-histories')->middleware('permission:finance-inventory,is_read');
+            Route::post('/', [UsageHistoriesController::class, 'store'])->name('finance-inventory-add-usage-history')->middleware('permission:finance-inventory,is_create');
+            // Temp preview endpoints
+            Route::get('/temp/{guid}', [UsageHistoriesController::class, 'tempList'])->name('finance-inventory-usage-histories-temp-list')->middleware('permission:finance-inventory,is_read');
+            Route::post('/temp', [UsageHistoriesController::class, 'tempAdd'])->name('finance-inventory-usage-histories-temp-add')->middleware('permission:finance-inventory,is_create');
+            Route::delete('/temp/{guid}', [UsageHistoriesController::class, 'tempClear'])->name('finance-inventory-usage-histories-temp-clear')->middleware('permission:finance-inventory,is_update');
+        });
+
+        // Damage Histories - separated
+        Route::prefix('damage-histories')->group(function () {
+            Route::get('/', [DamageHistoriesController::class, 'index'])->name('finance-inventory-damage-histories-index')->middleware('permission:finance-inventory,is_read');
+            Route::get('/{guid}', [DamageHistoriesController::class, 'listByInventory'])->name('finance-inventory-damage-histories')->middleware('permission:finance-inventory,is_read');
+            Route::post('/', [DamageHistoriesController::class, 'store'])->name('finance-inventory-add-damage-history')->middleware('permission:finance-inventory,is_create');
+            // Temp preview endpoints
+            Route::get('/temp/{guid}', [DamageHistoriesController::class, 'tempList'])->name('finance-inventory-damage-histories-temp-list')->middleware('permission:finance-inventory,is_read');
+            Route::post('/temp', [DamageHistoriesController::class, 'tempAdd'])->name('finance-inventory-damage-histories-temp-add')->middleware('permission:finance-inventory,is_create');
+            Route::delete('/temp/{guid}', [DamageHistoriesController::class, 'tempClear'])->name('finance-inventory-damage-histories-temp-clear')->middleware('permission:finance-inventory,is_update');
+        });
+    });
+
 
     //COMPANY
     Route::prefix('company')->middleware('permission:marketing-company')->group(function () {
@@ -421,6 +516,7 @@ Route::middleware(['auth', 'user.session'])->group(function () {
         Route::get('/office', [ExportController::class, 'exportOffice'])->name('export-office-data')->middleware('permission:configuration-masterdata,is_read');
         Route::get('/department', [ExportController::class, 'exportDepartment'])->name('export-department-data')->middleware('permission:configuration-masterdata,is_read');
         Route::get('/division', [ExportController::class, 'exportDivision'])->name('export-division-data')->middleware('permission:configuration-masterdata,is_read');
+            Route::get('/room', [ExportController::class, 'exportRoom'])->name('export-room-data')->middleware('permission:configuration-masterdata,is_read');
         Route::get('/user', [ExportController::class, 'exportUser'])->name('export-user-data')->middleware('permission:user,is_read');
         Route::get('/company', [ExportController::class, 'exportCompany'])->name('export-company-data')->middleware('permission:marketing-company,is_read');
         Route::get('/client', [ExportController::class, 'exportClient'])->name('export-client-data')->middleware('permission:marketing-company,is_read');

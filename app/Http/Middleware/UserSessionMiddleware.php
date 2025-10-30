@@ -8,6 +8,7 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -20,65 +21,100 @@ class UserSessionMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user = Auth::user()->refresh();
-        $role = $user->roles->first();
+        $user = Auth::user();
+        $user->load('roles');
 
-        if($role == null){
-            //ASSIGN ROLE
-            $data = User::where('guid', $user->guid)->first();
-            $roleUser = Role::where('guid', $user->role_guid)->first();
-            $data->assignRole($roleUser->name);
-            
-            $user = Auth::user()->refresh();
-            $role = $user->roles->first();
+        // 1) Prefer role already stored in session if still valid for user
+        $sessionRoleGuid = session('role_guid');
+        $role = null;
+        if (!empty($sessionRoleGuid)) {
+            $role = $user->roles->firstWhere('guid', $sessionRoleGuid);
         }
 
-        // Set user data in session
-        session()->put([
-            'guid' => $user->guid,
-            'role_guid' => $role->guid,
-            'role_name' => $role->name,
-            'office' => $user->office,
-            'department' => $user->department,
-            'division' => $user->division,
-            'position' => $user->position
-        ]);
+        // 2) Else prefer user's persisted role_guid (stable across requests)
+        if (!$role && !empty($user->role_guid)) {
+            $role = Role::where('guid', $user->role_guid)->first();
+        }
 
-        // Build permission access
-        $permissionAccess = $user->roles->flatMap(function ($role) {
-            return $role->permissions->mapWithKeys(function ($permission) use ($role) {
-                $pivotData = DB::table('role_has_permissions')
-                    ->where('role_guid', $role->guid)
-                    ->where('permission_id', $permission->id)
-                    ->first(['is_create', 'is_read', 'is_update', 'is_delete', 'is_custom1', 'is_custom2', 'is_custom3', 'is_custom4', 'is_custom5']);
+        // 3) Else fall back deterministically to the first role sorted by name (stable)
+        if (!$role) {
+            $role = $user->roles->sortBy('name')->first();
+        }
 
-                if ($pivotData) {
-                    return [
-                        $permission->name => array_merge((array) $pivotData, ['url_path' => $permission->url_path])
-                    ];
-                }
-                return [];
-            });
-        })->toArray();
+        // Set user data in session (only update role if missing or changed)
+        session()->put('guid', $user->guid);
+        session()->put('office', $user->office);
+        session()->put('department', $user->department);
+        session()->put('division', $user->division);
+        session()->put('position', $user->position);
+        if (empty($sessionRoleGuid) || $sessionRoleGuid !== $role->guid) {
+            session()->put('role_guid', $role->guid);
+            session()->put('role_name', $role->name);
+        }
+
+        // Build permission access ONLY for the selected role to avoid union/flip across requests
+        $permissionAccess = [];
+        $effectiveRoleGuid = session('role_guid');
+        if ($effectiveRoleGuid) {
+            $roleGuid = $effectiveRoleGuid;
+            $permissionRows = Permission::leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
+                    $join->on('permissions.id', '=', 'rhp.permission_id')
+                        ->where('rhp.role_guid', '=', $roleGuid);
+                })
+                ->select(
+                    'permissions.name',
+                    'permissions.url_path',
+                    'rhp.is_create',
+                    'rhp.is_read',
+                    'rhp.is_update',
+                    'rhp.is_delete',
+                    'rhp.is_custom1',
+                    'rhp.is_custom2',
+                    'rhp.is_custom3',
+                    'rhp.is_custom4',
+                    'rhp.is_custom5'
+                )
+                ->get();
+
+            foreach ($permissionRows as $row) {
+                $permissionAccess[$row->name] = [
+                    'url_path' => $row->url_path,
+                    'is_create' => (int) ($row->is_create ?? 0),
+                    'is_read' => (int) ($row->is_read ?? 0),
+                    'is_update' => (int) ($row->is_update ?? 0),
+                    'is_delete' => (int) ($row->is_delete ?? 0),
+                    'is_custom1' => (int) ($row->is_custom1 ?? 0),
+                    'is_custom2' => (int) ($row->is_custom2 ?? 0),
+                    'is_custom3' => (int) ($row->is_custom3 ?? 0),
+                    'is_custom4' => (int) ($row->is_custom4 ?? 0),
+                    'is_custom5' => (int) ($row->is_custom5 ?? 0),
+                ];
+            }
+        }
 
         // Set permission access in session
         session()->put('permission_access', $permissionAccess);
 
-        // Fetch and set sidebar menu
+        // Cache sidebar menu for 1 hour to reduce database queries
         $roleGuid = $role->guid;
+        // Bump cache key version to force refresh of previously cached menus
+        $cacheKey = "sidebar_menu_v7_{$roleGuid}";
 
-        $sidebarMenu = Permission::whereNull('parent_id')
-            ->with([
-                'permission_access' => function ($query) use ($roleGuid) {
-                    $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.id', '=', 'rhp.permission_id')
-                            ->where('rhp.role_guid', '=', $roleGuid);
-                    })
+        $sidebarMenu = Cache::remember($cacheKey, now()->addHour(), function () use ($roleGuid) {
+            $menu = Permission::whereNull('parent_id')
+                ->with([
+                    'permission_access' => fn($query) => $query->leftJoin('role_has_permissions as rhp', fn($join) => $join
+                        ->on('permissions.id', '=', 'rhp.permission_id')
+                        ->where('rhp.role_guid', '=', $roleGuid))
                         ->select(
                             'permissions.id',
                             'permissions.name',
                             'permissions.guard_name',
                             'permissions.url_path',
+                            'permissions.icon',
+                            'permissions.text_sidebar',
+                            'permissions.order_number',
+                            'permissions.is_label',
                             'rhp.is_create',
                             'rhp.is_read',
                             'rhp.is_update',
@@ -88,214 +124,77 @@ class UserSessionMiddleware
                             'rhp.is_custom3',
                             'rhp.is_custom4',
                             'rhp.is_custom5'
-                        );
-                },
-                'sub_menu.permission_access' => function ($query) use ($roleGuid) {
-                    $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.id', '=', 'rhp.permission_id')
-                            ->where('rhp.role_guid', '=', $roleGuid);
-                    })
-                        ->select(
-                            'permissions.id',
-                            'permissions.name',
-                            'permissions.guard_name',
-                            'permissions.url_path',
-                            'rhp.is_create',
-                            'rhp.is_read',
-                            'rhp.is_update',
-                            'rhp.is_delete',
-                            'rhp.is_custom1',
-                            'rhp.is_custom2',
-                            'rhp.is_custom3',
-                            'rhp.is_custom4',
-                            'rhp.is_custom5'
-                        );
-                },
-                'sub_menu.sub_menu.permission_access' => function ($query) use ($roleGuid) {
-                    $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-                        $join->on('permissions.id', '=', 'rhp.permission_id')
-                            ->where('rhp.role_guid', '=', $roleGuid);
-                    })
-                        ->select(
-                            'permissions.id',
-                            'permissions.name',
-                            'permissions.guard_name',
-                            'permissions.url_path',
-                            'rhp.is_create',
-                            'rhp.is_read',
-                            'rhp.is_update',
-                            'rhp.is_delete',
-                            'rhp.is_custom1',
-                            'rhp.is_custom2',
-                            'rhp.is_custom3',
-                            'rhp.is_custom4',
-                            'rhp.is_custom5'
-                        );
+                        ),
+                    'sub_menu' => fn($query) => $query->with([
+                        'permission_access' => fn($query) => $query->leftJoin('role_has_permissions as rhp', fn($join) => $join
+                            ->on('permissions.id', '=', 'rhp.permission_id')
+                            ->where('rhp.role_guid', '=', $roleGuid))
+                            ->select(
+                                'permissions.id',
+                                'permissions.name',
+                                'permissions.guard_name',
+                                'permissions.url_path',
+                                'permissions.icon',
+                                'permissions.text_sidebar',
+                                'permissions.order_number',
+                                'permissions.is_label',
+                                'rhp.is_create',
+                                'rhp.is_read',
+                                'rhp.is_update',
+                                'rhp.is_delete',
+                                'rhp.is_custom1',
+                                'rhp.is_custom2',
+                                'rhp.is_custom3',
+                                'rhp.is_custom4',
+                                'rhp.is_custom5'
+                            ),
+                        'sub_menu' => fn($query) => $query->with([
+                            'permission_access' => fn($query) => $query->leftJoin('role_has_permissions as rhp', fn($join) => $join
+                                ->on('permissions.id', '=', 'rhp.permission_id')
+                                ->where('rhp.role_guid', '=', $roleGuid))
+                                ->select(
+                                    'permissions.id',
+                                    'permissions.name',
+                                    'permissions.guard_name',
+                                    'permissions.url_path',
+                                    'permissions.icon',
+                                    'permissions.text_sidebar',
+                                    'permissions.order_number',
+                                    'permissions.is_label',
+                                    'rhp.is_create',
+                                    'rhp.is_read',
+                                    'rhp.is_update',
+                                    'rhp.is_delete',
+                                    'rhp.is_custom1',
+                                    'rhp.is_custom2',
+                                    'rhp.is_custom3',
+                                    'rhp.is_custom4',
+                                    'rhp.is_custom5'
+                                )
+                        ])->orderBy('order_number', 'asc')
+                    ])->orderBy('order_number', 'asc')
+                ])->orderBy('order_number', 'asc')
+                ->get()
+                ->toArray();
+
+            // Normalize: any entry with children should behave like a dropdown (no direct URL)
+            $normalize = function (array &$items) use (&$normalize) {
+                foreach ($items as &$item) {
+                    if (!empty($item['sub_menu'])) {
+                        $item['url_path'] = null;
+                        $item['has_page'] = false;
+                        $normalize($item['sub_menu']);
+                    }
                 }
-            ])
-            ->orderBy('order_number', 'asc')
-            ->get();
+            };
+            $normalize($menu);
+
+            return $menu;
+        });
 
         // Set sidebar menu in session
-        session()->put('sidebar_menu', $sidebarMenu->toArray());
-
-        // dd(session('permission_access'));
+        session()->put('sidebar_menu', $sidebarMenu);
 
         return $next($request);
     }
-
-    /**
-     * Handle an incoming request.
-     * Diesha code for session handler
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
-    // public function handle(Request $request, Closure $next): Response
-    // {
-    //     $user = Auth::user();
-    //     $data = User::where('guid', $user->guid)
-    //         ->with([
-    //             'roles.permissions' => function ($query) {
-    //                 $query->select('permissions.id', 'permissions.name', 'permissions.url_path');
-    //             },
-    //             'office',
-    //             'department',
-    //             'division',
-    //             'position'
-    //         ])->first();
-
-    //     $role = $data->roles->first();
-
-    //     $session = new Session();
-    //     $session->set('guid', $data->guid);
-    //     $session->set('role_guid', $role->guid);
-    //     $session->set('role_name', $role->name);
-    //     $session->set('office', $data->office);
-    //     $session->set('department', $data->department);
-    //     $session->set('division', $data->division);
-    //     $session->set('position', $data->position);
-
-    //     $permissionAccess = [];
-
-    //     foreach ($user->roles as $role) {
-    //         foreach ($role->permissions as $permission) {
-    //             $pivotData = DB::table('role_has_permissions')
-    //                 ->where('role_guid', $role->guid)
-    //                 ->where('permission_id', $permission->guid)
-    //                 ->first([
-    //                     'is_create',
-    //                     'is_read',
-    //                     'is_update',
-    //                     'is_delete',
-    //                     'is_custom1',
-    //                     'is_custom2',
-    //                     'is_custom3',
-    //                     'is_custom4',
-    //                     'is_custom5'
-    //                 ]);
-
-    //             if ($pivotData) {
-    //                 $permissionAccess[$permission->name] = [
-    //                     'is_create' => $pivotData->is_create,
-    //                     'is_read' => $pivotData->is_read,
-    //                     'is_update' => $pivotData->is_update,
-    //                     'is_delete' => $pivotData->is_delete,
-    //                     'is_custom1' => $pivotData->is_custom1,
-    //                     'is_custom2' => $pivotData->is_custom2,
-    //                     'is_custom3' => $pivotData->is_custom3,
-    //                     'is_custom4' => $pivotData->is_custom4,
-    //                     'is_custom5' => $pivotData->is_custom5,
-    //                     'url_path' =>  $permission->url_path
-    //                 ];
-    //             }
-    //         }
-    //     }
-
-    //     $session->set('permission_access', $permissionAccess);
-
-    //     $roleGuid = $user->roles->first()->guid;
-
-    //     $data = Permission::whereNull('parent_id')
-    //         ->with([
-    //             'permission_access' => function ($query) use ($roleGuid) {
-    //                 $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                     $join->on('permissions.id', '=', 'rhp.permission_id')
-    //                         ->where('rhp.role_guid', '=', $roleGuid);
-    //                 })
-    //                     ->select(
-    //                         'permissions.id',
-    //                         'permissions.name',
-    //                         'permissions.guard_name',
-    //                         'permissions.url_path',
-    //                         'rhp.is_create',
-    //                         'rhp.is_read',
-    //                         'rhp.is_update',
-    //                         'rhp.is_delete',
-    //                         'rhp.is_custom1',
-    //                         'rhp.is_custom2',
-    //                         'rhp.is_custom3',
-    //                         'rhp.is_custom4',
-    //                         'rhp.is_custom5'
-    //                     );
-    //             },
-    //             'sub_menu' => function ($query) use ($roleGuid) {
-    //                 $query->with([
-    //                     'permission_access' => function ($query) use ($roleGuid) {
-    //                         $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                             $join->on('permissions.id', '=', 'rhp.permission_id')
-    //                                 ->where('rhp.role_guid', '=', $roleGuid);
-    //                         })
-    //                             ->select(
-    //                                 'permissions.id',
-    //                                 'permissions.name',
-    //                                 'permissions.guard_name',
-    //                                 'permissions.url_path',
-    //                                 'rhp.is_create',
-    //                                 'rhp.is_read',
-    //                                 'rhp.is_update',
-    //                                 'rhp.is_delete',
-    //                                 'rhp.is_custom1',
-    //                                 'rhp.is_custom2',
-    //                                 'rhp.is_custom3',
-    //                                 'rhp.is_custom4',
-    //                                 'rhp.is_custom5'
-    //                             );
-    //                     },
-    //                     'sub_menu' => function ($query) use ($roleGuid) {
-    //                         $query->with([
-    //                             'permission_access' => function ($query) use ($roleGuid) {
-    //                                 $query->leftJoin('role_has_permissions as rhp', function ($join) use ($roleGuid) {
-    //                                     $join->on('permissions.id', '=', 'rhp.permission_id')
-    //                                         ->where('rhp.role_guid', '=', $roleGuid);
-    //                                 })
-    //                                     ->select(
-    //                                         'permissions.id',
-    //                                         'permissions.name',
-    //                                         'permissions.guard_name',
-    //                                         'permissions.url_path',
-    //                                         'rhp.is_create',
-    //                                         'rhp.is_read',
-    //                                         'rhp.is_update',
-    //                                         'rhp.is_delete',
-    //                                         'rhp.is_custom1',
-    //                                         'rhp.is_custom2',
-    //                                         'rhp.is_custom3',
-    //                                         'rhp.is_custom4',
-    //                                         'rhp.is_custom5'
-    //                                     );
-    //                             }
-    //                         ])
-    //                             ->orderBy('order_number', 'asc'); // Urutkan sub-sub_menu (level 3) berdasarkan order_number
-    //                     }
-    //                 ])
-    //                     ->orderBy('order_number', 'asc'); // Urutkan sub_menu (level 2) berdasarkan order_number
-    //             }
-    //         ])
-    //         ->orderBy('order_number', 'asc') // Urutkan parent menu (level 1) berdasarkan order_number
-    //         ->get();
-
-    //     $session->set('sidebar_menu', $data->toArray());
-
-    //     return $next($request);
-    // }
 }

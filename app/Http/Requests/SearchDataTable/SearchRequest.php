@@ -20,9 +20,10 @@ class SearchRequest extends FormRequest
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-    {
-        return [
-            'search' => 'nullable|string|max:255',
-        ];
-    }
+{
+    return [
+        'search.value' => 'nullable|string|max:255', // ✅ ambil nilai input search dari DataTables
+        'search.regex' => 'nullable|in:true,false,1,0,"true","false"',
+    ];
+}
 }

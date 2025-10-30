@@ -7,40 +7,44 @@ Contact: Themesdesign@gmail.com
 File: Main Js File
 */
 
-//basic example
-new DataTable('#basic_tables');
+//basic example (disabled on app pages that manage their own DataTables)
+// if (document.querySelector('#basic_tables')) {
+//     new DataTable('#basic_tables');
+// }
 
 //row Borders example
-new DataTable('#rowBorder');
+if (document.querySelector('#rowBorder')) {
+    new DataTable('#rowBorder');
+}
 
 //Hoverable example
-new DataTable('#hoverableTable');
+if (document.querySelector('#hoverableTable')) {
+    new DataTable('#hoverableTable');
+}
 
 //Hoverable example
-new DataTable('#borderedTable');
+if (document.querySelector('#borderedTable')) {
+    new DataTable('#borderedTable');
+}
 
 //Alternative pagination
-new DataTable('#alternativePagination', {
-    pagingType: 'full_numbers'
-});
+if (document.querySelector('#alternativePagination')) {
+    new DataTable('#alternativePagination', { pagingType: 'full_numbers' });
+}
 
 //Hidden columns
-new DataTable('#hiddenColumns', {
-    columnDefs: [
-        {
-            target: 2,
-            visible: false,
-            searchable: false
-        },
-        {
-            target: 3,
-            visible: false
-        }
-    ]
-});
+if (document.querySelector('#hiddenColumns')) {
+    new DataTable('#hiddenColumns', {
+        columnDefs: [
+            { target: 2, visible: false, searchable: false },
+            { target: 3, visible: false }
+        ]
+    });
+}
 
 //add rows
 function addNewRow() {
+    if (!table) { return; }
     table.row
         .add([
             counter + '.1',
@@ -54,37 +58,45 @@ function addNewRow() {
     counter++;
 }
 
-const table = new DataTable('#example');
 let counter = 1;
+let table;
+if (document.querySelector('#example')) {
+    table = new DataTable('#example');
+}
 
-document.querySelector('#addRow').addEventListener('click', addNewRow);
+var addRowBtn = document.querySelector('#addRow');
+if (addRowBtn) {
+    addRowBtn.addEventListener('click', addNewRow);
+}
 
 // Automatically add a first row of data
-addNewRow();
+if (table) { addNewRow(); }
 
 //Show / hide columns dynamically
 
-const tableDynamically = new DataTable('#tableDynamically', {
-    pageLength: 5,
-});
+let tableDynamically;
+if (document.querySelector('#tableDynamically')) {
+    tableDynamically = new DataTable('#tableDynamically', { pageLength: 5 });
+}
 
 document.querySelectorAll('button.toggle-vis').forEach((el) => {
     el.addEventListener('click', function (e) {
         e.preventDefault();
-
+        if (!tableDynamically) { return; }
         let columnIdx = e.target.getAttribute('data-column');
         let column = tableDynamically.column(columnIdx);
-
-        // Toggle the visibility
         column.visible(!column.visible());
     });
 });
 
 //Row selection and deletion (single row)
 
-const rowSelectionDeletion = new DataTable('#rowSelectionDeletion');
+let rowSelectionDeletion;
+if (document.querySelector('#rowSelectionDeletion')) {
+    rowSelectionDeletion = new DataTable('#rowSelectionDeletion');
+}
 
-rowSelectionDeletion.on('click', 'tbody tr', (e) => {
+if (rowSelectionDeletion) rowSelectionDeletion.on('click', 'tbody tr', (e) => {
     let classList = e.currentTarget.classList;
 
     if (classList.contains('selected')) {
@@ -96,18 +108,21 @@ rowSelectionDeletion.on('click', 'tbody tr', (e) => {
     }
 });
 
-document.querySelector('#deleteButton').addEventListener('click', function () {
-    rowSelectionDeletion.row('.selected').remove().draw(false);
-});
+var deleteBtn = document.querySelector('#deleteButton');
+if (deleteBtn && rowSelectionDeletion) {
+    deleteBtn.addEventListener('click', function () {
+        rowSelectionDeletion.row('.selected').remove().draw(false);
+    });
+}
 
 //Custom filtering - range search
 const minEl = document.querySelector('#min');
 const maxEl = document.querySelector('#max');
 
-// Custom range filtering function
+// Custom range filtering function (guard when inputs are absent)
 DataTable.ext.search.push(function (settings, data, dataIndex) {
-    let min = parseInt(minEl.value, 10);
-    let max = parseInt(maxEl.value, 10);
+    let min = minEl ? parseInt(minEl.value, 10) : NaN;
+    let max = maxEl ? parseInt(maxEl.value, 10) : NaN;
     let age = parseFloat(data[3]) || 0; // use data for the age column
 
     if (
@@ -122,12 +137,15 @@ DataTable.ext.search.push(function (settings, data, dataIndex) {
     return false;
 });
 
-const customFiltering = new DataTable('#customFiltering');
+let customFiltering;
+if (document.querySelector('#customFiltering')) {
+    customFiltering = new DataTable('#customFiltering');
+}
 
 // Changes to the inputs will trigger a redraw to update the table
-minEl.addEventListener('input', function () {
-    customFiltering.draw();
-});
-maxEl.addEventListener('input', function () {
-    customFiltering.draw();
-});
+if (minEl && customFiltering) {
+    minEl.addEventListener('input', function () { customFiltering.draw(); });
+}
+if (maxEl && customFiltering) {
+    maxEl.addEventListener('input', function () { customFiltering.draw(); });
+}

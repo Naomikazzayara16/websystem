@@ -196,7 +196,7 @@ class PermissionSeeder extends Seeder
                 'created_by' => null,
                 'updated_by' => null,
             ],
-            [
+           [
                 'name' => 'human-resource-employee',
                 'id' => 8,
                 'code' => 'MENU-008',
@@ -233,6 +233,31 @@ class PermissionSeeder extends Seeder
                 'slug' => 'role-management',
                 'level_sidebar' => 2,
                 'order_number' => 2,
+                'parent_id' => 7,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
+                'name' => 'human-resource-inventory',
+                'id' => 48,
+                'code' => 'MENU-048',
+                'text_sidebar' => 'Inventory',
+                'icon' => 'package',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/inventory',
+                'slug' => 'inventory',
+                'level_sidebar' => 2,
+                'order_number' => 5,
                 'parent_id' => 7,
                 'has_create' => true,
                 'has_read' => true,
@@ -772,6 +797,107 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
+                'name' => 'finance-inventory',
+                'id' => 53,
+                'code' => 'MENU-053',
+                'text_sidebar' => 'Inventory',
+                'icon' => 'package',
+                'has_page' => false,
+                'is_label' => false,
+                'url_path' => null,
+                'slug' => 'inventory',
+                'level_sidebar' => 2,
+                'order_number' => 5,
+                'parent_id' => 26,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            // Finance → Inventory children
+            [
+                'name' => 'finance-inventory-item',
+                'id' => 54,
+                'code' => 'MENU-054',
+                'text_sidebar' => 'Item',
+                'icon' => 'package',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/finance-inventory',
+                'slug' => 'finance-inventory-item',
+                'level_sidebar' => 3,
+                'order_number' => 1,
+                'parent_id' => 53,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
+                'name' => 'finance-inventory-usage',
+                'id' => 55,
+                'code' => 'MENU-055',
+                'text_sidebar' => 'Item Usage',
+                'icon' => 'history',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/finance-inventory/usage-histories',
+                'slug' => 'finance-inventory-usage',
+                'level_sidebar' => 3,
+                'order_number' => 2,
+                'parent_id' => 53,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
+                'name' => 'finance-inventory-damage',
+                'id' => 56,
+                'code' => 'MENU-056',
+                'text_sidebar' => 'Item Damage',
+                'icon' => 'alert-triangle',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/finance-inventory/damage-histories',
+                'slug' => 'finance-inventory-damage',
+                'level_sidebar' => 3,
+                'order_number' => 3,
+                'parent_id' => 53,
+                'has_create' => true,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => true,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
                 'name' => 'finance-account-receivable',
                 'id' => 28,
                 'code' => 'MENU-028',
@@ -801,14 +927,39 @@ class PermissionSeeder extends Seeder
                 'id' => 29,
                 'code' => 'MENU-029',
                 'text_sidebar' => 'Reimbursement',
-                'icon' => 'user2',
-                'has_page' => true,
+                'icon' => 'wallet',
+                'has_page' => false,
                 'is_label' => false,
-                'url_path' => '/reimbursement',
+                'url_path' => null,
                 'slug' => 'reimbursement',
                 'level_sidebar' => 2,
                 'order_number' => 3,
                 'parent_id' => 26,
+                'has_create' => false,
+                'has_read' => true,
+                'has_update' => false,
+                'has_delete' => false,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+            [
+                'name' => 'reimbursement-request',
+                'id' => 51,
+                'code' => 'MENU-051',
+                'text_sidebar' => 'Submit',
+                'icon' => 'send',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/reimbursement/request',
+                'slug' => 'reimbursement-request',
+                'level_sidebar' => 3,
+                'order_number' => 1,
+                'parent_id' => 29,
                 'has_create' => true,
                 'has_read' => true,
                 'has_update' => true,
@@ -822,6 +973,31 @@ class PermissionSeeder extends Seeder
                 'updated_by' => null,
             ],
             [
+                'name' => 'reimbursement-approval',
+                'id' => 52,
+                'code' => 'MENU-052',
+                'text_sidebar' => 'Approval',
+                'icon' => 'check',
+                'has_page' => true,
+                'is_label' => false,
+                'url_path' => '/reimbursement/approval',
+                'slug' => 'reimbursement-approval',
+                'level_sidebar' => 3,
+                'order_number' => 2,
+                'parent_id' => 29,
+                'has_create' => false,
+                'has_read' => true,
+                'has_update' => true,
+                'has_delete' => false,
+                'has_custom1' => false,
+                'has_custom2' => false,
+                'has_custom3' => false,
+                'has_custom4' => false,
+                'has_custom5' => false,
+                'created_by' => null,
+                'updated_by' => null,
+            ],
+          [
                 'name' => 'report',
                 'id' => 30,
                 'code' => 'MENU-030',
@@ -1209,24 +1385,66 @@ class PermissionSeeder extends Seeder
                     'updated_at' => $currentTime,
                 ])
             );
-            // Assign permissions to Admin role
-            $roleAdmin = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
 
-            if ($permission && $roleAdmin) {
+            // Ensure correct parent linking for Reimbursement subtree without relying on static IDs
+            if (in_array($permissionData['name'], ['reimbursement-request', 'reimbursement-approval'])) {
+                $parent = Permission::where('name', 'finance-reimbursement')->first();
+                if ($parent && $permission->parent_id !== $parent->id) {
+                    $permission->parent_id = $parent->id;
+                    $permission->level_sidebar = 3;
+                    $permission->save();
+                }
+            }
+            
+
+            // Assign permissions to Admin-like roles (support different names across envs)
+            $adminRoles = collect();
+            $roleAdminGuid = Role::where('guid', 'bd7f61fa-3e93-4373-a988-4b0e84864944')->first();
+            if ($roleAdminGuid) { $adminRoles->push($roleAdminGuid); }
+            $namedAdmins = Role::whereIn(DB::raw('LOWER(name)'), ['admin','administrator','super admin','superadmin','finance'])->get();
+            $likeAdmins = Role::whereRaw('LOWER(name) LIKE ?', ['%admin%'])->get();
+            $adminRoles = $adminRoles->merge($namedAdmins)->merge($likeAdmins)->unique('guid');
+
+            if ($permission && $adminRoles->isNotEmpty()) {
+                foreach ($adminRoles as $adminRole) {
+                    DB::table('role_has_permissions')->insert([
+                        'permission_id' => $permission->id,
+                        'role_guid' => $adminRole->guid,
+                        'is_create' => true,
+                        'is_read' => true,
+                        'is_update' => true,
+                        'is_delete' => true,
+                        'is_custom1' => true,
+                        'is_custom2' => true,
+                        'is_custom3' => true,
+                        'is_custom4' => true,
+                        'is_custom5' => true,
+                    ]);
+                }
+            }
+            // Assign permissions to User role (case-insensitive fallback)
+            $roleUser = DB::table('roles')->where('name', 'User')->first();
+            if (!$roleUser) {
+                $roleUser = DB::table('roles')->whereRaw('LOWER(name) = ?', ['user'])->first();
+            }
+
+            if ($permission && $roleUser) {
+                $isApproval = in_array($permission->name, ['reimbursement-approval']);
                 DB::table('role_has_permissions')->insert([
                     'permission_id' => $permission->id,
-                    'role_guid' => $roleAdmin->guid,
-                    'is_create' => true,
-                    'is_read' => true,
-                    'is_update' => true,
-                    'is_delete' => true,
-                    'is_custom1' => true,
-                    'is_custom2' => true,
-                    'is_custom3' => true,
-                    'is_custom4' => true,
-                    'is_custom5' => true,
+                    'role_guid' => $roleUser->guid,
+                    'is_create' => !$isApproval,
+                    'is_read' => !$isApproval,
+                    'is_update' => !$isApproval,
+                    'is_delete' => !$isApproval,
+                    'is_custom1' => false,
+                    'is_custom2' => false,
+                    'is_custom3' => false,
+                    'is_custom4' => false,
+                    'is_custom5' => false,
                 ]);
             }
+
         }
     }
 }

@@ -17,9 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\CheckPermissions::class,
             'user.session' => \App\Http\Middleware\UserSessionMiddleware::class,
             'jwt.verify' => \App\Http\Middleware\JWTMiddleware::class,
+            'path.session' => \App\Http\Middleware\PathScopedSession::class,
         ]);
 
-        $middleware->web(append: [
+        $middleware->web(prepend: [
+            // Ensure path-scoped session cookie is set before session starts
+            \App\Http\Middleware\PathScopedSession::class,
+        ], append: [
             TrustProxies::class,
         ]);
     })

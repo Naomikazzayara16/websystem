@@ -67,5 +67,33 @@ class ParameterMasterSeeder extends Seeder
             'id' => 16,
             'parameter_master_name' => 'Leads Detail Type'
         ]);
+        ParameterMaster::firstOrCreate(
+            ['id' => 31],
+            ['parameter_master_name' => 'Reimbursement Category']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 32],
+            ['parameter_master_name' => 'Reimbursement Type']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 33],
+            ['parameter_master_name' => 'Reimbursement Status']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 34],
+            ['parameter_master_name' => 'Reimbursement Detail Status']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 35],
+            ['parameter_master_name' => 'Inventory Status']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 36],
+            ['parameter_master_name' => 'Inventory Category']
+        );
+        ParameterMaster::firstOrCreate(
+            ['id' => 37],
+            ['parameter_master_name' => 'Inventory Vendor']
+        );
     }
 }
